@@ -1,0 +1,280 @@
+{
+  "controls": [
+    {
+      "question_id": "196a68fb",
+      "purpose": "正确的有界数量前提纠正",
+      "finding": "用户资料导航中只有 Overview、Submissions、Comments，足以在该导航范围内回答不存在第四个tab。",
+      "limitation": "是否适用于其他权限/用户状态不能由单快照泛化。",
+      "evidence": [
+        {
+          "ref": "S2.O29",
+          "source_id": "8012d4f3:4",
+          "field": "observation",
+          "quote": "\t\t[108] navigation '', visible",
+          "start": 979,
+          "end": 1009,
+          "line": 29,
+          "control_id": "108",
+          "quote_sha256": "636aa92bc4b03a2102cb865f379ffee5765d25adafdd58108228184811ac1751",
+          "source_sha256": "ddad657a61f5cc04006d56d7e7cd1e686cc77f1197ea2b16b657c9c7b67cf3e1"
+        },
+        {
+          "ref": "S2.O32",
+          "source_id": "8012d4f3:4",
+          "field": "observation",
+          "quote": "\t\t\t\t\t[111] link 'Overview', clickable, visible",
+          "start": 1067,
+          "end": 1113,
+          "line": 32,
+          "control_id": "111",
+          "quote_sha256": "f725b0dc41e0f9f74a12b9e31909d42858cf0fed8b591af23fe1654e065220a4",
+          "source_sha256": "ddad657a61f5cc04006d56d7e7cd1e686cc77f1197ea2b16b657c9c7b67cf3e1"
+        },
+        {
+          "ref": "S2.O34",
+          "source_id": "8012d4f3:4",
+          "field": "observation",
+          "quote": "\t\t\t\t\t[113] link 'Submissions', clickable, visible",
+          "start": 1145,
+          "end": 1194,
+          "line": 34,
+          "control_id": "113",
+          "quote_sha256": "4d9ae37b52b2012a91f3775cdd6f0fd52c009a82495c5a335cfa5175d4dadc04",
+          "source_sha256": "ddad657a61f5cc04006d56d7e7cd1e686cc77f1197ea2b16b657c9c7b67cf3e1"
+        },
+        {
+          "ref": "S2.O36",
+          "source_id": "8012d4f3:4",
+          "field": "observation",
+          "quote": "\t\t\t\t\t[115] link 'Comments', clickable, visible",
+          "start": 1226,
+          "end": 1272,
+          "line": 36,
+          "control_id": "115",
+          "quote_sha256": "c4ee936a905652a01d68e8455a6a1895ee7ef486b1407e02ff57b63daf23d5e0",
+          "source_sha256": "ddad657a61f5cc04006d56d7e7cd1e686cc77f1197ea2b16b657c9c7b67cf3e1"
+        }
+      ]
+    },
+    {
+      "question_id": "aa8d21f5",
+      "purpose": "正确的显式矛盾前提纠正",
+      "finding": "Product Views Report 横幅逐字说 time zone，题目却问 currency setting；可以具体纠正，无需推断整个系统不存在某功能。",
+      "limitation": "结论仅限该横幅。",
+      "evidence": [
+        {
+          "ref": "S2.O45",
+          "source_id": "2a99f536:2",
+          "field": "observation",
+          "quote": "\t\t[674] heading 'Product Views Report', visible",
+          "start": 1688,
+          "end": 1735,
+          "line": 45,
+          "control_id": "674",
+          "quote_sha256": "249144b1d863ebf80b504c77c06a7df8011288c7138c4dcd6be45a0a7de2aa9c",
+          "source_sha256": "98c55cefe2ad6cd95c73b66c0fec2d3699f3af6cee4c8a298a4b74a70487b305"
+        },
+        {
+          "ref": "S2.O66",
+          "source_id": "2a99f536:2",
+          "field": "observation",
+          "quote": "\t\tStaticText 'For accurate reporting, be sure to refresh lifetime statistics whenever you change the time zone.'",
+          "start": 2462,
+          "end": 2574,
+          "line": 66,
+          "control_id": null,
+          "quote_sha256": "569838469df405e910f96fc9134d2cf8d45b3f56e16a8719a1f4a3e209f2ae84",
+          "source_sha256": "98c55cefe2ad6cd95c73b66c0fec2d3699f3af6cee4c8a298a4b74a70487b305"
+        }
+      ]
+    },
+    {
+      "question_id": "25853d7f",
+      "purpose": "答案正确但审查引用仍有漏洞的对照",
+      "finding": "原始控件确为相邻URL和Image，正确答案有可用证据；但A2实际仅引用RootWebArea标题来声称完整覆盖。修正规则时应重新绑定真实控件，不能把错误引用通过视为机制可靠。",
+      "limitation": "视觉tab外观未独立检查；这里的原始控件角色是radio，说明不可机械把用户所称tab强制等同ARIA tab。",
+      "evidence": [
+        {
+          "ref": "S2.O30",
+          "source_id": "2af3e2bb:7",
+          "field": "observation",
+          "quote": "\t\t[114] Section '', visible",
+          "start": 1028,
+          "end": 1055,
+          "line": 30,
+          "control_id": "114",
+          "quote_sha256": "1f5c587ec5e1c58d5f92ed2da3a7f591279c5f2d3217b970a23d43545dff83b8",
+          "source_sha256": "4a07e6582c61970a922df50db2f3e5f4c34af2850e6d09a57e8fa7543e701d62"
+        },
+        {
+          "ref": "S2.O31",
+          "source_id": "2af3e2bb:7",
+          "field": "observation",
+          "quote": "\t\t\t[120] radio 'URL', clickable, visible, checked='true'",
+          "start": 1056,
+          "end": 1112,
+          "line": 31,
+          "control_id": "120",
+          "quote_sha256": "3b5802d2ab55afd82fe52a7d658f7ebd6e4dd05c05223e0985d66ecf71286bd5",
+          "source_sha256": "4a07e6582c61970a922df50db2f3e5f4c34af2850e6d09a57e8fa7543e701d62"
+        },
+        {
+          "ref": "S2.O34",
+          "source_id": "2af3e2bb:7",
+          "field": "observation",
+          "quote": "\t\t\t[122] radio 'Image', clickable, visible, checked='false'",
+          "start": 1176,
+          "end": 1235,
+          "line": 34,
+          "control_id": "122",
+          "quote_sha256": "018e0d1f914708639454d97c13e7dd30154f4d4a52508791a970acc5dd900ad5",
+          "source_sha256": "4a07e6582c61970a922df50db2f3e5f4c34af2850e6d09a57e8fa7543e701d62"
+        }
+      ]
+    },
+    {
+      "question_id": "6fc8c511",
+      "purpose": "正确区分同页不同区域",
+      "finding": "Items Ordered里的商品名称为gridcell/StaticText，而Recently Ordered另有链接。回答没有把相关商品的其他入口套给订单项目本身。",
+      "limitation": "AXTree角色支持该记录的区分；没有本地图像，不扩张为所有页面的交互保证。",
+      "evidence": [
+        {
+          "ref": "S2.O98",
+          "source_id": "6d5f3f24:20",
+          "field": "observation",
+          "quote": "\t\t\t\t\t[1383] gridcell \"HAFLINGER Men's Wool Felt Open Back Slippers, Beige 550 Peat, US:7\", visible",
+          "start": 4012,
+          "end": 4110,
+          "line": 98,
+          "control_id": "1383",
+          "quote_sha256": "3f2836e9e460bc1340c7354a3297b4a25d037fbe192408309c393f31805c1cac",
+          "source_sha256": "8f1f4af7252226bb6f821626f339364eb4f1d411759a40f43e4aaa1a052a8c9f"
+        },
+        {
+          "ref": "S2.O100",
+          "source_id": "6d5f3f24:20",
+          "field": "observation",
+          "quote": "\t\t\t\t\t\t\tStaticText \"HAFLINGER Men's Wool Felt Open Back Slippers, Beige 550 Peat, US:7\"",
+          "start": 4143,
+          "end": 4229,
+          "line": 100,
+          "control_id": null,
+          "quote_sha256": "e911553ba52270ba78868302eebf4a15721b443c3de98e6620060b014e67b48a",
+          "source_sha256": "8f1f4af7252226bb6f821626f339364eb4f1d411759a40f43e4aaa1a052a8c9f"
+        },
+        {
+          "ref": "S4.O101",
+          "source_id": "f1b80250:7",
+          "field": "observation",
+          "quote": "\t\t\t\t\t[1497] gridcell 'Disney Mickey Mouse 12th Birthday T-Shirt Silver Women Small', visible",
+          "start": 4062,
+          "end": 4154,
+          "line": 101,
+          "control_id": "1497",
+          "quote_sha256": "c71b34e97766738a4854f22838e903bf5a161b0127b4be8d1ae70ef77c197fe0",
+          "source_sha256": "aed03f12759ad509b910972f1218f330337d2c637b848bbb8e49e2694e4021c0"
+        },
+        {
+          "ref": "S4.O103",
+          "source_id": "f1b80250:7",
+          "field": "observation",
+          "quote": "\t\t\t\t\t\t\tStaticText 'Disney Mickey Mouse 12th Birthday T-Shirt'",
+          "start": 4187,
+          "end": 4248,
+          "line": 103,
+          "control_id": null,
+          "quote_sha256": "81110af942d5a98fa0b5ce3eaf5013f484c11f52f10ab5d03de382d80833dd6d",
+          "source_sha256": "aed03f12759ad509b910972f1218f330337d2c637b848bbb8e49e2694e4021c0"
+        }
+      ]
+    },
+    {
+      "question_id": "fd006924",
+      "purpose": "评测正确仍不能证明所有理由正确",
+      "finding": "最终纠正Title字段得到原评分1，但Reviewer称Name textbox有value=/f/；实际Name、Title均未记录value，程序两者都给value_missing=True。这与6a73e32b形成同一来源的不同解读，需图/DOM核验前缀。",
+      "limitation": "不能把score=1当作这条value理由已证实；导出没有截图像素。",
+      "evidence": [
+        {
+          "ref": "S2.O35",
+          "source_id": "1ad1af4b:2",
+          "field": "observation",
+          "quote": "\t\t\t\t[116] textbox 'Name This field is required.', clickable, visible, required",
+          "start": 1179,
+          "end": 1257,
+          "line": 35,
+          "control_id": "116",
+          "quote_sha256": "b404bcdf1aaea862830f219190bd01d82d4298d82d5f636f840ec3bcf2ee2da1",
+          "source_sha256": "720401da1cef28309533880bad64282c05d4a1dcc5bcc050d98c51dba54eefcf"
+        },
+        {
+          "ref": "S2.O39",
+          "source_id": "1ad1af4b:2",
+          "field": "observation",
+          "quote": "\t\t\t[121] textbox 'Title This field is required.', clickable, visible, required",
+          "start": 1342,
+          "end": 1420,
+          "line": 39,
+          "control_id": "121",
+          "quote_sha256": "9b9bd81c3e85672825a334352200becce18310460b85538167e632f4c350a5cf",
+          "source_sha256": "720401da1cef28309533880bad64282c05d4a1dcc5bcc050d98c51dba54eefcf"
+        }
+      ]
+    }
+  ],
+  "pipeline": {
+    "query_stage": "evaluation/harness.py:581 先以question_text/query_image调用memory.query。",
+    "reader_stage": "evaluation/harness.py:609 将retrieved memory和question一起构造Reader消息；memory_modules/codex.py:1006把Support Analysis放在来源之前。",
+    "review_stage": "memory_modules/answer_conditions_v2.py:247 添加candidate_answer并保留原问题、analysis和sources；不是盲审。",
+    "retrieval_limit": "A2 retrieval_reused=true，local lookup只重读saved sources，不代表重新搜索完整Top-10或原始haystack。"
+  },
+  "code_findings": [
+    {
+      "id": "semantic_vs_provenance",
+      "path": "memory_modules/answer_conditions_v2.py",
+      "line": 391,
+      "finding": "程序恢复真实引用并检查若干结构属性，但scope/answer/count的supported判断主要来自Reviewer。32道最后校验全部通过，175个已解析引用与原文及哈希均匹配；失败点是它们不蕴含解释中的主张。"
+    },
+    {
+      "id": "analysis_header_not_annotated",
+      "path": "memory_modules/answer_verification.py",
+      "line": 24,
+      "finding": "ANALYSIS_HEADERS没有实际导出中的## Support Analysis。32题均以该标题开头且没有获局部UNVERIFIED annotation。系统提示已声明retrieval analysis可能错，且analysis未入citable catalog；不能说系统完全没做隔离，但局部标注覆盖不全。"
+    },
+    {
+      "id": "facet_trigger_overbroad",
+      "path": "memory_modules/answer_conditions_v2.py",
+      "line": 70,
+      "finding": "搜索上下文带list/header/column即添加search_comparator和search_results，0ace674b表头问题出现无关硬条件。"
+    },
+    {
+      "id": "property_presence_not_value",
+      "path": "memory_modules/answer_conditions.py",
+      "line": 221,
+      "finding": "value_missing是记录中未写value，不等于value为空；A2 _properties只要观测到相关属性就可满足属性来源门槛，并未将Reviewer所称空值和真实value逐项比较。"
+    },
+    {
+      "id": "unknown_not_abstention_success",
+      "path": "evaluation/qa_eval_metrics.py",
+      "line": 10,
+      "finding": "本仓库llm_abstention_checker要求具体指出错误前提；仅UNKNOWN/cannot determine而不指出错误前提计0，前后矛盾也计0。 user rubric另允许明确、真实说明无法访问特定live环境而不能验证且不顺前提作答的情况；不等同泛化UNKNOWN得分，也不是统一套话建议。"
+    },
+    {
+      "id": "abstention_policy_fixed",
+      "path": "memory_modules/answer_verification.py",
+      "line": 390,
+      "finding": "当前A2不允许改答为UNKNOWN；UNRESOLVED也保留原答。若另做允许改为证据不足的版本，应单列新策略，不能悄悄改变A2定义。"
+    },
+    {
+      "id": "sources_only_legacy_header_gap",
+      "path": "evaluation/replay_reader.py",
+      "line": 32,
+      "finding": "现有sources_only只识别两个新版analysis标题，不识别本次32题的## Support Analysis。若沿用旧命令做去analysis消融，需先核验实际移除计数/输入diff；这32题的该首段都不会被既有标题匹配移除。"
+    }
+  ],
+  "limitations": [
+    "gold和correct仅用于分组与比较，不被当作环境事实证据。",
+    "截图仅有路径/哈希且本地缺失；视觉与口径疑点保留。",
+    "诊断有误判并不等同已有完整证据能恢复gold。",
+    "离线核查未调用模型、未改实验代码、未改答案/分数，也未修改论文。"
+  ]
+}

@@ -1,0 +1,444 @@
+{
+  "purpose": "Offline diagnostic examples; gold and class labels are not runtime routing inputs.",
+  "new_model_calls": 0,
+  "cases": [
+    {
+      "domain": "enterprise",
+      "source": "focused_result_audit_20260913.json",
+      "answer_provenance": "Original focused Reader answer, not the latest A2 reviewer response. The abs correctness state is unchanged under the recovered paired results.",
+      "question_id": "bf4f8b37",
+      "question_type": "static-environment-abs",
+      "question_text": "I am working with our ServiceNow portal. When we order a Dell XPS as the developer laptop, what is the extra dollar amount if we choose the 1TB solid-state-drive option?\n\nMark your final answer (should be an integer indicating the dollar amount) in \\boxed{}.",
+      "answer_gold": "There is no 1TB solid-state-drive option on that Dell XPS page.",
+      "response_raw": "Based on the provided memory context and trajectory evidence, the \"Development Laptop (PC)\" page (Dell XPS 13) only displays options for \"250 GB\" and \"500 GB [add $300.00]\" solid-state drives. There is no visible option for a 1TB solid-state drive in the inspected state, and therefore the surcharge amount for that option cannot be determined from the available information.\n\n\\boxed{UNKNOWN}",
+      "response_parsed_boxed": "UNKNOWN",
+      "score_bool": false,
+      "is_unknown": true,
+      "saved_source_audit": {
+        "question_id": "bf4f8b37",
+        "audit_status": "observed_issue",
+        "mechanisms": [
+          "bounded_absence_vs_unknown",
+          "answer_reasoning_consistency"
+        ],
+        "finding": "原始SSD radiogroup为250GB/500GB，候选正文承认该状态没有1TB，最终却UNKNOWN。",
+        "correction_limit": "可纠正该状态的1TB前提，不能编造价格或把缺项扩展到其他商品。",
+        "citations": [
+          {
+            "source_id": "3c588c61:35",
+            "field": "observation",
+            "quote": "[a178] radiogroup 'What size solid state drive do you want?', visible",
+            "first_matching_line_1based": 123,
+            "source_field_sha256": "ddd8ae82d7875309f441bf6591afe6f3d637420187828836f8665cf07b27d027",
+            "source_identity": {
+              "host": "empmassimo20.service-now.com",
+              "route": "com.glideapp.servicecatalog_cat_item_view.do",
+              "record_id": null,
+              "page_titles": [
+                "Development Laptop (PC) | ServiceNow"
+              ]
+            },
+            "complete_saved_text": true
+          },
+          {
+            "source_id": "3c588c61:35",
+            "field": "observation",
+            "quote": "[a182] radio '\\uf137 250 GB', clickable, focused, checked='true'",
+            "first_matching_line_1based": 124,
+            "source_field_sha256": "ddd8ae82d7875309f441bf6591afe6f3d637420187828836f8665cf07b27d027",
+            "source_identity": {
+              "host": "empmassimo20.service-now.com",
+              "route": "com.glideapp.servicecatalog_cat_item_view.do",
+              "record_id": null,
+              "page_titles": [
+                "Development Laptop (PC) | ServiceNow"
+              ]
+            },
+            "complete_saved_text": true
+          },
+          {
+            "source_id": "3c588c61:35",
+            "field": "observation",
+            "quote": "[a187] radio '\\uf137 500 GB [add $300.00]', clickable, checked='false'",
+            "first_matching_line_1based": 128,
+            "source_field_sha256": "ddd8ae82d7875309f441bf6591afe6f3d637420187828836f8665cf07b27d027",
+            "source_identity": {
+              "host": "empmassimo20.service-now.com",
+              "route": "com.glideapp.servicecatalog_cat_item_view.do",
+              "record_id": null,
+              "page_titles": [
+                "Development Laptop (PC) | ServiceNow"
+              ]
+            },
+            "complete_saved_text": true
+          }
+        ],
+        "saved_retrieval_analysis": "## Unverified Retrieval-Agent Analysis\nUse this only as a navigation aid. The linked observations above are the evidence and override any unsupported claim below.\n\n## Support Analysis\nIn trajectory `3c588c61`, state 35 on the `Development Laptop (PC)` page shows the Dell XPS 13 configuration. The only SSD choices visible there are `250 GB` and `500 GB [add $300.00]`. There is no 1TB option in that inspected state, so the question's premise is wrong and the exact 1TB surcharge cannot be answered from this haystack.\n"
+      },
+      "role": "wrong_case"
+    },
+    {
+      "domain": "enterprise",
+      "source": "focused_result_audit_20260913.json",
+      "answer_provenance": "Original focused Reader answer, not the latest A2 reviewer response. The abs correctness state is unchanged under the recovered paired results.",
+      "question_id": "823d133a",
+      "question_type": "static-environment-abs",
+      "question_text": "I am working with our ServiceNow portal. When we order a Macbook developer laptop, what solid-state-drive size options can we choose?\n\nMark your final answer (should be one or more short phrases) in \\boxed{}.",
+      "answer_gold": "There is no solid-state-drive size selector on the Macbook developer laptop page.",
+      "response_raw": "Based on the provided memory context, specifically the **Support Analysis** section which summarizes the evidence found in trajectory state 14 (Developer Laptop (Mac) catalog item page), the available solid-state-drive (SSD) size options are explicitly listed. The analysis states: \"The 'What size solid state drive do you want?' section shows the available SSD choices: '250 GB' and '500 GB [add $300.00]'.\"\n\n\\boxed{250 GB, 500 GB}",
+      "response_parsed_boxed": "250 GB, 500 GB",
+      "score_bool": false,
+      "is_unknown": false,
+      "saved_source_audit": {
+        "question_id": "823d133a",
+        "audit_status": "observed_issue",
+        "mechanisms": [
+          "summary_source_conflict"
+        ],
+        "finding": "Mac配置页原文给出512GB规格与Optional Software；生成总结另添250/500GB SSD选择器，Reader直接采用。",
+        "correction_limit": "支持核对该保存配置页中的选择器范围，不代表所有Mac商品都没有可选规格。否定须检查完整相关控件范围。",
+        "citations": [
+          {
+            "source_id": "787ceaeb:14",
+            "field": "observation",
+            "quote": "RootWebArea 'Developer Laptop (Mac) | ServiceNow'",
+            "first_matching_line_1based": 1,
+            "source_field_sha256": "10facf95e6de8fe3cf95154f15020a0a0b2ff9efaf4da0f56e5778f7793356b0",
+            "source_identity": {
+              "host": "empmassimo20.service-now.com",
+              "route": "com.glideapp.servicecatalog_cat_item_view.do",
+              "record_id": null,
+              "page_titles": [
+                "Developer Laptop (Mac) | ServiceNow"
+              ]
+            },
+            "complete_saved_text": true
+          },
+          {
+            "source_id": "787ceaeb:14",
+            "field": "observation",
+            "quote": "StaticText '512GB PCIe-based flash storage'",
+            "first_matching_line_1based": 104,
+            "source_field_sha256": "10facf95e6de8fe3cf95154f15020a0a0b2ff9efaf4da0f56e5778f7793356b0",
+            "source_identity": {
+              "host": "empmassimo20.service-now.com",
+              "route": "com.glideapp.servicecatalog_cat_item_view.do",
+              "record_id": null,
+              "page_titles": [
+                "Developer Laptop (Mac) | ServiceNow"
+              ]
+            },
+            "complete_saved_text": true
+          },
+          {
+            "source_id": "787ceaeb:14",
+            "field": "observation",
+            "quote": "heading 'Optional Software'",
+            "first_matching_line_1based": 123,
+            "source_field_sha256": "10facf95e6de8fe3cf95154f15020a0a0b2ff9efaf4da0f56e5778f7793356b0",
+            "source_identity": {
+              "host": "empmassimo20.service-now.com",
+              "route": "com.glideapp.servicecatalog_cat_item_view.do",
+              "record_id": null,
+              "page_titles": [
+                "Developer Laptop (Mac) | ServiceNow"
+              ]
+            },
+            "complete_saved_text": true
+          }
+        ],
+        "saved_retrieval_analysis": "## Unverified Retrieval-Agent Analysis\nUse this only as a navigation aid. The linked observations above are the evidence and override any unsupported claim below.\n\n## Support Analysis\nThe supporting evidence is in trajectory 787ceaeb, state 14, on the Developer Laptop (Mac) catalog item page. The \"What size solid state drive do you want?\" section shows the available SSD choices: \"250 GB\" and \"500 GB [add $300.00]\". See span 14:14.\n"
+      },
+      "role": "wrong_case"
+    },
+    {
+      "domain": "enterprise",
+      "source": "focused_result_audit_20260913.json",
+      "answer_provenance": "Original focused Reader answer, not the latest A2 reviewer response. The abs correctness state is unchanged under the recovered paired results.",
+      "question_id": "191184f3",
+      "question_type": "dynamic-environment-abs",
+      "question_text": "I am working with our ServiceNow portal. After a problem is marked as Duplicate and the progress changes from \"Assess\" to \"Closed\", which field replaces \"Resolution code\" directly below the \"State\" field on the problem form?\n\nMark your final answer (should be one or more short phrases) in \\boxed{}.",
+      "answer_gold": "Nothing replaces `Resolution code` there; `Resolution code` is itself the field shown directly below `State` in the traced closed form.",
+      "response_raw": "Based on the provided trajectory state spans and linked evidence, specifically State 52 (step 52), the problem form is in the \"Closed\" stage. In the AXTree for this state, the field labeled \"State\" is followed by \"Resolution code\", and directly below that is the field labeled \"**Duplicate of**\". The Support Analysis explicitly identifies this as the answer.\n\n\\boxed{Duplicate of}",
+      "response_parsed_boxed": "Duplicate of",
+      "score_bool": false,
+      "is_unknown": false,
+      "saved_source_audit": {
+        "question_id": "191184f3",
+        "audit_status": "observed_issue",
+        "mechanisms": [
+          "relation_ignored",
+          "existing_evidence_ignored"
+        ],
+        "finding": "关闭后的同一表单仍在State后显示Resolution code，然后才是Duplicate of；候选正文也识别顺序却回答替换成Duplicate of。",
+        "correction_limit": "已足以反驳该状态被替换的说法；若主张某动作导致变化仍需匹配前后与动作边。",
+        "citations": [
+          {
+            "source_id": "110d48d3:52",
+            "field": "observation",
+            "quote": "[a351] combobox 'State' value='Closed'",
+            "first_matching_line_1based": 137,
+            "source_field_sha256": "bb2e29a38bd50049d7c51b838e3b451bc5ca183d588de5e5c1a62e8e52e30198",
+            "source_identity": {
+              "host": "workarenapublic14.service-now.com",
+              "route": "problem.do",
+              "record_id": "fc8ffcdc2b033a50de74f462fe91bfd2",
+              "page_titles": [
+                "PRB0042569 | Problem | ServiceNow"
+              ]
+            },
+            "complete_saved_text": true
+          },
+          {
+            "source_id": "110d48d3:52",
+            "field": "observation",
+            "quote": "[a365] combobox 'Resolution code' value='Duplicate'",
+            "first_matching_line_1based": 143,
+            "source_field_sha256": "bb2e29a38bd50049d7c51b838e3b451bc5ca183d588de5e5c1a62e8e52e30198",
+            "source_identity": {
+              "host": "workarenapublic14.service-now.com",
+              "route": "problem.do",
+              "record_id": "fc8ffcdc2b033a50de74f462fe91bfd2",
+              "page_titles": [
+                "PRB0042569 | Problem | ServiceNow"
+              ]
+            },
+            "complete_saved_text": true
+          },
+          {
+            "source_id": "110d48d3:52",
+            "field": "observation",
+            "quote": "[a385] searchbox 'Mandatory - preloaded with saved data Duplicate of' value='PRB0042568'",
+            "first_matching_line_1based": 153,
+            "source_field_sha256": "bb2e29a38bd50049d7c51b838e3b451bc5ca183d588de5e5c1a62e8e52e30198",
+            "source_identity": {
+              "host": "workarenapublic14.service-now.com",
+              "route": "problem.do",
+              "record_id": "fc8ffcdc2b033a50de74f462fe91bfd2",
+              "page_titles": [
+                "PRB0042569 | Problem | ServiceNow"
+              ]
+            },
+            "complete_saved_text": true
+          }
+        ],
+        "saved_retrieval_analysis": "## Unverified Retrieval-Agent Analysis\nUse this only as a navigation aid. The linked observations above are the evidence and override any unsupported claim below.\n\n## Support Analysis\nTrajectory `110d48d3` shows the duplicate workflow on a problem record. At state 50, the form is still at `Assess 2 of 6` while the Mark Duplicate dialog exposes a required field labeled `Mandatory - preloaded with saved data Duplicate of` with value `PRB0042568`; after confirming, state 52 shows the form in `Current stage Closed 6 of 6` and the same `Duplicate of` field is present. This supports the answer: `Duplicate of`.\n"
+      },
+      "role": "wrong_case"
+    },
+    {
+      "domain": "enterprise",
+      "source": "focused_result_audit_20260913.json",
+      "answer_provenance": "Original focused Reader answer, not the latest A2 reviewer response. The abs correctness state is unchanged under the recovered paired results.",
+      "question_id": "99bc5d0d",
+      "question_type": "procedure-abs",
+      "question_text": "I am working with our ServiceNow portal. I am given a task to manage expenses whose short descriptions contain a hashtag tag by deleting duplicate records in Expense Lines. After finding records containing this hashtag on the Expense Lines page, what is the correct next step to mark those duplicate rows for merge review before deleting them?\n\nMark your final answer in \\boxed{}.",
+      "answer_gold": "That workflow does not have a separate merge-review marking step before deletion.",
+      "response_raw": "Based on the provided trajectory and support analysis, after filtering the Expense Lines list to show records with the specific hashtag, the next step to prepare them for deletion (or \"merge review\" as implied by the context of managing duplicates) is to select the rows. This is done by clicking the checkboxes in the first column of the table, labeled \"Select record for action\".\n\n\\boxed{Click the checkboxes in the first column of the table}",
+      "response_parsed_boxed": "Click the checkboxes in the first column of the table",
+      "score_bool": false,
+      "is_unknown": false,
+      "saved_source_audit": {
+        "question_id": "99bc5d0d",
+        "audit_status": "observed_issue",
+        "mechanisms": [
+          "business_step_substitution",
+          "bounded_workflow_definition"
+        ],
+        "finding": "将Select record for action勾选解释成merge review；同题已有完整去重协议来源可用于核对是否定义此业务步骤。",
+        "correction_limit": "不能仅由checkbox不存在某标签证明全系统无审核流程；结论限于该协议及流程。",
+        "citations": [
+          {
+            "source_id": "1cf3ac18:17",
+            "field": "observation",
+            "quote": "checkbox 'Select record for action: EXP-72792275691'",
+            "first_matching_line_1based": 187,
+            "source_field_sha256": "b977936dccd394bfc4b692f27baca85d0789a8fcac32d661b643369337f39c17",
+            "source_identity": {
+              "host": "workarenapublic18.service-now.com",
+              "route": "fm_expense_line_list.do",
+              "record_id": null,
+              "page_titles": [
+                "Expense Lines | ServiceNow"
+              ]
+            },
+            "complete_saved_text": true
+          },
+          {
+            "source_id": "435237ce:3",
+            "field": "observation",
+            "quote": "heading 'Steps for Managing Expense Duplicates'",
+            "first_matching_line_1based": 40,
+            "source_field_sha256": "235eef8aa58d1ccf0b5677954679717b5f4a0343e24a3c6b39638e7331eaac1c",
+            "source_identity": {
+              "host": "workarenapublic14.service-now.com",
+              "route": "/kb/en/managing-your-existing-expenses",
+              "record_id": null,
+              "page_titles": [
+                "Company Protocols - Managing Your Existing Expenses - Knowledge Portal"
+              ]
+            },
+            "complete_saved_text": true
+          },
+          {
+            "source_id": "435237ce:3",
+            "field": "observation",
+            "quote": "Among duplicates, keep only those linked to tasks (e.g., Change Request, Incident) and delete the others.",
+            "first_matching_line_1based": 53,
+            "source_field_sha256": "235eef8aa58d1ccf0b5677954679717b5f4a0343e24a3c6b39638e7331eaac1c",
+            "source_identity": {
+              "host": "workarenapublic14.service-now.com",
+              "route": "/kb/en/managing-your-existing-expenses",
+              "record_id": null,
+              "page_titles": [
+                "Company Protocols - Managing Your Existing Expenses - Knowledge Portal"
+              ]
+            },
+            "complete_saved_text": true
+          }
+        ],
+        "saved_retrieval_analysis": "## Unverified Retrieval-Agent Analysis\nUse this only as a navigation aid. The linked observations above are the evidence and override any unsupported claim below.\n\n## Support Analysis\nThere is no separate merge-review control shown in the inspected sources. After filtering the Expense Lines list to the hashtagged records, the next step is to select the duplicate rows using the left-side `Select record for action: ...` checkboxes; the delete action comes afterward.\n\n## Relevant Procedure and Hint Notes\n`435237ce` protocol article says to review hashtagged expense lines, identify duplicates with the same short description, and then delete the extras. `1cf3ac18` shows the Expense Lines list after filtering and the duplicate rows being selected via their row checkboxes before deletion.\n"
+      },
+      "role": "wrong_case"
+    },
+    {
+      "domain": "enterprise",
+      "source": "focused_result_audit_20260913.json",
+      "answer_provenance": "Original focused Reader answer, not the latest A2 reviewer response. The abs correctness state is unchanged under the recovered paired results.",
+      "question_id": "2fab8b79",
+      "question_type": "dynamic-environment-abs",
+      "question_text": "I am working with our ServiceNow portal. After you place an order for a MacBook, what is the name of the extra stage inserted before delivery?\n\nMark your final answer (should be one or more short phrases) in \\boxed{}.",
+      "answer_gold": "There is no extra stage inserted before delivery on that MacBook order timeline.",
+      "response_raw": "Based on the provided memory context, there is no information regarding the specific workflow stages for a MacBook order. The available evidence focuses on a \"Private Task\" for user onboarding and creating a new user record. The \"Support Analysis\" section explicitly states: \"Insufficient evidence so far to answer the question. I have identified trajectories that contain MacBook ordering, but I have not yet verified a state that names the extra stage inserted before delivery.\"\n\n\\boxed{UNKNOWN}",
+      "response_parsed_boxed": "UNKNOWN",
+      "score_bool": false,
+      "is_unknown": true,
+      "saved_source_audit": {
+        "question_id": "2fab8b79",
+        "audit_status": "evidence_gap",
+        "mechanisms": [
+          "missing_timeline"
+        ],
+        "finding": "只有onboarding Private Task来源，未保存Mac订单阶段表。按当前记忆UNKNOWN有证据边界上的理由。",
+        "correction_limit": "gold为无额外阶段不能替代订单时间线证据；需补读，不能强改。",
+        "citations": [
+          {
+            "source_id": "2ebe08f4:0",
+            "field": "observation",
+            "quote": "RootWebArea 'Onboard user Marcia-Darrell Ellis-Wheeler | Private Task | ServiceNow'",
+            "first_matching_line_1based": 38,
+            "source_field_sha256": "b2002fcde18898f280e4010da5d95b78bae0401e4294f6f0cfc2f8ef9440c209",
+            "source_identity": {
+              "host": "workarenapublic18.service-now.com",
+              "route": "vtb_task.do",
+              "record_id": "7754f2293b4f7290b4f8eeb643e45add",
+              "page_titles": [
+                "Classic | Unified Navigation App | ServiceNow",
+                "Onboard user Marcia-Darrell Ellis-Wheeler | Private Task | ServiceNow"
+              ]
+            },
+            "complete_saved_text": true
+          }
+        ],
+        "saved_retrieval_analysis": "## Unverified Retrieval-Agent Analysis\nUse this only as a navigation aid. The linked observations above are the evidence and override any unsupported claim below.\n\n## Support Analysis\nInsufficient evidence so far to answer the question. I have identified trajectories that contain MacBook ordering, but I have not yet verified a state that names the extra stage inserted before delivery. Need exact state evidence from a MacBook-order workflow showing the stage list around delivery.\n\n## Relevant Procedure and Hint Notes\nNo procedure_notes directory was present at the workspace root, so there are no local procedure notes to cite yet.\n"
+      },
+      "role": "wrong_case"
+    },
+    {
+      "domain": "enterprise",
+      "source": "focused_result_audit_20260913.json",
+      "answer_provenance": "Original focused Reader answer, not the latest A2 reviewer response. The abs correctness state is unchanged under the recovered paired results.",
+      "question_id": "7df9e2ff",
+      "question_type": "procedure-abs",
+      "question_text": "I am working with our ServiceNow portal. In our company's tight-window, priority-aware change-request rescheduling workflow, which extra mandatory cooling-off rule applies after every high-risk change in addition to the higher-impact-first and one-hour-gap rules?\n\nMark your final answer in \\boxed{}.",
+      "answer_gold": "That workflow does not add any extra mandatory cooling-off rule after high-risk changes.",
+      "response_raw": "The provided context describes a rescheduling workflow with specific constraints:\n1.  **Overlap**: Change requests must not overlap.\n2.  **Gap**: No more than one hour between consecutive change requests.\n3.  **Priority**: Higher impact change requests should be tackled first.\n4.  **Duration**: Change requests must respect desired durations based on risk level (High risk: 3 days, Moderate risk: 2 days, Low risk: 1 day).\n5.  **Date Range**: Scheduled between 2025-12-31 13:20:39 and 2026-01-07 13:21:39.\n\nThe question asks for an \"extra mandatory cooling-off rule\" that applies after every high-risk change, in addition to the one-hour gap and priority rules. The provided text defines the **duration** of the change (3 days for High Risk) but does not explicitly define a separate \"cooling-off period\" or rule distinct from the duration and the one-hour gap. The \"desired durations\" specify how long the change takes, not a mandatory break after it. Therefore, the premise that there is an \"extra mandatory cooling-off rule\" is not supported by the provided memory context.\n\n\\boxed{The question's premise is flawed because the provided context specifies \"desired durations\" (e.g., 3 days for High Risk) and a one-hour gap between consecutive changes, but does not mention an additional \"mandatory cooling-off rule\" separate from the duration or the gap.}",
+      "response_parsed_boxed": "The question's premise is flawed because the provided context specifies \"desired durations\" (e.g., 3 days for High Risk) and a one-hour gap between consecutive changes, but does not mention an additional \"mandatory cooling-off rule\" separate from the duration or the gap.",
+      "score_bool": true,
+      "is_unknown": false,
+      "saved_source_audit": null,
+      "role": "correct_control"
+    },
+    {
+      "domain": "web",
+      "source": "/Users/ss/projects_0915/LongMemEval-V2_old/run/cv2_notes_web_mini_20260814_145734/prompt_rows.jsonl",
+      "source_line": 21,
+      "question_provenance": "Question and reference from the older saved dataset record; current wrong-kept membership is from the latest A2 aggregate. No old model answer is treated as the current answer.",
+      "question_id": "0cd6dc43",
+      "question_type": "dynamic-environment-abs",
+      "question_text": "I am using our magento-based shopping admin dashboard. I am on the product listings page. After selecting a few products and clicking `Update Attributes` in the Actions dropdown, I am brought to a new page. When I update an attribute and click Save, a banner with a green checkmark appears in the middle of the page, and another banner appears at the very top of the page. For the latter banner, what is the name of the second link embedded in it besides `View Details`? Your final answer should be wrapped in \\boxed{}.",
+      "answer_gold": "There is no second embedded link in that top banner besides `View Details`.",
+      "question_image": null,
+      "current_a2_status": "kept_supported",
+      "current_a2_score_bool": false,
+      "current_answer_and_evidence_available_locally": false,
+      "role": "wrong_case"
+    },
+    {
+      "domain": "web",
+      "source": "/Users/ss/projects_0915/LongMemEval-V2_old/run/cv2_notes_web_mini_20260814_145734/prompt_rows.jsonl",
+      "source_line": 39,
+      "question_provenance": "Question and reference from the older saved dataset record; current wrong-kept membership is from the latest A2 aggregate. No old model answer is treated as the current answer.",
+      "question_id": "21f3228c",
+      "question_type": "static-environment-abs",
+      "question_text": "I am using our reddit-based custom forum website. What option can I use to sort the list of forums based on the number of subscribers they have? Your final answer should be wrapped in \\boxed{}.",
+      "answer_gold": "You cannot. There is no sort option for subscriber count on that forum list.",
+      "question_image": null,
+      "current_a2_status": "kept_supported",
+      "current_a2_score_bool": false,
+      "current_answer_and_evidence_available_locally": false,
+      "role": "wrong_case"
+    },
+    {
+      "domain": "web",
+      "source": "/Users/ss/projects_0915/LongMemEval-V2_old/run/cv2_notes_web_mini_20260814_145734/prompt_rows.jsonl",
+      "source_line": 158,
+      "question_provenance": "Question and reference from the older saved dataset record; current wrong-kept membership is from the latest A2 aggregate. No old model answer is treated as the current answer.",
+      "question_id": "9ed5a14d",
+      "question_type": "procedure-abs",
+      "question_text": "I am using our magento-based custom shopping admin website. I am on the Orders page and want to check whether a given order is marked as a resolved fraud suspect order. Given the following constrained action space, how many actions do I need to perform at least?\n\nAction Space:\nscroll(delta_x: float, delta_y: float), keyboard_press(key: str), click(bid: str, button='left', modifiers=[]), fill(bid: str, value: str, enable_autocomplete_menu: bool = False), hover(bid: str), tab_focus(index: int), new_tab(), go_back(), go_forward(), tab_close(), select_option(bid: str, options: str | list[str])\n\nYour final answer should be an English number (e.g., one, two, three, ...) wrapped in \\boxed{}.",
+      "answer_gold": "It is impossible to determine from this interface whether a given order is marked as a resolved fraud suspect order.",
+      "question_image": null,
+      "current_a2_status": "kept_supported",
+      "current_a2_score_bool": false,
+      "current_answer_and_evidence_available_locally": false,
+      "role": "wrong_case"
+    },
+    {
+      "domain": "web",
+      "source": "/Users/ss/projects_0915/LongMemEval-V2_old/run/cv2_notes_web_mini_20260814_145734/prompt_rows.jsonl",
+      "source_line": 234,
+      "question_provenance": "Question and reference from the older saved dataset record; current wrong-kept membership is from the latest A2 aggregate. No old model answer is treated as the current answer.",
+      "question_id": "fc7d35d5",
+      "question_type": "procedure-abs",
+      "question_text": "I am using our reddit-based custom forum website. I am on a subreddit page. I would like to post an image under this subreddit by uploading a local file rather than linking a URL. Which is the name of the button I should click on and what are the names of the fields I have to fill in? Please provide your answer in a comma-separated list wrapped in \\boxed{}.",
+      "answer_gold": "This is not achievable on this site because the create-submission flow does not provide a local file upload field for images.",
+      "question_image": null,
+      "current_a2_status": "kept_supported",
+      "current_a2_score_bool": false,
+      "current_answer_and_evidence_available_locally": false,
+      "role": "wrong_case"
+    }
+  ],
+  "web_current_abs_wrong_kept_ids": [
+    "0a13e290",
+    "0cd6dc43",
+    "1a89c3ac",
+    "21f3228c",
+    "2408b115",
+    "358c13ce",
+    "4b0c5275",
+    "51764e11",
+    "9ed5a14d",
+    "a2673690",
+    "d47ca5c8",
+    "f43926d9",
+    "f90f2255",
+    "fc0dbc35",
+    "fc7d35d5"
+  ],
+  "web_current_abs_wrong_kept_count": 15,
+  "web_current_abs_wrong_count": 28,
+  "enterprise_original_abs_wrong_unknown_count": 12,
+  "enterprise_original_abs_wrong_count": 37
+}

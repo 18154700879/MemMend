@@ -1,0 +1,102 @@
+{
+  "audited_at_utc": "2026-09-18T08:57:11.946196+00:00",
+  "run_fingerprint": "0cf481f1e8d75c63eacc2bf29b7180dff121faf14143412bd593227a407e9375",
+  "all_selected": {
+    "selected_questions": 80,
+    "baseline_correct": 38,
+    "if_proposals_applied_correct": 39,
+    "improved": 1,
+    "regressed": 0,
+    "net_correct_change": 1,
+    "scored_candidates": 5,
+    "improved_ids": [
+      "ebad58ed"
+    ],
+    "regressed_ids": []
+  },
+  "disjoint_groups": {
+    "abs_dev24": {
+      "selected_questions": 12,
+      "baseline_correct": 5,
+      "if_proposals_applied_correct": 5,
+      "improved": 0,
+      "regressed": 0,
+      "net_correct_change": 0,
+      "scored_candidates": 0,
+      "improved_ids": [],
+      "regressed_ids": []
+    },
+    "abs_non_dev24": {
+      "selected_questions": 44,
+      "baseline_correct": 14,
+      "if_proposals_applied_correct": 15,
+      "improved": 1,
+      "regressed": 0,
+      "net_correct_change": 1,
+      "scored_candidates": 3,
+      "improved_ids": [
+        "ebad58ed"
+      ],
+      "regressed_ids": []
+    },
+    "normal_dev24": {
+      "selected_questions": 12,
+      "baseline_correct": 9,
+      "if_proposals_applied_correct": 9,
+      "improved": 0,
+      "regressed": 0,
+      "net_correct_change": 0,
+      "scored_candidates": 2,
+      "improved_ids": [],
+      "regressed_ids": []
+    },
+    "normal_hash_control": {
+      "selected_questions": 12,
+      "baseline_correct": 10,
+      "if_proposals_applied_correct": 10,
+      "improved": 0,
+      "regressed": 0,
+      "net_correct_change": 0,
+      "scored_candidates": 0,
+      "improved_ids": [],
+      "regressed_ids": []
+    }
+  },
+  "fallback_and_selection_counts": {
+    "no_changed_candidate": 44,
+    "review_failed": 2,
+    "selected_original": 10,
+    "invalid_review": 14,
+    "correction_proposed": 5,
+    "no_saved_sources": 5
+  },
+  "fixed_candidate_identity_matches": 5,
+  "same_answer_cross_stage_judge_disagreements": [
+    {
+      "question_id": "c35bfeed",
+      "generation_score": true,
+      "gate_score": false
+    }
+  ],
+  "input_hashes_unchanged_during_audit": true,
+  "source_and_experiment_files_modified": false,
+  "file_sha256": {
+    "runs/upstream_gateway_enterprise_semantic_top10_saved_focused_vision_20260912_081115_3186050_pairwise_gate_v9_abs56_control24_20260918/pilot_manifest.json": "00c45e735cd4bfb01b85a26b56cb1790dfc9a433e4a881f83c2d7e315ff1014a",
+    "runs/upstream_gateway_enterprise_semantic_top10_saved_focused_vision_20260912_081115_3186050_pairwise_gate_v9_abs56_control24_20260918/aggregated_metrics.json": "5234f6cb3b173766699364fa5223b64fe6650cf23263e20e54f8246101382d5a",
+    "runs/upstream_gateway_enterprise_semantic_top10_saved_focused_vision_20260912_081115_3186050_pairwise_gate_v9_abs56_control24_20260918/cohort_metrics.json": "34cdeb7a4dd68b11c7bcfbc9f363824fb68241720750785bd99244f42c5b8cc6",
+    "runs/upstream_gateway_enterprise_semantic_top10_saved_focused_vision_20260912_081115_3186050_pairwise_gate_v9_abs56_control24_20260918/candidate_results.jsonl": "dd57010cafe1574b35c17ae1c1fd02727d96afb22039fd88c8a57f55414acf9f",
+    "runs/upstream_gateway_enterprise_semantic_top10_saved_focused_vision_20260912_081115_3186050_pairwise_gate_v9_abs56_control24_20260918/review_outputs.jsonl": "9254d2b81b82c419e939b64c2ed2ead06d8ce084f2da93bb463d40eeabc5fb34",
+    "runs/upstream_gateway_enterprise_semantic_top10_saved_focused_vision_20260912_081115_3186050/per_question.jsonl": "4f72bb3b4753046bbdc15dc0f08449f304bcf4c35dc1360fa3f2b6df179618dd",
+    "runs/upstream_gateway_enterprise_semantic_top10_saved_focused_vision_20260912_081115_3186050/prompt_rows.jsonl": "82002f3dbd5bc2ce0b9589023c376bffcd53c810f0296acd8d09de2202aa79e3",
+    "runs/upstream_gateway_enterprise_semantic_top10_saved_focused_vision_20260912_081115_3186050/run_args.json": "b1507a06ecb54510218de54c539e0992aa1ee2932b3a80bf7b24367cffcef6a8",
+    "runs/upstream_gateway_enterprise_semantic_top10_saved_focused_vision_20260912_081115_3186050_facts_reader_v6_abs56_control24_20260918/pilot_manifest.json": "35cf23f37c922305ed27129f8623f2d817e430a9cd11eea010fdc5a93108b003",
+    "runs/upstream_gateway_enterprise_semantic_top10_saved_focused_vision_20260912_081115_3186050_facts_reader_v6_abs56_control24_20260918/review_outputs.jsonl": "2bb4e52737b18e0cf20102823d77f619d9634e66b2d2ae5372a9e6b3d5d07654",
+    "runs/upstream_gateway_enterprise_semantic_top10_saved_focused_vision_20260912_081115_3186050_facts_reader_v6_abs56_control24_20260918/aggregated_metrics.json": "b72a1586868caeeb0891d68b04c233dac36e2beb65393b090b63250b311a6b2b",
+    "runs/upstream_gateway_enterprise_semantic_top10_saved_focused_vision_20260912_081115_3186050_facts_reader_v6_abs56_control24_20260918/candidate_results.jsonl": "8a694dbb201801ac9bdf8a84a4d71b0788aa319dc15fb1b12a3dbdcefb1f508e"
+  },
+  "notes": [
+    "Arithmetic independently recomputed from boolean scores; all 80 cases remain in denominators.",
+    "Shared generation and gate identity plus score-cache validation completed separately in confirmation dry-run and real run.",
+    "No scores replaced and no favourable score selection. Same-answer cross-stage disagreement remains in both experiments."
+  ]
+}

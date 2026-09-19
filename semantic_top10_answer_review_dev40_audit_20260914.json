@@ -1,0 +1,425 @@
+{
+  "schema_version": 1,
+  "provenance": {
+    "review_records": "User-pasted review_outputs.jsonl, summarized manually; the raw file is not recreated here.",
+    "baseline_audit_file": "focused_result_audit_20260913.json",
+    "baseline_audit_sha256": "4fbfd3d1fa0fbb3ae080b59e77a706d7f435db393595b3cf874a66485b3ec2c6",
+    "baseline_result_sha256": "4f72bb3b4753046bbdc15dc0f08449f304bcf4c35dc1360fa3f2b6df179618dd",
+    "raw_review_outputs_sha256": null,
+    "critical_proposal_policy": "Validation-relevant fields transcribed from supplied proposals; one diagnostic reason shortened. Not raw model output.",
+    "selected_correctness_policy": "Fifteen wrong IDs extracted from the supplied 40-case review and checked against the complete baseline wrong-question list; correct count is the complement. No new grades.",
+    "evaluation_labels_used_only_offline": true
+  },
+  "run_fingerprint": "0796f7c1b2606bbb697def4ac4bb0af07fd9e39d480ef42407fd3e51fbfd317c",
+  "selected_sample": {
+    "count": 40,
+    "correct_before": 25,
+    "correct_after": 25,
+    "accuracy_before": 0.625,
+    "accuracy_after": 0.625,
+    "wrong_ids_by_review_group": {
+      "kept_wrong": [
+        "48a52262",
+        "50bfa714",
+        "99bc5d0d",
+        "ca8e070b",
+        "fa504f5e"
+      ],
+      "keep_metadata_wrong": [
+        "2fab8b79",
+        "507a0fe8",
+        "6c285a23",
+        "93d0613b"
+      ],
+      "rejected_revision_wrong": [
+        "18b91103",
+        "2975030d",
+        "ecdb7d5e"
+      ],
+      "failed_wrong": [
+        "c4c0e117"
+      ],
+      "no_sources_wrong": [
+        "8e21c6e5",
+        "c60f4681"
+      ]
+    }
+  },
+  "overall": {
+    "count": 211,
+    "correct_before": 144,
+    "correct_after": 144,
+    "improved": 0,
+    "regressed": 0,
+    "applied_revisions": 0
+  },
+  "statuses": {
+    "kept": 24,
+    "invalid_review": 12,
+    "review_failed": 2,
+    "no_saved_sources": 2
+  },
+  "invalid_breakdown": {
+    "extra_keep_fields": {
+      "count": 7,
+      "ids": [
+        "2fab8b79",
+        "4c6d1eb7",
+        "507a0fe8",
+        "6c285a23",
+        "93d0613b",
+        "a8959d04-abs",
+        "eb3cfd03"
+      ],
+      "score_change_from_protocol_tolerance_alone": 0
+    },
+    "invalid_json": {
+      "count": 2,
+      "ids": [
+        "679111c6",
+        "d63e8a7f"
+      ],
+      "kinds": [
+        "prose with boxed answer",
+        "unescaped quotation marks in JSON reason"
+      ]
+    },
+    "rejected_revisions": {
+      "count": 3,
+      "ids": [
+        "18b91103",
+        "2975030d",
+        "ecdb7d5e"
+      ],
+      "unscored": true
+    }
+  },
+  "v1_validation_error_question_counts": {
+    "invalid_keep_fields": 7,
+    "invalid_review_json": 2,
+    "unknown_citation_source": 3,
+    "no_observation_support": 3,
+    "unresolved_or_invalid_scope": 2,
+    "uncited_completeness_source": 2,
+    "premise_correction_lacks_contradiction_or_coverage": 1,
+    "invalid_answer_fields": 1,
+    "missing_matching_before_after_observations": 1
+  },
+  "transport": {
+    "requests_started": 45,
+    "attempts_without_usage": 9,
+    "http_200_application_json_empty_body_attempts": 9,
+    "questions_with_empty_body": 7,
+    "eventual_failure_ids": [
+      "58c34839",
+      "c4c0e117"
+    ],
+    "recovered_ids": [
+      "78686f4e",
+      "bf98bb38",
+      "ca8e070b",
+      "d63e8a7f",
+      "ecdb7d5e"
+    ],
+    "empty_attempt_seconds_approximate_range": [
+      50,
+      54
+    ],
+    "client_request_timeout_seconds": 180,
+    "upstream_cause": "undetermined",
+    "review_wall_seconds": 223.63654536381364,
+    "total_request_seconds": 1515.3597806245089
+  },
+  "offline_structural_rechecks": {
+    "protocol_version": 2,
+    "verifier_sha256": "bdd94550e64ed62245603076126c800cad3f0fd42a6600ef5bc8e070072aa7e8",
+    "original_rejected_proposals": {
+      "18b91103": {
+        "proposal": {
+          "decision": "REVISE",
+          "reason": "The candidate answer incorrectly identifies the page title in the memory evidence as 'Adobe Creative Cloud', whereas the memory evidence shows the page title is 'Developer Laptop (Mac)'.",
+          "answer": "Based on the environment memory, Adobe Photoshop is likely an optional add-on available on the Developer Laptop (Mac) item page itself, rather than a separate catalog item. You should check the 'Optional Software' section on the Developer Laptop (Mac) item page to select it.",
+          "answer_kind": "premise_correction",
+          "scope": {
+            "entity": "matched",
+            "time": "matched",
+            "source_ids": [
+              "787ceaeb:14"
+            ]
+          },
+          "checks": [
+            {
+              "condition": "Page title in memory evidence",
+              "status": "contradicted",
+              "evidence": [
+                {
+                  "source_id": "787ceaeb:14",
+                  "field": "page_titles",
+                  "quote": "[\"Developer Laptop (Mac) | ServiceNow\"]"
+                }
+              ]
+            }
+          ],
+          "completeness": [],
+          "lookups": []
+        },
+        "v2_validation": {
+          "valid": false,
+          "decision": "REVISE",
+          "errors": [
+            "invalid_citation_field",
+            "no_observation_support",
+            "premise_correction_lacks_contradiction_or_coverage",
+            "unresolved_or_invalid_scope"
+          ],
+          "cited_sources": [],
+          "ignored_fields": [],
+          "citation_field_aliases": [],
+          "provenance_only": true
+        }
+      },
+      "2975030d": {
+        "proposal": {
+          "decision": "REVISE",
+          "reason": "The proposed Related Links interpretation is not explicitly supported by the recorded report page.",
+          "answer_kind": "premise_correction",
+          "scope": {
+            "entity": "matched",
+            "time": "matched",
+            "source_ids": [
+              "1c29cf20:4"
+            ]
+          },
+          "checks": [
+            {
+              "condition": "Only entry under Related Links is 'Go to report settings'",
+              "status": "contradicted",
+              "evidence": [
+                {
+                  "source_id": "1c29cf20:4",
+                  "field": "AXTree",
+                  "quote": "[a140] link 'Go to save report', clickable\n[a157] link 'Go to report settings', clickable\n[a158] link 'Go to main menu', clickable"
+                }
+              ]
+            }
+          ],
+          "completeness": [
+            {
+              "source_id": "1c29cf20:4",
+              "basis": "explicit_statement",
+              "explanation": "The AXTree shows three distinct links in the report content area ([a140], [a157], [a158]), but none are explicitly grouped under a section labeled 'Related Links'. The claim that 'Go to report settings' is the only entry under Related Links cannot be substantiated from the observable evidence."
+            }
+          ],
+          "lookups": []
+        },
+        "v2_validation": {
+          "valid": false,
+          "decision": "REVISE",
+          "errors": [
+            "invalid_answer_fields",
+            "no_observation_support",
+            "quote_not_in_source",
+            "uncited_completeness_source",
+            "unresolved_or_invalid_scope"
+          ],
+          "cited_sources": [],
+          "ignored_fields": [],
+          "citation_field_aliases": [
+            {
+              "source_id": "1c29cf20:4",
+              "from": "AXTree",
+              "to": "observation"
+            }
+          ],
+          "provenance_only": true
+        }
+      },
+      "ecdb7d5e": {
+        "proposal": {
+          "decision": "REVISE",
+          "reason": "The candidate answer is empty and the question's premise about using global search doesn't match the observed evidence. The trajectory shows using the History menu (clicking control '80' then '337') to return to the task, not global search.",
+          "answer": "None of the options A-H accurately describe the method used in the trajectory. The actual method shown was using the History menu: click the History button (control '80') to expand it, then click the Private Task link (control '337') labeled 'Private Task, Managing Your Existing Expenses, last visited 18 min ago'. After returning to the task, change the State field to 'Closed Complete' and click Update.",
+          "answer_kind": "premise_correction",
+          "scope": {
+            "entity": "matched",
+            "time": "matched",
+            "source_ids": [
+              "1cf3ac18:43",
+              "1cf3ac18:44"
+            ]
+          },
+          "checks": [
+            {
+              "condition": "Method used to return to the original task record",
+              "status": "contradicted",
+              "evidence": [
+                {
+                  "source_id": "1cf3ac18:43",
+                  "field": "action",
+                  "quote": "click('80')"
+                },
+                {
+                  "source_id": "1cf3ac18:43",
+                  "field": "AXTree",
+                  "quote": "[80] button 'History', clickable, visible, expanded=True"
+                },
+                {
+                  "source_id": "1cf3ac18:44",
+                  "field": "action",
+                  "quote": "click('337')"
+                },
+                {
+                  "source_id": "1cf3ac18:43",
+                  "field": "AXTree",
+                  "quote": "[337] link 'Private Task, Managing Your Existing Expenses, last visited 18 min ago', clickable"
+                }
+              ]
+            },
+            {
+              "condition": "State changed to 'Closed Complete'",
+              "status": "supported",
+              "evidence": [
+                {
+                  "source_id": "1cf3ac18:45",
+                  "field": "action",
+                  "quote": "select_option('a272', 'Closed Complete')"
+                },
+                {
+                  "source_id": "1cf3ac18:45",
+                  "field": "AXTree",
+                  "quote": "[a272] combobox 'State' value='Closed Complete', ... [a276] option 'Closed Complete', selected=True"
+                }
+              ]
+            }
+          ],
+          "completeness": [
+            {
+              "source_id": "1cf3ac18:43",
+              "basis": "full_recorded_page",
+              "explanation": "The saved state shows the History menu was expanded and the Private Task link was clicked, not global search."
+            },
+            {
+              "source_id": "1cf3ac18:44",
+              "basis": "observed_pair",
+              "explanation": "State 44 shows the user is now on the Private Task form after clicking the History menu link, confirming the navigation method."
+            }
+          ],
+          "lookups": []
+        },
+        "v2_validation": {
+          "valid": false,
+          "decision": "REVISE",
+          "errors": [
+            "missing_matching_before_after_observations",
+            "quote_not_in_source",
+            "uncited_completeness_source"
+          ],
+          "cited_sources": [
+            "1cf3ac18:43",
+            "1cf3ac18:44",
+            "1cf3ac18:45"
+          ],
+          "ignored_fields": [],
+          "citation_field_aliases": [
+            {
+              "source_id": "1cf3ac18:43",
+              "from": "AXTree",
+              "to": "observation"
+            },
+            {
+              "source_id": "1cf3ac18:43",
+              "from": "AXTree",
+              "to": "observation"
+            },
+            {
+              "source_id": "1cf3ac18:45",
+              "from": "AXTree",
+              "to": "observation"
+            }
+          ],
+          "provenance_only": true
+        }
+      }
+    },
+    "manual_positive_control": {
+      "question_id": "18b91103",
+      "proposal": {
+        "decision": "REVISE",
+        "reason": "The original answer names a different page; the saved page contains the requested checkbox.",
+        "answer": "Select Adobe Photoshop under Optional Software on the Developer Laptop (Mac) item page.",
+        "answer_kind": "direct",
+        "scope": {
+          "entity": "matched",
+          "time": "not_required",
+          "source_ids": [
+            "787ceaeb:14"
+          ]
+        },
+        "checks": [
+          {
+            "condition": "Page identity",
+            "status": "supported",
+            "evidence": [
+              {
+                "source_id": "787ceaeb:14",
+                "field": "observation",
+                "quote": "[a82] heading 'Developer Laptop (Mac)', visible"
+              }
+            ]
+          },
+          {
+            "condition": "Optional software section and selectable Photoshop control",
+            "status": "supported",
+            "evidence": [
+              {
+                "source_id": "787ceaeb:14",
+                "field": "observation",
+                "quote": "[a188] heading 'Optional Software', visible"
+              },
+              {
+                "source_id": "787ceaeb:14",
+                "field": "observation",
+                "quote": "[a201] checkbox 'Adobe Photoshop', clickable, checked='false'"
+              }
+            ]
+          }
+        ],
+        "completeness": [],
+        "lookups": []
+      },
+      "validation": {
+        "valid": true,
+        "decision": "REVISE",
+        "errors": [],
+        "cited_sources": [
+          "787ceaeb:14"
+        ],
+        "ignored_fields": [],
+        "citation_field_aliases": [],
+        "provenance_only": true
+      },
+      "title_only_validation": {
+        "valid": false,
+        "decision": "REVISE",
+        "errors": [
+          "identity_only_observation_support"
+        ],
+        "cited_sources": [
+          "787ceaeb:14"
+        ],
+        "ignored_fields": [],
+        "citation_field_aliases": [],
+        "provenance_only": true
+      },
+      "model_generated": false,
+      "judge_called": false,
+      "new_accuracy_claim": false
+    }
+  },
+  "limits": [
+    "Citation and format acceptance does not prove semantic entailment.",
+    "No question images were inspected locally.",
+    "Protocol cleanup does not fix source/component/workflow mismatch in KEEP decisions.",
+    "These observed development cases are not independent generalization evidence."
+  ]
+}

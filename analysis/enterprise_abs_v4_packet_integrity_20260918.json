@@ -1,0 +1,30 @@
+{
+  "counts": {
+    "jobs": 75,
+    "verified_images": 189,
+    "resolved_source_fields": 306
+  },
+  "preflight_skips": {
+    "571b841c": {
+      "group": "abs_non_dev24",
+      "status": "no_saved_sources"
+    },
+    "a667402d": {
+      "group": "abs_non_dev24",
+      "status": "no_saved_sources"
+    },
+    "d0e556eb": {
+      "group": "abs_non_dev24",
+      "status": "no_saved_sources"
+    },
+    "f9c65fe6": {
+      "group": "normal_dev24",
+      "status": "no_saved_sources"
+    },
+    "c60f4681": {
+      "group": "normal_hash_control",
+      "status": "no_saved_sources"
+    }
+  },
+  "all_source_images_decodable": true
+}

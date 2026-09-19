@@ -1,0 +1,119 @@
+{
+  "method": "enterprise_candidate_gate_v8",
+  "scope": "candidate_selection_gate",
+  "generation_stage": {
+    "stage": "generation",
+    "method": "enterprise_facts_reader_v6",
+    "run_dir": "/Users/ss/projects_0915/LongMemEval-V2-upstream-gateway/runs/upstream_gateway_enterprise_semantic_top10_saved_focused_vision_20260912_081115_3186050_facts_reader_v6_dev24_20260918",
+    "run_fingerprint": "5ce624324df5cbf37b0d8e982f9939448b4e6b367f2e21847b3d31eb298a2a34",
+    "files_sha256": {
+      "pilot_manifest.json": "b0c0ef1cb668d6a7c789b34fae0fead14ca5cc95fea3f5be6aa964f77ba52688",
+      "review_outputs.jsonl": "42e8573fd65c3fd78b88d5438190d1a57eeeab249dd04acdc472d9fad0e98cbb",
+      "review_checkpoints/bf4f8b37/result.json": "c63415e85540ee4c1a737fbb050f22c8a38aa78d52d9672af4bc46ef5afafa38",
+      "review_checkpoints/823d133a/result.json": "cecdaf5fbb6c8427d08e08ddbfe902d86520ba3d533919994f7e9ca4f0229f9b",
+      "review_checkpoints/191184f3/result.json": "b13bad61f8791ee1d23c6e2768ff614e93a47e665474b5c2057d97cfa01e61e3",
+      "review_checkpoints/99bc5d0d/result.json": "5affd942a61bffafc71196139687782689aedd56292f4f54eec9c0dd3d7e6b85",
+      "review_checkpoints/2fab8b79/result.json": "8cb6faf537475c67ebe436855ba942b0dd1ea17c4fbda220df6c9377aef902d5",
+      "review_checkpoints/5b249b5c/result.json": "7a861e87395bd402413272687fd0efa9a9892c072e62913dd4986726f990b187",
+      "review_checkpoints/dbe1a814/result.json": "b8a301f979b8b24144476b943632ed6f38582fea209a01cbf4198ed8d04b3c70",
+      "review_checkpoints/f9c65fe6/result.json": "d7900a42caae974914696bb892c862bcc085bf83c91bd2a3c5fc53799bc4d85f",
+      "review_checkpoints/14a823df/result.json": "a893da4a0708a34696b80c711808f65eb31d2e92f3e79d9f109a1946496980b9",
+      "review_checkpoints/ee5252a3/result.json": "09b9af992dda0d3b960f6f8f9a1e044fd80332d82b8498ba180e76faca80b232",
+      "review_checkpoints/fb56a896/result.json": "fda0d83e53ac82d2c414ea79693de408ce95eacbc32ced066c2b7458f7a8c0f5",
+      "review_checkpoints/07ffeedf/result.json": "d5fcdedb715167edc7b6b0546898b885aaa36c2a6b935b3fcd52126c098d66d0",
+      "review_checkpoints/7df9e2ff/result.json": "f77b711160de4372babfef9b2635a048145584ccc2e0c3ee8b5b3f9ca18f81c7",
+      "review_checkpoints/ff311d07/result.json": "1495757b674838af4a4e4a469634b30363ccca515980545b71faf960e3f9b539",
+      "review_checkpoints/5849c18b/result.json": "fbd1ea99dcbccd312f8b4d89f8fd57533de8c18252a3be48c15c1554d1876300",
+      "review_checkpoints/c0593d69/result.json": "f70ec8127b21a8e154f566012dbd65a8717db6287947b956a02b8510607e8cd7",
+      "review_checkpoints/aa4a4b7b/result.json": "cbcc5da067d3cf49eb1975506add0ad9f5a509d9bc423c8edf8315db1bbb5d9f",
+      "review_checkpoints/106c321b/result.json": "e6e2a405be66f37bbf764141243c8e1e36914a1ae6028c778ce70446dde803de",
+      "review_checkpoints/302bf60e/result.json": "f5b08dc83a29465af0b0b39d1b6fe1fc11d5c9d58d559609847e459c8d01f0a1",
+      "review_checkpoints/c35bfeed/result.json": "f4f10161b12742c869b39482f5197527ab95b62e1f9d683b65300b7ad80b4fc4",
+      "review_checkpoints/d1f82e80/result.json": "3939bd97236e9e01410bdb8100b9b8e365b001bba874dc3d6200df7d4e0aa854",
+      "review_checkpoints/247bf724/result.json": "da6290cbc58a3e1cbcc84cbf1192607ac206dea8865b5d3aa9b3d4079aa8d3b2",
+      "review_checkpoints/2ad054b5/result.json": "094a9e94ff0e1a49c2d68132a0a06f8a9a155db3b2d39a35c925cc4a482b9411",
+      "review_checkpoints/679111c6/result.json": "72bca368e0589db4de5c9d28cd582c1e3ab3d0cbfea7f9e93c7dfc5abf0b15db",
+      "aggregated_metrics.json": "24de71b9a67f5cc64d3e1793fd9d0d81f488b7c540cbc9032ecc4c2384fcb10b"
+    },
+    "reused_completed_run": true,
+    "generation_selected_questions": 24,
+    "generation_statuses": {
+      "correction_proposed": 11,
+      "review_failed": 1,
+      "needs_evidence": 1,
+      "unchanged_proposal": 10,
+      "no_saved_sources": 1
+    },
+    "transport": {
+      "requests_started": 23,
+      "requests_started_this_invocation": 23,
+      "attempt_statuses": {
+        "ok": 22,
+        "output_token_limit": 1
+      },
+      "attempt_statuses_this_invocation": {
+        "ok": 22,
+        "output_token_limit": 1
+      },
+      "request_seconds_by_status": {
+        "ok": 550.0064454980311,
+        "output_token_limit": 156.94689395898604
+      },
+      "attempts_without_usage": 0,
+      "review_wall_seconds_this_invocation": 189.1334342499904,
+      "scoring_wall_seconds_this_invocation": 43.93889891699655
+    },
+    "cost_scope": "Entire completed generation run; latest-invocation wall times are not total pipeline elapsed time.",
+    "selection_uses_generation_grades": false
+  },
+  "gate_eligible_questions": 11,
+  "gate_can_author_answer": false,
+  "source_run_dir": "/Users/ss/projects_0915/LongMemEval-V2-upstream-gateway/runs/upstream_gateway_enterprise_semantic_top10_saved_focused_vision_20260912_081115_3186050",
+  "output_dir": "/Users/ss/projects_0915/LongMemEval-V2-upstream-gateway/runs/upstream_gateway_enterprise_semantic_top10_saved_focused_vision_20260912_081115_3186050_candidate_gate_v8_dev24_20260918",
+  "source_questions": 211,
+  "source_correct": 144,
+  "selected_questions": 24,
+  "groups": {
+    "audited_source_issues": 4,
+    "audited_evidence_gaps": 4,
+    "historically_correct_controls": 7,
+    "hash_controls": 9
+  },
+  "reader_model": "userprofile_reader_2",
+  "reader_enable_thinking": true,
+  "source_reader_enable_thinking": true,
+  "thinking_request_policy": "explicit_chat_template_kwargs_enable_thinking_true",
+  "runtime_policy": {
+    "scope": "candidate_selection_gate",
+    "candidate_answer_visible": true,
+    "concurrency": 4,
+    "max_completion_tokens": 8192,
+    "request_timeout_seconds": 450,
+    "stream": true,
+    "sdk_retries": 0,
+    "transport_attempts_per_invocation": 1,
+    "response_body_limit_bytes": 33554432,
+    "requires_stop_and_done": true,
+    "automatic_retrieval": false,
+    "automatic_repair_rounds": 0
+  },
+  "judge_policy": {
+    "unchanged_original_evaluator": true,
+    "sdk_max_retries": 10,
+    "per_request_timeout_seconds": 450,
+    "absolute_wall_clock_deadline": false,
+    "note": "Reader one-attempt policy does not change the existing Judge SDK retry policy."
+  },
+  "preflight_skips": {
+    "no_changed_candidate": 12,
+    "no_saved_sources": 1
+  },
+  "candidate_answer_visible": true,
+  "retrieval_analysis_visible": false,
+  "gold_visible": false,
+  "provenance_policy": "program_owned_packet_provenance",
+  "citation_policy": "no_model_citation_claim",
+  "candidate_application": "disabled",
+  "web_included": false,
+  "selection_note": "Development diagnostics with historically audited cases and controls; not an unbiased benchmark."
+}

@@ -1,0 +1,22 @@
+{
+  "archive": "web_b1_http_comparison_20260916.tar.gz",
+  "bytes": 31515,
+  "sha256": "ac495e8ca88cdc77efee82a63e76bc9b668d00591a8f03bab7f73734d4cf6434",
+  "members": [
+    "evaluation/probe_web_evidence_http.py",
+    "evaluation/web_http_probe_transport.py",
+    "evaluation/probe_review_http.py",
+    "probe_web_evidence_http.sh",
+    "tests/test_probe_web_evidence_http.py",
+    "tests/test_web_http_probe_transport.py",
+    "tests/test_web_http_probe_launcher.py",
+    "WEB_B1_HTTP_COMPARISON_20260916.md",
+    "web_b1_http_comparison_validation_20260916.json",
+    "WEB_B1_HTTP_COMPARISON_SHA256SUMS"
+  ],
+  "safe_paths_regular_files_only": true,
+  "extracted_bytes_and_all_payload_checksums_passed": true,
+  "frozen_b1_a2_files_unchanged": 10,
+  "tests_passed": 72,
+  "live_private_gateway_calls": 0
+}

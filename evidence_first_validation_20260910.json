@@ -1,0 +1,21 @@
+{
+  "kind": "local_regression_tests_not_accuracy",
+  "tests": 191,
+  "passed": 183,
+  "failures": [
+    "test_evaluation_gateway_config.LauncherTest.test_launcher_sources_keys_without_printing_fake_secrets",
+    "test_gateway_adapter.ShellExecutorTest.test_credentials_are_not_inherited_by_shell",
+    "test_gateway_adapter.UpstreamSemanticsTest.test_gateway_diff_has_no_unrelated_retrieval_extensions",
+    "test_trajectory_prefilter.TrajectoryPrefilterTest.test_query_intent_uses_only_text_and_image",
+    "test_trajectory_prefilter.TrajectoryPrefilterTest.test_reader_packet_budget_keeps_complete_ranked_prefix",
+    "test_trajectory_prefilter.TrajectoryPrefilterTest.test_transition_with_matching_action_target_is_detected"
+  ],
+  "errors": [
+    "test_evaluation_gateway_config.EvaluationGatewayConfigTest.test_c_v2_reader_packet_config_is_independently_opt_in",
+    "test_evaluation_resumability.HarnessResumeTest.test_complete_checkpoints_skip_memory_construction"
+  ],
+  "skipped": [],
+  "baseline_failures": 6,
+  "baseline_errors": 2,
+  "note": "The same six failures and two errors were observed before this change. Related evidence-first and complete-evidence suites: 45 passing tests."
+}

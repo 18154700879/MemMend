@@ -1,0 +1,28 @@
+{
+  "recorded_at_utc": "2026-09-10T15:45:39.690821+00:00",
+  "scope": "semantic_top10_evidence_first output/timeout recovery; runtime revision 2",
+  "related_tests": {
+    "run": 59,
+    "passed": 59,
+    "new_recovery_tests": 14
+  },
+  "full_regression": {
+    "run": 205,
+    "passed": 197,
+    "preexisting_failures": 6,
+    "preexisting_errors": 2,
+    "new_failures": 0
+  },
+  "v1_to_hotfix_resume_memory_identity_matches": true,
+  "comparison_memory_identity_sha256": "591e24739429b6eabfdcbd9116e25843ae9a0e3f5a0abaa75d4c155c07196717",
+  "validation_environment": "Python 3.11; installed openai-agents FunctionTool; mocked model/API calls",
+  "remote_timeout_rate_measured": false,
+  "accuracy_measured": false,
+  "recovery_profile": {
+    "prompt_workers": 4,
+    "timeout_seconds_per_attempt": 1200,
+    "max_attempts": 2,
+    "api_max_retries": 1
+  },
+  "resume_note": "Completed checkpoints, including empty ones, remain unchanged. Only pending questions are rebuilt."
+}

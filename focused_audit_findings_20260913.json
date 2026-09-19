@@ -1,0 +1,74 @@
+{
+  "audit_file": "/Users/ss/projects_0915/focused_result_audit_20260913.json",
+  "audit_sha256": "4fbfd3d1fa0fbb3ae080b59e77a706d7f435db393595b3cf874a66485b3ec2c6",
+  "source_result_sha256": "4f72bb3b4753046bbdc15dc0f08449f304bcf4c35dc1360fa3f2b6df179618dd",
+  "actual_reader_models": [
+    "userprofile_reader_2",
+    "userprofile_reader_2"
+  ],
+  "prompt_workers_by_invocation": [
+    4,
+    8
+  ],
+  "overall": {
+    "count": 211,
+    "correct": 144,
+    "accuracy": 0.6824644549763034,
+    "unknown": 14,
+    "answered_wrong": 53,
+    "nonempty_wrong": 48,
+    "empty_memory": 7,
+    "empty_response": 5
+  },
+  "had_timeout_questions": 43,
+  "timeout_with_nonempty_memory_questions": 36,
+  "empty_memory_ids": [
+    "571b841c",
+    "8e21c6e5",
+    "a667402d",
+    "c60f4681",
+    "ce9aa351",
+    "d0e556eb",
+    "f9c65fe6"
+  ],
+  "empty_response_ids": [
+    "68107cba",
+    "a58c5548",
+    "c4c0e117",
+    "ce9aa351",
+    "ecdb7d5e"
+  ],
+  "empty_delivery_union_ids": [
+    "571b841c",
+    "68107cba",
+    "8e21c6e5",
+    "a58c5548",
+    "a667402d",
+    "c4c0e117",
+    "c60f4681",
+    "ce9aa351",
+    "d0e556eb",
+    "ecdb7d5e",
+    "f9c65fe6"
+  ],
+  "correct_if_only_all_empty_delivery_cases_repaired": 155,
+  "accuracy_if_only_all_empty_delivery_cases_repaired": 0.7345971563981043,
+  "question_ids_with_recorded_image_attachment": [
+    "18b91103",
+    "285db8ec",
+    "2f6a21cd",
+    "302bf60e",
+    "48a52262",
+    "4964afed",
+    "50d92f55",
+    "7586cf7c",
+    "8e21c6e5",
+    "af2ebaed",
+    "c35bfeed",
+    "ce9aa351",
+    "fa504f5e",
+    "fb56a896"
+  ],
+  "review_cases": 74,
+  "scope": "Counts from the offline audit; case-level qualitative findings are in FOCUSED_AUDIT_REVIEW_20260913.md. No new accuracy measurement."
+}

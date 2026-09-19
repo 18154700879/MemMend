@@ -1,0 +1,48 @@
+{
+  "validation": "enterprise_pilot_local_conda",
+  "environment": {
+    "name": "longmemeval",
+    "python": "3.11.15",
+    "executable": "/opt/anaconda3/envs/longmemeval/bin/python",
+    "openai": "2.54.0",
+    "httpx": "0.28.1",
+    "transformers": "5.15.0"
+  },
+  "tests": {
+    "run": 34,
+    "passed": 34,
+    "failed": 0,
+    "modules": [
+      "tests.test_enterprise_pilot_selection",
+      "tests.test_enterprise_evidence_pilot",
+      "tests.test_enterprise_pilot_runner"
+    ],
+    "transport": "local httpx MockTransport with real SDK and validators"
+  },
+  "real_pilot_preflight": {
+    "status": "missing_source_artifacts",
+    "source_directory": "/Users/ss/projects_0915/LongMemEval-V2-upstream-gateway/runs/upstream_gateway_enterprise_semantic_top10_saved_focused_vision_20260912_081115_3186050",
+    "missing_files": [
+      "per_question.jsonl",
+      "prompt_rows.jsonl",
+      "run_args.json"
+    ]
+  },
+  "available_audit_export": {
+    "path": "/Users/ss/projects_0915/focused_result_audit_20260913.json",
+    "cases": 74,
+    "pilot_cases_present": 17,
+    "pilot_cases_required": 24,
+    "original_messages_available": false,
+    "usable_image_bytes_available": false
+  },
+  "file_sha256": {
+    "run_enterprise_evidence_pilot.py": "5274b2b4facfa7b2cc6f3758589f6d7c70627aa1e94b036f0faa23a009b887ff",
+    "memory_modules/enterprise_evidence_pilot.py": "e561325fde4273e1d6659b4164352c2d56846beeab3e3fcc7e6d491de9971858",
+    "evaluation/enterprise_pilot_selection.py": "2f7c712b9535cee704f99e7c49f193721e6b7e4bc49dff4bc505d9731910aa3b"
+  },
+  "actual_reader_calls": 0,
+  "actual_judge_calls": 0,
+  "actual_retrieval_calls": 0,
+  "source_answers_or_scores_changed": false
+}

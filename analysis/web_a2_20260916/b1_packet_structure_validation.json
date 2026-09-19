@@ -1,0 +1,11 @@
+{
+  "note": "Offline structure-only compatibility test. Missing images/messages reconstructed with synthetic non-image placeholders; not an authentic prompt replay, not a model dry run or scoring result. No requests or writes to source data.",
+  "count": 240,
+  "web_count": 240,
+  "statuses": {
+    "ok": 233,
+    "no_saved_sources": 7
+  },
+  "removed_analysis_items": 233,
+  "errors": []
+}

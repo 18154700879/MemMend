@@ -1,0 +1,211 @@
+{
+  "recorded_at_utc": "2026-09-11T04:36:58.095029+00:00",
+  "scope": "Reader empty-output repair and original-versus-sources_only full Reader ablation",
+  "related_tests": {
+    "run": 83,
+    "passed": 83,
+    "reader_and_analysis_tests": 24
+  },
+  "full_regression": {
+    "tests_run": 229,
+    "passed": 221,
+    "failures": [
+      "test_evaluation_gateway_config.LauncherTest.test_launcher_sources_keys_without_printing_fake_secrets",
+      "test_gateway_adapter.ShellExecutorTest.test_credentials_are_not_inherited_by_shell",
+      "test_gateway_adapter.UpstreamSemanticsTest.test_gateway_diff_has_no_unrelated_retrieval_extensions",
+      "test_trajectory_prefilter.TrajectoryPrefilterTest.test_query_intent_uses_only_text_and_image",
+      "test_trajectory_prefilter.TrajectoryPrefilterTest.test_reader_packet_budget_keeps_complete_ranked_prefix",
+      "test_trajectory_prefilter.TrajectoryPrefilterTest.test_transition_with_matching_action_target_is_detected"
+    ],
+    "errors": [
+      "test_evaluation_gateway_config.EvaluationGatewayConfigTest.test_c_v2_reader_packet_config_is_independently_opt_in",
+      "test_evaluation_resumability.HarnessResumeTest.test_complete_checkpoints_skip_memory_construction"
+    ],
+    "skipped": [],
+    "same_preexisting_failures_and_errors": true,
+    "new_failures": 0
+  },
+  "source_sha256": {
+    "evaluation/harness.py": "b3e6379d0d8b35c672ba74e9f2b069a2746b2860d2944dce17074e0c0dffe9e9",
+    "evaluation/replay_reader.py": "7d242e43bc7d8ae73f6167b4f7fe79808388f7bf15cf55108b98757fe2e27b50",
+    "evaluation/analyze_evidence_results.py": "5c39d3d0fd932af586d8e7b00b1837adce96f9130527bc9a5fa6c28807749686",
+    "run_reader_replay_foreground.sh": "1de9800d4687a7eb378f67753b6adeba425e9781b9225c95ebc2812fe43f4fec",
+    "tests/test_reader_replay.py": "c106f13354fa7d964bb7c4c0a32bba922b089391e8ce6c8d761b36023691060d",
+    "tests/test_evidence_result_analysis.py": "1856441728ff78c63c096c44ebae1f723b20d8e62e85d95884c43f1444c4bee5",
+    "evaluation/qa_eval_metrics.py": "41a9e09c741578117459a2bbdf23be69cd493ceffd98931a3d4efafb9cfb475c"
+  },
+  "uploaded_audit_case_validation": {
+    "audit_sha256": "bd6118185febabcc45aa149b4f132d93fb4df69aec7536136d6cc4d7a750cb09",
+    "source_result_sha256": "d77d99082b1ea80df5b85b40e5b87eb94d28768838ccca9c9f35bb441af510f0",
+    "cases_checked": 21,
+    "cases_with_removed_analysis": 13,
+    "case_checks": [
+      {
+        "question_id": "7ea13f14",
+        "removed_analysis_items": 1,
+        "preserved_source_text_chars": 96130,
+        "preserved_memory_images": 4,
+        "all_remaining_items_equal": true
+      },
+      {
+        "question_id": "bdb825a3",
+        "removed_analysis_items": 1,
+        "preserved_source_text_chars": 194385,
+        "preserved_memory_images": 4,
+        "all_remaining_items_equal": true
+      },
+      {
+        "question_id": "14a823df",
+        "removed_analysis_items": 1,
+        "preserved_source_text_chars": 65894,
+        "preserved_memory_images": 4,
+        "all_remaining_items_equal": true
+      },
+      {
+        "question_id": "c4c0e117",
+        "removed_analysis_items": 0,
+        "preserved_source_text_chars": 160221,
+        "preserved_memory_images": 11,
+        "all_remaining_items_equal": true
+      },
+      {
+        "question_id": "57cd3560",
+        "removed_analysis_items": 0,
+        "preserved_source_text_chars": 160227,
+        "preserved_memory_images": 13,
+        "all_remaining_items_equal": true
+      },
+      {
+        "question_id": "6c285a23",
+        "removed_analysis_items": 1,
+        "preserved_source_text_chars": 33576,
+        "preserved_memory_images": 3,
+        "all_remaining_items_equal": true
+      },
+      {
+        "question_id": "285db8ec",
+        "removed_analysis_items": 1,
+        "preserved_source_text_chars": 35074,
+        "preserved_memory_images": 3,
+        "all_remaining_items_equal": true
+      },
+      {
+        "question_id": "2f6a21cd",
+        "removed_analysis_items": 0,
+        "preserved_source_text_chars": 78604,
+        "preserved_memory_images": 18,
+        "all_remaining_items_equal": true
+      },
+      {
+        "question_id": "fb56a896",
+        "removed_analysis_items": 1,
+        "preserved_source_text_chars": 119651,
+        "preserved_memory_images": 8,
+        "all_remaining_items_equal": true
+      },
+      {
+        "question_id": "756a7434",
+        "removed_analysis_items": 1,
+        "preserved_source_text_chars": 132405,
+        "preserved_memory_images": 5,
+        "all_remaining_items_equal": true
+      },
+      {
+        "question_id": "aca57021",
+        "removed_analysis_items": 0,
+        "preserved_source_text_chars": 160298,
+        "preserved_memory_images": 9,
+        "all_remaining_items_equal": true
+      },
+      {
+        "question_id": "07ffeedf",
+        "removed_analysis_items": 1,
+        "preserved_source_text_chars": 52101,
+        "preserved_memory_images": 3,
+        "all_remaining_items_equal": true
+      },
+      {
+        "question_id": "12f8cfd2",
+        "removed_analysis_items": 0,
+        "preserved_source_text_chars": 160667,
+        "preserved_memory_images": 15,
+        "all_remaining_items_equal": true
+      },
+      {
+        "question_id": "9b34f55b",
+        "removed_analysis_items": 0,
+        "preserved_source_text_chars": 87487,
+        "preserved_memory_images": 18,
+        "all_remaining_items_equal": true
+      },
+      {
+        "question_id": "7351cbcc",
+        "removed_analysis_items": 1,
+        "preserved_source_text_chars": 86326,
+        "preserved_memory_images": 5,
+        "all_remaining_items_equal": true
+      },
+      {
+        "question_id": "aa4a4b7b",
+        "removed_analysis_items": 0,
+        "preserved_source_text_chars": 160392,
+        "preserved_memory_images": 8,
+        "all_remaining_items_equal": true
+      },
+      {
+        "question_id": "5b249b5c",
+        "removed_analysis_items": 1,
+        "preserved_source_text_chars": 28082,
+        "preserved_memory_images": 2,
+        "all_remaining_items_equal": true
+      },
+      {
+        "question_id": "ff311d07",
+        "removed_analysis_items": 1,
+        "preserved_source_text_chars": 34096,
+        "preserved_memory_images": 3,
+        "all_remaining_items_equal": true
+      },
+      {
+        "question_id": "5849c18b",
+        "removed_analysis_items": 0,
+        "preserved_source_text_chars": 160376,
+        "preserved_memory_images": 11,
+        "all_remaining_items_equal": true
+      },
+      {
+        "question_id": "45d1e7f1",
+        "removed_analysis_items": 1,
+        "preserved_source_text_chars": 130544,
+        "preserved_memory_images": 10,
+        "all_remaining_items_equal": true
+      },
+      {
+        "question_id": "247bf724",
+        "removed_analysis_items": 1,
+        "preserved_source_text_chars": 38886,
+        "preserved_memory_images": 3,
+        "all_remaining_items_equal": true
+      }
+    ],
+    "model_calls": 0,
+    "limitation": "Validated saved audit memory with synthetic message wrappers and image placeholders; actual screenshots and full prompt_rows.jsonl are on the remote server. No accuracy estimate."
+  },
+  "historical_saved_prompt_compatibility": {
+    "questions": 9,
+    "dry_run_passed": true,
+    "reader_model": "userprofile_reader_3",
+    "evidence_policy": "original",
+    "model_calls": 0
+  },
+  "reader_parameters_preserved_unless_explicitly_overridden": true,
+  "source_run_is_unchanged": true,
+  "selection_uses_correctness_or_gold": false,
+  "semantic_quality_measured": false,
+  "new_accuracy_measured": false,
+  "notes": [
+    "Full regression failure details are omitted because existing tests can echo environment values.",
+    "Case image bytes were unavailable locally. Synthetic wrappers check text/image-reference preservation only.",
+    "No live Reader, Judge, or retrieval API requests were made."
+  ]
+}

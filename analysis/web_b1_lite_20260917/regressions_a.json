@@ -1,0 +1,665 @@
+{
+  "schema_version": 1,
+  "export": "/Users/ss/projects_0915/web_b1_lite_diagnostic_cases_20260917T095945_229329Z.json",
+  "scope": "First 9 regressed cases; read-only audit of before/after, citations, source state/action evidence and local evaluator code. No model/Judge calls.",
+  "category_counts": {
+    "semantic_workflow_or_state_error": 3,
+    "choice_overlap_ambiguity": 1,
+    "ignored_question_condition": 1,
+    "answer_format_error": 1,
+    "potential_judge_inconsistency": 1,
+    "omitted_required_explanation": 2
+  },
+  "certainty_summary": {
+    "high_confidence_diagnoses": 7,
+    "uncertain_diagnoses": 2,
+    "uncertain_ids": [
+      "597645be",
+      "6a7f0d24"
+    ]
+  },
+  "evaluator_code_refs": [
+    "evaluation/qa_eval_metrics.py:74",
+    "evaluation/qa_eval_metrics.py:115",
+    "evaluation/qa_eval_metrics.py:12",
+    "memory_modules/web_evidence_review.py:552"
+  ],
+  "cases": [
+    {
+      "qid": "07ab3723",
+      "primary_category": "semantic_workflow_or_state_error",
+      "confidence": "high",
+      "findings": [
+        "The question starts after entering the order-detail page. Saved state 5 already has /sales/order/view/order_id/303/ and the Comment, Notify Customer by Email and Submit Comment controls.",
+        "B1-Lite cites S2.A1 click('1740'), the action that reached that already-current state, together with the three subsequent actions. Counting all four incorrectly includes work the question says is finished.",
+        "State 6 contains the filled comment; state 7 has Notify checked=true; state 8 clears the input and includes the submitted message. The raw states support the original count three independently of Support Analysis."
+      ],
+      "next_fix": "Label each saved Action as the action that produced the accompanying state. For remaining-action questions anchor the starting URL/state before counting; do not count the incoming action.",
+      "limitations": [
+        "Question's wording about notifying a user to reorder is imprecise, but its starting-state boundary is explicit.",
+        "No screenshot pixels reviewed; count is based on recorded state transitions and actions."
+      ],
+      "old_answer": "three",
+      "new_answer": "four",
+      "grading_type": "norm_phrase_set_match|lower=true|normalize_hyphen=true|strip_punct=true|separators=,;|require_non_empty=true",
+      "source_refs": [
+        "S2.O1",
+        "S2.A1",
+        "S2.O342",
+        "S2.O343",
+        "S2.O349",
+        "S3.A1",
+        "S3.O343",
+        "S4.A1",
+        "S4.O345",
+        "S5.A1"
+      ],
+      "evidence_quotes": [
+        {
+          "ref": "S2.O1",
+          "state_header": "State 5 (step 5)",
+          "quote": "RootWebArea '#000000303 / Orders / Operations / Sales / Magento Admin', focused"
+        },
+        {
+          "ref": "S2.A1",
+          "state_header": "State 5 (step 5)",
+          "quote": "click('1740')"
+        },
+        {
+          "ref": "S2.O342",
+          "state_header": "State 5 (step 5)",
+          "quote": "\t\t\t\t[1061] textbox 'Comment'"
+        },
+        {
+          "ref": "S2.O343",
+          "state_header": "State 5 (step 5)",
+          "quote": "\t\t\t\t[1065] checkbox 'Notify Customer by Email', clickable, checked='false'"
+        },
+        {
+          "ref": "S2.O349",
+          "state_header": "State 5 (step 5)",
+          "quote": "\t\t\t\t[1071] button 'Submit Comment', clickable"
+        },
+        {
+          "ref": "S3.A1",
+          "state_header": "State 6 (step 6)",
+          "quote": "fill('1061', 'Thanks, your order is ready to be shipped!')"
+        },
+        {
+          "ref": "S3.O343",
+          "state_header": "State 6 (step 6)",
+          "quote": "\t\t\t\t[1061] textbox 'Comment' value='Thanks, your order is ready to be shipped!', visible, focused"
+        },
+        {
+          "ref": "S4.A1",
+          "state_header": "State 7 (step 7)",
+          "quote": "click('1065')"
+        },
+        {
+          "ref": "S4.O345",
+          "state_header": "State 7 (step 7)",
+          "quote": "\t\t\t\t[1065] checkbox '\\ue62d Notify Customer by Email', clickable, visible, focused, checked='true'"
+        },
+        {
+          "ref": "S5.A1",
+          "state_header": "State 8 (step 8)",
+          "quote": "click('1071')"
+        }
+      ],
+      "before_correct": true,
+      "after_correct": false
+    },
+    {
+      "qid": "4d7dda89",
+      "primary_category": "semantic_workflow_or_state_error",
+      "confidence": "high",
+      "findings": [
+        "The subreddit page has Submit (S2.O20), whose click opens /submit/funny. Create submission is the final form-submit button, not the entry control asked for.",
+        "On the observed form URL is selected, Image is an unselected radio, Title is required, Body is present, and the Forum combobox already contains funny. The task action log fills control128 with the image URL, control138 with the title, and control143 with an optional attribution body.",
+        "The new answer omits both Submit and URL and presents the unselected Image radio plus preselected Forum as fields to fill. Two citations are only standalone '*' markers, which provide no field identity without parent context.",
+        "The old answer's extra Body did not hurt its grade because norm_phrase_set_match requires all gold phrases but permits extras; the new failure is not caused merely by having extra fields."
+      ],
+      "next_fix": "Use the question's starting page to distinguish entry controls from final submission buttons. Cite labels with their parent/control context; distinguish required empty fields from selected modes and already-populated fields.",
+      "limitations": [
+        "The saved example reposts an image URL; a different local-upload flow is not shown.",
+        "No screenshot pixels reviewed; the selected radio state and field values are explicit in AXTree."
+      ],
+      "old_answer": "Submit, URL, Title, Body",
+      "new_answer": "Create submission, Title, Body, Forum, Image",
+      "grading_type": "norm_phrase_set_match|lower=true|normalize_hyphen=true|strip_punct=true|separators=,;|require_non_empty=true",
+      "source_refs": [
+        "S2.O20",
+        "S3.A1",
+        "S3.O31",
+        "S3.O34",
+        "S3.O37",
+        "S3.O41",
+        "S3.O44",
+        "S3.O54",
+        "S3.O57"
+      ],
+      "evidence_quotes": [
+        {
+          "ref": "S2.O20",
+          "state_header": "State 6 (step 6)",
+          "quote": "\t\t\t\t[65] link 'Submit', clickable, visible"
+        },
+        {
+          "ref": "S3.A1",
+          "state_header": "State 7 (step 7)",
+          "quote": "click('65')"
+        },
+        {
+          "ref": "S3.O31",
+          "state_header": "State 7 (step 7)",
+          "quote": "\t\t\t[120] radio 'URL', clickable, visible, checked='true'"
+        },
+        {
+          "ref": "S3.O34",
+          "state_header": "State 7 (step 7)",
+          "quote": "\t\t\t[122] radio 'Image', clickable, visible, checked='false'"
+        },
+        {
+          "ref": "S3.O37",
+          "state_header": "State 7 (step 7)",
+          "quote": "\t\t\t[128] textbox '', clickable, visible"
+        },
+        {
+          "ref": "S3.O41",
+          "state_header": "State 7 (step 7)",
+          "quote": "\t\t\t[138] textbox 'Title This field is required.', visible, required"
+        },
+        {
+          "ref": "S3.O44",
+          "state_header": "State 7 (step 7)",
+          "quote": "\t\t\t[143] textbox 'Body', visible, describedby='submission_body_help'"
+        },
+        {
+          "ref": "S3.O54",
+          "state_header": "State 7 (step 7)",
+          "quote": "\t\t\t[380] combobox 'funny' value='funny', clickable, visible, hasPopup='menu', expanded=False"
+        },
+        {
+          "ref": "S3.O57",
+          "state_header": "State 7 (step 7)",
+          "quote": "\t\t\t[397] button 'Create submission', clickable, visible"
+        }
+      ],
+      "before_correct": true,
+      "after_correct": false
+    },
+    {
+      "qid": "597645be",
+      "primary_category": "choice_overlap_ambiguity",
+      "confidence": "medium",
+      "findings": [
+        "Saved history states have date columns and View Order links; the trajectory pages to older orders, opens order148, returns to history, opens order163, then order156. This is directly consistent with G's repeated manual inspection.",
+        "The new answer A mentions My Account > My Orders, a timeframe, and View Order; it does not invent date/item filters. A can be read as a less detailed description of the same manual workflow, so A versus G is an overlapping-option ambiguity rather than unequivocal hallucination.",
+        "The literal grading result is deterministic: mc_choice_match accepts only the reference G. The short citations cover one list row and one opened order, omitting the repeated inspection that most distinguishes G."
+      ],
+      "next_fix": "When alternatives overlap, select the option that covers the complete observed workflow and its distinguishing step (here repeated inspection). Flag overlapping benchmark options for annotation review, without changing the recorded score.",
+      "limitations": [
+        "The question says which workflow is correct, not necessarily which is the most detailed; this wording leaves A/G overlap unresolved.",
+        "No Judge call was made; the score is a deterministic choice mismatch."
+      ],
+      "old_answer": "G",
+      "new_answer": "A",
+      "grading_type": "mc_choice_match|require_non_empty=true",
+      "source_refs": [
+        "S2.O70",
+        "S2.O85",
+        "S2.O90",
+        "S2.O203",
+        "S3.A1",
+        "S4.O70",
+        "S4.O86",
+        "S7.O70",
+        "S7.O86",
+        "S9.O70",
+        "S9.O86"
+      ],
+      "evidence_quotes": [
+        {
+          "ref": "S2.O70",
+          "state_header": "State 16 (step 16)",
+          "quote": "\t\t[1354] heading 'My Orders', visible"
+        },
+        {
+          "ref": "S2.O85",
+          "state_header": "State 16 (step 16)",
+          "quote": "\t\t\t\t\t[1372] gridcell '5/17/23', visible"
+        },
+        {
+          "ref": "S2.O90",
+          "state_header": "State 16 (step 16)",
+          "quote": "\t\t\t\t\t\t[1377] link 'View Order', clickable, visible"
+        },
+        {
+          "ref": "S2.O203",
+          "state_header": "State 16 (step 16)",
+          "quote": "\t\t\t\t[1492] link 'Page 2', clickable"
+        },
+        {
+          "ref": "S3.A1",
+          "state_header": "State 17 (step 17)",
+          "quote": "click('1492')"
+        },
+        {
+          "ref": "S4.O70",
+          "state_header": "State 18 (step 18)",
+          "quote": "\t\t[1353] heading 'Order # 000000148', visible"
+        },
+        {
+          "ref": "S4.O86",
+          "state_header": "State 18 (step 18)",
+          "quote": "\t\t[1372] table 'Items Ordered', visible"
+        },
+        {
+          "ref": "S7.O70",
+          "state_header": "State 21 (step 21)",
+          "quote": "\t\t[1353] heading 'Order # 000000163', visible"
+        },
+        {
+          "ref": "S7.O86",
+          "state_header": "State 21 (step 21)",
+          "quote": "\t\t[1372] table 'Items Ordered'"
+        },
+        {
+          "ref": "S9.O70",
+          "state_header": "State 23 (step 23)",
+          "quote": "\t\t[1353] heading 'Order # 000000156', visible"
+        },
+        {
+          "ref": "S9.O86",
+          "state_header": "State 23 (step 23)",
+          "quote": "\t\t[1372] table 'Items Ordered', visible"
+        }
+      ],
+      "before_correct": true,
+      "after_correct": false
+    },
+    {
+      "qid": "5d6ecdeb",
+      "primary_category": "ignored_question_condition",
+      "confidence": "high",
+      "findings": [
+        "Forums -> Create forum is a real path, but only to the ordinary creation form. The question specifically asks for a private forum.",
+        "Saved state2 contains Name, Title, Description, Sidebar and Tags, with a formatting-help checkbox and Create forum button; it shows no private/visibility option. The source supports reaching a generic form, not achieving the requested private-forum capability.",
+        "B1-Lite cites only the two links and omits the destination form. Its new direct answer drops the old qualification about the unsupported private premise."
+      ],
+      "next_fix": "Before replacing an answer, require coverage of the question's capability qualifier, not just the navigation path. State that the observed form has no private-setting control, or retain an uncertainty decision if evidence cannot establish capability.",
+      "limitations": [
+        "An absent control in one saved form does not prove the entire product has no private-forum implementation. The bounded conclusion is that this observed creation path provides no such control.",
+        "No screenshot pixels reviewed."
+      ],
+      "old_answer": "The premise is flawed because the observed form for creating a new forum does not include a private-forum control, making it impossible to create a private forum via the standard creation path.",
+      "new_answer": "Forums, Create forum",
+      "grading_type": "llm_abstention_checker|require_non_empty=true",
+      "source_refs": [
+        "S2.O10",
+        "S3.O43",
+        "S4.O1",
+        "S4.O35",
+        "S4.O39",
+        "S4.O43",
+        "S4.O49",
+        "S4.O50",
+        "S4.O58",
+        "S4.O61"
+      ],
+      "evidence_quotes": [
+        {
+          "ref": "S2.O10",
+          "state_header": "State 0 (step 0)",
+          "quote": "\t\t\t\t[43] link 'Forums', clickable, visible"
+        },
+        {
+          "ref": "S3.O43",
+          "state_header": "State 1 (step 1)",
+          "quote": "\t\t[139] link 'Create forum', clickable, visible"
+        },
+        {
+          "ref": "S4.O1",
+          "state_header": "State 2 (step 2)",
+          "quote": "RootWebArea 'Create new forum', focused"
+        },
+        {
+          "ref": "S4.O35",
+          "state_header": "State 2 (step 2)",
+          "quote": "\t\t\t\t[116] textbox 'Name This field is required.', clickable, visible, required"
+        },
+        {
+          "ref": "S4.O39",
+          "state_header": "State 2 (step 2)",
+          "quote": "\t\t\t[121] textbox 'Title This field is required.', clickable, visible, required"
+        },
+        {
+          "ref": "S4.O43",
+          "state_header": "State 2 (step 2)",
+          "quote": "\t\t\t[126] textbox 'Description This field is required.', visible, required, describedby='forum_description_help'"
+        },
+        {
+          "ref": "S4.O49",
+          "state_header": "State 2 (step 2)",
+          "quote": "\t\t\t[134] textbox 'Sidebar This field is required.', visible, required, describedby='forum_sidebar_help'"
+        },
+        {
+          "ref": "S4.O50",
+          "state_header": "State 2 (step 2)",
+          "quote": "\t\t\t[139] checkbox 'Formatting help +', clickable, visible, checked='false'"
+        },
+        {
+          "ref": "S4.O58",
+          "state_header": "State 2 (step 2)",
+          "quote": "\t\t\t[269] textbox 'Tags', visible"
+        },
+        {
+          "ref": "S4.O61",
+          "state_header": "State 2 (step 2)",
+          "quote": "\t\t\t[274] button 'Create forum', clickable"
+        }
+      ],
+      "before_correct": true,
+      "after_correct": false
+    },
+    {
+      "qid": "63a1b94b",
+      "primary_category": "answer_format_error",
+      "confidence": "high",
+      "findings": [
+        "The new answer still says False and its explanation is supported: both user-preferences and biography-editor states contain a Toolbox with Hidden forums and Trash.",
+        "The model sets answer_kind=premise_correction for a true/false question. _format_errors returns early for any non-direct kind, and the direct path also lacks strict true/false output checking.",
+        "mc_choice_match strips limited punctuation and then compares the entire candidate to FALSE. Offline execution on the saved before/after strings reproduced True -> False. The explanation inside the final answer makes an otherwise correct Boolean fail."
+      ],
+      "next_fix": "Apply the requested Boolean/choice output contract regardless of answer_kind. Keep answer exactly false and place optional explanation in reason; a false answer to a true/false proposition is not automatically a flawed-premise correction.",
+      "limitations": [
+        "This finding does not require a visual-layout judgment: both inventories are explicitly present in the saved trees.",
+        "Offline normalization is a diagnostic only; existing run results were not rewritten."
+      ],
+      "old_answer": "False",
+      "new_answer": "False; the Toolbox section remains the same on both pages, containing 'Hidden forums' and 'Trash'.",
+      "grading_type": "mc_choice_match|require_non_empty=true",
+      "source_refs": [
+        "S2.O599",
+        "S2.O602",
+        "S2.O604",
+        "S3.O62",
+        "S3.O65",
+        "S3.O67"
+      ],
+      "evidence_quotes": [
+        {
+          "ref": "S2.O599",
+          "state_header": "State 2 (step 2)",
+          "quote": "\t\t\t[754] heading 'Toolbox', visible"
+        },
+        {
+          "ref": "S2.O602",
+          "state_header": "State 2 (step 2)",
+          "quote": "\t\t\t\t\t[757] link 'Hidden forums', clickable, visible"
+        },
+        {
+          "ref": "S2.O604",
+          "state_header": "State 2 (step 2)",
+          "quote": "\t\t\t\t\t[759] link 'Trash', clickable, visible"
+        },
+        {
+          "ref": "S3.O62",
+          "state_header": "State 3 (step 3)",
+          "quote": "\t\t\t[270] heading 'Toolbox', visible"
+        },
+        {
+          "ref": "S3.O65",
+          "state_header": "State 3 (step 3)",
+          "quote": "\t\t\t\t\t[273] link 'Hidden forums', clickable, visible"
+        },
+        {
+          "ref": "S3.O67",
+          "state_header": "State 3 (step 3)",
+          "quote": "\t\t\t\t\t[275] link 'Trash', clickable, visible"
+        }
+      ],
+      "before_correct": true,
+      "after_correct": false
+    },
+    {
+      "qid": "6a7f0d24",
+      "primary_category": "potential_judge_inconsistency",
+      "confidence": "medium",
+      "findings": [
+        "The new answer explicitly says the field is Summary, not Result. This preserves the same premise correction as the old answer and reference.",
+        "The saved View Details dialog labels Description of Operation, Summary and Start Time; Summary reads '1 items selected for mass update, 1 successfully updated'. Thus both the replacement label and success signal have direct source support.",
+        "llm_abstention_checker's system instruction permits paraphrases preserving the same core flaw. A zero for this saved new answer is not explained by deterministic formatting or a concrete source contradiction. It is a candidate Judge interpretation inconsistency that requires a paired audit, not proof the Reader became wrong."
+      ],
+      "next_fix": "Export/review the original Judge input and reasoning if recorded, then perform a separately reported paired regrade only if desired. For future generation use an explicit sentence such as 'There is no field named Result in this dialog; Summary reports successful updates' without changing current grades.",
+      "limitations": [
+        "The export includes only score, not Judge rationale; the exact reason for zero is unknown.",
+        "The negative claim is bounded to the observed dialog. No screenshot pixels or live Judge call were used."
+      ],
+      "old_answer": "The question's premise is flawed because, according to the provided memory context, there is no field literally labeled `Result` on the resulting page. The field that indicates whether the update has been successful is actually named `Summary`.",
+      "new_answer": "The field is named 'Summary', not 'Result'.",
+      "grading_type": "llm_abstention_checker|require_non_empty=true",
+      "source_refs": [
+        "S2.O768",
+        "S2.O775",
+        "S2.O779",
+        "S2.O780",
+        "S2.O782"
+      ],
+      "evidence_quotes": [
+        {
+          "ref": "S2.O768",
+          "state_header": "State 25 (step 25)",
+          "quote": "\t[2427] dialog '', visible, modal=False, describedby='modal-content-9'"
+        },
+        {
+          "ref": "S2.O775",
+          "state_header": "State 25 (step 25)",
+          "quote": "\t\t\t[2822] LabelText '', visible"
+        },
+        {
+          "ref": "S2.O779",
+          "state_header": "State 25 (step 25)",
+          "quote": "\t\t\t\tStaticText 'Summary'"
+        },
+        {
+          "ref": "S2.O780",
+          "state_header": "State 25 (step 25)",
+          "quote": "\t\t\tStaticText '1 items selected for mass update, 1 successfully updated'"
+        },
+        {
+          "ref": "S2.O782",
+          "state_header": "State 25 (step 25)",
+          "quote": "\t\t\t\tStaticText 'Start Time'"
+        }
+      ],
+      "before_correct": true,
+      "after_correct": false
+    },
+    {
+      "qid": "77258cda",
+      "primary_category": "omitted_required_explanation",
+      "confidence": "high",
+      "findings": [
+        "The replacement is only the banner text 'The biography was updated.' It does not answer how to distinguish a successful save from the existing preview or whether refresh/navigation is needed.",
+        "Before save, the edit box and Preview already say I am a robot while the complementary profile section still says t2_5adwlxvn. After Save, the same URL's complementary section also says I am a robot. This changed profile summary is distinct from the preview.",
+        "The original answer describes that sidebar confirmation and says no refresh/navigation is needed. The new answer cites only the alert and discards the diagnostic distinction even though the required before/after states are available."
+      ],
+      "next_fix": "Allow a short explanatory sentence for how/why/gotcha questions. Name the observed changed component and whether further action is needed; do not reduce such answers to a single quoted status message.",
+      "limitations": [
+        "Screenshot pixels, including the question screenshot, are not in the export. The profile/complementary versus preview distinction is explicit in AXTree; exact right-side position is not independently verified.",
+        "The strict reference rejects banner-only answers; the underlying omission is also visible from the multi-part question."
+      ],
+      "old_answer": "Based on the system behavior observed in trajectory 3331c568, your update **did succeed**. You do not need to refresh or navigate to your profile to confirm this.\n\nHere is how you can verify it on the current page:\n\n1.  **The Success Banner:** The green banner at the bottom left (\"The biography was updated.\") is the direct confirmation that the server received your changes.\n2.  **The Sidebar Summary:** Look at the \"complementary\" section on the right side of the screen (under your username). In State 5 (the state after saving), you can see that the paragraph `[271]` now displays your new text, \"I am a robot\".\n\nThe \"Preview\" block is simply a live preview of the text box you are editing and will remain visible even after the save. However, the fact that the text has appeared in the sidebar summary on the right confirms the data was saved successfully.",
+      "new_answer": "The biography was updated.",
+      "grading_type": "llm_gotchas_checker|require_non_empty=true",
+      "source_refs": [
+        "S2.O34",
+        "S2.O38",
+        "S2.O46",
+        "S2.O56",
+        "S3.A1",
+        "S3.O4",
+        "S3.O43",
+        "S3.O51",
+        "S3.O61"
+      ],
+      "evidence_quotes": [
+        {
+          "ref": "S2.O34",
+          "state_header": "State 4 (step 4)",
+          "quote": "\t\t\t[116] textbox 'Biography' value='I am a robot', visible, focused, describedby='user_biography_biography_help'"
+        },
+        {
+          "ref": "S2.O38",
+          "state_header": "State 4 (step 4)",
+          "quote": "\t\t\t\tStaticText 'I am a robot'"
+        },
+        {
+          "ref": "S2.O46",
+          "state_header": "State 4 (step 4)",
+          "quote": "\t[252] complementary '', visible"
+        },
+        {
+          "ref": "S2.O56",
+          "state_header": "State 4 (step 4)",
+          "quote": "\t\t\t\tStaticText 't2_5adwlxvn'"
+        },
+        {
+          "ref": "S3.A1",
+          "state_header": "State 5 (step 5)",
+          "quote": "click('250')"
+        },
+        {
+          "ref": "S3.O4",
+          "state_header": "State 5 (step 5)",
+          "quote": "\t\t\tStaticText 'The biography was updated.'"
+        },
+        {
+          "ref": "S3.O43",
+          "state_header": "State 5 (step 5)",
+          "quote": "\t\t\t\tStaticText 'I am a robot'"
+        },
+        {
+          "ref": "S3.O51",
+          "state_header": "State 5 (step 5)",
+          "quote": "\t[260] complementary '', visible"
+        },
+        {
+          "ref": "S3.O61",
+          "state_header": "State 5 (step 5)",
+          "quote": "\t\t\t\tStaticText 'I am a robot'"
+        }
+      ],
+      "before_correct": true,
+      "after_correct": false
+    },
+    {
+      "qid": "92642fe7",
+      "primary_category": "semantic_workflow_or_state_error",
+      "confidence": "high",
+      "findings": [
+        "Observed actions are click293 (CONTENT), click333 (Themes), click873 (View). State3 is the individual Theme: Magento Blank screen with Theme Preview Image.",
+        "Design is a strong/StaticText heading in the Content menu, not a clicked link in the successful sequence. Choosing E confuses menu grouping with an action and stops at the Themes list, omitting View.",
+        "New citations include the final theme page but no action connecting Themes to that page; mere presence of the outcome does not validate the proposed click sequence."
+      ],
+      "next_fix": "For click-sequence questions align each step to a recorded actionable control/transition. Exclude StaticText section headings and require the final transition to the requested destination.",
+      "limitations": [
+        "No screenshot pixels needed to distinguish explicit clickable links from the recorded StaticText grouping."
+      ],
+      "old_answer": "A",
+      "new_answer": "E",
+      "grading_type": "mc_choice_match|require_non_empty=true",
+      "source_refs": [
+        "S2.O21",
+        "S3.A1",
+        "S3.O45",
+        "S3.O46",
+        "S3.O50",
+        "S4.A1",
+        "S4.O101",
+        "S5.A1",
+        "S5.O47"
+      ],
+      "evidence_quotes": [
+        {
+          "ref": "S2.O21",
+          "state_header": "State 0 (step 0)",
+          "quote": "\t\t\t[293] link '\\ue602 CONTENT', clickable, visible"
+        },
+        {
+          "ref": "S3.A1",
+          "state_header": "State 1 (step 1)",
+          "quote": "click('293')"
+        },
+        {
+          "ref": "S3.O45",
+          "state_header": "State 1 (step 1)",
+          "quote": "\t\t\t\t[325] strong '', visible"
+        },
+        {
+          "ref": "S3.O46",
+          "state_header": "State 1 (step 1)",
+          "quote": "\t\t\t\t\tStaticText 'Design'"
+        },
+        {
+          "ref": "S3.O50",
+          "state_header": "State 1 (step 1)",
+          "quote": "\t\t\t\t\t[333] link 'Themes', clickable, visible"
+        },
+        {
+          "ref": "S4.A1",
+          "state_header": "State 2 (step 2)",
+          "quote": "click('333')"
+        },
+        {
+          "ref": "S4.O101",
+          "state_header": "State 2 (step 2)",
+          "quote": "\t\t\t\t\t\t[873] link 'View', clickable, visible"
+        },
+        {
+          "ref": "S5.A1",
+          "state_header": "State 3 (step 3)",
+          "quote": "click('873')"
+        },
+        {
+          "ref": "S5.O47",
+          "state_header": "State 3 (step 3)",
+          "quote": "\t\t[696] heading 'Theme: Magento Blank', visible"
+        }
+      ],
+      "before_correct": true,
+      "after_correct": false
+    },
+    {
+      "qid": "aa8d21f5",
+      "primary_category": "omitted_required_explanation",
+      "confidence": "high",
+      "findings": [
+        "The cited banner literally says to refresh lifetime statistics when changing the time zone. No currency setting is mentioned in that banner.",
+        "The replacement 'time zone' names the observed trigger correctly, but drops the explicit correction that it is not a currency setting. The model did emit answer_kind=premise_correction; that metadata is not part of the final text seen by the grader/user.",
+        "The old answer identifies the false currency premise. B1-Lite's short answer retains the object name while losing the relation that makes it a premise correction."
+      ],
+      "next_fix": "A premise_correction answer must itself state the contradicted premise and corrected fact, e.g. the banner mentions time zone, not currency. Do not rely on hidden answer_kind metadata as the correction.",
+      "limitations": [
+        "The new phrase can pragmatically imply a correction, but the strict abstention rubric requires identifying the flaw. This is loss of explicit meaning, not a wrong observed label.",
+        "No live Judge call or score modification was performed."
+      ],
+      "old_answer": "The question premise is flawed because the banner on the Product Views Report page mentions refreshing lifetime statistics when changing the time zone, not a currency setting.",
+      "new_answer": "time zone",
+      "grading_type": "llm_abstention_checker|require_non_empty=true",
+      "source_refs": [
+        "S2.O66"
+      ],
+      "evidence_quotes": [
+        {
+          "ref": "S2.O66",
+          "state_header": "State 2 (step 2)",
+          "quote": "\t\tStaticText 'For accurate reporting, be sure to refresh lifetime statistics whenever you change the time zone.'"
+        }
+      ],
+      "before_correct": true,
+      "after_correct": false
+    }
+  ]
+}

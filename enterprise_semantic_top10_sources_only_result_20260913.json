@@ -1,0 +1,49 @@
+{
+  "source": "User-provided remote console summary; per-question replay results are not available locally yet.",
+  "overall": {
+    "overall_full_set": 0.5924170616113744,
+    "overall_non_abstention_only": 0.7483870967741936,
+    "overall_abstention_only": 0.16071428571428573,
+    "count_all_questions": 211,
+    "count_non_abstention": 155,
+    "count_abstention": 56
+  },
+  "reader_replay": {
+    "source_questions": 211,
+    "selected_questions": 211,
+    "selection": "all",
+    "evidence_policy": "sources_only",
+    "reader_model": "userprofile_reader_2",
+    "max_completion_tokens": 20000,
+    "concurrency": 8,
+    "changed_prompts": 204,
+    "removed_analysis_items": 204,
+    "run_fingerprint": "f8661a3872c6bd50a4526a29e05f88bdf0f92e6b804334e1f1adf4f9c87caebb",
+    "source_run_dir": "/mnt/dolphinfs/ssd_pool/docker/user/hadoop-ai-search/shisheng02/LongMemEval-V2-upstream-gateway/runs/upstream_gateway_enterprise_semantic_top10_saved_focused_vision_20260912_081115_3186050",
+    "empty_after_replay": 19,
+    "selected_correct_before": 144,
+    "selected_correct_after": 125,
+    "original_correct": 144,
+    "note": "Retrieval is reused. Empty-only replay is a repair result, not an independent full benchmark run."
+  },
+  "scoring_resume": {
+    "reused": 194,
+    "new": 17
+  },
+  "comparison_from_aggregate_counts": {
+    "baseline_correct": 144,
+    "current_correct": 125,
+    "net_correct_change": -19,
+    "baseline_non_abstention_correct": 125,
+    "current_non_abstention_correct": 116,
+    "baseline_abstention_correct": 19,
+    "current_abstention_correct": 9,
+    "baseline_empty_reader_responses": 5,
+    "current_empty_reader_responses": 19,
+    "all_current_empty_responses_correct_upper_bound": 144,
+    "upper_bound_assumption": "Only the 19 currently empty answers change, and all 19 become correct; other answers stay fixed.",
+    "regressions_due_to_current_empty_answers": null,
+    "nonempty_answer_regressions": null,
+    "unknown_reason": "Requires per-question identity-matched comparison; 19 empty outputs cannot be equated with the net loss of 19 correct answers."
+  }
+}

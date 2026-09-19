@@ -1,0 +1,25 @@
+{
+  "tests_passed": 57,
+  "environment": "conda longmemeval",
+  "model_calls_in_tests": 0,
+  "test_modules": [
+    "tests.test_enterprise_evidence_review_v4",
+    "tests.test_enterprise_abs_selection",
+    "tests.test_enterprise_abs_runner"
+  ],
+  "method_files_match_frozen_run": true,
+  "run_fingerprint": "83609c70944a419e2a1909a7780e83f154c47bd1c2a9701bb7d5a1ed95650e46",
+  "runtime_policy": {
+    "scope": "reader_diagnosis",
+    "concurrency": 4,
+    "max_completion_tokens": 32768,
+    "request_timeout_seconds": 450,
+    "stream": true,
+    "sdk_retries": 0,
+    "transport_attempts_per_invocation": 1,
+    "response_body_limit_bytes": 33554432,
+    "requires_stop_and_done": true,
+    "automatic_retrieval": false,
+    "automatic_repair_rounds": 0
+  }
+}

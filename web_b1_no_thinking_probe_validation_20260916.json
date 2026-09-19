@@ -1,0 +1,45 @@
+{
+  "schema_version": 1,
+  "created_at_utc": "2026-09-16T13:07:19.972306+00:00",
+  "purpose": "Single diagnostic SSE request changing only chat_template_kwargs.enable_thinking to false.",
+  "selected_variant": "b1_sdk_sse_no_thinking",
+  "new_real_model_calls": 0,
+  "new_real_judge_calls": 0,
+  "model_support_confirmed": false,
+  "tests": {
+    "new_variant_wire_and_cli_tests": 4,
+    "existing_relevant_regression_tests": 56,
+    "total_distinct_tests_passed": 60,
+    "result": "OK",
+    "actual_wire_capture": "httpx.MockTransport with real SDK serialization; no private gateway calls",
+    "offline_cli": "no credentials or network; original input and method hashes preserved"
+  },
+  "frozen_b1_a2_core_sha256": {
+    "memory_modules/web_review_packet.py": "e305ddc1a4f7d0a2c6648ffbea0d802a3775369b5126104e5453b5481caac785",
+    "memory_modules/web_evidence_review.py": "392d18a4ce0e7f783853586b8d5ec48cf42e130683d0fe549f38b8b2f2e68a16",
+    "evaluation/review_web_evidence.py": "6c3470f67fd5405277de047f11403369bf6344bfb6a6f399855e5a01e2cba617",
+    "run_web_evidence_review_foreground.sh": "d6d21a9baf091833144f92894a3c1e71efe530de89b162a5208d9dca7dfe8eb2",
+    "memory_modules/answer_conditions_v2.py": "405bfcd7d029f39a10da3221ed36e200d8e3d35b239f381cdc372a30d4f5e218",
+    "memory_modules/answer_conditions.py": "0aa0b336d2b6e97e3fb6696e2f1e429efd0b4a89979bc0a678d1fae3573f9811",
+    "memory_modules/condition_evidence.py": "ec6cda9da0ed709a4b3eaa0784faf694634a4595b739fc23705d339255f662c7",
+    "memory_modules/answer_verification.py": "bdd94550e64ed62245603076126c800cad3f0fd42a6600ef5bc8e070072aa7e8",
+    "memory_modules/focused_search.py": "67bb9adf70549177460d54454de9d0eb2b61a1a9a5bd6e833ed7fa2f6eacd7f5",
+    "evaluation/review_reader_conditions_v2.py": "6286455c904544b9a6d114580836bf549b261a6956f732afb09b2615fd2a3e27"
+  },
+  "updated_files_sha256": {
+    "evaluation/probe_web_evidence_http.py": "167b84dd7075e8c6b78da30dba0abfb743e043522f93d8670563b9c358719f8d",
+    "tests/test_web_no_thinking_probe.py": "5665c59d576c9f11fc8e8193ecd3b167f2b2486ed0118895c053f8cc568bf115",
+    "WEB_B1_NO_THINKING_PROBE_20260916.md": "9217ccb2315265da15a79c396c08beb8a86d54e944bd1f3dee490848292c5727"
+  },
+  "requires": "Existing HTTP comparison and final-content diagnostic update packages",
+  "run_policy": {
+    "max_model_calls": 1,
+    "retries": 0,
+    "max_tokens": 20000,
+    "stream": true,
+    "source_inputs_unchanged": true,
+    "experiment_results_modified": false,
+    "cannot_merge_into_frozen_b1_results": true
+  },
+  "capture_source_sha256": "f65629b9eb1a14165466f77d076586b4ba949b4fb1c8e8c5e00dc5a4775a6855"
+}

@@ -1,0 +1,136 @@
+{
+  "created_at_utc": "2026-09-14T13:56:45.798590+00:00",
+  "method": "saved_condition_review_a2",
+  "schema_version": 4,
+  "scope": "Local implementation and offline regression verification only; real full enterprise evaluation is to be run by the user.",
+  "python_version": "3.11.15",
+  "openai_python_sdk_version": "2.54.0",
+  "tests": {
+    "tests_per_module": {
+      "tests.test_condition_evidence": 12,
+      "tests.test_answer_conditions_v2": 18,
+      "tests.test_reader_conditions_v2": 11,
+      "tests.test_reader_conditions_v2_launcher": 3,
+      "tests.test_condition_review_a2_audit": 7,
+      "tests.test_answer_conditions": 17,
+      "tests.test_reader_conditions": 11,
+      "tests.test_reader_conditions_launcher": 3,
+      "tests.test_answer_verification": 27,
+      "tests.test_reader_review": 27,
+      "tests.test_reader_review_launcher": 4,
+      "tests.test_reader_replay": 23,
+      "tests.test_reader_replay_launcher": 4,
+      "tests.test_atomic_checkpoints": 6,
+      "tests.test_evidence_result_analysis": 16,
+      "tests.test_evaluation_resumability.PromptCheckpointTest": 14,
+      "tests.test_focused_search": 22,
+      "tests.test_answer_review_analysis": 11
+    },
+    "tests_run": 236,
+    "passed": true,
+    "elapsed_seconds": 10.375054583997553,
+    "failure_ids": [],
+    "error_ids": [],
+    "skipped": 0
+  },
+  "new_tests": 51,
+  "runtime_files_added": [
+    "memory_modules/condition_evidence.py",
+    "memory_modules/answer_conditions_v2.py",
+    "evaluation/review_reader_conditions_v2.py",
+    "run_reader_review_conditions_v2_foreground.sh"
+  ],
+  "existing_a_v2_runtime_files_changed": [],
+  "implementation_sha256": {
+    "memory_modules/condition_evidence.py": "ec6cda9da0ed709a4b3eaa0784faf694634a4595b739fc23705d339255f662c7",
+    "memory_modules/answer_conditions_v2.py": "405bfcd7d029f39a10da3221ed36e200d8e3d35b239f381cdc372a30d4f5e218",
+    "evaluation/review_reader_conditions_v2.py": "6286455c904544b9a6d114580836bf549b261a6956f732afb09b2615fd2a3e27",
+    "run_reader_review_conditions_v2_foreground.sh": "63f82d736fd61691376d042512b2ad4551d6fe18971b4cef710e1cbd987f0aa3",
+    "tests/condition_review_v2_fixtures.py": "d25ad5306e18278d5ea2b1536b6fc5b2522304adbc881ec23e35dac846c7372b",
+    "tests/test_condition_evidence.py": "4989e47a5f5882507c7a3b865a256d85626010f9233c8c0320c026f4c2e79643",
+    "tests/test_answer_conditions_v2.py": "47d4f020a90969beab4db3854e79b5114cb38a6663366f3f2b8306473ae495e8",
+    "tests/test_reader_conditions_v2.py": "3ac0f4841f772712e9f7f06c66da83571411778026514c7e11df104b581106c5",
+    "tests/test_reader_conditions_v2_launcher.py": "224e77fd8f975855c26e282d4ecebfcdd4d53effff16e968043b4d25d3f94b43",
+    "tests/test_condition_review_a2_audit.py": "9dde21f702977c9c239cd497dc6e0770166355ad2e98b7c5019dd56202916ee1",
+    "SEMANTIC_TOP10_CONDITION_REVIEW_A2_20260914.md": "5a17a867ab104464f163a7aa7ea85e1e120b3d2e5c8ef2f3047d300f9ad756ef"
+  },
+  "required_frozen_dependency_sha256": {
+    "memory_modules/answer_conditions.py": "0aa0b336d2b6e97e3fb6696e2f1e429efd0b4a89979bc0a678d1fae3573f9811",
+    "memory_modules/answer_verification.py": "bdd94550e64ed62245603076126c800cad3f0fd42a6600ef5bc8e070072aa7e8",
+    "memory_modules/focused_search.py": "67bb9adf70549177460d54454de9d0eb2b61a1a9a5bd6e833ed7fa2f6eacd7f5",
+    "memory_modules/action_timing.py": "1f90aed7821b80e49d1447556910f39a44d98ae1e21e138a72d4ee2569a29284",
+    "evaluation/review_reader.py": "97432aa2dc3f96a8aed9d5b909e544ad2c1f70a2ab27aa84548af9d7d7452f5c",
+    "evaluation/replay_reader.py": "36db027bb5751d500ea5f0ecca59bee087357dddea7ba851a26c0c12574eb1e2",
+    "evaluation/harness.py": "b3e6379d0d8b35c672ba74e9f2b069a2746b2860d2944dce17074e0c0dffe9e9",
+    "evaluation/qa_eval_metrics.py": "41a9e09c741578117459a2bbdf23be69cd493ceffd98931a3d4efafb9cfb475c"
+  },
+  "preservation_checks": {
+    "memory_modules/answer_conditions.py": true,
+    "evaluation/review_reader_conditions.py": true,
+    "run_reader_review_conditions_foreground.sh": true,
+    "tests/condition_review_fixtures.py": true,
+    "tests/test_answer_conditions.py": true,
+    "tests/test_reader_conditions.py": true,
+    "tests/test_reader_conditions_launcher.py": true,
+    "memory_modules/answer_verification.py": true,
+    "memory_modules/focused_search.py": true,
+    "memory_modules/action_timing.py": true,
+    "evaluation/review_reader.py": true,
+    "evaluation/replay_reader.py": true,
+    "evaluation/harness.py": true,
+    "evaluation/qa_eval_metrics.py": true,
+    "semantic_top10_condition_review_a_update_20260914.tar.gz": true,
+    "semantic_top10_answer_review_v2_update_20260914.tar.gz": true
+  },
+  "actual_diagnostic_replay": {
+    "input_filename": "quote_mismatch_cases.json",
+    "input_sha256": "26d46d1aa9077e3a3fb4d8a550ff5ab5293fe7e90421dca3901df39d1f670d88",
+    "questions": 16,
+    "actual_responses": 32,
+    "reference_units_round_tripped": 8127,
+    "frozen_final_error_sets_reproduced": 16,
+    "four_source_lookup_original_chars": [
+      12800,
+      13481,
+      13248,
+      10997
+    ],
+    "four_source_lookup_returned_chars": [
+      6000,
+      6000,
+      6000,
+      6000
+    ],
+    "actual_revise_responses_missing_answer": 3,
+    "range_search_enter_only_counterexample_rejected": true,
+    "nonadjacent_same_record_change_recognized": true,
+    "limitation": "Cited sources and prior responses only. Export does not contain complete original prompts or images. No answers were rescored."
+  },
+  "cli_dry_run": {
+    "passed": true,
+    "test": "tests.test_reader_conditions_v2_launcher.ConditionV2LauncherTest.test_real_cli_full211_dry_run_uses_no_credentials_or_output",
+    "source": "synthetic 211-question saved-run fixture through the real new shell launcher",
+    "is_original_enterprise_data": false,
+    "api_calls": 0,
+    "output_directory_created": false,
+    "selection": "all",
+    "sample_target": null,
+    "source_questions": 211,
+    "routed_questions": 211,
+    "selected_questions": 211,
+    "usable_source_questions": 209,
+    "preflight_skips": {
+      "no_saved_sources": 2
+    },
+    "reader_model": "userprofile_reader_2",
+    "max_completion_tokens": 20000,
+    "concurrency": 8
+  },
+  "syntax_checks": {
+    "bash_n": true,
+    "python_imported_by_tests": true
+  },
+  "live_model_calls": 0,
+  "new_accuracy_measurement": null,
+  "package_policy": "Incremental new files only. Requires the previously installed A/V2 dependencies; no original run or credential files are packaged."
+}

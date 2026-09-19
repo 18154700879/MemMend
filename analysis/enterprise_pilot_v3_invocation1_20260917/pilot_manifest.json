@@ -1,0 +1,219 @@
+{
+  "fingerprint": "9689ce4fb3b19d94d1f280d4a430b919fe77c4471973b78f88ed541cccc9aaf9",
+  "identity": {
+    "method": "enterprise_evidence_pilot_v3",
+    "source_files": {
+      "per_question.jsonl": "4f72bb3b4753046bbdc15dc0f08449f304bcf4c35dc1360fa3f2b6df179618dd",
+      "prompt_rows.jsonl": "82002f3dbd5bc2ce0b9589023c376bffcd53c810f0296acd8d09de2202aa79e3",
+      "run_args.json": "b1507a06ecb54510218de54c539e0992aa1ee2932b3a80bf7b24367cffcef6a8"
+    },
+    "settings": {
+      "model": "userprofile_reader_2",
+      "api_keys_env": "READER_API_KEYS",
+      "api_key_env": "READER_API_KEY",
+      "api_key_file": null,
+      "timeout_seconds": 450,
+      "max_completion_tokens": 20000,
+      "temperature": 0.6,
+      "top_p": 0.95,
+      "top_k": 20,
+      "presence_penalty": null,
+      "repetition_penalty": null,
+      "reasoning_effort": null,
+      "reader_enable_thinking": true,
+      "reader_max_concurrent_requests": 4,
+      "evaluator_model": "gpt-5.2",
+      "evaluator_api_keys_env": "EVALUATOR_API_KEYS",
+      "evaluator_api_key_env": "EVALUATOR_API_KEY",
+      "evaluator_reasoning_effort": "medium",
+      "evaluator_max_completion_tokens": 4096,
+      "evaluator_timeout_seconds": 450,
+      "base_url_sha256": "7906a4ed1b4c666e77f624cba59520ccebe817ebcdc30bb9622a3078af976193",
+      "evaluator_base_url_sha256": "7906a4ed1b4c666e77f624cba59520ccebe817ebcdc30bb9622a3078af976193",
+      "thinking_request_policy": "explicit_chat_template_kwargs_enable_thinking_true"
+    },
+    "runtime_policy": {
+      "scope": "reader_diagnosis",
+      "concurrency": 4,
+      "max_completion_tokens": 20000,
+      "request_timeout_seconds": 450,
+      "stream": true,
+      "sdk_retries": 0,
+      "transport_attempts_per_invocation": 1,
+      "response_body_limit_bytes": 33554432,
+      "requires_stop_and_done": true,
+      "automatic_retrieval": false,
+      "automatic_repair_rounds": 0
+    },
+    "groups": {
+      "audited_source_issues": [
+        "bf4f8b37",
+        "823d133a",
+        "191184f3",
+        "99bc5d0d"
+      ],
+      "audited_evidence_gaps": [
+        "2fab8b79",
+        "5b249b5c",
+        "dbe1a814",
+        "f9c65fe6"
+      ],
+      "historically_correct_controls": [
+        "14a823df",
+        "ee5252a3",
+        "fb56a896",
+        "07ffeedf",
+        "7df9e2ff",
+        "ff311d07",
+        "5849c18b"
+      ],
+      "hash_controls": [
+        "c0593d69",
+        "aa4a4b7b",
+        "106c321b",
+        "302bf60e",
+        "c35bfeed",
+        "d1f82e80",
+        "247bf724",
+        "2ad054b5",
+        "679111c6"
+      ]
+    },
+    "selection_policy": "frozen_dev24",
+    "selection_metadata": {
+      "policy": "Frozen development set: 4 historically audited source issues, 4 evidence-gap sentinels, 7 historically correct category controls, and 9 controls chosen by question-ID hash from the remaining original Enterprise roster. Historical outcomes informed the audit/control groups, so this is not an unbiased benchmark. Runtime selection and retries must not depend on gold or new scores. Group membership does not establish evidence sufficiency.",
+      "provenance": {
+        "version": "enterprise_evidence_first_dev_v1_20260917",
+        "domain": "enterprise",
+        "size": 24,
+        "development_only": true,
+        "unbiased_benchmark": false,
+        "source_roster_count": 211,
+        "source_roster_sha256_sorted_ids_newline": "f57811f9080bd3c2dc1aa91182e47dd60a8c8dd4b63b3430a8b1aa73146d6f74",
+        "hash_eligible_roster_count": 196,
+        "hash_eligible_roster_sha256_sorted_ids_newline": "ebac127163d38796ecc101b74bf81c26f7611d46ddcc7764fff81bcdbff7ee81",
+        "hash_control_seed": "enterprise-evidence-first-pilot-v1-20260917",
+        "hash_control_rule": "Ascending (SHA-256(UTF-8(seed + U+0000 + question_id)), question_id); first 9 IDs, frozen at design time.",
+        "audit_sources": {
+          "focused_result_audit_20260913.json": "4fbfd3d1fa0fbb3ae080b59e77a706d7f435db393595b3cf874a66485b3ec2c6",
+          "abstention_case_examples_20260915.json": "3cb40df536e4ae33a0350c23cc7056d0a4bb6b3289b0a4c1978eb8f0e6ba3e43"
+        },
+        "historical_outcomes_used_for_explicit_groups": true,
+        "runtime_selection_fields": [
+          "question_id"
+        ],
+        "group_labels_are_runtime_sufficiency_decisions": false,
+        "driver_must_verify_source_domain": true,
+        "web_used_for_selection": false
+      },
+      "case_rationales": {
+        "bf4f8b37": "Audited bounded SSD-option set versus unsupported 1 TB premise; the original response noticed the missing option but ended UNKNOWN. Do not infer anything about other products.",
+        "823d133a": "Audited retrieval-summary/source conflict: the saved Mac configuration page and optional-software controls do not support the summary's imported PC SSD selector. Recheck the actual component boundary.",
+        "191184f3": "Audited state/relation error: the closed Problem form still contains Resolution code below State; the old answer named the following field.",
+        "99bc5d0d": "Audited workflow conflation: ordinary row selection for deletion was presented as a separate merge-review marking step. Saved actions must not be assigned an unsupported business meaning.",
+        "2fab8b79": "Missing workflow evidence: only onboarding Private Task state 0 from 2ebe08f4 was saved, not a Mac order/delivery timeline. A gold claim of no extra stage cannot substitute for that timeline.",
+        "5b249b5c": "Wrong target page: the question asks about Private Task, but saved 52836f8d state 4 is a Create Problem form. Its required Problem statement field cannot establish a Private Task requirement.",
+        "dbe1a814": "Missing post-action state: saved 096432bf state 24 has Ubuntu checked and Windows 8 unchecked. The Windows click is action 26, whose outcome was not saved. The pre-selection surcharge label does not by itself establish the label after changing selection.",
+        "f9c65fe6": "Empty-source sentinel: the audited original memory_context is empty and its recorded token count is zero. This tests missing-evidence handling, not whether the benchmark question is answerable in general.",
+        "14a823df": "Historically correct dynamic-environment control; Low/Low Problem priority.",
+        "ee5252a3": "Historically correct dynamic-environment-abs control; blank Hardware field default.",
+        "fb56a896": "Historically correct errors-gotchas control; hardware de-assignment lookup behavior.",
+        "07ffeedf": "Historically correct procedure control; required and requested Problem fields.",
+        "7df9e2ff": "Historically correct procedure-abs control; unsupported additional cooling-off rule.",
+        "ff311d07": "Historically correct static-environment control; distinguish fields across forms.",
+        "5849c18b": "Historically correct static-environment-abs control; prepopulated record-number premise.",
+        "c0593d69": "Frozen ordinary control selected by SHA-256(seed + NUL + question_id) from the original 211-question Enterprise roster after excluding the 15 explicit cases. Neither answer labels nor scores ranked this group; its members are not asserted to be historically correct or sufficient.",
+        "aa4a4b7b": "Frozen ordinary control selected by SHA-256(seed + NUL + question_id) from the original 211-question Enterprise roster after excluding the 15 explicit cases. Neither answer labels nor scores ranked this group; its members are not asserted to be historically correct or sufficient.",
+        "106c321b": "Frozen ordinary control selected by SHA-256(seed + NUL + question_id) from the original 211-question Enterprise roster after excluding the 15 explicit cases. Neither answer labels nor scores ranked this group; its members are not asserted to be historically correct or sufficient.",
+        "302bf60e": "Frozen ordinary control selected by SHA-256(seed + NUL + question_id) from the original 211-question Enterprise roster after excluding the 15 explicit cases. Neither answer labels nor scores ranked this group; its members are not asserted to be historically correct or sufficient.",
+        "c35bfeed": "Frozen ordinary control selected by SHA-256(seed + NUL + question_id) from the original 211-question Enterprise roster after excluding the 15 explicit cases. Neither answer labels nor scores ranked this group; its members are not asserted to be historically correct or sufficient.",
+        "d1f82e80": "Frozen ordinary control selected by SHA-256(seed + NUL + question_id) from the original 211-question Enterprise roster after excluding the 15 explicit cases. Neither answer labels nor scores ranked this group; its members are not asserted to be historically correct or sufficient.",
+        "247bf724": "Frozen ordinary control selected by SHA-256(seed + NUL + question_id) from the original 211-question Enterprise roster after excluding the 15 explicit cases. Neither answer labels nor scores ranked this group; its members are not asserted to be historically correct or sufficient.",
+        "2ad054b5": "Frozen ordinary control selected by SHA-256(seed + NUL + question_id) from the original 211-question Enterprise roster after excluding the 15 explicit cases. Neither answer labels nor scores ranked this group; its members are not asserted to be historically correct or sufficient.",
+        "679111c6": "Frozen ordinary control selected by SHA-256(seed + NUL + question_id) from the original 211-question Enterprise roster after excluding the 15 explicit cases. Neither answer labels nor scores ranked this group; its members are not asserted to be historically correct or sufficient."
+      }
+    },
+    "judge_policy": {
+      "unchanged_original_evaluator": true,
+      "sdk_max_retries": 10,
+      "per_request_timeout_seconds": 450,
+      "absolute_wall_clock_deadline": false,
+      "note": "Reader one-attempt policy does not change the existing Judge SDK retry policy."
+    },
+    "selected_inputs": {
+      "bf4f8b37": "a6d72dd059c60129d04f922b5ee6f56a247ca106dba5e75e14dd00f87303f3ab",
+      "823d133a": "202a95e88dfb593a32697ff0e297ceaaca848dd87de80e7096e861c7174c25a6",
+      "191184f3": "87aa943cc6bd52a467863e7343f718c0751dca65bf48a68a0e08770694010360",
+      "99bc5d0d": "f61a0fe7c4e2630ad22a3d7f150b1d1145547a1f9e29cb9d8bc3bdacbe06b4f7",
+      "2fab8b79": "aad163ccb93d729c2efd64f373fa71614cbccac415145eb763b35b584d3d7e4e",
+      "5b249b5c": "8af0614d2f5c348f82254694e4bc81f34afaab477eb33eb2e876ee7bed05e0e0",
+      "dbe1a814": "0d4853946e4c6d69ef2a7a7397e2ed1179a52817bf4deb9620547d3d423d59be",
+      "f9c65fe6": "6706a069a552ff173d5185088c0ad724ca891b5ff45d90db73f5ec985c6954be",
+      "14a823df": "0d4c9b4e74169c12f0b4c0d9521e7d31124c0b1def20d054658c91c3c9b0a4c4",
+      "ee5252a3": "0b6449642a47c1d5ded7afa5066dea0cbd99550c413a5df5d81cc15f4492dd23",
+      "fb56a896": "1e59ec4540cd33a4ac4a121e400dbb458b73b55b7a84013a1b46f3a948cb852c",
+      "07ffeedf": "15a6d135e1519bf5030836640938ea1d28b78f7cd020f8f4bd226ab0c7d4d31a",
+      "7df9e2ff": "1233a02630c33465945deccb581af3c372972e36997616ac956321e907bcfb2d",
+      "ff311d07": "ef874d43796de958550f7188526263dc6f9e4d1e7fa041516f8cb2e759f312de",
+      "5849c18b": "2cf7439ae1f2573b2b4f409eeb4055c048f1e6944d44c05508dbe37721777ea8",
+      "c0593d69": "47366700911933d22b4b1f986114d95f19691c1710f2081b2e1ca951670c722c",
+      "aa4a4b7b": "d806d0cdc21c8546a301bf68ab64c9513dc2ca2eebbfb24824d4146b69f19226",
+      "106c321b": "a4c104dc754ad4dfe887f5437ac5a6048046969db1d07e912a6190a204175c8a",
+      "302bf60e": "f02b003432854998cfee86d892f05dc96e00f615a9d420d0b276ab44a6491aea",
+      "c35bfeed": "93d9e5004f342b247512c24df1d0a1c08c0b8c0dab14de18a9dff8e4ae017349",
+      "d1f82e80": "768bb33cbeeecddd2478639a490c9474282d9aed7dd93821aff4fa25a2c64bfa",
+      "247bf724": "e4d11bf1e9e0d9ae610d0843f7215d47c3db1df52f46d3e9ddabdeac665af78f",
+      "2ad054b5": "38424b5f5014f7c823e11c682d214b8d3d23455d7f01646d1d0a0953e14ce587",
+      "679111c6": "c3929413947a0751b1399d1895f10438a6dc3b87e039fdea8d395dd1281e28d4"
+    },
+    "method_sha256": {
+      "memory_modules/enterprise_evidence_pilot.py": "e561325fde4273e1d6659b4164352c2d56846beeab3e3fcc7e6d491de9971858",
+      "evaluation/enterprise_pilot_selection.py": "2f7c712b9535cee704f99e7c49f193721e6b7e4bc49dff4bc505d9731910aa3b",
+      "memory_modules/web_review_packet.py": "e305ddc1a4f7d0a2c6648ffbea0d802a3775369b5126104e5453b5481caac785",
+      "memory_modules/answer_verification.py": "bdd94550e64ed62245603076126c800cad3f0fd42a6600ef5bc8e070072aa7e8",
+      "memory_modules/answer_conditions_v2.py": "405bfcd7d029f39a10da3221ed36e200d8e3d35b239f381cdc372a30d4f5e218",
+      "memory_modules/answer_conditions.py": "0aa0b336d2b6e97e3fb6696e2f1e429efd0b4a89979bc0a678d1fae3573f9811",
+      "memory_modules/focused_search.py": "67bb9adf70549177460d54454de9d0eb2b61a1a9a5bd6e833ed7fa2f6eacd7f5",
+      "memory_modules/condition_evidence.py": "ec6cda9da0ed709a4b3eaa0784faf694634a4595b739fc23705d339255f662c7",
+      "memory_modules/action_timing.py": "1f90aed7821b80e49d1447556910f39a44d98ae1e21e138a72d4ee2569a29284",
+      "memory_modules/credential_pool.py": "58eaeab3b70e15aab9e0818d91e82f3c49b3a139848ac927ce9e827fe823f13d",
+      "evaluation/harness.py": "b3e6379d0d8b35c672ba74e9f2b069a2746b2860d2944dce17074e0c0dffe9e9",
+      "evaluation/probe_review_http.py": "dd9040467299249887de8e1a3aad49fc5b6d8998a1e8d85907127c6e481fccd0",
+      "evaluation/review_reader.py": "97432aa2dc3f96a8aed9d5b909e544ad2c1f70a2ab27aa84548af9d7d7452f5c",
+      "evaluation/replay_reader.py": "36db027bb5751d500ea5f0ecca59bee087357dddea7ba851a26c0c12574eb1e2",
+      "evaluation/qa_eval_metrics.py": "41a9e09c741578117459a2bbdf23be69cd493ceffd98931a3d4efafb9cfb475c",
+      "evaluation/prompt_checkpoints.py": "52a0c1824d8f094f90496d48b7ce1c7f40df2ebcb59f4460ded21af723e1d04f",
+      "run_enterprise_evidence_pilot.py": "5274b2b4facfa7b2cc6f3758589f6d7c70627aa1e94b036f0faa23a009b887ff",
+      "run_enterprise_evidence_pilot_v2.py": "9f8e9b105dc5f928010568acf476d3be727d324bc0acd7c84423af8e097c0ad0",
+      "memory_modules/enterprise_evidence_pilot_v2.py": "810cf3d8642bf2adb065bdcf06eebaec82b02b4580ba8e989fa15000d4ab0c5e",
+      "run_enterprise_evidence_pilot_v3.py": "4d2a50dce0bc40ef5a50c691dc18bfcdee080d98992788863400283b9c5616e8",
+      "memory_modules/enterprise_evidence_pilot_v3.py": "c62c2ed18e9791296918a5b4f8e60738e8cbd13ac35e3a5b86598a4a2dbb8024"
+    },
+    "launcher_sha256": "4d2a50dce0bc40ef5a50c691dc18bfcdee080d98992788863400283b9c5616e8",
+    "candidate_application": "disabled"
+  },
+  "source_run_dir": "/Users/ss/projects_0915/LongMemEval-V2-upstream-gateway/runs/upstream_gateway_enterprise_semantic_top10_saved_focused_vision_20260912_081115_3186050",
+  "created_at_utc": "2026-09-17T13:25:55.407023+00:00",
+  "invocations": [
+    {
+      "timestamp": "2026-09-17T13:25:55.407100+00:00",
+      "resume": false,
+      "runtime_policy": {
+        "scope": "reader_diagnosis",
+        "concurrency": 4,
+        "max_completion_tokens": 20000,
+        "request_timeout_seconds": 450,
+        "stream": true,
+        "sdk_retries": 0,
+        "transport_attempts_per_invocation": 1,
+        "response_body_limit_bytes": 33554432,
+        "requires_stop_and_done": true,
+        "automatic_retrieval": false,
+        "automatic_repair_rounds": 0
+      },
+      "completed_at_utc": "2026-09-17T13:28:43.545479+00:00",
+      "outcome": "complete",
+      "requests_started": 23
+    }
+  ]
+}

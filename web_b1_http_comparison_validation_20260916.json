@@ -1,0 +1,112 @@
+{
+  "schema_version": 1,
+  "created_at_utc": "2026-09-16T11:43:51.376375+00:00",
+  "purpose": "Compare supplied requests demo and exact frozen Web B1 HTTP requests; diagnostic only.",
+  "real_model_calls": 0,
+  "real_judge_calls": 0,
+  "live_private_gateway_validation": "Not performed: no local APP_ID/Reader credentials configured.",
+  "root_cause": "Unconfirmed; remote controlled comparison is required.",
+  "tests": {
+    "modules": [
+      "tests.test_web_http_probe_transport",
+      "tests.test_probe_web_evidence_http",
+      "tests.test_web_http_probe_launcher",
+      "tests.test_review_http_probe",
+      "tests.test_review_web_evidence"
+    ],
+    "command": "HF_HUB_OFFLINE=1 TRANSFORMERS_OFFLINE=1 /private/tmp/web_b1_probe_test_venv/bin/python -m unittest tests.test_web_http_probe_transport tests.test_probe_web_evidence_http tests.test_web_http_probe_launcher tests.test_review_http_probe tests.test_review_web_evidence -q",
+    "tests_run": 72,
+    "new_diagnostic_tests": 42,
+    "existing_regression_tests": 30,
+    "result": "OK",
+    "elapsed_seconds": 4.246,
+    "exit_code": 0
+  },
+  "cli_smoke": {
+    "result": "passed",
+    "synthetic_original_run": true,
+    "actual_bash_launcher": true,
+    "missing_credentials_bootstrap_bypassed": true,
+    "live_calls": 0,
+    "frozen_b1_prompt_reconstructed": true,
+    "source_and_review_preserved": true
+  },
+  "test_environment_note": "An isolated temporary venv uses existing Anaconda dependencies plus a temporary transformers directory. An initial legacy subprocess test cleared PYTHONPATH; the final isolated venv passed all tests without stubs or edits to old tests.",
+  "bash_syntax_exit_code": 0,
+  "frozen_b1_and_a2_runtime": {
+    "memory_modules/web_review_packet.py": {
+      "expected": "e305ddc1a4f7d0a2c6648ffbea0d802a3775369b5126104e5453b5481caac785",
+      "actual": "e305ddc1a4f7d0a2c6648ffbea0d802a3775369b5126104e5453b5481caac785"
+    },
+    "memory_modules/web_evidence_review.py": {
+      "expected": "392d18a4ce0e7f783853586b8d5ec48cf42e130683d0fe549f38b8b2f2e68a16",
+      "actual": "392d18a4ce0e7f783853586b8d5ec48cf42e130683d0fe549f38b8b2f2e68a16"
+    },
+    "evaluation/review_web_evidence.py": {
+      "expected": "6c3470f67fd5405277de047f11403369bf6344bfb6a6f399855e5a01e2cba617",
+      "actual": "6c3470f67fd5405277de047f11403369bf6344bfb6a6f399855e5a01e2cba617"
+    },
+    "run_web_evidence_review_foreground.sh": {
+      "expected": "d6d21a9baf091833144f92894a3c1e71efe530de89b162a5208d9dca7dfe8eb2",
+      "actual": "d6d21a9baf091833144f92894a3c1e71efe530de89b162a5208d9dca7dfe8eb2"
+    },
+    "memory_modules/answer_conditions_v2.py": {
+      "expected": "405bfcd7d029f39a10da3221ed36e200d8e3d35b239f381cdc372a30d4f5e218",
+      "actual": "405bfcd7d029f39a10da3221ed36e200d8e3d35b239f381cdc372a30d4f5e218"
+    },
+    "memory_modules/answer_conditions.py": {
+      "expected": "0aa0b336d2b6e97e3fb6696e2f1e429efd0b4a89979bc0a678d1fae3573f9811",
+      "actual": "0aa0b336d2b6e97e3fb6696e2f1e429efd0b4a89979bc0a678d1fae3573f9811"
+    },
+    "memory_modules/condition_evidence.py": {
+      "expected": "ec6cda9da0ed709a4b3eaa0784faf694634a4595b739fc23705d339255f662c7",
+      "actual": "ec6cda9da0ed709a4b3eaa0784faf694634a4595b739fc23705d339255f662c7"
+    },
+    "memory_modules/answer_verification.py": {
+      "expected": "bdd94550e64ed62245603076126c800cad3f0fd42a6600ef5bc8e070072aa7e8",
+      "actual": "bdd94550e64ed62245603076126c800cad3f0fd42a6600ef5bc8e070072aa7e8"
+    },
+    "memory_modules/focused_search.py": {
+      "expected": "67bb9adf70549177460d54454de9d0eb2b61a1a9a5bd6e833ed7fa2f6eacd7f5",
+      "actual": "67bb9adf70549177460d54454de9d0eb2b61a1a9a5bd6e833ed7fa2f6eacd7f5"
+    },
+    "evaluation/review_reader_conditions_v2.py": {
+      "expected": "6286455c904544b9a6d114580836bf549b261a6956f732afb09b2615fd2a3e27",
+      "actual": "6286455c904544b9a6d114580836bf549b261a6956f732afb09b2615fd2a3e27"
+    }
+  },
+  "diagnostic_files_sha256": {
+    "evaluation/probe_web_evidence_http.py": "f24bb3f472a964da9aad5733472c958832668079cbabb4acab2ce8b8915b58b8",
+    "evaluation/web_http_probe_transport.py": "d24a86f9d3ade214c96b14de6e17773292b48b3b69a702e540298f580037eb8a",
+    "evaluation/probe_review_http.py": "dd9040467299249887de8e1a3aad49fc5b6d8998a1e8d85907127c6e481fccd0",
+    "probe_web_evidence_http.sh": "c2e222503c08b49086dd668fc121db397f78bf3acf61e46d3ae0ba88df4a63c9",
+    "tests/test_probe_web_evidence_http.py": "c6e1df8336c0b828ca0d8f1cf94cbab1e4981ae0e9f6da3b7460855bf0b21f92",
+    "tests/test_web_http_probe_transport.py": "7ef8a690e080e7e467f998916b6a1353bda7bcd169f58a7a4a53e97c2e637d38",
+    "tests/test_web_http_probe_launcher.py": "424ea7a910df65d670fac2cad745fcb4b9f653ddb7cbbf1a30716e7136127267"
+  },
+  "probe_policy": {
+    "max_api_invocations": 6,
+    "concurrency": 1,
+    "retries": 0,
+    "default_timeout_seconds": 180,
+    "same_credential_requested": true,
+    "actual_authorization_match_checked": true,
+    "actual_url_and_json_checked_before_client_attribution": true,
+    "stops_large_requests_if_both_short_envelopes_fail": true,
+    "requests_read_timeout_is_not_hard_total_deadline": true
+  },
+  "source_reference": "https://developers.openai.com/api/reference/python/resources/chat/subresources/completions/methods/create",
+  "observed_code_differences": [
+    "Gateway requests already use max_tokens.",
+    "B1 uses the saved base URL; native prefix is not auto-added.",
+    "Old Web launcher clears HTTP/HTTPS proxy environment variables; B1 launcher does not.",
+    "B1 bounds review retries separately from original Reader retries."
+  ],
+  "limitations": [
+    "No remote live outcome has been observed.",
+    "Sequential single-sample comparisons do not establish causation or stable recovery.",
+    "Fixed APP_ID does not pin a backend instance.",
+    "The original saved Reader prompt is compared under B1 generation settings.",
+    "Only independent diagnostic output is written; scoring and experiment checkpoints are not updated."
+  ]
+}

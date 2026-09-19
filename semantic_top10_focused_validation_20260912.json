@@ -1,0 +1,78 @@
+{
+  "schema_version": 1,
+  "completed_at_utc": "2026-09-12T07:21:01.367845+00:00",
+  "method": "semantic_top10 + opt-in focused local navigation, SDK question images, and validated output checkpoints",
+  "offline_only": true,
+  "new_accuracy": null,
+  "live_gateway_tested": false,
+  "environment": {
+    "python": "3.11.15",
+    "openai": "2.54.0",
+    "openai-agents": "0.20.0",
+    "httpx": "0.28.1"
+  },
+  "focused_tests": {
+    "count": 28,
+    "passed": 28,
+    "modules": [
+      "tests.test_focused_search",
+      "tests.test_focused_config"
+    ],
+    "validated": [
+      "Original Top-10 ranking and embedding query unchanged",
+      "Original Reader rendering unchanged",
+      "Independent feature configuration and incompatible-mode rejection",
+      "Resume cannot mix new feature identities",
+      "Original/control/focused launchers share models, budgets and explicit Reader overrides",
+      "Control subtree and full observation pagination without source loss",
+      "Associated label identity and same-name dialog/background separation",
+      "Incoming/outgoing actions resolve targets in the before state; ambiguous timing stays unknown",
+      "Gold, category, thought and outcome invariance in local navigation",
+      "Original image bytes enter actual installed SDK HTTP request through MockTransport",
+      "Malformed image input is rejected and attachment metadata remains false",
+      "Image payload survives text compaction; base64 transport bytes excluded only from text-character guard",
+      "Valid checkpoint persists across mocked Agent timeout; strict final JSON recovery works on Agent spans",
+      "Failed Agent has no automatic candidate-packet fallback"
+    ]
+  },
+  "full_regression": {
+    "tests_run": 257,
+    "passed": 249,
+    "failures": [
+      "test_evaluation_gateway_config.LauncherTest.test_launcher_sources_keys_without_printing_fake_secrets",
+      "test_gateway_adapter.ShellExecutorTest.test_credentials_are_not_inherited_by_shell",
+      "test_gateway_adapter.UpstreamSemanticsTest.test_gateway_diff_has_no_unrelated_retrieval_extensions",
+      "test_trajectory_prefilter.TrajectoryPrefilterTest.test_query_intent_uses_only_text_and_image",
+      "test_trajectory_prefilter.TrajectoryPrefilterTest.test_reader_packet_budget_keeps_complete_ranked_prefix",
+      "test_trajectory_prefilter.TrajectoryPrefilterTest.test_transition_with_matching_action_target_is_detected"
+    ],
+    "errors": [
+      "test_evaluation_gateway_config.EvaluationGatewayConfigTest.test_c_v2_reader_packet_config_is_independently_opt_in",
+      "test_evaluation_resumability.HarnessResumeTest.test_complete_checkpoints_skip_memory_construction"
+    ],
+    "skipped": 0,
+    "duration_seconds": 6.191,
+    "unexpected_failures_or_errors": [],
+    "baseline_failures_no_longer_present": [],
+    "note": "Only counts and test IDs retained. Eight pre-existing failures/errors were identified before this feature."
+  },
+  "source_audit": {
+    "source_audit_sha256": "bd6118185febabcc45aa149b4f132d93fb4df69aec7536136d6cc4d7a750cb09",
+    "review_cases": 21,
+    "full_observations_checked": 56,
+    "observations_over_12000_chars": 42,
+    "max_observation_chars": 49850,
+    "sampled_controls_checked": 168,
+    "sampled_controls_starting_after_12000_chars": 51,
+    "exact_source_roundtrips_passed": true
+  },
+  "syntax_checks": {
+    "bash_launchers": "passed",
+    "git_diff_check": "passed"
+  },
+  "limitations": [
+    "No complete local dataset, query-image files, trajectory screenshots or live gateway evaluation are available.",
+    "No claim of improved accuracy or reduced timeout rate follows from these offline checks.",
+    "The eight full-suite failures/errors match the pre-feature baseline; failure tracebacks are excluded."
+  ]
+}

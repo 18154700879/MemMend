@@ -1,0 +1,383 @@
+{
+  "schema_version": 1,
+  "created_at_utc": "2026-09-14T11:49:52.116717+00:00",
+  "provenance": {
+    "source": "User-provided completed A console metrics; corrupted progress-bar fragments were not reconstructed.",
+    "raw_review_outputs_available_locally": false,
+    "raw_aggregated_metrics_sha256": null,
+    "new_model_or_judge_calls_by_this_analysis": 0
+  },
+  "overall": {
+    "overall_full_set": 0.6824644549763034,
+    "overall_non_abstention_only": 0.8064516129032258,
+    "overall_abstention_only": 0.3392857142857143,
+    "count_all_questions": 211,
+    "count_non_abstention": 155,
+    "count_abstention": 56
+  },
+  "answer_review": {
+    "method": "saved_condition_review_a",
+    "source_questions": 211,
+    "routed_questions": 154,
+    "selected_questions": 40,
+    "selection": "auto",
+    "sample_target": 40,
+    "sample_seed": "20260914",
+    "usable_source_questions": 38,
+    "preflight_skips": {
+      "no_saved_sources": 2
+    },
+    "reviewer_model": "userprofile_reader_2",
+    "max_completion_tokens": 20000,
+    "runtime_policy": {
+      "concurrency": 8,
+      "question_timeout_seconds": 300.0,
+      "request_timeout_seconds": 180.0,
+      "transport_attempts": 2
+    },
+    "retrieval_reused": true,
+    "evidence_policy": "original_sources_and_analysis",
+    "max_review_rounds": 2,
+    "max_local_lookup_batches": 1,
+    "max_validation_repair_rounds": 1,
+    "followup_budget_shared": true,
+    "sdk_retries": 0,
+    "keep_requires_condition_evidence": true,
+    "supplemental_top10_retrieval": false,
+    "format_only_candidates": 0,
+    "statuses": {
+      "no_saved_sources": 2,
+      "invalid_review": 28,
+      "kept_supported": 1,
+      "review_failed": 9
+    },
+    "questions_proposing_revision": 4,
+    "rejected_revision_questions": 4,
+    "validation_error_question_counts": {
+      "answer_check_not_supported": 10,
+      "condition_not_in_question": 13,
+      "condition_without_evidence": 28,
+      "control_property_unobserved": 1,
+      "empty_or_unknown_is_not_supported_keep": 1,
+      "identity_only_observation_support": 2,
+      "invalid_answer_fields": 4,
+      "invalid_answer_kind": 2,
+      "invalid_citation_field": 5,
+      "invalid_citation_fields": 5,
+      "invalid_condition_check": 2,
+      "invalid_condition_scope": 18,
+      "invalid_control_binding": 5,
+      "missing_matching_before_after_observations": 1,
+      "missing_required_facets": 25,
+      "negative_claim_requires_premise_coverage": 3,
+      "no_observation_support": 17,
+      "premise_correction_lacks_contradiction_or_coverage": 2,
+      "quote_not_in_source": 22,
+      "scope_check_not_supported": 4,
+      "temporal_requirement_unaddressed": 2,
+      "ui_answer_needs_observation": 13,
+      "ui_condition_needs_observation": 8,
+      "ui_property_binding_required": 4,
+      "uncited_completeness_source": 8,
+      "unknown_citation_source": 2,
+      "unresolved_decision_needs_gap": 1,
+      "unresolved_or_invalid_scope": 17
+    },
+    "validation_error_round_counts": {
+      "answer_check_not_supported": 11,
+      "condition_not_in_question": 21,
+      "condition_without_evidence": 44,
+      "control_property_unobserved": 1,
+      "empty_or_unknown_is_not_supported_keep": 1,
+      "identity_only_observation_support": 3,
+      "invalid_answer_fields": 5,
+      "invalid_answer_kind": 3,
+      "invalid_citation_field": 8,
+      "invalid_citation_fields": 8,
+      "invalid_condition_check": 2,
+      "invalid_condition_scope": 27,
+      "invalid_control_binding": 7,
+      "missing_matching_before_after_observations": 2,
+      "missing_required_facets": 31,
+      "negative_claim_requires_premise_coverage": 5,
+      "no_observation_support": 27,
+      "premise_correction_lacks_contradiction_or_coverage": 2,
+      "quote_not_in_source": 35,
+      "scope_check_not_supported": 5,
+      "temporal_requirement_unaddressed": 4,
+      "ui_answer_needs_observation": 21,
+      "ui_condition_needs_observation": 11,
+      "ui_property_binding_required": 7,
+      "uncited_completeness_source": 12,
+      "unknown_citation_source": 2,
+      "unresolved_decision_needs_gap": 1,
+      "unresolved_or_invalid_scope": 25
+    },
+    "terminal_validation_error_question_counts": {
+      "answer_check_not_supported": 1,
+      "condition_not_in_question": 12,
+      "condition_without_evidence": 19,
+      "control_property_unobserved": 1,
+      "identity_only_observation_support": 2,
+      "invalid_answer_fields": 4,
+      "invalid_answer_kind": 2,
+      "invalid_citation_field": 3,
+      "invalid_citation_fields": 3,
+      "invalid_condition_check": 2,
+      "invalid_condition_scope": 10,
+      "invalid_control_binding": 3,
+      "missing_matching_before_after_observations": 1,
+      "missing_required_facets": 6,
+      "negative_claim_requires_premise_coverage": 2,
+      "no_observation_support": 10,
+      "premise_correction_lacks_contradiction_or_coverage": 2,
+      "quote_not_in_source": 16,
+      "scope_check_not_supported": 1,
+      "temporal_requirement_unaddressed": 2,
+      "ui_answer_needs_observation": 9,
+      "ui_condition_needs_observation": 5,
+      "ui_property_binding_required": 3,
+      "uncited_completeness_source": 5,
+      "unknown_citation_source": 2,
+      "unresolved_decision_needs_gap": 1,
+      "unresolved_or_invalid_scope": 8
+    },
+    "validation_repair_questions": 31,
+    "validation_repairs_resolved": 1,
+    "revisions_after_validation_repair": 0,
+    "keeps_after_validation_repair": 1,
+    "keep_metadata_ignored_questions": 0,
+    "keep_ignored_field_counts": {},
+    "citation_field_alias_counts": {},
+    "local_lookup_questions": 28,
+    "request_statuses": {
+      "ok": 60,
+      "invalid_json_response": 28
+    },
+    "http_200_empty_body_attempts": 28,
+    "questions_with_http_200_empty_body": 18,
+    "questions_with_response_after_empty_http": 9,
+    "http_200_empty_body_seconds_range": [
+      50.44458717107773,
+      54.158746495842934
+    ],
+    "revision_kinds": {},
+    "unresolved_facet_question_counts": {
+      "scope": 2,
+      "answer": 4,
+      "count": 2,
+      "workflow": 1,
+      "comparison": 2
+    },
+    "local_lookup_returned_text_questions": 28,
+    "local_lookup_followed_by_supported_decision_questions": 1,
+    "question_wall_seconds_last_invocation_percentiles": {
+      "p50": 98.18803029879928,
+      "p95": 144.21952488459647,
+      "max": 163.61860216781497
+    },
+    "run_fingerprint": "2e7872faf0aced20760ba88d6307cff1e16e2c97fe71c79a118d97764ea446f5",
+    "source_run_dir": "/mnt/dolphinfs/ssd_pool/docker/user/hadoop-ai-search/shisheng02/LongMemEval-V2-upstream-gateway/runs/upstream_gateway_enterprise_semantic_top10_saved_focused_vision_20260912_081115_3186050",
+    "applied_revisions": 0,
+    "selected_by_revision_kind": {},
+    "original_correct": 144,
+    "final_correct": 144,
+    "improved": 0,
+    "regressed": 0,
+    "net_correct_change": 0,
+    "improved_ids": [],
+    "regressed_ids": [],
+    "empty_before": 5,
+    "empty_after": 5,
+    "requests_started": 88,
+    "attempts_without_usage": 28,
+    "retryable_questions": 9,
+    "total_request_seconds": 3474.9702608603984,
+    "review_wall_seconds_this_invocation": 523.0588195417076,
+    "scoring_wall_seconds_this_invocation": 0.0004936922341585159,
+    "scores_reused": 0,
+    "scores_new": 0,
+    "selected_original_correct_retention": {
+      "original_correct": 25,
+      "still_correct": 25,
+      "retention_rate": 1.0
+    },
+    "kept_supported_wrong_ids": [],
+    "retained_unresolved_wrong_ids": [],
+    "selected_sample": {
+      "count": 40,
+      "correct_before": 25,
+      "correct_after": 25,
+      "accuracy_before": 0.625,
+      "accuracy_after": 0.625,
+      "improved": 0,
+      "regressed": 0,
+      "net_correct_change": 0
+    },
+    "unselected": {
+      "count": 171,
+      "correct_before": 119,
+      "correct_after": 119,
+      "accuracy_before": 0.695906432748538,
+      "accuracy_after": 0.695906432748538,
+      "improved": 0,
+      "regressed": 0,
+      "net_correct_change": 0
+    },
+    "selected_by_status": {
+      "no_saved_sources": {
+        "count": 2,
+        "correct_before": 0,
+        "correct_after": 0,
+        "accuracy_before": 0.0,
+        "accuracy_after": 0.0,
+        "improved": 0,
+        "regressed": 0,
+        "net_correct_change": 0
+      },
+      "invalid_review": {
+        "count": 28,
+        "correct_before": 23,
+        "correct_after": 23,
+        "accuracy_before": 0.8214285714285714,
+        "accuracy_after": 0.8214285714285714,
+        "improved": 0,
+        "regressed": 0,
+        "net_correct_change": 0
+      },
+      "kept_supported": {
+        "count": 1,
+        "correct_before": 1,
+        "correct_after": 1,
+        "accuracy_before": 1.0,
+        "accuracy_after": 1.0,
+        "improved": 0,
+        "regressed": 0,
+        "net_correct_change": 0
+      },
+      "review_failed": {
+        "count": 9,
+        "correct_before": 1,
+        "correct_after": 1,
+        "accuracy_before": 0.1111111111111111,
+        "accuracy_after": 0.1111111111111111,
+        "improved": 0,
+        "regressed": 0,
+        "net_correct_change": 0
+      }
+    },
+    "comparison_to_previous_review": {
+      "run_fingerprint": "0b0766cfa91d8f42dbfd8182711c6792531af8b7cd548cb413ed5398df935db0",
+      "per_question_sha256": "c2eb4f5da12c642f557c5a2c67d6313e8d70880f1e2728fd25d6f0b1a775c857",
+      "selected_sample": {
+        "count": 40,
+        "correct_before": 26,
+        "correct_after": 25,
+        "accuracy_before": 0.65,
+        "accuracy_after": 0.625,
+        "improved": 0,
+        "regressed": 1,
+        "net_correct_change": -1
+      },
+      "full_set": {
+        "count": 211,
+        "correct_before": 145,
+        "correct_after": 144,
+        "accuracy_before": 0.6872037914691943,
+        "accuracy_after": 0.6824644549763034,
+        "improved": 0,
+        "regressed": 1,
+        "net_correct_change": -1
+      },
+      "improved_ids": [],
+      "regressed_ids": [
+        "18b91103"
+      ],
+      "previous_wrong_keep_corrected_ids": []
+    }
+  },
+  "derived": {
+    "valid_supported_reviews_per_usable_question": 0.02631578947368421,
+    "invalid_reviews_per_usable_question": 0.7368421052631579,
+    "repair_resolution_rate": 0.03225806451612903,
+    "http_empty_rate_per_attempt": 0.3181818181818182,
+    "v2_http_empty_rate_per_attempt": 0.2857142857142857,
+    "wall_seconds_ratio_to_v2": 1.9251789866006934,
+    "request_count_ratio_to_v2": 1.7959183673469388,
+    "remaining_errors_by_status": {
+      "invalid_review": 5,
+      "review_failed": 8,
+      "no_saved_sources": 2
+    }
+  },
+  "code_audit": {
+    "example_facets": [
+      "scope"
+    ],
+    "synthetic_question_required_facets": [
+      "scope",
+      "answer",
+      "format"
+    ],
+    "example_after_replacing_placeholders_with_valid_fixture_data": {
+      "valid": false,
+      "decision": "KEEP",
+      "errors": [
+        "answer_check_not_supported",
+        "missing_required_facets"
+      ],
+      "cited_sources": [
+        "trajectory:4"
+      ],
+      "required_facets": [
+        "scope",
+        "answer",
+        "format"
+      ],
+      "checked_facets": [
+        "scope"
+      ],
+      "missing_facets": [
+        "answer",
+        "format"
+      ],
+      "unresolved_facets": [],
+      "citation_field_aliases": [],
+      "ignored_fields": [],
+      "provenance_only": true
+    },
+    "example_audit_is_not_a_remote_model_response": true,
+    "invalid_answer_fields_meaning": "REVISE.answer is missing or is not a string; not a verdict on the truth of an alternative answer.",
+    "repair_feedback_granularity": "Flat error names and source IDs; no check-index/citation-field locations.",
+    "a_and_v2_implementation_hashes_unchanged": {
+      "memory_modules/answer_verification.py": true,
+      "memory_modules/focused_search.py": true,
+      "memory_modules/action_timing.py": true,
+      "evaluation/review_reader.py": true,
+      "evaluation/replay_reader.py": true,
+      "evaluation/harness.py": true,
+      "evaluation/qa_eval_metrics.py": true,
+      "tests/test_answer_verification.py": true,
+      "tests/test_reader_review.py": true,
+      "tests/review_fixtures.py": true,
+      "tests/test_reader_review_launcher.py": true,
+      "run_reader_review_foreground.sh": true,
+      "memory_modules/answer_conditions.py": true,
+      "evaluation/review_reader_conditions.py": true,
+      "run_reader_review_conditions_foreground.sh": true,
+      "tests/condition_review_fixtures.py": true,
+      "tests/test_answer_conditions.py": true,
+      "tests/test_reader_conditions.py": true,
+      "tests/test_reader_conditions_launcher.py": true
+    }
+  },
+  "conclusion": "A has no observed accuracy benefit and does not reproduce V2's one correction; protocol usability must be repaired before testing added retrieval.",
+  "next_required_evidence": "Current A raw review rounds, question text and original sources, especially all four REVISE proposals and representative failed KEEP/UNRESOLVED ledgers.",
+  "limits": [
+    "The summary cannot distinguish incorrect citations from serialization/field-selection mistakes case by case.",
+    "Error categories overlap and cascade; do not add their counts as independent failed questions.",
+    "Original correct-answer retention is a fallback result with zero applied revisions, not proof of reviewer reasoning quality.",
+    "No current-A rejected proposal has been judged or semantically re-audited in this analysis.",
+    "HTTP 200 empty responses do not establish a specific gateway cause."
+  ]
+}

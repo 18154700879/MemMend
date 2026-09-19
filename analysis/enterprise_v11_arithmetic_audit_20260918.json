@@ -1,0 +1,44 @@
+{
+  "timestamp": "2026-09-18T10:16:36.738871+00:00",
+  "v11_fingerprint": "49be2f037874261374c345784fefa529a4d0328e2f42ac409ce090dd6f19134c",
+  "all80_baselines_exactly_match_effective_v9": true,
+  "independently_counted": {
+    "all80": {
+      "count": 80,
+      "before": 39,
+      "after": 43,
+      "improved": [
+        "bf4f8b37",
+        "329742b1",
+        "57cd3560",
+        "9b34f55b"
+      ],
+      "regressed": []
+    },
+    "all_abs56": {
+      "count": 56,
+      "before": 20,
+      "after": 24,
+      "improved": [
+        "bf4f8b37",
+        "329742b1",
+        "57cd3560",
+        "9b34f55b"
+      ],
+      "regressed": []
+    },
+    "normal24": {
+      "count": 24,
+      "before": 19,
+      "after": 19,
+      "improved": [],
+      "regressed": []
+    }
+  },
+  "input_sha256": {
+    "runs/upstream_gateway_enterprise_semantic_top10_saved_focused_vision_20260912_081115_3186050_pairwise_gate_v9_abs56_control24_20260918/candidate_results.jsonl": "dd57010cafe1574b35c17ae1c1fd02727d96afb22039fd88c8a57f55414acf9f",
+    "runs/upstream_gateway_enterprise_semantic_top10_saved_focused_vision_20260912_081115_3186050_premise_enrichment_v11_abs56_control24_20260918/candidate_results.jsonl": "f376e50ec54ab5205413b64fa9b203e5ff74c02e3d861a15e696a9819fb1db6d",
+    "runs/upstream_gateway_enterprise_semantic_top10_saved_focused_vision_20260912_081115_3186050_premise_enrichment_v11_abs56_control24_20260918/manifest.json": "cd04de80bc23896a5e3da7ddb7d87477122a538177c5aab63738b15d0f5c8db4"
+  },
+  "no_network_or_grading_calls": true
+}

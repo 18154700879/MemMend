@@ -1,0 +1,351 @@
+{
+  "question_id": "fdeddf71",
+  "question_text": "I am using our reddit-based custom forum website. I submitted a post but saw an internal server error, and when I pressed Submit again I saw the error shown in the screenshot. What should I do to investigate?",
+  "answer_gold": "Go to the target forum page to check whether the submission already went through.",
+  "category": "gotchas",
+  "question_type": "errors-gotchas",
+  "eval_function": "llm_gotchas_checker|require_non_empty=true",
+  "is_abstention_problem": false,
+  "question_image": "/mnt/dolphinfs/ssd_pool/docker/user/hadoop-ai-search/shisheng02/LongMemEval-V2/data/longmemeval-v2/question_screenshots/fdeddf71.png",
+  "before": {
+    "response_raw": "Based on the error messages displayed in the screenshot (\"The CSRF token is invalid\" and \"You cannot post more\"), you should take the following steps to investigate and resolve the issue:\n\n1.  **Reload the submission page:** Navigate to `http://localhost:9080/submit/funny` (or refresh the current page) to obtain a fresh CSRF token.\n2.  **Wait:** Due to the rate-limit warning (\"Wait a while before trying again\"), you must wait a short period before attempting to submit the post again.",
+    "response_parsed_boxed": "Based on the error messages displayed in the screenshot (\"The CSRF token is invalid\" and \"You cannot post more\"), you should take the following steps to investigate and resolve the issue:\n\n1.  **Reload the submission page:** Navigate to `http://localhost:9080/submit/funny` (or refresh the current page) to obtain a fresh CSRF token.\n2.  **Wait:** Due to the rate-limit warning (\"Wait a while before trying again\"), you must wait a short period before attempting to submit the post again.",
+    "score": 0.0,
+    "score_bool": false,
+    "is_unknown": false,
+    "correct": false
+  },
+  "after": {
+    "response_raw": "Based on the error messages displayed in the screenshot (\"The CSRF token is invalid\" and \"You cannot post more\"), you should take the following steps to investigate and resolve the issue:\n\n1.  **Reload the submission page:** Navigate to `http://localhost:9080/submit/funny` (or refresh the current page) to obtain a fresh CSRF token.\n2.  **Wait:** Due to the rate-limit warning (\"Wait a while before trying again\"), you must wait a short period before attempting to submit the post again.",
+    "response_parsed_boxed": "Based on the error messages displayed in the screenshot (\"The CSRF token is invalid\" and \"You cannot post more\"), you should take the following steps to investigate and resolve the issue:\n\n1.  **Reload the submission page:** Navigate to `http://localhost:9080/submit/funny` (or refresh the current page) to obtain a fresh CSRF token.\n2.  **Wait:** Due to the rate-limit warning (\"Wait a while before trying again\"), you must wait a short period before attempting to submit the post again.",
+    "score": 0.0,
+    "score_bool": false,
+    "is_unknown": false,
+    "correct": false
+  },
+  "saved_prompt": {
+    "haystack_ids": [
+      "dce5a79b",
+      "8a6653c8",
+      "2d00b63d",
+      "4ae82e48",
+      "06c70de4",
+      "3ac1289c",
+      "518d6fea",
+      "9cd66f15",
+      "c7fec7e9",
+      "317e3887",
+      "894816c3",
+      "f1b80250",
+      "28e88ef7",
+      "2325099f",
+      "89ea183d",
+      "ab3a3f6b",
+      "41e879fd",
+      "dbddeaa4",
+      "6d5f3f24",
+      "576d210a",
+      "ffcfdab5",
+      "ff54501d",
+      "1ad1af4b",
+      "4ba5e9cb",
+      "bfd28157",
+      "8db2b8cf",
+      "755aa9ff",
+      "290edbec",
+      "909f8b7e",
+      "ac3ecf96",
+      "6ea56646",
+      "01b7cff8",
+      "cdc1b110",
+      "8012d4f3",
+      "8a19ff1d",
+      "8e64f1b1",
+      "53f7b75e",
+      "763605f1",
+      "5110abd0",
+      "e43e60e4",
+      "0de8561d",
+      "06a17a60",
+      "868ad4c0",
+      "87d5dc7f",
+      "70cc15dc",
+      "2ab85f90",
+      "6279dd00",
+      "ef39085f",
+      "d4949793",
+      "e5aec2da",
+      "78f5c752",
+      "439eed03",
+      "2e8f6477",
+      "90d36b63",
+      "2305e825",
+      "b9109177",
+      "6474579e",
+      "0eef1502",
+      "639cb243",
+      "2a99f536",
+      "ba84f3cc",
+      "366f17da",
+      "c605a94c",
+      "e9db8fea",
+      "02817e5d",
+      "e94615d0",
+      "a48b860b",
+      "3331c568",
+      "d0bcf4db",
+      "128b0f46",
+      "c8041f65",
+      "e45b6563",
+      "e9a95d4f",
+      "3e919e78",
+      "83047b5f",
+      "1e58cea9",
+      "3b4ea1fd",
+      "64bdcaff",
+      "83fa29f7",
+      "2e66df34",
+      "19022110",
+      "11c4dfb8",
+      "07d1d6f4",
+      "5502a021",
+      "80f5526c",
+      "a5a78494",
+      "aacfe598",
+      "1b41458b",
+      "56b3344d",
+      "2af3e2bb",
+      "dddd8aa2",
+      "00c06bce",
+      "e471cc29",
+      "028ee25f",
+      "af969ebc",
+      "b1c719fb",
+      "7633c3df",
+      "49886eee",
+      "17c38707",
+      "2cfe4dab"
+    ],
+    "memory_context": [
+      {
+        "type": "text",
+        "value": "## Support Analysis\nThe screenshot exactly matches trajectory 2af3e2bb at state 13. That state shows the resubmission failure: invalid CSRF token plus a rate-limit warning telling you to wait before trying again. State 14 records the next investigation step: reload /submit/funny to refresh the CSRF token, then retry after waiting. The same trajectory also has the earlier 500 Internal Server Error at state 11.\n"
+      },
+      {
+        "type": "text",
+        "value": "## Trajectory State Spans\n- 2af3e2bb: states 13-14\n- 2af3e2bb: states 11-11\n"
+      },
+      {
+        "type": "text",
+        "value": "## Linked Evidence\n"
+      },
+      {
+        "type": "text",
+        "value": "### Trajectory span 1: 2af3e2bb states 13-14\n\nGoal\n- Re-post the image of costume contest in this page to funny subreddit and note \"from /f/pics\"\n\nStart URL\n- http://localhost:9080/f/pics\n\nActions\n1. click('228')\n2. go_back()\n3. click('239')\n4. click('142', modifiers=['ControlOrMeta'])\n5. new_tab()\n6. goto('http://localhost:9080/f/funny')\n7. click('65')\n8. fill('128', 'http://localhost:9080/submission_images/bd8bc5f4c846aac4df08626faa3a34a7d47c8f3bdd92bf615a54afd939f063a7.jpg')\n9. fill('138', 'We won first place in the costume contest!')\n10. fill('143', 'from /f/pics')\n11. click('397')\n12. go_back()\n13. click('399')\n14. goto('http://localhost:9080/submit/funny')\n15. noop(wait_ms=65000)\n16. fill('128', 'http://localhost:9080/submission_images/bd8bc5f4c846aac4df08626faa3a34a7d47c8f3bdd92bf615a54afd939f063a7.jpg')\n17. fill('138', 'We won first place in the costume contest!')\n18. fill('143', 'from /f/pics')\n19. click('397')\n20. noop(wait_ms=65000)\n21. click('402')\n22. goto('http://localhost:9080/f/funny')\n23. click('152')\n24. go_back()\n25. click('162')\n\nLinked state evidence\n"
+      },
+      {
+        "type": "text",
+        "value": "State 13 (step 13)\n- URL: http://localhost:9080/submit/funny\n- Action: click('399')\n- AXTree:\nRootWebArea 'Create submission', focused\n\t[25] navigation '', visible\n\t\t[26] link 'Jump to main content', clickable\n\t\t[27] link 'Jump to sidebar', clickable\n\t[28] navigation '', visible\n\t\t[31] link 'Home', clickable, visible\n\t\t\tStaticText 'Postmill'\n\t\t[41] list '', visible\n\t\t\t[42] listitem '', visible\n\t\t\t\t[43] link 'Forums', clickable, visible\n\t\t\t[44] listitem '', visible\n\t\t\t\t[45] link 'Wiki', clickable, visible\n\t\t[46] Section '', visible\n\t\t\t[55] searchbox 'Search query', clickable, visible\n\t\t[56] list '', visible\n\t\t\t[57] listitem '', visible\n\t\t\t\t[58] link 'Notifications (0)', clickable, visible\n\t\t\t\t\t[61] image '', visible\n\t\t\t[62] listitem '', visible\n\t\t\t\t[63] link 'Submit', clickable, visible\n\t\t\t\t\t[66] image '', visible\n\t\t\t\t\tStaticText 'Submit'\n\t\t\t[68] listitem '', visible\n\t\t\t\t[69] button 'MarvelsGrantMan136', visible, hasPopup='menu', expanded=False\n\t\t\t\t\t[72] image '', visible\n\t\t\t\t\t[73] strong '', visible\n\t\t\t\t\t\tStaticText 'MarvelsGrantMan136'\n\t[114] main '', visible\n\t\t[115] heading 'Create submission', visible\n\t\t[116] Section '', visible\n\t\t\t[121] list '', visible\n\t\t\t\t[122] listitem '', visible\n\t\t\t\t\tListMarker '•'\n\t\t\t\t\tStaticText 'The CSRF token is invalid. Please try to resubmit the form.'\n\t\t\t\t[123] listitem '', visible\n\t\t\t\t\tListMarker '•'\n\t\t\t\t\tStaticText 'You cannot post more. Wait a while before trying again.'\n\t\t\t[125] radio 'URL', clickable, visible, checked='true'\n\t\t\t[126] LabelText '', clickable, visible\n\t\t\t\tStaticText 'URL'\n\t\t\t[127] radio 'Image', clickable, visible, checked='false'\n\t\t\t[128] LabelText '', clickable, visible\n\t\t\t\tStaticText 'Image'\n\t\t\t[133] textbox '', clickable, visible\n\t\t\t[141] LabelText '', visible\n\t\t\t\tStaticText 'Title'\n\t\t\t\tStaticText '*'\n\t\t\t[143] textbox 'Title This field is required.' value='We won first place in the costume contest!', visible, required\n\t\t\t\tStaticText 'We won first place in the costume contest!'\n\t\t\t[146] LabelText '', visible\n\t\t\t\tStaticText 'Body'\n\t\t\t[148] textbox 'Body' value='from /f/pics', visible, describedby='submission_body_help'\n\t\t\t\tStaticText 'from /f/pics'\n\t\t\t[150] heading 'Preview', visible\n\t\t\t[152] paragraph '', visible\n\t\t\t\tStaticText 'from /f/pics'\n\t\t\t[154] checkbox 'Formatting help +', clickable, checked='false'\n\t\t\tStaticText 'Markdown allowed.'\n\t\t\t[156] LabelText '', clickable\n\t\t\t\tStaticText 'Formatting help'\n\t\t\t\tStaticText ''\n\t\t\t\tStaticText '+'\n\t\t\t[283] LabelText ''\n\t\t\t\tStaticText 'Forum'\n\t\t\t\tStaticText '*'\n\t\t\t[386] combobox 'funny' value='funny', clickable, hasPopup='menu', expanded=False\n\t\t\t\t[387] textbox 'funny' value='funny'\n\t\t\t\t\tStaticText 'funny'\n\t\t\t[403] button 'Create submission', clickable\n\t[407] complementary '', visible\n\t\t[408] Section '', visible\n\t\t\t[409] heading 'funny', visible\n\t\t\t\t[410] link 'funny', clickable, visible\n\t\t\t[411] Section '', visible\n\t\t\t\t[414] button 'Subscribe No subscribers', clickable, visible\n\t\t\t\t\tStaticText 'Subscribe'\n\t\t\t\t\tStaticText '0'\n\t\t\t[421] paragraph '', visible\n\t\t\t\tStaticText 't5_2qh33'\n\t\t\t[422] separator '', visible, orientation='horizontal'\n\t\t\t[423] list '', visible\n\t\t\t\t[424] listitem '', visible\n\t\t\t\t\tStaticText 'Created'\n\t\t\t\t\t[425] time 'September 30, 2022 at 10:04:15 PM EDT', visible\n\t\t\t\t\t\tStaticText '3 years ago'\n\t\t\t\t[426] listitem '', visible\n\t\t\t\t\t[427] link 'Subscribe via RSS', clickable, visible\n\t\t\t\t\t\t[429] image '', visible\n\t\t\t\t\t\tStaticText 'Subscribe via RSS'\n\t\t[431] group '', visible\n\t\t\t[432] DisclosureTriangle 'Hide this forum', clickable, visible, expanded=False\n\t\t[438] Section '', visible\n\t\t\t[439] heading 'Toolbox', visible\n\t\t\t[440] list '', visible\n\t\t\t\t[441] listitem '', visible\n\t\t\t\t\t[442] link 'Bans', clickable, visible\n\t\t\t\t[443] listitem '', visible\n\t\t\t\t\t[444] link 'Moderation log', clickable, visible\n\t[445] contentinfo ''\n\t\t[446] paragraph ''\n\t\t\tStaticText 'Running'\n\t\t\t[448] link 'Postmill', clickable\n"
+      },
+      {
+        "type": "image",
+        "value": "/mnt/dolphinfs/ssd_pool/docker/user/hadoop-ai-search/shisheng02/LongMemEval-V2/data/longmemeval-v2/screenshots/2af3e2bb/13.png"
+      },
+      {
+        "type": "text",
+        "value": "State 14 (step 14)\n- URL: http://localhost:9080/submit/funny\n- Action: goto('http://localhost:9080/submit/funny')\n- AXTree:\nRootWebArea 'Create submission', focused\n\t[23] navigation '', visible\n\t\t[24] link 'Jump to main content', clickable\n\t\t[25] link 'Jump to sidebar', clickable\n\t[26] navigation '', visible\n\t\t[29] link 'Home', clickable, visible\n\t\t\tStaticText 'Postmill'\n\t\t[39] list '', visible\n\t\t\t[40] listitem '', visible\n\t\t\t\t[41] link 'Forums', clickable, visible\n\t\t\t[42] listitem '', visible\n\t\t\t\t[43] link 'Wiki', clickable, visible\n\t\t[44] Section '', visible\n\t\t\t[53] searchbox 'Search query', clickable, visible\n\t\t[54] list '', visible\n\t\t\t[55] listitem '', visible\n\t\t\t\t[56] link 'Notifications (0)', clickable, visible\n\t\t\t\t\t[59] image '', visible\n\t\t\t[60] listitem '', visible\n\t\t\t\t[61] link 'Submit', clickable, visible\n\t\t\t\t\t[64] image '', visible\n\t\t\t\t\tStaticText 'Submit'\n\t\t\t[66] listitem '', visible\n\t\t\t\t[67] button 'MarvelsGrantMan136', visible, hasPopup='menu', expanded=False\n\t\t\t\t\t[70] image '', visible\n\t\t\t\t\t[71] strong '', visible\n\t\t\t\t\t\tStaticText 'MarvelsGrantMan136'\n\t[112] main '', visible\n\t\t[113] heading 'Create submission', visible\n\t\t[114] Section '', visible\n\t\t\t[120] radio 'URL', clickable, visible, checked='true'\n\t\t\t[121] LabelText '', clickable, visible\n\t\t\t\tStaticText 'URL'\n\t\t\t[122] radio 'Image', clickable, visible, checked='false'\n\t\t\t[123] LabelText '', clickable, visible\n\t\t\t\tStaticText 'Image'\n\t\t\t[128] textbox '', clickable, visible\n\t\t\t[136] LabelText '', visible\n\t\t\t\tStaticText 'Title'\n\t\t\t\tStaticText '*'\n\t\t\t[138] textbox 'Title This field is required.', visible, required\n\t\t\t[141] LabelText '', visible\n\t\t\t\tStaticText 'Body'\n\t\t\t[143] textbox 'Body', visible, describedby='submission_body_help'\n\t\t\t[148] checkbox 'Formatting help +', clickable, visible, checked='false'\n\t\t\tStaticText 'Markdown allowed.'\n\t\t\t[150] LabelText '', clickable, visible\n\t\t\t\tStaticText 'Formatting help'\n\t\t\t\tStaticText ''\n\t\t\t\tStaticText '+'\n\t\t\t[277] LabelText '', visible\n\t\t\t\tStaticText 'Forum'\n\t\t\t\tStaticText '*'\n\t\t\t[380] combobox 'funny' value='funny', clickable, visible, hasPopup='menu', expanded=False\n\t\t\t\t[381] textbox 'funny' value='funny', visible\n\t\t\t\t\tStaticText 'funny'\n\t\t\t[397] button 'Create submission', clickable, visible\n\t[401] complementary '', visible\n\t\t[402] Section '', visible\n\t\t\t[403] heading 'funny', visible\n\t\t\t\t[404] link 'funny', clickable, visible\n\t\t\t[405] Section '', visible\n\t\t\t\t[408] button 'Subscribe No subscribers', clickable, visible\n\t\t\t\t\tStaticText 'Subscribe'\n\t\t\t\t\tStaticText '0'\n\t\t\t[415] paragraph '', visible\n\t\t\t\tStaticText 't5_2qh33'\n\t\t\t[416] separator '', visible, orientation='horizontal'\n\t\t\t[417] list '', visible\n\t\t\t\t[418] listitem '', visible\n\t\t\t\t\tStaticText 'Created'\n\t\t\t\t\t[419] time 'September 30, 2022 at 10:04:15 PM EDT', visible\n\t\t\t\t\t\tStaticText '3 years ago'\n\t\t\t\t[420] listitem '', visible\n\t\t\t\t\t[421] link 'Subscribe via RSS', clickable, visible\n\t\t\t\t\t\t[423] image '', visible\n\t\t\t\t\t\tStaticText 'Subscribe via RSS'\n\t\t[425] group '', visible\n\t\t\t[426] DisclosureTriangle 'Hide this forum', clickable, visible, expanded=False\n\t\t[432] Section '', visible\n\t\t\t[433] heading 'Toolbox', visible\n\t\t\t[434] list '', visible\n\t\t\t\t[435] listitem '', visible\n\t\t\t\t\t[436] link 'Bans', clickable, visible\n\t\t\t\t[437] listitem '', visible\n\t\t\t\t\t[438] link 'Moderation log', clickable, visible\n\t[439] contentinfo ''\n\t\t[440] paragraph ''\n\t\t\tStaticText 'Running'\n\t\t\t[442] link 'Postmill', clickable\n"
+      },
+      {
+        "type": "image",
+        "value": "/mnt/dolphinfs/ssd_pool/docker/user/hadoop-ai-search/shisheng02/LongMemEval-V2/data/longmemeval-v2/screenshots/2af3e2bb/14.png"
+      },
+      {
+        "type": "text",
+        "value": "### Trajectory span 2: 2af3e2bb states 11-11\n\nGoal\n- Re-post the image of costume contest in this page to funny subreddit and note \"from /f/pics\"\n\nStart URL\n- http://localhost:9080/f/pics\n\nActions\n1. click('228')\n2. go_back()\n3. click('239')\n4. click('142', modifiers=['ControlOrMeta'])\n5. new_tab()\n6. goto('http://localhost:9080/f/funny')\n7. click('65')\n8. fill('128', 'http://localhost:9080/submission_images/bd8bc5f4c846aac4df08626faa3a34a7d47c8f3bdd92bf615a54afd939f063a7.jpg')\n9. fill('138', 'We won first place in the costume contest!')\n10. fill('143', 'from /f/pics')\n11. click('397')\n12. go_back()\n13. click('399')\n14. goto('http://localhost:9080/submit/funny')\n15. noop(wait_ms=65000)\n16. fill('128', 'http://localhost:9080/submission_images/bd8bc5f4c846aac4df08626faa3a34a7d47c8f3bdd92bf615a54afd939f063a7.jpg')\n17. fill('138', 'We won first place in the costume contest!')\n18. fill('143', 'from /f/pics')\n19. click('397')\n20. noop(wait_ms=65000)\n21. click('402')\n22. goto('http://localhost:9080/f/funny')\n23. click('152')\n24. go_back()\n25. click('162')\n\nLinked state evidence\n"
+      },
+      {
+        "type": "text",
+        "value": "State 11 (step 11)\n- URL: http://localhost:9080/submit/funny\n- Action: click('397')\n- AXTree:\nRootWebArea '500 Internal Server Error', focused\n\t[6] banner '', visible\n\t\t[7] paragraph '', visible\n\t\t\t[8] image '', visible\n\t\t[9] heading '500 Internal Server Error', visible\n\t[10] navigation '', visible\n\t\t[11] paragraph '', visible\n\t\t\t[12] link 'Go to home page', clickable, visible\n"
+      },
+      {
+        "type": "image",
+        "value": "/mnt/dolphinfs/ssd_pool/docker/user/hadoop-ai-search/shisheng02/LongMemEval-V2/data/longmemeval-v2/screenshots/2af3e2bb/11.png"
+      }
+    ],
+    "question_image": "/mnt/dolphinfs/ssd_pool/docker/user/hadoop-ai-search/shisheng02/LongMemEval-V2/data/longmemeval-v2/question_screenshots/fdeddf71.png",
+    "memory_context_was_truncated": false,
+    "memory_context_original_token_count": 9463,
+    "memory_context_token_count": 9463
+  },
+  "review": {
+    "status": "kept_supported",
+    "terminal": true,
+    "decision": "KEEP",
+    "revision_answer": null,
+    "revision_kind": null,
+    "assessment": "supported",
+    "rounds": [
+      {
+        "round": 1,
+        "response_raw": "{\n\"decision\": \"KEEP\",\n\"reason\": \"The candidate answer is fully supported by the source observations. State 13 (S2) shows the 'Create submission' page with the exact error messages mentioned in the question and screenshot: 'The CSRF token is invalid. Please try to resubmit the form.' and 'You cannot post more. Wait a while before trying again.' The candidate answer correctly interprets these instructions by suggesting to reload the page to refresh the token and wait.\",\n\"checks\": [\n{\"id\": \"scope\", \"status\": \"supported\", \"refs\": [\"S2.O1\", \"S2.U1\"], \"reason\": \"The screenshot matches the 'Create submission' page at URL http://localhost:9080/submit/funny (S2.U1), showing the form with error messages (S2.O34, S2.O37).\"},\n{\"id\": \"answer\", \"status\": \"supported\", \"refs\": [\"S2.O34\", \"S2.O37\"], \"reason\": \"The error messages explicitly instruct to 'try to resubmit the form' and 'Wait a while', supporting the candidate's advice to reload and wait.\"}\n]\n}",
+        "purpose": "initial",
+        "proposal": {
+          "decision": "KEEP",
+          "reason": "The candidate answer is fully supported by the source observations. State 13 (S2) shows the 'Create submission' page with the exact error messages mentioned in the question and screenshot: 'The CSRF token is invalid. Please try to resubmit the form.' and 'You cannot post more. Wait a while before trying again.' The candidate answer correctly interprets these instructions by suggesting to reload the page to refresh the token and wait.",
+          "checks": [
+            {
+              "id": "scope",
+              "status": "supported",
+              "refs": [
+                "S2.O1",
+                "S2.U1"
+              ],
+              "reason": "The screenshot matches the 'Create submission' page at URL http://localhost:9080/submit/funny (S2.U1), showing the form with error messages (S2.O34, S2.O37)."
+            },
+            {
+              "id": "answer",
+              "status": "supported",
+              "refs": [
+                "S2.O34",
+                "S2.O37"
+              ],
+              "reason": "The error messages explicitly instruct to 'try to resubmit the form' and 'Wait a while', supporting the candidate's advice to reload and wait."
+            }
+          ]
+        },
+        "validation": {
+          "valid": true,
+          "decision": "KEEP",
+          "errors": [],
+          "issues": [],
+          "required_facets": [
+            "scope",
+            "answer"
+          ],
+          "checked_facets": [
+            "answer",
+            "scope"
+          ],
+          "missing_facets": [],
+          "unresolved_facets": [],
+          "cited_sources": [
+            "2af3e2bb:13"
+          ],
+          "resolved_checks": [
+            {
+              "id": "scope",
+              "status": "supported",
+              "evidence": [
+                {
+                  "ref": "S2.O1",
+                  "source_id": "2af3e2bb:13",
+                  "field": "observation",
+                  "quote": "RootWebArea 'Create submission', focused",
+                  "start": 0,
+                  "end": 40,
+                  "line": 1,
+                  "control_id": null,
+                  "quote_sha256": "c0ca73045f3d35e5d0ecb19cf352544e231b14843b08478e6503697f20017a12",
+                  "source_sha256": "ce0a13556f79978192bf531cc5a97528443e668984f0556ef703ac7d3ab2ef1c"
+                },
+                {
+                  "ref": "S2.U1",
+                  "source_id": "2af3e2bb:13",
+                  "field": "url",
+                  "quote": "http://localhost:9080/submit/funny",
+                  "start": 0,
+                  "end": 34,
+                  "line": 1,
+                  "control_id": null,
+                  "quote_sha256": "b2d3565ba4a9546e8e44260ab73ae0c13de601e33de55cf3ca8669e77975a836",
+                  "source_sha256": "b2d3565ba4a9546e8e44260ab73ae0c13de601e33de55cf3ca8669e77975a836"
+                }
+              ],
+              "observed_properties": []
+            },
+            {
+              "id": "answer",
+              "status": "supported",
+              "evidence": [
+                {
+                  "ref": "S2.O34",
+                  "source_id": "2af3e2bb:13",
+                  "field": "observation",
+                  "quote": "\t\t\t\t\tStaticText 'The CSRF token is invalid. Please try to resubmit the form.'",
+                  "start": 1133,
+                  "end": 1210,
+                  "line": 34,
+                  "control_id": null,
+                  "quote_sha256": "e33465cac70e727dc766345139dcad126c59a6127d4f33329bd3f7bfb853ed82",
+                  "source_sha256": "ce0a13556f79978192bf531cc5a97528443e668984f0556ef703ac7d3ab2ef1c"
+                },
+                {
+                  "ref": "S2.O37",
+                  "source_id": "2af3e2bb:13",
+                  "field": "observation",
+                  "quote": "\t\t\t\t\tStaticText 'You cannot post more. Wait a while before trying again.'",
+                  "start": 1262,
+                  "end": 1335,
+                  "line": 37,
+                  "control_id": null,
+                  "quote_sha256": "412a96f26fe69da62a21e6c99f954f30d96973f613e9f638233d3ae6231b2c68",
+                  "source_sha256": "ce0a13556f79978192bf531cc5a97528443e668984f0556ef703ac7d3ab2ef1c"
+                }
+              ],
+              "observed_properties": []
+            }
+          ],
+          "resolved_completeness": [],
+          "ignored_fields": [],
+          "format_checked_by_program": true,
+          "provenance_only": true
+        }
+      }
+    ],
+    "lookup": null,
+    "followup_kind": null,
+    "validation_feedback": null,
+    "route_reasons": [
+      "question_image",
+      "scope_or_condition_check"
+    ],
+    "requests_started": 1,
+    "request_statuses": {
+      "ok": 1
+    },
+    "request_seconds": 34.55275033041835,
+    "attempts_without_usage": 0,
+    "http_200_empty_body_attempts": 0,
+    "additional_usage": {
+      "prompt_tokens": 12050,
+      "completion_tokens": 2153,
+      "total_tokens": 14203
+    }
+  },
+  "omitted_message_fields": [
+    "messages",
+    "prompt_messages"
+  ],
+  "omissions": [
+    {
+      "kind": "data_url",
+      "encoded_chars": 72022,
+      "sha256": "1d09241adfe0865511c5122724998f07179548f66ec40376a3122e26e8941316"
+    },
+    {
+      "kind": "data_url",
+      "encoded_chars": 64334,
+      "sha256": "89d9bc78e7577e6c5b9644a1ec7204e347d6e9c1b02033dff544740a461691a8"
+    },
+    {
+      "kind": "data_url",
+      "encoded_chars": 26238,
+      "sha256": "a8d966569ad7371e34c1c11b421c62e627151b878178f3c8ff8454b3abf98e78"
+    },
+    {
+      "kind": "data_url",
+      "encoded_chars": 72022,
+      "sha256": "1d09241adfe0865511c5122724998f07179548f66ec40376a3122e26e8941316"
+    }
+  ]
+}

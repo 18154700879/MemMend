@@ -1,0 +1,51 @@
+{
+  "source": "User-provided console output; per-question review artifacts not yet available locally",
+  "source_run_name": "upstream_gateway_enterprise_semantic_top10_saved_focused_vision_20260912_081115_3186050",
+  "review_run_suffix": "_review_dev40_20260914",
+  "run_fingerprint": "0796f7c1b2606bbb697def4ac4bb0af07fd9e39d480ef42407fd3e51fbfd317c",
+  "source_questions": 211,
+  "routed_questions": 154,
+  "selected_questions": 40,
+  "usable_source_questions": 38,
+  "reviewer_model": "userprofile_reader_2",
+  "concurrency": 8,
+  "statuses": {
+    "no_saved_sources": 2,
+    "invalid_review": 12,
+    "kept": 24,
+    "review_failed": 2
+  },
+  "questions_proposing_revision": 3,
+  "rejected_revision_questions": 3,
+  "applied_revisions": 0,
+  "original_correct": 144,
+  "final_correct": 144,
+  "overall_full_set": 0.6824644549763034,
+  "selected_correct_before": null,
+  "selected_correct_after": null,
+  "improved": 0,
+  "regressed": 0,
+  "net_correct_change": 0,
+  "empty_before": 5,
+  "empty_after": 5,
+  "requests_started": 45,
+  "attempts_without_usage": 9,
+  "retryable_questions": 2,
+  "total_request_seconds": 1515.3597806245089,
+  "review_wall_seconds": 223.63654536381364,
+  "scoring_wall_seconds": 0.0005974322557449341,
+  "scores_new": 0,
+  "observed_http_issue": {
+    "status": 200,
+    "content_type": "application/json",
+    "response_bytes": 0,
+    "count_not_inferred_from_usage": true,
+    "upstream_cause": "undetermined"
+  },
+  "next_required_artifact": "review_outputs.jsonl or reader_review_audit_20260914.json",
+  "notes": [
+    "No applied changes, so unchanged overall accuracy is not evidence of correction effectiveness.",
+    "Validation errors and the selected sample’s original accuracy are absent from the console summary.",
+    "Rejected proposals have not been scored and may or may not improve accuracy."
+  ]
+}

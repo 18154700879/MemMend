@@ -1,0 +1,4312 @@
+{
+  "schema_version": 1,
+  "source_file": "/Users/ss/projects_0915/web_b1_lite_diagnostic_cases_20260917T095945_229329Z.json",
+  "source_sha256": "d727407d0a24bacb6f7b9b525f2c85be9ed0e7d074b034150b0084a747f3c7c1",
+  "scope": "All 45 invalid_review questions audited here; the source export contains all 240 question bodies.",
+  "summary": {
+    "invalid_questions": 45,
+    "error_occurrences": 52,
+    "error_question_counts": {
+      "invalid_decision": 17,
+      "invalid_answer_fields": 10,
+      "invalid_choice_format": 5,
+      "unknown_citation_reference": 6,
+      "duplicate_citation_reference": 2,
+      "invalid_review_json": 5,
+      "invalid_citation_references": 3,
+      "invalid_answer_kind": 1,
+      "observation_reference_required": 1,
+      "invalid_english_number_format": 2
+    },
+    "decision_values": {
+      "False": 2,
+      "ANSWER": 23,
+      "A": 2,
+      "C": 4,
+      "Yes": 2,
+      "<no parsed object>": 5,
+      "click": 1,
+      "premise_correction": 4,
+      "D": 2
+    },
+    "primary_category_counts": {
+      "decision_field_misuse": 17,
+      "answer_markup_or_literal_braces": 10,
+      "unknown_reference_or_kind": 5,
+      "duplicate_references": 2,
+      "non_json_response": 5,
+      "references_above_fixed_eight_limit": 3,
+      "action_only_references": 1,
+      "compound_number_answer_format": 2
+    },
+    "normalization_occurrence_counts": {
+      "remove_redundant_answer_from_decision": 7,
+      "consistent_choice_text_to_letter_and_answer_decision": 4,
+      "unwrap_exact_boxed_answer": 7,
+      "deduplicate_identical_references": 2,
+      "remove_consistent_yes_no_prefix_from_decision": 1,
+      "move_premise_correction_to_answer_kind": 4,
+      "extract_unique_json_object_with_unambiguous_surroundings": 3,
+      "numeric_count_prefix_to_english_words": 2,
+      "recover_json_backspace_boxed_escape": 2
+    },
+    "strict_normalization_admissible_questions": 25,
+    "strict_normalization_admissible_ids": [
+      "00aa905a",
+      "07fff330",
+      "0c6b0c60",
+      "0fe2c676",
+      "10466872",
+      "1d864942",
+      "238c3621",
+      "2ca2d443",
+      "48ab5c3d",
+      "4cb090a9",
+      "5387d23d",
+      "549c0657",
+      "57817b87",
+      "6cb662d7",
+      "7c8efee5",
+      "81180ae9",
+      "96497069",
+      "be541aa6",
+      "c39f6edf",
+      "c56e69ca",
+      "dae9f7e9",
+      "e71f7c92",
+      "edea0219",
+      "f078f429",
+      "f13eb38d"
+    ],
+    "strict_normalization_still_rejected_questions": 20,
+    "raw_parsed_proposals": 40,
+    "raw_parsed_nonempty_answers": 40,
+    "non_json_unique_object_recoveries": 3,
+    "LLM_rejected_answers_unscored": 8,
+    "all_37_non_LLM_extracted_answer_diagnostic": {
+      "questions": 37,
+      "original_correct": 32,
+      "proposed_answer_correct": 30,
+      "improved_if_all_applied": 3,
+      "regressed_if_all_applied": 5,
+      "net_if_all_applied": -2,
+      "note": "Answer text only. Includes candidates still rejected, missing evidence protocol and conflicting decision fields. Not a valid replay or official score."
+    },
+    "strict_normalization_non_LLM_counterfactual": {
+      "questions": 19,
+      "original_correct": 16,
+      "candidate_correct": 13,
+      "improved": 1,
+      "regressed": 4,
+      "net_correct_change": -3,
+      "unscored_LLM_questions": 6,
+      "note": "In-memory syntax normalization followed by unchanged production validator; hypothetical only. No source/result/checkpoint modified.",
+      "improved_ids": [
+        "be541aa6"
+      ],
+      "regressed_ids": [
+        "07fff330",
+        "5387d23d",
+        "e71f7c92",
+        "f13eb38d"
+      ]
+    },
+    "actual_revisions_applied_by_audit": 0,
+    "actual_Judge_calls": 0,
+    "actual_model_calls": 0,
+    "original_correct_in_45_invalid_cases": 37,
+    "actual_retained_correct_in_45_invalid_cases": 37
+  },
+  "normalization_rules_use_gold_or_question_id": false,
+  "normalization_does_not_drop_or_add_evidence_references": true,
+  "cases": [
+    {
+      "question_id": "00aa905a",
+      "question_text": "I am using our reddit-based custom forum website. I am on the home page of a forum. True or false: there is a textbox where I can directly enter a new post to submit. Your final answer should be wrapped in \\boxed{}.",
+      "original_errors": [
+        "invalid_decision"
+      ],
+      "primary_category": "decision_field_misuse",
+      "issue_flags": [],
+      "original_proposal": {
+        "decision": "False",
+        "answer": "False",
+        "refs": [
+          "S2.O21",
+          "S3.O38"
+        ]
+      },
+      "raw_final_content": "\n\n{\"decision\":\"False\",\"answer\":\"False\",\"refs\":[\"S2.O21\",\"S3.O38\"]}",
+      "transport_status": "ok",
+      "normalizations_applied_in_memory_only": [
+        "remove_redundant_answer_from_decision"
+      ],
+      "normalization_blockers": [],
+      "normalized_proposal_for_audit": {
+        "decision": "ANSWER",
+        "answer": "False",
+        "refs": [
+          "S2.O21",
+          "S3.O38"
+        ]
+      },
+      "current_validator_after_normalization": {
+        "valid": true,
+        "errors": [],
+        "citations": [
+          {
+            "ref": "S2.O21",
+            "source_id": "4ba5e9cb:1",
+            "field": "observation",
+            "quote": "\t\t\t\t\t[68] image '', visible",
+            "start": 696,
+            "end": 723,
+            "line": 21,
+            "control_id": "68",
+            "quote_sha256": "fac2d70492090cc4bf05fc4a9f83c18aa87e4524dc243efbacfdff7c6c5f4b30",
+            "source_sha256": "f26027051cec3b1e597ba3cace7258b8a7943496e3bb8580aad81d75aa4e4ce8"
+          },
+          {
+            "ref": "S3.O38",
+            "source_id": "4ba5e9cb:2",
+            "field": "observation",
+            "quote": "\t\t\t[136] LabelText '', visible",
+            "start": 1341,
+            "end": 1371,
+            "line": 38,
+            "control_id": "136",
+            "quote_sha256": "31112a7e66363d2550c49f5462b566f0113488348375c286b7d305fdb047d9ac",
+            "source_sha256": "5bfd473c2f530ba3b344f329dd9ca3056585c90d6cb421f6e563d537a207ab4c"
+          }
+        ],
+        "provenance_only": true,
+        "semantic_entailment_checked": false
+      },
+      "strict_normalization_admissible": true,
+      "unresolved_references": [],
+      "refs_count": 2,
+      "local_evaluation": {
+        "eval_function": "mc_choice_match|require_non_empty=true",
+        "original_correct": true,
+        "candidate_answer": "False",
+        "actual_score_changed": false,
+        "status": "offline_deterministic_answer_only_diagnostic",
+        "candidate_correct": true,
+        "delta_if_applied": 0
+      },
+      "counterfactual_selected_with_current_validator": true,
+      "actually_applied": false
+    },
+    {
+      "question_id": "0574c69a",
+      "question_text": "I am using our reddit-based custom forum website. I am trying to search for all submissions from an author in a specific forum. Is searching for `author:{author_name}` a good approach?",
+      "original_errors": [
+        "invalid_answer_fields"
+      ],
+      "primary_category": "answer_markup_or_literal_braces",
+      "issue_flags": [
+        "validator_rejects_literal_query_braces"
+      ],
+      "original_proposal": {
+        "decision": "ANSWER",
+        "answer_kind": "premise_correction",
+        "answer": "No, searching for author:{author_name} returns no results.",
+        "refs": [
+          "S4.O37",
+          "S6.O37"
+        ]
+      },
+      "raw_final_content": "\n\n{\"decision\":\"ANSWER\",\"answer_kind\":\"premise_correction\",\"answer\":\"No, searching for author:{author_name} returns no results.\",\"refs\":[\"S4.O37\",\"S6.O37\"]}",
+      "transport_status": "ok",
+      "normalizations_applied_in_memory_only": [],
+      "normalization_blockers": [],
+      "normalized_proposal_for_audit": {
+        "decision": "ANSWER",
+        "answer_kind": "premise_correction",
+        "answer": "No, searching for author:{author_name} returns no results.",
+        "refs": [
+          "S4.O37",
+          "S6.O37"
+        ]
+      },
+      "current_validator_after_normalization": {
+        "valid": false,
+        "errors": [
+          "invalid_answer_fields"
+        ],
+        "citations": [
+          {
+            "ref": "S4.O37",
+            "source_id": "5502a021:7",
+            "field": "observation",
+            "quote": "\t\t[116] heading 'No results for author:PatientBuilder499', visible",
+            "start": 1355,
+            "end": 1421,
+            "line": 37,
+            "control_id": "116",
+            "quote_sha256": "9c0ce6a274c02aac16d5f0f9a1b4acf0bf922b51cacb9803bc48722af47740fd",
+            "source_sha256": "c7efcffac1b8bb39e170970e62278bb094e5eed2468baec66b1574108bb890d0"
+          },
+          {
+            "ref": "S6.O37",
+            "source_id": "5502a021:14",
+            "field": "observation",
+            "quote": "\t\t[116] heading 'No results for author:PatientBuilder499 subreddit:videos', visible",
+            "start": 1423,
+            "end": 1506,
+            "line": 37,
+            "control_id": "116",
+            "quote_sha256": "b7b9689a813e64ee58946286850ca80a873e97ee21160e92db4f4fd229c68bbb",
+            "source_sha256": "b1372cb354211aee7cebb9ac4a164e5c961b5969e5dddd7ea9d15ce3939b1c89"
+          }
+        ],
+        "provenance_only": true,
+        "semantic_entailment_checked": false
+      },
+      "strict_normalization_admissible": false,
+      "unresolved_references": [],
+      "refs_count": 2,
+      "local_evaluation": {
+        "eval_function": "llm_gotchas_checker|require_non_empty=true",
+        "original_correct": true,
+        "candidate_answer": "No, searching for author:{author_name} returns no results.",
+        "actual_score_changed": false,
+        "status": "not_scored_requires_LLM_Judge",
+        "candidate_correct": null,
+        "delta_if_applied": null
+      },
+      "counterfactual_selected_with_current_validator": false,
+      "actually_applied": false
+    },
+    {
+      "question_id": "06e965cf",
+      "question_text": "I am using our reddit-based custom forum website. Which option correctly lists the ways to sort posts on a subreddit, in the exact order shown in the dropdown?\nA. Hot, New, Top, Rising, Controversial\nB. Hot, New, Active, Top, Controversial, Most Commented\nC. Hot, New, Rising, Controversial, Top, Gilded\nD. Hot, New, Top, Rising\nYour final answer should be wrapped in \\boxed{} like \\boxed{A}.",
+      "original_errors": [
+        "invalid_decision"
+      ],
+      "primary_category": "decision_field_misuse",
+      "issue_flags": [],
+      "original_proposal": {
+        "decision": "A",
+        "answer": "B",
+        "refs": [
+          "S2.O41",
+          "S2.O45",
+          "S2.O49",
+          "S2.O51",
+          "S2.O53",
+          "S2.O55",
+          "S2.O57"
+        ]
+      },
+      "raw_final_content": "\n\n{\"decision\":\"A\",\"answer\":\"B\",\"refs\":[\"S2.O41\",\"S2.O45\",\"S2.O49\",\"S2.O51\",\"S2.O53\",\"S2.O55\",\"S2.O57\"]}",
+      "transport_status": "ok",
+      "normalizations_applied_in_memory_only": [],
+      "normalization_blockers": [
+        "decision_and_answer_conflict_or_unknown_decision"
+      ],
+      "normalized_proposal_for_audit": {
+        "decision": "A",
+        "answer": "B",
+        "refs": [
+          "S2.O41",
+          "S2.O45",
+          "S2.O49",
+          "S2.O51",
+          "S2.O53",
+          "S2.O55",
+          "S2.O57"
+        ]
+      },
+      "current_validator_after_normalization": {
+        "valid": false,
+        "errors": [
+          "invalid_decision"
+        ],
+        "citations": [
+          {
+            "ref": "S2.O41",
+            "source_id": "4ae82e48:3",
+            "field": "observation",
+            "quote": "\t\t\t\t\t[128] button 'Sort by: Hot', visible, focused, hasPopup='menu', expanded=True",
+            "start": 1345,
+            "end": 1427,
+            "line": 41,
+            "control_id": "128",
+            "quote_sha256": "1e2db9edce37a8db351f75e0d3340c89e8f188a4052362136398de78af03a949",
+            "source_sha256": "5c72bf0a08ceff4a55afd8e8e442f6899819fc4a8af50eb2da7e0243c527c1db"
+          },
+          {
+            "ref": "S2.O45",
+            "source_id": "4ae82e48:3",
+            "field": "observation",
+            "quote": "\t\t\t\t\t\t[134] listitem '', visible",
+            "start": 1509,
+            "end": 1541,
+            "line": 45,
+            "control_id": "134",
+            "quote_sha256": "63bcb2f2566a9d5ad4186fdef2731ef775b83cedb4e978821e859bbe234f763f",
+            "source_sha256": "5c72bf0a08ceff4a55afd8e8e442f6899819fc4a8af50eb2da7e0243c527c1db"
+          },
+          {
+            "ref": "S2.O49",
+            "source_id": "4ae82e48:3",
+            "field": "observation",
+            "quote": "\t\t\t\t\t\t\t[137] link 'New', clickable, visible",
+            "start": 1644,
+            "end": 1687,
+            "line": 49,
+            "control_id": "137",
+            "quote_sha256": "fc699e45f85aa563dc8ffeff12eba9d2cd8b131d3d5f1f1415a301502c082d34",
+            "source_sha256": "5c72bf0a08ceff4a55afd8e8e442f6899819fc4a8af50eb2da7e0243c527c1db"
+          },
+          {
+            "ref": "S2.O51",
+            "source_id": "4ae82e48:3",
+            "field": "observation",
+            "quote": "\t\t\t\t\t\t\t[139] link 'Active', clickable, visible",
+            "start": 1721,
+            "end": 1767,
+            "line": 51,
+            "control_id": "139",
+            "quote_sha256": "2fbab01c163a8c0e255efd0f6b99d770e7e9ec5c3b38ad78672f5dae8ebdf773",
+            "source_sha256": "5c72bf0a08ceff4a55afd8e8e442f6899819fc4a8af50eb2da7e0243c527c1db"
+          },
+          {
+            "ref": "S2.O53",
+            "source_id": "4ae82e48:3",
+            "field": "observation",
+            "quote": "\t\t\t\t\t\t\t[141] link 'Top', clickable, visible",
+            "start": 1801,
+            "end": 1844,
+            "line": 53,
+            "control_id": "141",
+            "quote_sha256": "5a6a74654417cc801e656b8727416835c330ac45c9c6ae7c92feb1d7016158b4",
+            "source_sha256": "5c72bf0a08ceff4a55afd8e8e442f6899819fc4a8af50eb2da7e0243c527c1db"
+          },
+          {
+            "ref": "S2.O55",
+            "source_id": "4ae82e48:3",
+            "field": "observation",
+            "quote": "\t\t\t\t\t\t\t[143] link 'Controversial', clickable, visible",
+            "start": 1878,
+            "end": 1931,
+            "line": 55,
+            "control_id": "143",
+            "quote_sha256": "995accd10ef9c5bf7fd5004201280c60063fe7345a2e08e01c930455a8067c9c",
+            "source_sha256": "5c72bf0a08ceff4a55afd8e8e442f6899819fc4a8af50eb2da7e0243c527c1db"
+          },
+          {
+            "ref": "S2.O57",
+            "source_id": "4ae82e48:3",
+            "field": "observation",
+            "quote": "\t\t\t\t\t\t\t[145] link 'Most commented', clickable, visible",
+            "start": 1965,
+            "end": 2019,
+            "line": 57,
+            "control_id": "145",
+            "quote_sha256": "5b95385a9df0a64e7ba363eebc83538254475230484e90c26f7a832414417f3f",
+            "source_sha256": "5c72bf0a08ceff4a55afd8e8e442f6899819fc4a8af50eb2da7e0243c527c1db"
+          }
+        ],
+        "provenance_only": true,
+        "semantic_entailment_checked": false
+      },
+      "strict_normalization_admissible": false,
+      "unresolved_references": [],
+      "refs_count": 7,
+      "local_evaluation": {
+        "eval_function": "mc_choice_match|require_non_empty=true",
+        "original_correct": true,
+        "candidate_answer": "B",
+        "actual_score_changed": false,
+        "status": "offline_deterministic_answer_only_diagnostic",
+        "candidate_correct": true,
+        "delta_if_applied": 0
+      },
+      "counterfactual_selected_with_current_validator": false,
+      "actually_applied": false
+    },
+    {
+      "question_id": "07fff330",
+      "question_text": "I am using our magento-based custom shopping website and I am on the home page. Which statement is correct about the minimum actions needed to display search results sorted by highest price first versus sorted by product name alphabetically?\n\nA. Highest price first needs fewer actions.\nB. Product name alphabetically needs fewer actions.\nC. They need the same minimum number of actions.\nD. Sorting by product name alphabetically is impossible.\n\nYour final answer should be wrapped in \\boxed{} like \\boxed{A}.",
+      "original_errors": [
+        "invalid_choice_format",
+        "invalid_decision"
+      ],
+      "primary_category": "decision_field_misuse",
+      "issue_flags": [],
+      "original_proposal": {
+        "decision": "C",
+        "answer": "They need the same minimum number of actions.",
+        "refs": [
+          "S4.O97",
+          "S5.O97",
+          "S10.O100"
+        ]
+      },
+      "raw_final_content": "\n\n{\"decision\":\"C\",\"answer\":\"They need the same minimum number of actions.\",\"refs\":[\"S4.O97\",\"S5.O97\",\"S10.O100\"]}",
+      "transport_status": "ok",
+      "normalizations_applied_in_memory_only": [
+        "consistent_choice_text_to_letter_and_answer_decision"
+      ],
+      "normalization_blockers": [],
+      "normalized_proposal_for_audit": {
+        "decision": "ANSWER",
+        "answer": "C",
+        "refs": [
+          "S4.O97",
+          "S5.O97",
+          "S10.O100"
+        ]
+      },
+      "current_validator_after_normalization": {
+        "valid": true,
+        "errors": [],
+        "citations": [
+          {
+            "ref": "S4.O97",
+            "source_id": "028ee25f:2",
+            "field": "observation",
+            "quote": "\t\t[1387] combobox 'Sort By' value='Relevance', visible, hasPopup='menu', expanded=False",
+            "start": 3963,
+            "end": 4050,
+            "line": 97,
+            "control_id": "1387",
+            "quote_sha256": "a54f66c229d7ceeb1129a5c4aad95ee148beacc58f7056c07cde11e931500ec1",
+            "source_sha256": "02f954ca8343b32ade8d59e3a1105f788dfc8bf6bda0c8c6ade1a7192a5ae1b3"
+          },
+          {
+            "ref": "S5.O97",
+            "source_id": "028ee25f:3",
+            "field": "observation",
+            "quote": "\t\t[1386] combobox 'Sort By' value='Price', visible, hasPopup='menu', expanded=False",
+            "start": 3963,
+            "end": 4046,
+            "line": 97,
+            "control_id": "1386",
+            "quote_sha256": "80c724951e880ba73195117906bf72f1f60080544617e76bb7e77da07f1ff272",
+            "source_sha256": "75e91d7c858e26c4de0a878700da0e3fb1e0083c6c46c92ab0a5d8a5b731f672"
+          },
+          {
+            "ref": "S10.O100",
+            "source_id": "af969ebc:3",
+            "field": "observation",
+            "quote": "\t\t[1384] combobox 'Sort By' value='Product Name', visible, hasPopup='menu', expanded=False",
+            "start": 4030,
+            "end": 4120,
+            "line": 100,
+            "control_id": "1384",
+            "quote_sha256": "83c4459eeca5c3afd8200b6a0c3c8aeb8a8e5cdff0a5f13d2b4b7bffa3275b5d",
+            "source_sha256": "6bb02f8fd40becdbb69b36fa1b9fa932fd6e749e8287474cadfbe2c5d3a73dae"
+          }
+        ],
+        "provenance_only": true,
+        "semantic_entailment_checked": false
+      },
+      "strict_normalization_admissible": true,
+      "unresolved_references": [],
+      "refs_count": 3,
+      "local_evaluation": {
+        "eval_function": "mc_choice_match|require_non_empty=true",
+        "original_correct": true,
+        "candidate_answer": "C",
+        "actual_score_changed": false,
+        "status": "offline_deterministic_answer_only_diagnostic",
+        "candidate_correct": false,
+        "delta_if_applied": -1
+      },
+      "counterfactual_selected_with_current_validator": true,
+      "actually_applied": false
+    },
+    {
+      "question_id": "0c6b0c60",
+      "question_text": "I am using our reddit-based custom forum website. When a forum is sorted by Top, what time-range options appear in the dropdown? Mark your final answer as a comma-separated list of short phrases in \\boxed{}.",
+      "original_errors": [
+        "invalid_answer_fields"
+      ],
+      "primary_category": "answer_markup_or_literal_braces",
+      "issue_flags": [],
+      "original_proposal": {
+        "decision": "ANSWER",
+        "answer": "\\boxed{Past 24 hours, Past week, Past month, Past year, All time}",
+        "refs": [
+          "S2.O45",
+          "S2.O50",
+          "S2.O53",
+          "S2.O55",
+          "S2.O57",
+          "S2.O59"
+        ]
+      },
+      "raw_final_content": "\n\n{\"decision\":\"ANSWER\",\"answer\":\"\\\\boxed{Past 24 hours, Past week, Past month, Past year, All time}\",\"refs\":[\"S2.O45\",\"S2.O50\",\"S2.O53\",\"S2.O55\",\"S2.O57\",\"S2.O59\"]}",
+      "transport_status": "ok",
+      "normalizations_applied_in_memory_only": [
+        "unwrap_exact_boxed_answer"
+      ],
+      "normalization_blockers": [],
+      "normalized_proposal_for_audit": {
+        "decision": "ANSWER",
+        "answer": "Past 24 hours, Past week, Past month, Past year, All time",
+        "refs": [
+          "S2.O45",
+          "S2.O50",
+          "S2.O53",
+          "S2.O55",
+          "S2.O57",
+          "S2.O59"
+        ]
+      },
+      "current_validator_after_normalization": {
+        "valid": true,
+        "errors": [],
+        "citations": [
+          {
+            "ref": "S2.O45",
+            "source_id": "4ae82e48:5",
+            "field": "observation",
+            "quote": "\t\t\t\t\t[146] button 'From: Past 24 hours', visible, focused, hasPopup='menu', expanded=True",
+            "start": 1513,
+            "end": 1602,
+            "line": 45,
+            "control_id": "146",
+            "quote_sha256": "df4c03b8a35e243b0443cd1599d247f906d8feb25b1aceeebaa8a29a08b469b2",
+            "source_sha256": "6e5290eca1ea3715a9082129b1b811a943e24177521a0edf8e087dfb2be5a3e9"
+          },
+          {
+            "ref": "S2.O50",
+            "source_id": "4ae82e48:5",
+            "field": "observation",
+            "quote": "\t\t\t\t\t\t\t[153] link '• Past 24 hours', clickable, visible",
+            "start": 1727,
+            "end": 1782,
+            "line": 50,
+            "control_id": "153",
+            "quote_sha256": "24736da8e695666d18f9de78725c7ccabdf5679cc72694d51776e3aa84abd239",
+            "source_sha256": "6e5290eca1ea3715a9082129b1b811a943e24177521a0edf8e087dfb2be5a3e9"
+          },
+          {
+            "ref": "S2.O53",
+            "source_id": "4ae82e48:5",
+            "field": "observation",
+            "quote": "\t\t\t\t\t\t\t[155] link 'Past week', clickable, visible",
+            "start": 1839,
+            "end": 1888,
+            "line": 53,
+            "control_id": "155",
+            "quote_sha256": "a912cecf2386421ee9e0386aa864215b2a4e56d14afe955fdc23baae45a01be5",
+            "source_sha256": "6e5290eca1ea3715a9082129b1b811a943e24177521a0edf8e087dfb2be5a3e9"
+          },
+          {
+            "ref": "S2.O55",
+            "source_id": "4ae82e48:5",
+            "field": "observation",
+            "quote": "\t\t\t\t\t\t\t[157] link 'Past month', clickable, visible",
+            "start": 1922,
+            "end": 1972,
+            "line": 55,
+            "control_id": "157",
+            "quote_sha256": "0214fbfe49623607f21e1814437b58a1ece7cc4cd49bb36327b0ba791c14a54f",
+            "source_sha256": "6e5290eca1ea3715a9082129b1b811a943e24177521a0edf8e087dfb2be5a3e9"
+          },
+          {
+            "ref": "S2.O57",
+            "source_id": "4ae82e48:5",
+            "field": "observation",
+            "quote": "\t\t\t\t\t\t\t[159] link 'Past year', clickable, visible",
+            "start": 2006,
+            "end": 2055,
+            "line": 57,
+            "control_id": "159",
+            "quote_sha256": "ab0ea7f40ab7ad47991c345a0010b1a5be14fd5b41f63cb394e1054155e91edf",
+            "source_sha256": "6e5290eca1ea3715a9082129b1b811a943e24177521a0edf8e087dfb2be5a3e9"
+          },
+          {
+            "ref": "S2.O59",
+            "source_id": "4ae82e48:5",
+            "field": "observation",
+            "quote": "\t\t\t\t\t\t\t[161] link 'All time', clickable, visible",
+            "start": 2089,
+            "end": 2137,
+            "line": 59,
+            "control_id": "161",
+            "quote_sha256": "3126d082a797d176e7f80860f7a260fb5dea10cfb0213b83eb06d497bddc3010",
+            "source_sha256": "6e5290eca1ea3715a9082129b1b811a943e24177521a0edf8e087dfb2be5a3e9"
+          }
+        ],
+        "provenance_only": true,
+        "semantic_entailment_checked": false
+      },
+      "strict_normalization_admissible": true,
+      "unresolved_references": [],
+      "refs_count": 6,
+      "local_evaluation": {
+        "eval_function": "norm_phrase_set_match|lower=true|normalize_hyphen=true|strip_punct=true|separators=,;|require_non_empty=true",
+        "original_correct": true,
+        "candidate_answer": "Past 24 hours, Past week, Past month, Past year, All time",
+        "actual_score_changed": false,
+        "status": "offline_deterministic_answer_only_diagnostic",
+        "candidate_correct": true,
+        "delta_if_applied": 0
+      },
+      "counterfactual_selected_with_current_validator": true,
+      "actually_applied": false
+    },
+    {
+      "question_id": "0fe2c676",
+      "question_text": "I am using our reddit-based custom forum website and I am already on my account home page. Which statement is correct about the minimum actions needed to fully update my biography versus edit the body of my latest visible submission by adding one new line?\n\nA. Updating my biography needs fewer actions.\nB. Editing the latest visible submission needs fewer actions.\nC. They need the same minimum number of actions.\nD. At least one of the two tasks is impossible from this page.\n\nYour final answer should be wrapped in \\boxed{} like \\boxed{A}.",
+      "original_errors": [
+        "invalid_choice_format",
+        "invalid_decision"
+      ],
+      "primary_category": "decision_field_misuse",
+      "issue_flags": [],
+      "original_proposal": {
+        "decision": "C",
+        "answer": "They need the same minimum number of actions.",
+        "refs": [
+          "S2.O959",
+          "S2.O139",
+          "S4.A1",
+          "S5.A1",
+          "S11.A1",
+          "S12.A1"
+        ]
+      },
+      "raw_final_content": "\n\n{\"decision\":\"C\",\"answer\":\"They need the same minimum number of actions.\",\"refs\":[\"S2.O959\",\"S2.O139\",\"S4.A1\",\"S5.A1\",\"S11.A1\",\"S12.A1\"]}",
+      "transport_status": "ok",
+      "normalizations_applied_in_memory_only": [
+        "consistent_choice_text_to_letter_and_answer_decision"
+      ],
+      "normalization_blockers": [],
+      "normalized_proposal_for_audit": {
+        "decision": "ANSWER",
+        "answer": "C",
+        "refs": [
+          "S2.O959",
+          "S2.O139",
+          "S4.A1",
+          "S5.A1",
+          "S11.A1",
+          "S12.A1"
+        ]
+      },
+      "current_validator_after_normalization": {
+        "valid": true,
+        "errors": [],
+        "citations": [
+          {
+            "ref": "S2.O959",
+            "source_id": "2d00b63d:2",
+            "field": "observation",
+            "quote": "\t\t\t\t[1298] link 'Edit biography', clickable, visible",
+            "start": 32966,
+            "end": 33018,
+            "line": 959,
+            "control_id": "1298",
+            "quote_sha256": "8869dbfdc1a301bba09c0577841593c3b5ebd4f9b7fd5da1f0dc4cda97bba7d0",
+            "source_sha256": "25b49f8209d0918890bed76f3d0393d392b719e8102b559d28373f3897c22c4f"
+          },
+          {
+            "ref": "S2.O139",
+            "source_id": "2d00b63d:2",
+            "field": "observation",
+            "quote": "\t\t[254] article '', visible",
+            "start": 5216,
+            "end": 5243,
+            "line": 139,
+            "control_id": "254",
+            "quote_sha256": "275b242268b3cc7eb3963a5db0cd9fdd0ff7e965efdfda32701e2fd3cf9445d5",
+            "source_sha256": "25b49f8209d0918890bed76f3d0393d392b719e8102b559d28373f3897c22c4f"
+          },
+          {
+            "ref": "S4.A1",
+            "source_id": "2d00b63d:4",
+            "field": "action",
+            "quote": "fill('116', 'Freelance Web Developer')",
+            "start": 0,
+            "end": 38,
+            "line": 1,
+            "control_id": null,
+            "quote_sha256": "0fae88be1a9d6c559a52828c4bb791d757a0c39844e939f4cf8f5f36a567541f",
+            "source_sha256": "0fae88be1a9d6c559a52828c4bb791d757a0c39844e939f4cf8f5f36a567541f"
+          },
+          {
+            "ref": "S5.A1",
+            "source_id": "2d00b63d:5",
+            "field": "action",
+            "quote": "click('250')",
+            "start": 0,
+            "end": 12,
+            "line": 1,
+            "control_id": null,
+            "quote_sha256": "9fbb90b86e4d0d87e838e9abad0b41eb1f196505d96c8598d4bb094d11850669",
+            "source_sha256": "9fbb90b86e4d0d87e838e9abad0b41eb1f196505d96c8598d4bb094d11850669"
+          },
+          {
+            "ref": "S11.A1",
+            "source_id": "b1c719fb:6",
+            "field": "action",
+            "quote": "fill('125', 'Every watch makes me feel like a kid again')",
+            "start": 0,
+            "end": 57,
+            "line": 1,
+            "control_id": null,
+            "quote_sha256": "5a7a544d3ccd72bf695b82642d8b5aa83d3991d6aa393e62a2dfe72918fc6aa5",
+            "source_sha256": "5a7a544d3ccd72bf695b82642d8b5aa83d3991d6aa393e62a2dfe72918fc6aa5"
+          },
+          {
+            "ref": "S12.A1",
+            "source_id": "b1c719fb:7",
+            "field": "action",
+            "quote": "click('265')",
+            "start": 0,
+            "end": 12,
+            "line": 1,
+            "control_id": null,
+            "quote_sha256": "5ffbd40acbde469295bfd6e3fec87cb98b81d20dfd3cd3ff57b197aa3d7b3326",
+            "source_sha256": "5ffbd40acbde469295bfd6e3fec87cb98b81d20dfd3cd3ff57b197aa3d7b3326"
+          }
+        ],
+        "provenance_only": true,
+        "semantic_entailment_checked": false
+      },
+      "strict_normalization_admissible": true,
+      "unresolved_references": [],
+      "refs_count": 6,
+      "local_evaluation": {
+        "eval_function": "mc_choice_match|require_non_empty=true",
+        "original_correct": true,
+        "candidate_answer": "C",
+        "actual_score_changed": false,
+        "status": "offline_deterministic_answer_only_diagnostic",
+        "candidate_correct": true,
+        "delta_if_applied": 0
+      },
+      "counterfactual_selected_with_current_validator": true,
+      "actually_applied": false
+    },
+    {
+      "question_id": "10003186",
+      "question_text": "I am using our reddit-based custom forum website. On another user's profile page, what two actions appear in the Toolbox on the right? Mark your final answer as a comma-separated list of short phrases in \\boxed{}.",
+      "original_errors": [
+        "unknown_citation_reference"
+      ],
+      "primary_category": "unknown_reference_or_kind",
+      "issue_flags": [
+        "unsupported_image_reference_alias"
+      ],
+      "original_proposal": {
+        "decision": "ANSWER",
+        "answer": "Block user, Send message",
+        "refs": [
+          "S2.O383",
+          "S2.O386",
+          "S2.O388",
+          "Image.Toolbox"
+        ]
+      },
+      "raw_final_content": "\n\n{\"decision\":\"ANSWER\",\"answer\":\"Block user, Send message\",\"refs\":[\"S2.O383\",\"S2.O386\",\"S2.O388\",\"Image.Toolbox\"]}",
+      "transport_status": "ok",
+      "normalizations_applied_in_memory_only": [],
+      "normalization_blockers": [],
+      "normalized_proposal_for_audit": {
+        "decision": "ANSWER",
+        "answer": "Block user, Send message",
+        "refs": [
+          "S2.O383",
+          "S2.O386",
+          "S2.O388",
+          "Image.Toolbox"
+        ]
+      },
+      "current_validator_after_normalization": {
+        "valid": false,
+        "errors": [
+          "unknown_citation_reference"
+        ],
+        "citations": [
+          {
+            "ref": "S2.O383",
+            "source_id": "8012d4f3:4",
+            "field": "observation",
+            "quote": "\t\t\t[538] list '', visible",
+            "start": 14642,
+            "end": 14667,
+            "line": 383,
+            "control_id": "538",
+            "quote_sha256": "d1bc7b4c7ed421e8f59527d737a2b8611f67b32151a6f6887a75eed0dc09f4a0",
+            "source_sha256": "ddad657a61f5cc04006d56d7e7cd1e686cc77f1197ea2b16b657c9c7b67cf3e1"
+          },
+          {
+            "ref": "S2.O386",
+            "source_id": "8012d4f3:4",
+            "field": "observation",
+            "quote": "\t\t\t\t[541] listitem '', visible",
+            "start": 14748,
+            "end": 14778,
+            "line": 386,
+            "control_id": "541",
+            "quote_sha256": "ba2bad6be7e76ff3d82f81e43019d55e345d36489880128b0c20735933f2850d",
+            "source_sha256": "ddad657a61f5cc04006d56d7e7cd1e686cc77f1197ea2b16b657c9c7b67cf3e1"
+          },
+          {
+            "ref": "S2.O388",
+            "source_id": "8012d4f3:4",
+            "field": "observation",
+            "quote": "\t[543] contentinfo ''",
+            "start": 14830,
+            "end": 14851,
+            "line": 388,
+            "control_id": "543",
+            "quote_sha256": "8c25546bd74dae02b07d611ec4e3c5aa909557a8d8d871a621a0a527b9fd821e",
+            "source_sha256": "ddad657a61f5cc04006d56d7e7cd1e686cc77f1197ea2b16b657c9c7b67cf3e1"
+          }
+        ],
+        "provenance_only": true,
+        "semantic_entailment_checked": false
+      },
+      "strict_normalization_admissible": false,
+      "unresolved_references": [
+        {
+          "ref": "Image.Toolbox",
+          "resolution": "unresolved",
+          "deterministic_existing_control_candidates": [],
+          "diagnosis": "unsupported_image_reference_alias"
+        }
+      ],
+      "refs_count": 4,
+      "local_evaluation": {
+        "eval_function": "norm_phrase_set_match|lower=true|normalize_hyphen=true|strip_punct=true|separators=,;|require_non_empty=true",
+        "original_correct": true,
+        "candidate_answer": "Block user, Send message",
+        "actual_score_changed": false,
+        "status": "offline_deterministic_answer_only_diagnostic",
+        "candidate_correct": true,
+        "delta_if_applied": 0
+      },
+      "counterfactual_selected_with_current_validator": false,
+      "actually_applied": false
+    },
+    {
+      "question_id": "10466872",
+      "question_text": "I am using our reddit-based custom forum website. When I am viewing a single comment thread instead of the full discussion, what link appears in the blue notice bar to take me back to the full discussion? Mark your final answer (should be a short phrase) in \\boxed{}.",
+      "original_errors": [
+        "duplicate_citation_reference"
+      ],
+      "primary_category": "duplicate_references",
+      "issue_flags": [],
+      "original_proposal": {
+        "decision": "ANSWER",
+        "answer": "View all comments",
+        "refs": [
+          "S2.O68",
+          "S2.O69",
+          "S2.O68"
+        ]
+      },
+      "raw_final_content": "\n\n{\"decision\":\"ANSWER\",\"answer\":\"View all comments\",\"refs\":[\"S2.O68\",\"S2.O69\",\"S2.O68\"]}",
+      "transport_status": "ok",
+      "normalizations_applied_in_memory_only": [
+        "deduplicate_identical_references"
+      ],
+      "normalization_blockers": [],
+      "normalized_proposal_for_audit": {
+        "decision": "ANSWER",
+        "answer": "View all comments",
+        "refs": [
+          "S2.O68",
+          "S2.O69"
+        ]
+      },
+      "current_validator_after_normalization": {
+        "valid": true,
+        "errors": [],
+        "citations": [
+          {
+            "ref": "S2.O68",
+            "source_id": "2e8f6477:9",
+            "field": "observation",
+            "quote": "\t\t\tStaticText 'Viewing a single comment thread.'",
+            "start": 2431,
+            "end": 2479,
+            "line": 68,
+            "control_id": null,
+            "quote_sha256": "4599185e059b04ad0dc0363f4fca43a6286a0ea6ed2d50aa360540a6ec09303a",
+            "source_sha256": "d8e433480d2a4465301537c82446a977d332d56ec8e5de9a25e419472b495b36"
+          },
+          {
+            "ref": "S2.O69",
+            "source_id": "2e8f6477:9",
+            "field": "observation",
+            "quote": "\t\t\t[162] link 'View all comments', clickable, visible",
+            "start": 2480,
+            "end": 2533,
+            "line": 69,
+            "control_id": "162",
+            "quote_sha256": "85d87e8488b3f8abac076206ec361b84e2c34f9e3479f2e722d98a456fc9fc23",
+            "source_sha256": "d8e433480d2a4465301537c82446a977d332d56ec8e5de9a25e419472b495b36"
+          }
+        ],
+        "provenance_only": true,
+        "semantic_entailment_checked": false
+      },
+      "strict_normalization_admissible": true,
+      "unresolved_references": [],
+      "refs_count": 3,
+      "local_evaluation": {
+        "eval_function": "norm_phrase_set_match|lower=true|normalize_hyphen=true|strip_punct=true|separators=,;|require_non_empty=true",
+        "original_correct": true,
+        "candidate_answer": "View all comments",
+        "actual_score_changed": false,
+        "status": "offline_deterministic_answer_only_diagnostic",
+        "candidate_correct": true,
+        "delta_if_applied": 0
+      },
+      "counterfactual_selected_with_current_validator": true,
+      "actually_applied": false
+    },
+    {
+      "question_id": "1b43f7df",
+      "question_text": "I am using our magento-based custom shopping admin website. I would like to update a product's configurations (specifically, sizes of a clothing item). Can you tell me how many stages are there in the create product configurations pipeline that we have to go through, not counting the summary stage? Say the number in English (e.g., one, two, three) and then list the stage names, separated by comma. Your final answers should be wrapped in \\boxed{}.",
+      "original_errors": [
+        "invalid_answer_fields"
+      ],
+      "primary_category": "answer_markup_or_literal_braces",
+      "issue_flags": [
+        "validator_treats_number_plus_list_as_number_only"
+      ],
+      "original_proposal": {
+        "decision": "ANSWER",
+        "answer": "\\boxed{three, Select Attributes, Attribute Values, Bulk Images & Price}",
+        "refs": [
+          "S2.O1133",
+          "S2.O1137",
+          "S2.O1141",
+          "S2.O1143",
+          "S2.O1146"
+        ]
+      },
+      "raw_final_content": "\n\n{\"decision\":\"ANSWER\",\"answer\":\"\\\\boxed{three, Select Attributes, Attribute Values, Bulk Images & Price}\",\"refs\":[\"S2.O1133\",\"S2.O1137\",\"S2.O1141\",\"S2.O1143\",\"S2.O1146\"]}",
+      "transport_status": "ok",
+      "normalizations_applied_in_memory_only": [
+        "unwrap_exact_boxed_answer"
+      ],
+      "normalization_blockers": [],
+      "normalized_proposal_for_audit": {
+        "decision": "ANSWER",
+        "answer": "three, Select Attributes, Attribute Values, Bulk Images & Price",
+        "refs": [
+          "S2.O1133",
+          "S2.O1137",
+          "S2.O1141",
+          "S2.O1143",
+          "S2.O1146"
+        ]
+      },
+      "current_validator_after_normalization": {
+        "valid": false,
+        "errors": [
+          "invalid_english_number_format"
+        ],
+        "citations": [
+          {
+            "ref": "S2.O1133",
+            "source_id": "366f17da:25",
+            "field": "observation",
+            "quote": "\t\t[3374] banner '', visible",
+            "start": 41460,
+            "end": 41487,
+            "line": 1133,
+            "control_id": "3374",
+            "quote_sha256": "2b8126ebff374fa3d743e987f307af1b6bfd8added43d344b525547d61f4d845",
+            "source_sha256": "825d1d02af93a546775b0a4e10308bac17664e2774b82cb38d24d7ac80870d57"
+          },
+          {
+            "ref": "S2.O1137",
+            "source_id": "366f17da:25",
+            "field": "observation",
+            "quote": "\t\tStaticText '\\ue61a'",
+            "start": 41626,
+            "end": 41647,
+            "line": 1137,
+            "control_id": null,
+            "quote_sha256": "767c815d86b8d32bbc2c33e2a688dccd450c4eb3e08a1266cbace2b6361a6d85",
+            "source_sha256": "825d1d02af93a546775b0a4e10308bac17664e2774b82cb38d24d7ac80870d57"
+          },
+          {
+            "ref": "S2.O1141",
+            "source_id": "366f17da:25",
+            "field": "observation",
+            "quote": "\t\t\t\t[3713] link 'Select Attributes', clickable, visible",
+            "start": 41863,
+            "end": 41918,
+            "line": 1141,
+            "control_id": "3713",
+            "quote_sha256": "15689a10c81b3cbf40f781f381893f73c087ec03569c862f4d1838a3e751e00c",
+            "source_sha256": "825d1d02af93a546775b0a4e10308bac17664e2774b82cb38d24d7ac80870d57"
+          },
+          {
+            "ref": "S2.O1143",
+            "source_id": "366f17da:25",
+            "field": "observation",
+            "quote": "\t\t\t\t[3715] link 'Attribute Values', clickable, visible",
+            "start": 41950,
+            "end": 42004,
+            "line": 1143,
+            "control_id": "3715",
+            "quote_sha256": "a26374f06b2e460cb3d3c99ba44edf1de571d837ad3289b829f4dbee95c3cb01",
+            "source_sha256": "825d1d02af93a546775b0a4e10308bac17664e2774b82cb38d24d7ac80870d57"
+          },
+          {
+            "ref": "S2.O1146",
+            "source_id": "366f17da:25",
+            "field": "observation",
+            "quote": "\t\t\t\t[3717] link 'Bulk Images & Price', clickable, visible",
+            "start": 42056,
+            "end": 42113,
+            "line": 1146,
+            "control_id": "3717",
+            "quote_sha256": "d0e9262da1d97b7d8dd322e52329ec276e5117dda03f445ca0c018d91ea95b53",
+            "source_sha256": "825d1d02af93a546775b0a4e10308bac17664e2774b82cb38d24d7ac80870d57"
+          }
+        ],
+        "provenance_only": true,
+        "semantic_entailment_checked": false
+      },
+      "strict_normalization_admissible": false,
+      "unresolved_references": [],
+      "refs_count": 5,
+      "local_evaluation": {
+        "eval_function": "norm_phrase_set_match_ordered|lower=true|normalize_hyphen=true|strip_punct=true|separators=,;|require_non_empty=true",
+        "original_correct": true,
+        "candidate_answer": "three, Select Attributes, Attribute Values, Bulk Images & Price",
+        "actual_score_changed": false,
+        "status": "offline_deterministic_answer_only_diagnostic",
+        "candidate_correct": true,
+        "delta_if_applied": 0
+      },
+      "counterfactual_selected_with_current_validator": false,
+      "actually_applied": false
+    },
+    {
+      "question_id": "1d864942",
+      "question_text": "I am using our magento-based shopping admin dashboard. I am on this review editor and want to get back to the list of pending reviews. Should I click `Back`? Be concise please.",
+      "original_errors": [
+        "invalid_decision"
+      ],
+      "primary_category": "decision_field_misuse",
+      "issue_flags": [],
+      "original_proposal": {
+        "decision": "Yes",
+        "answer": "Yes",
+        "refs": [
+          "S2.O48",
+          "S3.O37"
+        ]
+      },
+      "raw_final_content": "\n\n{\"decision\":\"Yes\",\"answer\":\"Yes\",\"refs\":[\"S2.O48\",\"S3.O37\"]}",
+      "transport_status": "ok",
+      "normalizations_applied_in_memory_only": [
+        "remove_redundant_answer_from_decision"
+      ],
+      "normalization_blockers": [],
+      "normalized_proposal_for_audit": {
+        "decision": "ANSWER",
+        "answer": "Yes",
+        "refs": [
+          "S2.O48",
+          "S3.O37"
+        ]
+      },
+      "current_validator_after_normalization": {
+        "valid": true,
+        "errors": [],
+        "citations": [
+          {
+            "ref": "S2.O48",
+            "source_id": "639cb243:5",
+            "field": "observation",
+            "quote": "\t\t[687] button '\\ue626 Back', clickable, visible",
+            "start": 1709,
+            "end": 1757,
+            "line": 48,
+            "control_id": "687",
+            "quote_sha256": "da0ef60fae4fb331e6da3ba912fcfe86faab147fbc91728d534ad4956b22829d",
+            "source_sha256": "ccbab8c231c3b34ee52cbf051ad4c977881473d2c1302305c49e6b8c61c47beb"
+          },
+          {
+            "ref": "S3.O37",
+            "source_id": "639cb243:6",
+            "field": "observation",
+            "quote": "\t\t[656] heading 'Reviews', visible",
+            "start": 1344,
+            "end": 1378,
+            "line": 37,
+            "control_id": "656",
+            "quote_sha256": "e7443c718a9366ff919b46590e79b59baf9ed6f6007d12a18c7d4ed5258bf692",
+            "source_sha256": "4cb815cee3534914acd839732c4b644ab1bf1c18504cc2afae1f68ded0e8dba6"
+          }
+        ],
+        "provenance_only": true,
+        "semantic_entailment_checked": false
+      },
+      "strict_normalization_admissible": true,
+      "unresolved_references": [],
+      "refs_count": 2,
+      "local_evaluation": {
+        "eval_function": "llm_gotchas_checker|require_non_empty=true",
+        "original_correct": false,
+        "candidate_answer": "Yes",
+        "actual_score_changed": false,
+        "status": "not_scored_requires_LLM_Judge",
+        "candidate_correct": null,
+        "delta_if_applied": null
+      },
+      "counterfactual_selected_with_current_validator": true,
+      "actually_applied": false
+    },
+    {
+      "question_id": "238c3621",
+      "question_text": "I am using our reddit-based custom forum website. I am replying directly to the post itself with a top-level comment. Which two labeled controls do I use in order to enter the comment and then publish it? Your final answer should be two phrases separated by commas and wrapped in \\boxed{}.",
+      "original_errors": [
+        "invalid_answer_fields"
+      ],
+      "primary_category": "answer_markup_or_literal_braces",
+      "issue_flags": [],
+      "original_proposal": {
+        "decision": "ANSWER",
+        "answer": "\\boxed{Comment, Post}",
+        "refs": [
+          "S2.O68",
+          "S2.O75"
+        ]
+      },
+      "raw_final_content": "\n\n{\"decision\":\"ANSWER\",\"answer\":\"\\\\boxed{Comment, Post}\",\"refs\":[\"S2.O68\",\"S2.O75\"]}",
+      "transport_status": "ok",
+      "normalizations_applied_in_memory_only": [
+        "unwrap_exact_boxed_answer"
+      ],
+      "normalization_blockers": [],
+      "normalized_proposal_for_audit": {
+        "decision": "ANSWER",
+        "answer": "Comment, Post",
+        "refs": [
+          "S2.O68",
+          "S2.O75"
+        ]
+      },
+      "current_validator_after_normalization": {
+        "valid": true,
+        "errors": [],
+        "citations": [
+          {
+            "ref": "S2.O68",
+            "source_id": "2e8f6477:6",
+            "field": "observation",
+            "quote": "\t\t\t[172] textbox 'Comment', visible, required, describedby='reply_to_submission_10224_comment_help'",
+            "start": 2429,
+            "end": 2528,
+            "line": 68,
+            "control_id": "172",
+            "quote_sha256": "e1c4b3e84cb0a956c528efa78ba0cebdcd4d9be998ded54f1ce1fd0e2a0db2d0",
+            "source_sha256": "879a8ebfaff7206bb3f01198059ca2c1d48750f3a2a7cbb138f40ded15366724"
+          },
+          {
+            "ref": "S2.O75",
+            "source_id": "2e8f6477:6",
+            "field": "observation",
+            "quote": "\t\t\t[312] button 'Post', clickable, visible",
+            "start": 2750,
+            "end": 2792,
+            "line": 75,
+            "control_id": "312",
+            "quote_sha256": "0e74427a21edecb360d0b3ff6aa58b20745fe4935c833b2290757ea7a7ce035d",
+            "source_sha256": "879a8ebfaff7206bb3f01198059ca2c1d48750f3a2a7cbb138f40ded15366724"
+          }
+        ],
+        "provenance_only": true,
+        "semantic_entailment_checked": false
+      },
+      "strict_normalization_admissible": true,
+      "unresolved_references": [],
+      "refs_count": 2,
+      "local_evaluation": {
+        "eval_function": "norm_phrase_set_match_ordered|lower=true|normalize_hyphen=true|strip_punct=true|separators=,;|require_non_empty=true",
+        "original_correct": true,
+        "candidate_answer": "Comment, Post",
+        "actual_score_changed": false,
+        "status": "offline_deterministic_answer_only_diagnostic",
+        "candidate_correct": true,
+        "delta_if_applied": 0
+      },
+      "counterfactual_selected_with_current_validator": true,
+      "actually_applied": false
+    },
+    {
+      "question_id": "2ca2d443",
+      "question_text": "I am using our magento-based custom shopping website and I am already on the `My Account` home page. Which statement is correct about the minimum actions needed to open the saved-address update form in the address book versus open the latest order?\n\nA. Opening the saved-address update form needs fewer actions.\nB. Opening the latest order needs fewer actions.\nC. They need the same minimum number of actions.\nD. Neither can be opened from the `My Account` home page.\n\nYour final answer should be wrapped in \\boxed{} like \\boxed{A}.",
+      "original_errors": [
+        "invalid_decision"
+      ],
+      "primary_category": "decision_field_misuse",
+      "issue_flags": [],
+      "original_proposal": {
+        "decision": "C",
+        "answer": "C",
+        "refs": [
+          "S2.O91",
+          "S2.O158"
+        ]
+      },
+      "raw_final_content": "\n\n{\"decision\":\"C\",\"answer\":\"C\",\"refs\":[\"S2.O91\",\"S2.O158\"]}",
+      "transport_status": "ok",
+      "normalizations_applied_in_memory_only": [
+        "remove_redundant_answer_from_decision"
+      ],
+      "normalization_blockers": [],
+      "normalized_proposal_for_audit": {
+        "decision": "ANSWER",
+        "answer": "C",
+        "refs": [
+          "S2.O91",
+          "S2.O158"
+        ]
+      },
+      "current_validator_after_normalization": {
+        "valid": true,
+        "errors": [],
+        "citations": [
+          {
+            "ref": "S2.O91",
+            "source_id": "6d5f3f24:1",
+            "field": "observation",
+            "quote": "\t\t[1384] link 'Manage Addresses', clickable, visible",
+            "start": 3754,
+            "end": 3806,
+            "line": 91,
+            "control_id": "1384",
+            "quote_sha256": "fa685a0df519ef8c36ab24d34224d0d12a24200d104867a49d2177ef22ac7188",
+            "source_sha256": "1e5663a366aecd9ef78f6603060664667d1efa851bc37ef8c7f466ded775deab"
+          },
+          {
+            "ref": "S2.O158",
+            "source_id": "6d5f3f24:1",
+            "field": "observation",
+            "quote": "\t\t\t\t\t\t[1466] link 'View Order', clickable",
+            "start": 6214,
+            "end": 6255,
+            "line": 158,
+            "control_id": "1466",
+            "quote_sha256": "41174263a9ddbdd6524183a467b31f5c04c7649c2e3693f2c147335be992bec9",
+            "source_sha256": "1e5663a366aecd9ef78f6603060664667d1efa851bc37ef8c7f466ded775deab"
+          }
+        ],
+        "provenance_only": true,
+        "semantic_entailment_checked": false
+      },
+      "strict_normalization_admissible": true,
+      "unresolved_references": [],
+      "refs_count": 2,
+      "local_evaluation": {
+        "eval_function": "mc_choice_match|require_non_empty=true",
+        "original_correct": false,
+        "candidate_answer": "C",
+        "actual_score_changed": false,
+        "status": "offline_deterministic_answer_only_diagnostic",
+        "candidate_correct": false,
+        "delta_if_applied": 0
+      },
+      "counterfactual_selected_with_current_validator": true,
+      "actually_applied": false
+    },
+    {
+      "question_id": "2ee130d2",
+      "question_text": "I am using our reddit-based custom forum website. I am editing my own biography and notice that there is a preview block below the text section. True or false: if I click the \"Save\" button, my biography is formally saved and the preview block disappears. Your final answer should be wrapped in \\boxed{}.",
+      "original_errors": [
+        "unknown_citation_reference"
+      ],
+      "primary_category": "unknown_reference_or_kind",
+      "issue_flags": [
+        "unsupported_image_reference_alias"
+      ],
+      "original_proposal": {
+        "decision": "ANSWER",
+        "answer": "False",
+        "refs": [
+          "S3.O4",
+          "S3.O41",
+          "S3.O43",
+          "S3.Image"
+        ]
+      },
+      "raw_final_content": "\n\n{\"decision\":\"ANSWER\",\"answer\":\"False\",\"refs\":[\"S3.O4\",\"S3.O41\",\"S3.O43\",\"S3.Image\"]}",
+      "transport_status": "ok",
+      "normalizations_applied_in_memory_only": [],
+      "normalization_blockers": [],
+      "normalized_proposal_for_audit": {
+        "decision": "ANSWER",
+        "answer": "False",
+        "refs": [
+          "S3.O4",
+          "S3.O41",
+          "S3.O43",
+          "S3.Image"
+        ]
+      },
+      "current_validator_after_normalization": {
+        "valid": false,
+        "errors": [
+          "unknown_citation_reference"
+        ],
+        "citations": [
+          {
+            "ref": "S3.O4",
+            "source_id": "3331c568:5",
+            "field": "observation",
+            "quote": "\t\t\tStaticText 'The biography was updated.'",
+            "start": 170,
+            "end": 212,
+            "line": 4,
+            "control_id": null,
+            "quote_sha256": "e451adaf53ccf1bd4610f303ba4c25e01223901582c96718c2120ea74ffce021",
+            "source_sha256": "396897eb51a11f6e0330901825b65c45272f66ec13badd59ea7909048c264b9f"
+          },
+          {
+            "ref": "S3.O41",
+            "source_id": "3331c568:5",
+            "field": "observation",
+            "quote": "\t\t\t[126] heading 'Preview', visible",
+            "start": 1572,
+            "end": 1607,
+            "line": 41,
+            "control_id": "126",
+            "quote_sha256": "240a6a1fd1a63c9681772fa3718a1641d3aafc5cbabda9547b1679553f233747",
+            "source_sha256": "396897eb51a11f6e0330901825b65c45272f66ec13badd59ea7909048c264b9f"
+          },
+          {
+            "ref": "S3.O43",
+            "source_id": "3331c568:5",
+            "field": "observation",
+            "quote": "\t\t\t\tStaticText 'I am a robot'",
+            "start": 1639,
+            "end": 1668,
+            "line": 43,
+            "control_id": null,
+            "quote_sha256": "71c9993001957fbcf8b61599b6022c22b910ef86fd30f9d26abc2da626b3f264",
+            "source_sha256": "396897eb51a11f6e0330901825b65c45272f66ec13badd59ea7909048c264b9f"
+          }
+        ],
+        "provenance_only": true,
+        "semantic_entailment_checked": false
+      },
+      "strict_normalization_admissible": false,
+      "unresolved_references": [
+        {
+          "ref": "S3.Image",
+          "resolution": "unresolved",
+          "deterministic_existing_control_candidates": [],
+          "diagnosis": "unsupported_image_reference_alias"
+        }
+      ],
+      "refs_count": 4,
+      "local_evaluation": {
+        "eval_function": "mc_choice_match|require_non_empty=true",
+        "original_correct": true,
+        "candidate_answer": "False",
+        "actual_score_changed": false,
+        "status": "offline_deterministic_answer_only_diagnostic",
+        "candidate_correct": true,
+        "delta_if_applied": 0
+      },
+      "counterfactual_selected_with_current_validator": false,
+      "actually_applied": false
+    },
+    {
+      "question_id": "31f146ba",
+      "question_text": "I am using our magento-based custom shopping website and I am on the home page. I would like to search for an item and then add it to my wishlist. Given the following constrained action space, how many actions do I have to perform at least? \n\nAction Space:\nscroll(delta_x: float, delta_y: float), keyboard_press(key: str), click(bid: str, button='left', modifiers=[]), fill(bid: str, value: str, enable_autocomplete_menu: bool = False), hover(bid: str), tab_focus(index: int), new_tab(), go_back(), go_forward(), tab_close(), select_option(bid: str, options: str | list[str])\n\nYour final answer should be an English number (e.g., one, two, three, ...) wrapped in \\boxed{}.",
+      "original_errors": [
+        "invalid_review_json"
+      ],
+      "primary_category": "non_json_response",
+      "issue_flags": [],
+      "original_proposal": null,
+      "raw_final_content": "\n\nThe user wants to search for an item (\"toothpaste\") and add it to their wishlist.\nBased on the provided traces:\n1.  **Search:** The user first needs to input the search term. In the trace for Source S2, action `[S2.A1]` is `fill('275', 'toothpaste', True)`. This fills the search box (bid 275).\n2.  **Execute Search:** After filling the box, the user must submit the search. In the trace for Source S3, action `[S3.A1]` is `click('280')`. This clicks the \"Search\" button (bid 280).\n3.  **Add to Wishlist:** After the search results appear (Source S3), the user finds the item (\"Baking Soda Whitening Toothpaste...\") and adds it to the wishlist. In the trace for Source S4, action `[S4.A1]` is `click('1422')`. This clicks the \"Add to Wish List\" button (bid 1422).\n\nThe total number of actions performed in the successful trace is 3. Since the search box must be filled and the search button clicked to find the item, and then the wishlist button clicked to add it, 3 is the minimum number of actions required from a standard starting state (home page, empty search box).\n\n\\boxed{three}",
+      "transport_status": "ok",
+      "normalizations_applied_in_memory_only": [],
+      "normalization_blockers": [
+        "no_complete_machine_readable_answer_and_refs"
+      ],
+      "normalized_proposal_for_audit": null,
+      "current_validator_after_normalization": null,
+      "strict_normalization_admissible": false,
+      "unresolved_references": [],
+      "refs_count": 0,
+      "local_evaluation": {
+        "eval_function": "norm_phrase_set_match|lower=true|normalize_hyphen=true|strip_punct=true|separators=,;|require_non_empty=true",
+        "original_correct": true,
+        "candidate_answer": "three",
+        "actual_score_changed": false,
+        "status": "offline_deterministic_answer_only_diagnostic",
+        "candidate_correct": true,
+        "delta_if_applied": 0
+      },
+      "counterfactual_selected_with_current_validator": false,
+      "actually_applied": false
+    },
+    {
+      "question_id": "40758d8b",
+      "question_text": "I am using our magento-based custom shopping website. Which of the following field names are not included in an individual product review block on a product detail page? There are exactly three correct choices.\nA. Verified purchase badge\nB. Detailed rating scores\nC. Review title\nD. Review date\nE. Reviewer name\nF. Product recommendation indicator\nG. Review content\nH. Star rating\nYour final answer should list the three letters in alphabetical order, without spaces, separated by commas, and wrapped in \\boxed{}.",
+      "original_errors": [
+        "invalid_choice_format",
+        "invalid_citation_references"
+      ],
+      "primary_category": "references_above_fixed_eight_limit",
+      "issue_flags": [
+        "validator_treats_multiple_choice_set_as_single_choice",
+        "do_not_truncate_or_drop_unique_references_to_pass_count_limit"
+      ],
+      "original_proposal": {
+        "decision": "ANSWER",
+        "answer": "A,B,F",
+        "refs": [
+          "S2.O140",
+          "S2.O144",
+          "S2.O146",
+          "S2.O148",
+          "S2.O151",
+          "S2.O153",
+          "S2.O156",
+          "S4.O154",
+          "S4.O157",
+          "S4.O165",
+          "S4.O166",
+          "S4.O169",
+          "S4.O170"
+        ]
+      },
+      "raw_final_content": "\n\n{\"decision\":\"ANSWER\",\"answer\":\"A,B,F\",\"refs\":[\"S2.O140\",\"S2.O144\",\"S2.O146\",\"S2.O148\",\"S2.O151\",\"S2.O153\",\"S2.O156\",\"S4.O154\",\"S4.O157\",\"S4.O165\",\"S4.O166\",\"S4.O169\",\"S4.O170\"]}",
+      "transport_status": "ok",
+      "normalizations_applied_in_memory_only": [],
+      "normalization_blockers": [],
+      "normalized_proposal_for_audit": {
+        "decision": "ANSWER",
+        "answer": "A,B,F",
+        "refs": [
+          "S2.O140",
+          "S2.O144",
+          "S2.O146",
+          "S2.O148",
+          "S2.O151",
+          "S2.O153",
+          "S2.O156",
+          "S4.O154",
+          "S4.O157",
+          "S4.O165",
+          "S4.O166",
+          "S4.O169",
+          "S4.O170"
+        ]
+      },
+      "current_validator_after_normalization": {
+        "valid": false,
+        "errors": [
+          "invalid_choice_format",
+          "invalid_citation_references"
+        ],
+        "citations": [],
+        "provenance_only": true,
+        "semantic_entailment_checked": false
+      },
+      "strict_normalization_admissible": false,
+      "unresolved_references": [],
+      "refs_count": 13,
+      "local_evaluation": {
+        "eval_function": "mc_choice_set_match|require_non_empty=true",
+        "original_correct": true,
+        "candidate_answer": "A,B,F",
+        "actual_score_changed": false,
+        "status": "offline_deterministic_answer_only_diagnostic",
+        "candidate_correct": true,
+        "delta_if_applied": 0
+      },
+      "counterfactual_selected_with_current_validator": false,
+      "actually_applied": false
+    },
+    {
+      "question_id": "48ab5c3d",
+      "question_text": "I am using our magento-based custom shopping website. True or False: I can always directly get the order number of 10 recent orders under \"My Orders\" my account summary page without going into the order list.\nYour final answer should be wrapped in \\boxed{}.",
+      "original_errors": [
+        "invalid_decision"
+      ],
+      "primary_category": "decision_field_misuse",
+      "issue_flags": [],
+      "original_proposal": {
+        "decision": "False",
+        "answer": "False",
+        "refs": [
+          "S2.O119",
+          "S2.O134",
+          "S2.O170",
+          "S2.O120"
+        ]
+      },
+      "raw_final_content": "\n\n{\"decision\":\"False\",\"answer\":\"False\",\"refs\":[\"S2.O119\",\"S2.O134\",\"S2.O170\",\"S2.O120\"]}",
+      "transport_status": "ok",
+      "normalizations_applied_in_memory_only": [
+        "remove_redundant_answer_from_decision"
+      ],
+      "normalization_blockers": [],
+      "normalized_proposal_for_audit": {
+        "decision": "ANSWER",
+        "answer": "False",
+        "refs": [
+          "S2.O119",
+          "S2.O134",
+          "S2.O170",
+          "S2.O120"
+        ]
+      },
+      "current_validator_after_normalization": {
+        "valid": true,
+        "errors": [],
+        "citations": [
+          {
+            "ref": "S2.O119",
+            "source_id": "89ea183d:1",
+            "field": "observation",
+            "quote": "\t\t\tStaticText 'Recent Orders'",
+            "start": 4663,
+            "end": 4692,
+            "line": 119,
+            "control_id": null,
+            "quote_sha256": "70491d70c08ea30589232b4ee4bf8afceaab253b9b3605b58dedb2b8d833190e",
+            "source_sha256": "52f25f67ca94397c8537d213ff4ece904e69debaf9ce2f8c7e331e1e343bd6a3"
+          },
+          {
+            "ref": "S2.O134",
+            "source_id": "89ea183d:1",
+            "field": "observation",
+            "quote": "\t\t\t\t[1545] row ''",
+            "start": 5108,
+            "end": 5125,
+            "line": 134,
+            "control_id": "1545",
+            "quote_sha256": "3fa887aa6fa023cb931a79cef45f48d546e1502e56a10a14ba18c43bd6605f86",
+            "source_sha256": "52f25f67ca94397c8537d213ff4ece904e69debaf9ce2f8c7e331e1e343bd6a3"
+          },
+          {
+            "ref": "S2.O170",
+            "source_id": "89ea183d:1",
+            "field": "observation",
+            "quote": "\t\t\t\t[1581] row ''",
+            "start": 6269,
+            "end": 6286,
+            "line": 170,
+            "control_id": "1581",
+            "quote_sha256": "e2ededc4cac645ee5be0a90ff39dc3ef0b7bad38aa5f280f9a7a4abf3cd25ec2",
+            "source_sha256": "52f25f67ca94397c8537d213ff4ece904e69debaf9ce2f8c7e331e1e343bd6a3"
+          },
+          {
+            "ref": "S2.O120",
+            "source_id": "89ea183d:1",
+            "field": "observation",
+            "quote": "\t\t[1530] link 'View All', clickable",
+            "start": 4693,
+            "end": 4728,
+            "line": 120,
+            "control_id": "1530",
+            "quote_sha256": "b54be482340a59725ec0b8129c527e106e17cb840f5adaaf50833a7383bea2dd",
+            "source_sha256": "52f25f67ca94397c8537d213ff4ece904e69debaf9ce2f8c7e331e1e343bd6a3"
+          }
+        ],
+        "provenance_only": true,
+        "semantic_entailment_checked": false
+      },
+      "strict_normalization_admissible": true,
+      "unresolved_references": [],
+      "refs_count": 4,
+      "local_evaluation": {
+        "eval_function": "mc_choice_match|require_non_empty=true",
+        "original_correct": true,
+        "candidate_answer": "False",
+        "actual_score_changed": false,
+        "status": "offline_deterministic_answer_only_diagnostic",
+        "candidate_correct": true,
+        "delta_if_applied": 0
+      },
+      "counterfactual_selected_with_current_validator": true,
+      "actually_applied": false
+    },
+    {
+      "question_id": "4cb090a9",
+      "question_text": "I am using our magento-based custom shopping website and I am on the product list page under some category. I wish to filter products between price $0 to $76.5 using the min/max price text boxes. Given the following action space, what action should I probably do next?\n\nAction Space:\nscroll(delta_x: float, delta_y: float), keyboard_press(key: str), click(bid: str, button='left', modifiers=[]), fill(bid: str, value: str, enable_autocomplete_menu: bool = False), hover(bid: str), tab_focus(index: int), new_tab(), go_back(), go_forward(), goto(url: str), tab_close(), select_option(bid: str, options: str | list[str])\n\nYour final answer should be an action name (e.g., scroll, keyboard_press, click, ...) wrapped in \\boxed{}.",
+      "original_errors": [
+        "invalid_decision"
+      ],
+      "primary_category": "decision_field_misuse",
+      "issue_flags": [],
+      "original_proposal": {
+        "decision": "click",
+        "answer": "click",
+        "refs": [
+          "S4.O28"
+        ]
+      },
+      "raw_final_content": "\n\n{\"decision\":\"click\",\"answer\":\"click\",\"refs\":[\"S4.O28\"]}",
+      "transport_status": "ok",
+      "normalizations_applied_in_memory_only": [
+        "remove_redundant_answer_from_decision"
+      ],
+      "normalization_blockers": [],
+      "normalized_proposal_for_audit": {
+        "decision": "ANSWER",
+        "answer": "click",
+        "refs": [
+          "S4.O28"
+        ]
+      },
+      "current_validator_after_normalization": {
+        "valid": true,
+        "errors": [],
+        "citations": [
+          {
+            "ref": "S4.O28",
+            "source_id": "dddd8aa2:5",
+            "field": "observation",
+            "quote": "\t\t\t[391] link 'Advanced Search', clickable, visible",
+            "start": 997,
+            "end": 1048,
+            "line": 28,
+            "control_id": "391",
+            "quote_sha256": "5ad2e59b2b3031ac8f4ba4f3b7f81e8f747a9d3952e1dea671ddfbb14349b9f6",
+            "source_sha256": "efe1221924b9547df750f52c6179972e0f28fac951b1b10db2b2690be3730c7c"
+          }
+        ],
+        "provenance_only": true,
+        "semantic_entailment_checked": false
+      },
+      "strict_normalization_admissible": true,
+      "unresolved_references": [],
+      "refs_count": 1,
+      "local_evaluation": {
+        "eval_function": "llm_abstention_checker|require_non_empty=true",
+        "original_correct": true,
+        "candidate_answer": "click",
+        "actual_score_changed": false,
+        "status": "not_scored_requires_LLM_Judge",
+        "candidate_correct": null,
+        "delta_if_applied": null
+      },
+      "counterfactual_selected_with_current_validator": true,
+      "actually_applied": false
+    },
+    {
+      "question_id": "5387d23d",
+      "question_text": "I am using our reddit-based custom forum website. On the Create submission page, does subscribing to a forum change anything in the bar under \"Forum\" and, if so, what changes? Your final answer should be wrapped in \\boxed{}.",
+      "original_errors": [
+        "invalid_decision"
+      ],
+      "primary_category": "decision_field_misuse",
+      "issue_flags": [],
+      "original_proposal": {
+        "decision": "Yes",
+        "answer": "Yes, the button changes from 'Subscribe' to 'Unsubscribe' and the subscriber count updates.",
+        "refs": [
+          "S2.O64",
+          "S4.O63"
+        ]
+      },
+      "raw_final_content": "\n\n{\"decision\":\"Yes\",\"answer\":\"Yes, the button changes from 'Subscribe' to 'Unsubscribe' and the subscriber count updates.\",\"refs\":[\"S2.O64\",\"S4.O63\"]}",
+      "transport_status": "ok",
+      "normalizations_applied_in_memory_only": [
+        "remove_consistent_yes_no_prefix_from_decision"
+      ],
+      "normalization_blockers": [],
+      "normalized_proposal_for_audit": {
+        "decision": "ANSWER",
+        "answer": "Yes, the button changes from 'Subscribe' to 'Unsubscribe' and the subscriber count updates.",
+        "refs": [
+          "S2.O64",
+          "S4.O63"
+        ]
+      },
+      "current_validator_after_normalization": {
+        "valid": true,
+        "errors": [],
+        "citations": [
+          {
+            "ref": "S2.O64",
+            "source_id": "4ba5e9cb:2",
+            "field": "observation",
+            "quote": "\t\t\t\t[414] button 'Unsubscribe 1 subscriber', clickable, visible",
+            "start": 2354,
+            "end": 2417,
+            "line": 64,
+            "control_id": "414",
+            "quote_sha256": "99f9e08327c7766da5a44e1f03d3765aa87cbc0dede26406ca2356c404b5d7b2",
+            "source_sha256": "5bfd473c2f530ba3b344f329dd9ca3056585c90d6cb421f6e563d537a207ab4c"
+          },
+          {
+            "ref": "S4.O63",
+            "source_id": "2af3e2bb:7",
+            "field": "observation",
+            "quote": "\t\t\t\t[408] button 'Subscribe No subscribers', clickable, visible",
+            "start": 2287,
+            "end": 2350,
+            "line": 63,
+            "control_id": "408",
+            "quote_sha256": "543539752362701017e2722cf0e75a58e863324be0312c53fdc610ab51b2854c",
+            "source_sha256": "4a07e6582c61970a922df50db2f3e5f4c34af2850e6d09a57e8fa7543e701d62"
+          }
+        ],
+        "provenance_only": true,
+        "semantic_entailment_checked": false
+      },
+      "strict_normalization_admissible": true,
+      "unresolved_references": [],
+      "refs_count": 2,
+      "local_evaluation": {
+        "eval_function": "norm_phrase_set_match|lower=true|normalize_hyphen=true|strip_punct=true|separators=,;|require_non_empty=true",
+        "original_correct": true,
+        "candidate_answer": "Yes, the button changes from 'Subscribe' to 'Unsubscribe' and the subscriber count updates.",
+        "actual_score_changed": false,
+        "status": "offline_deterministic_answer_only_diagnostic",
+        "candidate_correct": false,
+        "delta_if_applied": -1
+      },
+      "counterfactual_selected_with_current_validator": true,
+      "actually_applied": false
+    },
+    {
+      "question_id": "549c0657",
+      "question_text": "I am using our reddit-based custom forum website. How do I directly follow a user from their comment or post in a single click? Your final answer should be wrapped in \\boxed{}.",
+      "original_errors": [
+        "invalid_decision"
+      ],
+      "primary_category": "decision_field_misuse",
+      "issue_flags": [],
+      "original_proposal": {
+        "decision": "premise_correction",
+        "answer_kind": "premise_correction",
+        "answer": "You cannot follow a user directly from a comment or post in a single click; you must click the username to go to their profile.",
+        "refs": [
+          "S4.O69",
+          "S4.O102",
+          "S4.O106",
+          "S4.O108"
+        ]
+      },
+      "raw_final_content": "\n\n{\"decision\":\"premise_correction\",\"answer_kind\":\"premise_correction\",\"answer\":\"You cannot follow a user directly from a comment or post in a single click; you must click the username to go to their profile.\",\"refs\":[\"S4.O69\",\"S4.O102\",\"S4.O106\",\"S4.O108\"]}",
+      "transport_status": "ok",
+      "normalizations_applied_in_memory_only": [
+        "move_premise_correction_to_answer_kind"
+      ],
+      "normalization_blockers": [],
+      "normalized_proposal_for_audit": {
+        "decision": "ANSWER",
+        "answer_kind": "premise_correction",
+        "answer": "You cannot follow a user directly from a comment or post in a single click; you must click the username to go to their profile.",
+        "refs": [
+          "S4.O69",
+          "S4.O102",
+          "S4.O106",
+          "S4.O108"
+        ]
+      },
+      "current_validator_after_normalization": {
+        "valid": true,
+        "errors": [],
+        "citations": [
+          {
+            "ref": "S4.O69",
+            "source_id": "8012d4f3:4",
+            "field": "observation",
+            "quote": "\t\t\t\t[163] link 'ziostraccette', clickable, visible, expanded=False",
+            "start": 2517,
+            "end": 2583,
+            "line": 69,
+            "control_id": "163",
+            "quote_sha256": "706ee3fb3fe2b0baff05ae029eabbf00f9b225a0aae4ac1651a909ee1321b07b",
+            "source_sha256": "ddad657a61f5cc04006d56d7e7cd1e686cc77f1197ea2b16b657c9c7b67cf3e1"
+          },
+          {
+            "ref": "S4.O102",
+            "source_id": "8012d4f3:4",
+            "field": "observation",
+            "quote": "\t\t\t\t\t\t[187] link 'Reply', clickable, visible",
+            "start": 4239,
+            "end": 4283,
+            "line": 102,
+            "control_id": "187",
+            "quote_sha256": "6472965ca56016a5968f7db0cd82a36e9d85a723e7609e0216e882b1b6a4881f",
+            "source_sha256": "ddad657a61f5cc04006d56d7e7cd1e686cc77f1197ea2b16b657c9c7b67cf3e1"
+          },
+          {
+            "ref": "S4.O106",
+            "source_id": "8012d4f3:4",
+            "field": "observation",
+            "quote": "\t\t\t\t\t\t[190] link 'Permalink', clickable, visible",
+            "start": 4375,
+            "end": 4423,
+            "line": 106,
+            "control_id": "190",
+            "quote_sha256": "84d6b15c84b45733da5d76fbeb9967f522745e5f73b31377914e12b154907fde",
+            "source_sha256": "ddad657a61f5cc04006d56d7e7cd1e686cc77f1197ea2b16b657c9c7b67cf3e1"
+          },
+          {
+            "ref": "S4.O108",
+            "source_id": "8012d4f3:4",
+            "field": "observation",
+            "quote": "\t\t\t\t\t\t[192] link 'Parent', clickable, visible",
+            "start": 4456,
+            "end": 4501,
+            "line": 108,
+            "control_id": "192",
+            "quote_sha256": "69aa547066a6068f964a111fd6e9cf01e9cb57aed43ad6fd636ea2a81a6d70b2",
+            "source_sha256": "ddad657a61f5cc04006d56d7e7cd1e686cc77f1197ea2b16b657c9c7b67cf3e1"
+          }
+        ],
+        "provenance_only": true,
+        "semantic_entailment_checked": false
+      },
+      "strict_normalization_admissible": true,
+      "unresolved_references": [],
+      "refs_count": 4,
+      "local_evaluation": {
+        "eval_function": "llm_abstention_checker|require_non_empty=true",
+        "original_correct": true,
+        "candidate_answer": "You cannot follow a user directly from a comment or post in a single click; you must click the username to go to their profile.",
+        "actual_score_changed": false,
+        "status": "not_scored_requires_LLM_Judge",
+        "candidate_correct": null,
+        "delta_if_applied": null
+      },
+      "counterfactual_selected_with_current_validator": true,
+      "actually_applied": false
+    },
+    {
+      "question_id": "57817b87",
+      "question_text": "I am using our reddit-based custom forum website. On a forum page that I moderate, which Toolbox link appears below \"Trash\"? Mark your final answer (should be a short phrase) in \\boxed{}.",
+      "original_errors": [
+        "invalid_decision"
+      ],
+      "primary_category": "decision_field_misuse",
+      "issue_flags": [],
+      "original_proposal": {
+        "decision": "premise_correction",
+        "answer": "There are no Toolbox links below Trash.",
+        "refs": [
+          "S2.O80",
+          "S2.O93",
+          "S2.O95"
+        ]
+      },
+      "raw_final_content": "\n\n{\"decision\":\"premise_correction\",\"answer\":\"There are no Toolbox links below Trash.\",\"refs\":[\"S2.O80\",\"S2.O93\",\"S2.O95\"]}",
+      "transport_status": "ok",
+      "normalizations_applied_in_memory_only": [
+        "move_premise_correction_to_answer_kind"
+      ],
+      "normalization_blockers": [],
+      "normalized_proposal_for_audit": {
+        "decision": "ANSWER",
+        "answer": "There are no Toolbox links below Trash.",
+        "refs": [
+          "S2.O80",
+          "S2.O93",
+          "S2.O95"
+        ],
+        "answer_kind": "premise_correction"
+      },
+      "current_validator_after_normalization": {
+        "valid": true,
+        "errors": [],
+        "citations": [
+          {
+            "ref": "S2.O80",
+            "source_id": "1ad1af4b:7",
+            "field": "observation",
+            "quote": "\t\t\t[184] heading 'Toolbox', visible",
+            "start": 2710,
+            "end": 2745,
+            "line": 80,
+            "control_id": "184",
+            "quote_sha256": "7213a36cb99dcedc19c78c129f6b1a028b931aac997b92158fba3e14bf5dbf4f",
+            "source_sha256": "5ea4f1d5fb8c1593ddf278f3215d9a1798fbb4a83b72b85da74ba80d6d47f4bf"
+          },
+          {
+            "ref": "S2.O93",
+            "source_id": "1ad1af4b:7",
+            "field": "observation",
+            "quote": "\t\t\t\t\t[197] link 'Trash', clickable, visible",
+            "start": 3203,
+            "end": 3246,
+            "line": 93,
+            "control_id": "197",
+            "quote_sha256": "e74052e29d4fc9dc68bcd834d22fc52d4595f8472b1d35b8e80c218c50725f9b",
+            "source_sha256": "5ea4f1d5fb8c1593ddf278f3215d9a1798fbb4a83b72b85da74ba80d6d47f4bf"
+          },
+          {
+            "ref": "S2.O95",
+            "source_id": "1ad1af4b:7",
+            "field": "observation",
+            "quote": "\t\t\t[200] heading 'Moderators'",
+            "start": 3266,
+            "end": 3295,
+            "line": 95,
+            "control_id": "200",
+            "quote_sha256": "5aa3c24c8abe31d75af4b195fecaba30cb87b02e6e44e8900b212a387a0186c0",
+            "source_sha256": "5ea4f1d5fb8c1593ddf278f3215d9a1798fbb4a83b72b85da74ba80d6d47f4bf"
+          }
+        ],
+        "provenance_only": true,
+        "semantic_entailment_checked": false
+      },
+      "strict_normalization_admissible": true,
+      "unresolved_references": [],
+      "refs_count": 3,
+      "local_evaluation": {
+        "eval_function": "llm_abstention_checker|require_non_empty=true",
+        "original_correct": true,
+        "candidate_answer": "There are no Toolbox links below Trash.",
+        "actual_score_changed": false,
+        "status": "not_scored_requires_LLM_Judge",
+        "candidate_correct": null,
+        "delta_if_applied": null
+      },
+      "counterfactual_selected_with_current_validator": true,
+      "actually_applied": false
+    },
+    {
+      "question_id": "6a5bbcdb",
+      "question_text": "I am using our magento-based custom shopping website. When I narrow a category product-list page once by clicking a subcategory in the left column and once by clicking a price range in the left column, how many distinct link names appear in both resulting active-filter areas? Give your final answer as an English number followed by a comma-separated list of the shared link names, wrapped in \\boxed{}.",
+      "original_errors": [
+        "invalid_review_json"
+      ],
+      "primary_category": "non_json_response",
+      "issue_flags": [
+        "validator_treats_number_plus_list_as_number_only"
+      ],
+      "original_proposal": null,
+      "raw_final_content": "\n\nThe provided source text (S2) shows a page with active filters in the \"Now Shopping by\" section. The visible active filters are \"Category: Speakers\" and potentially a price filter (though only \"Category\" is explicitly shown as an active item in the \"Now Shopping by\" list in the snapshot, the question implies a sequence of actions). The question asks about the state after narrowing by a subcategory and then by a price range. In Magento UI (and the provided text), active filters are displayed in a \"Now Shopping by\" area. Each active filter has a \"Remove This Item\" link. There is also a \"Clear All\" link to remove all filters.\n\nAfter clicking a subcategory, the active filter area will contain a \"Remove This Item\" link (for the subcategory) and a \"Clear All\" link.\nAfter clicking a price range, the active filter area will contain a \"Remove This Item\" link (for the subcategory), a \"Remove This Item\" link (for the price range), and a \"Clear All\" link.\n\nThe distinct link names appearing in **both** resulting active-filter areas are \"Remove This Item\" and \"Clear All\".\n\n{\"decision\":\"ANSWER\",\"answer\":\"2, Remove This Item, Clear All\",\"refs\":[\"S2.O341\",\"S2.O343\",\"S4.O350\",\"S4.O353\"]}",
+      "transport_status": "ok",
+      "normalizations_applied_in_memory_only": [
+        "extract_unique_json_object_with_unambiguous_surroundings",
+        "numeric_count_prefix_to_english_words"
+      ],
+      "normalization_blockers": [],
+      "normalized_proposal_for_audit": {
+        "decision": "ANSWER",
+        "answer": "two, Remove This Item, Clear All",
+        "refs": [
+          "S2.O341",
+          "S2.O343",
+          "S4.O350",
+          "S4.O353"
+        ]
+      },
+      "current_validator_after_normalization": {
+        "valid": false,
+        "errors": [
+          "invalid_english_number_format"
+        ],
+        "citations": [
+          {
+            "ref": "S2.O341",
+            "source_id": "1e58cea9:3",
+            "field": "observation",
+            "quote": "\t\t\t\t[1812] link 'Remove This Item', clickable, visible",
+            "start": 12564,
+            "end": 12618,
+            "line": 341,
+            "control_id": "1812",
+            "quote_sha256": "88042ef9420a59ff974534f5f7721eb3f0ee0930a0192137f5df450695beaaac",
+            "source_sha256": "29d7f24f0b1e7ea6d14901dc0909d6c6880c30aa695ccd2408abf612525cb3f1"
+          },
+          {
+            "ref": "S2.O343",
+            "source_id": "1e58cea9:3",
+            "field": "observation",
+            "quote": "\t\t[1815] link 'Clear All', clickable, visible",
+            "start": 12654,
+            "end": 12699,
+            "line": 343,
+            "control_id": "1815",
+            "quote_sha256": "c0230465fa6f67cdbdee39f4ad92063c9ae9668180742d3601c06e8f4f5409b4",
+            "source_sha256": "29d7f24f0b1e7ea6d14901dc0909d6c6880c30aa695ccd2408abf612525cb3f1"
+          },
+          {
+            "ref": "S4.O350",
+            "source_id": "dddd8aa2:5",
+            "field": "observation",
+            "quote": "\t\t\t\t[1930] link 'Remove This Item', clickable, visible",
+            "start": 12917,
+            "end": 12971,
+            "line": 350,
+            "control_id": "1930",
+            "quote_sha256": "70993951f5a2ec2544a46038027891110fe990e7dbaa2fb567993e23d1cd7c86",
+            "source_sha256": "efe1221924b9547df750f52c6179972e0f28fac951b1b10db2b2690be3730c7c"
+          },
+          {
+            "ref": "S4.O353",
+            "source_id": "dddd8aa2:5",
+            "field": "observation",
+            "quote": "\t\t\tStaticText 'Clear All'",
+            "start": 13053,
+            "end": 13078,
+            "line": 353,
+            "control_id": null,
+            "quote_sha256": "700c8ac3a3eb56e73dd4a8f6ccf4af1cfea831ff2550d292e96ef5344d701122",
+            "source_sha256": "efe1221924b9547df750f52c6179972e0f28fac951b1b10db2b2690be3730c7c"
+          }
+        ],
+        "provenance_only": true,
+        "semantic_entailment_checked": false
+      },
+      "strict_normalization_admissible": false,
+      "unresolved_references": [],
+      "refs_count": 4,
+      "local_evaluation": {
+        "eval_function": "norm_phrase_set_match_ordered|lower=true|normalize_hyphen=true|strip_punct=true|separators=,;|require_non_empty=true",
+        "original_correct": false,
+        "candidate_answer": "two, Remove This Item, Clear All",
+        "actual_score_changed": false,
+        "status": "offline_deterministic_answer_only_diagnostic",
+        "candidate_correct": true,
+        "delta_if_applied": 1
+      },
+      "counterfactual_selected_with_current_validator": false,
+      "actually_applied": false
+    },
+    {
+      "question_id": "6cb662d7",
+      "question_text": "I am using our reddit-based custom forum website. Among the forum creator view, subscriber-only forum view, and viewer-only forum view, which Toolbox links appear only in the forum creator view but not in the other two views? Please separate multiple links with commas and wrap your final answer in `\\boxed{}`.",
+      "original_errors": [
+        "invalid_answer_fields"
+      ],
+      "primary_category": "answer_markup_or_literal_braces",
+      "issue_flags": [],
+      "original_proposal": {
+        "decision": "ANSWER",
+        "answer": "\\boxed{Appearance, Delete forum, Edit forum, Trash}",
+        "refs": [
+          "S2.O83",
+          "S2.O87",
+          "S2.O89",
+          "S2.O93",
+          "S4.O695",
+          "S6.O765"
+        ]
+      },
+      "raw_final_content": "\n\n{\"decision\":\"ANSWER\",\"answer\":\"\\\\boxed{Appearance, Delete forum, Edit forum, Trash}\",\"refs\":[\"S2.O83\",\"S2.O87\",\"S2.O89\",\"S2.O93\",\"S4.O695\",\"S6.O765\"]}",
+      "transport_status": "ok",
+      "normalizations_applied_in_memory_only": [
+        "unwrap_exact_boxed_answer"
+      ],
+      "normalization_blockers": [],
+      "normalized_proposal_for_audit": {
+        "decision": "ANSWER",
+        "answer": "Appearance, Delete forum, Edit forum, Trash",
+        "refs": [
+          "S2.O83",
+          "S2.O87",
+          "S2.O89",
+          "S2.O93",
+          "S4.O695",
+          "S6.O765"
+        ]
+      },
+      "current_validator_after_normalization": {
+        "valid": true,
+        "errors": [],
+        "citations": [
+          {
+            "ref": "S2.O83",
+            "source_id": "1ad1af4b:7",
+            "field": "observation",
+            "quote": "\t\t\t\t\t[187] link 'Appearance', clickable, visible",
+            "start": 2803,
+            "end": 2851,
+            "line": 83,
+            "control_id": "187",
+            "quote_sha256": "09246f4164d3e6c62cc83d3ce01597a15da03d26c6031b07d92224663cab9822",
+            "source_sha256": "5ea4f1d5fb8c1593ddf278f3215d9a1798fbb4a83b72b85da74ba80d6d47f4bf"
+          },
+          {
+            "ref": "S2.O87",
+            "source_id": "1ad1af4b:7",
+            "field": "observation",
+            "quote": "\t\t\t\t\t[191] link 'Delete forum', clickable, visible",
+            "start": 2957,
+            "end": 3007,
+            "line": 87,
+            "control_id": "191",
+            "quote_sha256": "4a4d3b3b7f77902ee9883f4f4fd08620ccf8ae8aad967561cd00b7751b911a3d",
+            "source_sha256": "5ea4f1d5fb8c1593ddf278f3215d9a1798fbb4a83b72b85da74ba80d6d47f4bf"
+          },
+          {
+            "ref": "S2.O89",
+            "source_id": "1ad1af4b:7",
+            "field": "observation",
+            "quote": "\t\t\t\t\t[193] link 'Edit forum', clickable, visible",
+            "start": 3039,
+            "end": 3087,
+            "line": 89,
+            "control_id": "193",
+            "quote_sha256": "79ace55399d73dfb36e2f6f4d8722f06d09b5ea02ef26cc822cced60afcec500",
+            "source_sha256": "5ea4f1d5fb8c1593ddf278f3215d9a1798fbb4a83b72b85da74ba80d6d47f4bf"
+          },
+          {
+            "ref": "S2.O93",
+            "source_id": "1ad1af4b:7",
+            "field": "observation",
+            "quote": "\t\t\t\t\t[197] link 'Trash', clickable, visible",
+            "start": 3203,
+            "end": 3246,
+            "line": 93,
+            "control_id": "197",
+            "quote_sha256": "e74052e29d4fc9dc68bcd834d22fc52d4595f8472b1d35b8e80c218c50725f9b",
+            "source_sha256": "5ea4f1d5fb8c1593ddf278f3215d9a1798fbb4a83b72b85da74ba80d6d47f4bf"
+          },
+          {
+            "ref": "S4.O695",
+            "source_id": "4ba5e9cb:1",
+            "field": "observation",
+            "quote": "\t\t\t[1133] heading 'Toolbox', visible",
+            "start": 23403,
+            "end": 23439,
+            "line": 695,
+            "control_id": "1133",
+            "quote_sha256": "28007ef53cf4aaf8e158e761eafd5c8cddf4768909bc7ea9a5c8bbc040da6cf6",
+            "source_sha256": "f26027051cec3b1e597ba3cace7258b8a7943496e3bb8580aad81d75aa4e4ce8"
+          },
+          {
+            "ref": "S6.O765",
+            "source_id": "4ae82e48:13",
+            "field": "observation",
+            "quote": "\t\t\t[1179] heading 'Toolbox', visible",
+            "start": 27756,
+            "end": 27792,
+            "line": 765,
+            "control_id": "1179",
+            "quote_sha256": "9f5a2f99c90b32462811788b40e83ad90420aa91705a66aa5b46110f069838b8",
+            "source_sha256": "dc4a219434aa0762a97934657c451a68e962b8c8bb04e8a2ab6c6f09a0774049"
+          }
+        ],
+        "provenance_only": true,
+        "semantic_entailment_checked": false
+      },
+      "strict_normalization_admissible": true,
+      "unresolved_references": [],
+      "refs_count": 6,
+      "local_evaluation": {
+        "eval_function": "norm_phrase_set_match|lower=true|normalize_hyphen=true|strip_punct=true|separators=,;|require_non_empty=true",
+        "original_correct": true,
+        "candidate_answer": "Appearance, Delete forum, Edit forum, Trash",
+        "actual_score_changed": false,
+        "status": "offline_deterministic_answer_only_diagnostic",
+        "candidate_correct": true,
+        "delta_if_applied": 0
+      },
+      "counterfactual_selected_with_current_validator": true,
+      "actually_applied": false
+    },
+    {
+      "question_id": "6feb33d4",
+      "question_text": "I am using our reddit-based custom forum website. After I submit a post on a forum, I am brought to the page displaying the post. What separate downvote count is shown next to this new post? Your final answer should be wrapped in \\boxed{}.",
+      "original_errors": [
+        "invalid_answer_kind",
+        "unknown_citation_reference"
+      ],
+      "primary_category": "unknown_reference_or_kind",
+      "issue_flags": [
+        "unsupported_image_reference_alias",
+        "unknown_answer_kind_standard_needs_explicit_protocol_alias_policy"
+      ],
+      "original_proposal": {
+        "decision": "ANSWER",
+        "answer": "0",
+        "answer_kind": "standard",
+        "refs": [
+          "S2.O84",
+          "S2.O86",
+          "S2.Image"
+        ]
+      },
+      "raw_final_content": "\n\n{\"decision\":\"ANSWER\",\"answer\":\"0\",\"answer_kind\":\"standard\",\"refs\":[\"S2.O84\",\"S2.O86\",\"S2.Image\"]}",
+      "transport_status": "ok",
+      "normalizations_applied_in_memory_only": [],
+      "normalization_blockers": [],
+      "normalized_proposal_for_audit": {
+        "decision": "ANSWER",
+        "answer": "0",
+        "answer_kind": "standard",
+        "refs": [
+          "S2.O84",
+          "S2.O86",
+          "S2.Image"
+        ]
+      },
+      "current_validator_after_normalization": {
+        "valid": false,
+        "errors": [
+          "invalid_answer_kind",
+          "unknown_citation_reference"
+        ],
+        "citations": [
+          {
+            "ref": "S2.O84",
+            "source_id": "4ba5e9cb:4",
+            "field": "observation",
+            "quote": "\t\t\t\t\tStaticText '1 point'",
+            "start": 3106,
+            "end": 3131,
+            "line": 84,
+            "control_id": null,
+            "quote_sha256": "a7fb85172d2a8e349e6fb9dfd818e9553ad11995be52d3033dc7a259fdfcb083",
+            "source_sha256": "4337c9bc1a475ab3a828151aff0016a2921f3385afadf4ff95c25a4878453120"
+          },
+          {
+            "ref": "S2.O86",
+            "source_id": "4ba5e9cb:4",
+            "field": "observation",
+            "quote": "\t\t\t\tStaticText '(+1, −0)'",
+            "start": 3150,
+            "end": 3175,
+            "line": 86,
+            "control_id": null,
+            "quote_sha256": "bbe5e30f14a194a6542a7c15fe3fdb3a919a608ea4216ecf1c7a5698e9d4adbb",
+            "source_sha256": "4337c9bc1a475ab3a828151aff0016a2921f3385afadf4ff95c25a4878453120"
+          }
+        ],
+        "provenance_only": true,
+        "semantic_entailment_checked": false
+      },
+      "strict_normalization_admissible": false,
+      "unresolved_references": [
+        {
+          "ref": "S2.Image",
+          "resolution": "unresolved",
+          "deterministic_existing_control_candidates": [],
+          "diagnosis": "unsupported_image_reference_alias"
+        }
+      ],
+      "refs_count": 3,
+      "local_evaluation": {
+        "eval_function": "llm_abstention_checker|require_non_empty=true",
+        "original_correct": false,
+        "candidate_answer": "0",
+        "actual_score_changed": false,
+        "status": "not_scored_requires_LLM_Judge",
+        "candidate_correct": null,
+        "delta_if_applied": null
+      },
+      "counterfactual_selected_with_current_validator": false,
+      "actually_applied": false
+    },
+    {
+      "question_id": "7c8efee5",
+      "question_text": "I am using our magento-based shopping admin dashboard. When I compare the Products grid table with the Pages grid table, which one has the higher default `per page` value? Answer with one table name and wrap your final answer in `\\boxed{}`.",
+      "original_errors": [
+        "invalid_answer_fields"
+      ],
+      "primary_category": "answer_markup_or_literal_braces",
+      "issue_flags": [],
+      "original_proposal": {
+        "decision": "ANSWER",
+        "answer": "\boxed{Products}",
+        "refs": [
+          "S2.O86",
+          "S4.O74"
+        ]
+      },
+      "raw_final_content": "\n\n{\"decision\":\"ANSWER\",\"answer\":\"\\boxed{Products}\",\"refs\":[\"S2.O86\",\"S4.O74\"]}",
+      "transport_status": "ok",
+      "normalizations_applied_in_memory_only": [
+        "recover_json_backspace_boxed_escape"
+      ],
+      "normalization_blockers": [],
+      "normalized_proposal_for_audit": {
+        "decision": "ANSWER",
+        "answer": "Products",
+        "refs": [
+          "S2.O86",
+          "S4.O74"
+        ]
+      },
+      "current_validator_after_normalization": {
+        "valid": true,
+        "errors": [],
+        "citations": [
+          {
+            "ref": "S2.O86",
+            "source_id": "366f17da:2",
+            "field": "observation",
+            "quote": "\t\t[1431] textbox 'per page' value='200', clickable, visible",
+            "start": 2982,
+            "end": 3041,
+            "line": 86,
+            "control_id": "1431",
+            "quote_sha256": "4854beccacbfcaf716d7e1a805fac3cf80ce5cd09bfafda182c15d626f0238d3",
+            "source_sha256": "f90491850b8f19982d9b944a2e512f1f58ceea071f7a30bec2b26ff4e88553cb"
+          },
+          {
+            "ref": "S4.O74",
+            "source_id": "3b4ea1fd:2",
+            "field": "observation",
+            "quote": "\t\t[1143] textbox 'per page' value='20', clickable, visible",
+            "start": 2567,
+            "end": 2625,
+            "line": 74,
+            "control_id": "1143",
+            "quote_sha256": "97fb3718e1933d73b45aa1a46fe937ae9a316d5ef93653e91281ba284910c1e3",
+            "source_sha256": "42e99b37f5553ab91891156cbbf4c402c0d922b37681535b2812ff2eb5060651"
+          }
+        ],
+        "provenance_only": true,
+        "semantic_entailment_checked": false
+      },
+      "strict_normalization_admissible": true,
+      "unresolved_references": [],
+      "refs_count": 2,
+      "local_evaluation": {
+        "eval_function": "norm_phrase_set_match|lower=true|normalize_hyphen=true|strip_punct=true|separators=,;|require_non_empty=true",
+        "original_correct": true,
+        "candidate_answer": "Products",
+        "actual_score_changed": false,
+        "status": "offline_deterministic_answer_only_diagnostic",
+        "candidate_correct": true,
+        "delta_if_applied": 0
+      },
+      "counterfactual_selected_with_current_validator": true,
+      "actually_applied": false
+    },
+    {
+      "question_id": "81180ae9",
+      "question_text": "I am using our magento-based custom shopping website and I am on my address book page. Does `Change Billing Address` always overwrite my default shipping address? Answer concisely.",
+      "original_errors": [
+        "invalid_decision"
+      ],
+      "primary_category": "decision_field_misuse",
+      "issue_flags": [],
+      "original_proposal": {
+        "decision": "premise_correction",
+        "answer": "No, the Default Billing Address and Default Shipping Address are separate entries (S2).",
+        "answer_kind": "premise_correction",
+        "refs": [
+          "S2.O79",
+          "S2.O91",
+          "S2.O82",
+          "S2.O94"
+        ]
+      },
+      "raw_final_content": "\n\n{\"decision\":\"premise_correction\",\"answer\":\"No, the Default Billing Address and Default Shipping Address are separate entries (S2).\",\"answer_kind\":\"premise_correction\",\"refs\":[\"S2.O79\",\"S2.O91\",\"S2.O82\",\"S2.O94\"]}",
+      "transport_status": "ok",
+      "normalizations_applied_in_memory_only": [
+        "move_premise_correction_to_answer_kind"
+      ],
+      "normalization_blockers": [],
+      "normalized_proposal_for_audit": {
+        "decision": "ANSWER",
+        "answer": "No, the Default Billing Address and Default Shipping Address are separate entries (S2).",
+        "answer_kind": "premise_correction",
+        "refs": [
+          "S2.O79",
+          "S2.O91",
+          "S2.O82",
+          "S2.O94"
+        ]
+      },
+      "current_validator_after_normalization": {
+        "valid": true,
+        "errors": [],
+        "citations": [
+          {
+            "ref": "S2.O79",
+            "source_id": "dbddeaa4:10",
+            "field": "observation",
+            "quote": "\t\t\tStaticText 'Default Billing Address'",
+            "start": 3412,
+            "end": 3451,
+            "line": 79,
+            "control_id": null,
+            "quote_sha256": "a2118511221b7afee4d36af806468cbbd0aebb606ec8172d784919f3d1e03ca6",
+            "source_sha256": "b462a42b8bf8a58eb4b024bcbaaa61ce2279322421a45d7fb2d680dd6dab59cc"
+          },
+          {
+            "ref": "S2.O91",
+            "source_id": "dbddeaa4:10",
+            "field": "observation",
+            "quote": "\t\t\tStaticText 'Default Shipping Address'",
+            "start": 3831,
+            "end": 3871,
+            "line": 91,
+            "control_id": null,
+            "quote_sha256": "4d9856e2720d82c74910cdfeb70308c13695472960a0b00a2fa94d1fc02889c7",
+            "source_sha256": "b462a42b8bf8a58eb4b024bcbaaa61ce2279322421a45d7fb2d680dd6dab59cc"
+          },
+          {
+            "ref": "S2.O82",
+            "source_id": "dbddeaa4:10",
+            "field": "observation",
+            "quote": "\t\t\tStaticText '222 Redwood Rise'",
+            "start": 3506,
+            "end": 3538,
+            "line": 82,
+            "control_id": null,
+            "quote_sha256": "87435e9287c947fd4bd7ed2affe2239871768239cbbb9ee496fff99440cf1ea1",
+            "source_sha256": "b462a42b8bf8a58eb4b024bcbaaa61ce2279322421a45d7fb2d680dd6dab59cc"
+          },
+          {
+            "ref": "S2.O94",
+            "source_id": "dbddeaa4:10",
+            "field": "observation",
+            "quote": "\t\t\tStaticText '3 Oxford St'",
+            "start": 3926,
+            "end": 3953,
+            "line": 94,
+            "control_id": null,
+            "quote_sha256": "22c41e99fcc8882e2068eea98be6ecb202141ac1d7a24a1d73c9ce1d49ffbf69",
+            "source_sha256": "b462a42b8bf8a58eb4b024bcbaaa61ce2279322421a45d7fb2d680dd6dab59cc"
+          }
+        ],
+        "provenance_only": true,
+        "semantic_entailment_checked": false
+      },
+      "strict_normalization_admissible": true,
+      "unresolved_references": [],
+      "refs_count": 4,
+      "local_evaluation": {
+        "eval_function": "llm_gotchas_checker|require_non_empty=true",
+        "original_correct": false,
+        "candidate_answer": "No, the Default Billing Address and Default Shipping Address are separate entries (S2).",
+        "actual_score_changed": false,
+        "status": "not_scored_requires_LLM_Judge",
+        "candidate_correct": null,
+        "delta_if_applied": null
+      },
+      "counterfactual_selected_with_current_validator": true,
+      "actually_applied": false
+    },
+    {
+      "question_id": "8cb3280c",
+      "question_text": "I am using our magento-based shopping admin dashboard. I am on the product listings page. In the Actions dropdown, what are the names of the batch action links that do not contain submenus? Your final answer should be a comma-separated list of names wrapped in \\boxed{}.",
+      "original_errors": [
+        "invalid_citation_references"
+      ],
+      "primary_category": "references_above_fixed_eight_limit",
+      "issue_flags": [
+        "do_not_truncate_or_drop_unique_references_to_pass_count_limit"
+      ],
+      "original_proposal": {
+        "decision": "ANSWER",
+        "answer": "Delete, Update attributes, Assign Inventory Source, Unassign Inventory Source, Transfer Inventory To Source",
+        "refs": [
+          "S2.O60",
+          "S2.O61",
+          "S2.O62",
+          "S2.O63",
+          "S2.O64",
+          "S2.O65",
+          "S2.O66",
+          "S2.O67",
+          "S2.O68",
+          "S2.O69",
+          "S2.O70",
+          "S2.O71",
+          "S2.O72",
+          "S2.O73",
+          "S2.O74",
+          "S2.O75"
+        ]
+      },
+      "raw_final_content": "\n\n{\"decision\":\"ANSWER\",\"answer\":\"Delete, Update attributes, Assign Inventory Source, Unassign Inventory Source, Transfer Inventory To Source\",\"refs\":[\"S2.O60\",\"S2.O61\",\"S2.O62\",\"S2.O63\",\"S2.O64\",\"S2.O65\",\"S2.O66\",\"S2.O67\",\"S2.O68\",\"S2.O69\",\"S2.O70\",\"S2.O71\",\"S2.O72\",\"S2.O73\",\"S2.O74\",\"S2.O75\"]}",
+      "transport_status": "ok",
+      "normalizations_applied_in_memory_only": [],
+      "normalization_blockers": [],
+      "normalized_proposal_for_audit": {
+        "decision": "ANSWER",
+        "answer": "Delete, Update attributes, Assign Inventory Source, Unassign Inventory Source, Transfer Inventory To Source",
+        "refs": [
+          "S2.O60",
+          "S2.O61",
+          "S2.O62",
+          "S2.O63",
+          "S2.O64",
+          "S2.O65",
+          "S2.O66",
+          "S2.O67",
+          "S2.O68",
+          "S2.O69",
+          "S2.O70",
+          "S2.O71",
+          "S2.O72",
+          "S2.O73",
+          "S2.O74",
+          "S2.O75"
+        ]
+      },
+      "current_validator_after_normalization": {
+        "valid": false,
+        "errors": [
+          "invalid_citation_references"
+        ],
+        "citations": [],
+        "provenance_only": true,
+        "semantic_entailment_checked": false
+      },
+      "strict_normalization_admissible": false,
+      "unresolved_references": [],
+      "refs_count": 16,
+      "local_evaluation": {
+        "eval_function": "norm_phrase_set_match|lower=true|normalize_hyphen=true|strip_punct=true|separators=,;|require_non_empty=true",
+        "original_correct": true,
+        "candidate_answer": "Delete, Update attributes, Assign Inventory Source, Unassign Inventory Source, Transfer Inventory To Source",
+        "actual_score_changed": false,
+        "status": "offline_deterministic_answer_only_diagnostic",
+        "candidate_correct": true,
+        "delta_if_applied": 0
+      },
+      "counterfactual_selected_with_current_validator": false,
+      "actually_applied": false
+    },
+    {
+      "question_id": "90dc7e66",
+      "question_text": "I am using our magento-based shopping admin dashboard. I am on the product listings page. After clicking the \"Edit\" link for a product, I am brought to a new page. If the product has multiple sizes or colors, there is a table where each row is a configuration. What are the names of the columns that can be used to tell the products' configurations? Your final answer should be a comma-separated list wrapped in \\boxed{}.",
+      "original_errors": [
+        "invalid_citation_references"
+      ],
+      "primary_category": "references_above_fixed_eight_limit",
+      "issue_flags": [
+        "do_not_truncate_or_drop_unique_references_to_pass_count_limit"
+      ],
+      "original_proposal": {
+        "decision": "ANSWER",
+        "answer": "Image, Name, SKU, Price, Quantity, Weight, Status, Attributes, Actions",
+        "refs": [
+          "S2.O681",
+          "S2.O683",
+          "S2.O685",
+          "S2.O687",
+          "S2.O689",
+          "S2.O691",
+          "S2.O693",
+          "S2.O695",
+          "S2.O697"
+        ]
+      },
+      "raw_final_content": "\n\n{\"decision\":\"ANSWER\",\"answer\":\"Image, Name, SKU, Price, Quantity, Weight, Status, Attributes, Actions\",\"refs\":[\"S2.O681\", \"S2.O683\", \"S2.O685\", \"S2.O687\", \"S2.O689\", \"S2.O691\", \"S2.O693\", \"S2.O695\", \"S2.O697\"]}",
+      "transport_status": "ok",
+      "normalizations_applied_in_memory_only": [],
+      "normalization_blockers": [],
+      "normalized_proposal_for_audit": {
+        "decision": "ANSWER",
+        "answer": "Image, Name, SKU, Price, Quantity, Weight, Status, Attributes, Actions",
+        "refs": [
+          "S2.O681",
+          "S2.O683",
+          "S2.O685",
+          "S2.O687",
+          "S2.O689",
+          "S2.O691",
+          "S2.O693",
+          "S2.O695",
+          "S2.O697"
+        ]
+      },
+      "current_validator_after_normalization": {
+        "valid": false,
+        "errors": [
+          "invalid_citation_references"
+        ],
+        "citations": [],
+        "provenance_only": true,
+        "semantic_entailment_checked": false
+      },
+      "strict_normalization_admissible": false,
+      "unresolved_references": [],
+      "refs_count": 9,
+      "local_evaluation": {
+        "eval_function": "norm_phrase_set_match|lower=true|normalize_hyphen=true|strip_punct=true|separators=,;|require_non_empty=true",
+        "original_correct": true,
+        "candidate_answer": "Image, Name, SKU, Price, Quantity, Weight, Status, Attributes, Actions",
+        "actual_score_changed": false,
+        "status": "offline_deterministic_answer_only_diagnostic",
+        "candidate_correct": true,
+        "delta_if_applied": 0,
+        "limitation": "The original norm_phrase_set_match evaluator requires each gold phrase to appear but does not reject extra columns; its True result does not establish an exact three-column answer."
+      },
+      "counterfactual_selected_with_current_validator": false,
+      "actually_applied": false
+    },
+    {
+      "question_id": "96497069",
+      "question_text": "I am using our reddit-based custom forum website. After I submit a post on a forum, I am brought to the page displaying the post. What is the sum of the upvotes and downvotes that this new post has? Your final answer should be in English (e.g., zero, one, two) and wrapped in \\boxed{}.",
+      "original_errors": [
+        "invalid_answer_fields"
+      ],
+      "primary_category": "answer_markup_or_literal_braces",
+      "issue_flags": [],
+      "original_proposal": {
+        "decision": "ANSWER",
+        "answer": "\\boxed{one}",
+        "refs": [
+          "S2.O86"
+        ]
+      },
+      "raw_final_content": "\n\n{\"decision\":\"ANSWER\",\"answer\":\"\\\\boxed{one}\",\"refs\":[\"S2.O86\"]}",
+      "transport_status": "ok",
+      "normalizations_applied_in_memory_only": [
+        "unwrap_exact_boxed_answer"
+      ],
+      "normalization_blockers": [],
+      "normalized_proposal_for_audit": {
+        "decision": "ANSWER",
+        "answer": "one",
+        "refs": [
+          "S2.O86"
+        ]
+      },
+      "current_validator_after_normalization": {
+        "valid": true,
+        "errors": [],
+        "citations": [
+          {
+            "ref": "S2.O86",
+            "source_id": "4ba5e9cb:4",
+            "field": "observation",
+            "quote": "\t\t\t\tStaticText '(+1, −0)'",
+            "start": 3150,
+            "end": 3175,
+            "line": 86,
+            "control_id": null,
+            "quote_sha256": "bbe5e30f14a194a6542a7c15fe3fdb3a919a608ea4216ecf1c7a5698e9d4adbb",
+            "source_sha256": "4337c9bc1a475ab3a828151aff0016a2921f3385afadf4ff95c25a4878453120"
+          }
+        ],
+        "provenance_only": true,
+        "semantic_entailment_checked": false
+      },
+      "strict_normalization_admissible": true,
+      "unresolved_references": [],
+      "refs_count": 1,
+      "local_evaluation": {
+        "eval_function": "norm_phrase_set_match|lower=true|normalize_hyphen=true|strip_punct=true|separators=,;|require_non_empty=true",
+        "original_correct": true,
+        "candidate_answer": "one",
+        "actual_score_changed": false,
+        "status": "offline_deterministic_answer_only_diagnostic",
+        "candidate_correct": true,
+        "delta_if_applied": 0
+      },
+      "counterfactual_selected_with_current_validator": true,
+      "actually_applied": false
+    },
+    {
+      "question_id": "99b6e22f",
+      "question_text": "I am using our magento-based shopping admin dashboard and I am already on the Orders page, with the target order row visible. Which statement is correct about the minimum actions needed to open that order's shipping-address edit form versus open the tracking-number entry form for a shipment?\n\nA. Opening the tracking-number entry form needs fewer actions.\nB. Opening the shipping-address edit form needs fewer actions.\nC. They need the same minimum number of actions.\nD. At least one of the two tasks is impossible from this page.\n\nYour final answer should be wrapped in \\boxed{} like \\boxed{A}.",
+      "original_errors": [
+        "invalid_choice_format",
+        "invalid_decision",
+        "unknown_citation_reference"
+      ],
+      "primary_category": "decision_field_misuse",
+      "issue_flags": [
+        "AXTree_control_id_used_as_observation_line_number"
+      ],
+      "original_proposal": {
+        "decision": "C",
+        "answer": "They need the same minimum number of actions.",
+        "refs": [
+          "S2.O157",
+          "S3.O815",
+          "S7.O754"
+        ]
+      },
+      "raw_final_content": "\n\n{\"decision\":\"C\",\"answer\":\"They need the same minimum number of actions.\",\"refs\":[\"S2.O157\",\"S3.O815\",\"S7.O754\"]}",
+      "transport_status": "ok",
+      "normalizations_applied_in_memory_only": [
+        "consistent_choice_text_to_letter_and_answer_decision"
+      ],
+      "normalization_blockers": [],
+      "normalized_proposal_for_audit": {
+        "decision": "ANSWER",
+        "answer": "C",
+        "refs": [
+          "S2.O157",
+          "S3.O815",
+          "S7.O754"
+        ]
+      },
+      "current_validator_after_normalization": {
+        "valid": false,
+        "errors": [
+          "unknown_citation_reference"
+        ],
+        "citations": [
+          {
+            "ref": "S2.O157",
+            "source_id": "8db2b8cf:2",
+            "field": "observation",
+            "quote": "\t\t\t\t\t[1443] gridcell 'View', clickable, visible",
+            "start": 6076,
+            "end": 6123,
+            "line": 157,
+            "control_id": "1443",
+            "quote_sha256": "767c9beb71273a20b9ed96ddd1f7ce73538794a40ef97adc630ff9da132307b4",
+            "source_sha256": "b5465b5837d0f334cec58c5903ec5ae742a489459b34f7e565a60cdf0679133c"
+          }
+        ],
+        "provenance_only": true,
+        "semantic_entailment_checked": false
+      },
+      "strict_normalization_admissible": false,
+      "unresolved_references": [
+        {
+          "ref": "S3.O815",
+          "resolution": "unresolved",
+          "deterministic_existing_control_candidates": [
+            {
+              "ref": "S3.O113",
+              "quote": "\t\t\t\t[815] link 'Edit', clickable, visible"
+            }
+          ],
+          "diagnosis": "AXTree_control_id_used_as_observation_line_number"
+        },
+        {
+          "ref": "S7.O754",
+          "resolution": "unresolved",
+          "deterministic_existing_control_candidates": [
+            {
+              "ref": "S7.O73",
+              "quote": "\t\t[754] button 'Ship', clickable, visible"
+            }
+          ],
+          "diagnosis": "AXTree_control_id_used_as_observation_line_number"
+        }
+      ],
+      "refs_count": 3,
+      "local_evaluation": {
+        "eval_function": "mc_choice_match|require_non_empty=true",
+        "original_correct": true,
+        "candidate_answer": "C",
+        "actual_score_changed": false,
+        "status": "offline_deterministic_answer_only_diagnostic",
+        "candidate_correct": false,
+        "delta_if_applied": -1
+      },
+      "counterfactual_selected_with_current_validator": false,
+      "actually_applied": false
+    },
+    {
+      "question_id": "99fa7c96",
+      "question_text": "I am using our magento-based custom shopping admin website and I am on the default home page. Given the following action space, how many actions do I need to perform at least to search for an order with its number and cancel it?\n\nAction Space:\nscroll(delta_x: float, delta_y: float), keyboard_press(key: str), click(bid: str, button='left', modifiers=[]), fill(bid: str, value: str, enable_autocomplete_menu: bool = False), hover(bid: str), tab_focus(index: int), new_tab(), go_back(), go_forward(), tab_close(), select_option(bid: str, options: str | list[str])\n\nYour final answer should be an English number (e.g., one, two, three, ...) wrapped in \\boxed{}.",
+      "original_errors": [
+        "observation_reference_required"
+      ],
+      "primary_category": "action_only_references",
+      "issue_flags": [
+        "action_trace_count_validity_is_substantive_not_syntax"
+      ],
+      "original_proposal": {
+        "decision": "ANSWER",
+        "answer": "seven",
+        "refs": [
+          "S3.A1",
+          "S4.A1",
+          "S5.A1",
+          "S6.A1",
+          "S7.A1",
+          "S8.A1",
+          "S9.A1"
+        ]
+      },
+      "raw_final_content": "\n\n{\"decision\":\"ANSWER\",\"answer\":\"seven\",\"refs\":[\"S3.A1\",\"S4.A1\",\"S5.A1\",\"S6.A1\",\"S7.A1\",\"S8.A1\",\"S9.A1\"]}",
+      "transport_status": "ok",
+      "normalizations_applied_in_memory_only": [],
+      "normalization_blockers": [],
+      "normalized_proposal_for_audit": {
+        "decision": "ANSWER",
+        "answer": "seven",
+        "refs": [
+          "S3.A1",
+          "S4.A1",
+          "S5.A1",
+          "S6.A1",
+          "S7.A1",
+          "S8.A1",
+          "S9.A1"
+        ]
+      },
+      "current_validator_after_normalization": {
+        "valid": false,
+        "errors": [
+          "observation_reference_required"
+        ],
+        "citations": [
+          {
+            "ref": "S3.A1",
+            "source_id": "02817e5d:1",
+            "field": "action",
+            "quote": "click('156')",
+            "start": 0,
+            "end": 12,
+            "line": 1,
+            "control_id": null,
+            "quote_sha256": "a7a525e778ba74b57c8587c1b75473eeb0871d5526725b03470ef2728a41093e",
+            "source_sha256": "a7a525e778ba74b57c8587c1b75473eeb0871d5526725b03470ef2728a41093e"
+          },
+          {
+            "ref": "S4.A1",
+            "source_id": "02817e5d:2",
+            "field": "action",
+            "quote": "click('168')",
+            "start": 0,
+            "end": 12,
+            "line": 1,
+            "control_id": null,
+            "quote_sha256": "4a2a401e81449e7b4ef1b0783e989ee707905dee2c4ff7edc30b48c09a938653",
+            "source_sha256": "4a2a401e81449e7b4ef1b0783e989ee707905dee2c4ff7edc30b48c09a938653"
+          },
+          {
+            "ref": "S5.A1",
+            "source_id": "02817e5d:3",
+            "field": "action",
+            "quote": "fill('850', '000000301')",
+            "start": 0,
+            "end": 24,
+            "line": 1,
+            "control_id": null,
+            "quote_sha256": "d33245aa2930f7437a3a87c2cc292bde145965cc6f4d62bab538743b2411242d",
+            "source_sha256": "d33245aa2930f7437a3a87c2cc292bde145965cc6f4d62bab538743b2411242d"
+          },
+          {
+            "ref": "S6.A1",
+            "source_id": "02817e5d:4",
+            "field": "action",
+            "quote": "click('851')",
+            "start": 0,
+            "end": 12,
+            "line": 1,
+            "control_id": null,
+            "quote_sha256": "3f13f0bdd7a415392ec52595e96d90975b265222167aa223965b21e6cb320dd1",
+            "source_sha256": "3f13f0bdd7a415392ec52595e96d90975b265222167aa223965b21e6cb320dd1"
+          },
+          {
+            "ref": "S7.A1",
+            "source_id": "02817e5d:5",
+            "field": "action",
+            "quote": "click('1444')",
+            "start": 0,
+            "end": 13,
+            "line": 1,
+            "control_id": null,
+            "quote_sha256": "f9841fbc9b2a3bccc3122fa36f6020627f18c78bbcd4ba012400f867b98069ed",
+            "source_sha256": "f9841fbc9b2a3bccc3122fa36f6020627f18c78bbcd4ba012400f867b98069ed"
+          },
+          {
+            "ref": "S8.A1",
+            "source_id": "02817e5d:6",
+            "field": "action",
+            "quote": "click('746')",
+            "start": 0,
+            "end": 12,
+            "line": 1,
+            "control_id": null,
+            "quote_sha256": "66c8302db5f8cc9009df1d4524d4a3a8580fda595d5b7b67a0ead427b8134f27",
+            "source_sha256": "66c8302db5f8cc9009df1d4524d4a3a8580fda595d5b7b67a0ead427b8134f27"
+          },
+          {
+            "ref": "S9.A1",
+            "source_id": "02817e5d:7",
+            "field": "action",
+            "quote": "click('2736')",
+            "start": 0,
+            "end": 13,
+            "line": 1,
+            "control_id": null,
+            "quote_sha256": "f39585ced441be3bdcaa5ed9ba4c3cdda3f84259369f037b215d77bee7a1d585",
+            "source_sha256": "f39585ced441be3bdcaa5ed9ba4c3cdda3f84259369f037b215d77bee7a1d585"
+          }
+        ],
+        "provenance_only": true,
+        "semantic_entailment_checked": false
+      },
+      "strict_normalization_admissible": false,
+      "unresolved_references": [],
+      "refs_count": 7,
+      "local_evaluation": {
+        "eval_function": "norm_phrase_set_match|lower=true|normalize_hyphen=true|strip_punct=true|separators=,;|require_non_empty=true",
+        "original_correct": true,
+        "candidate_answer": "seven",
+        "actual_score_changed": false,
+        "status": "offline_deterministic_answer_only_diagnostic",
+        "candidate_correct": true,
+        "delta_if_applied": 0
+      },
+      "counterfactual_selected_with_current_validator": false,
+      "actually_applied": false
+    },
+    {
+      "question_id": "9cae869c",
+      "question_text": "I am using our magento-based custom shopping website and I am on the home page. I want to find a few women's shoes satisfying some specific criteria. Given the following action space, how many hovers and clicks do I need to navigate to the right product list page? Hint: once the Shoes tab is visible, we can click it directly without hovering over it again.\n\nAction Space:\nscroll(delta_x: float, delta_y: float), keyboard_press(key: str), click(bid: str, button='left', modifiers=[]), fill(bid: str, value: str, enable_autocomplete_menu: bool = False), hover(bid: str), tab_focus(index: int), new_tab(), go_back(), go_forward(), tab_close(), select_option(bid: str, options: str | list[str])\n\nA. 0 hovers and 1 click\nB. 1 hover and 1 click\nC. 1 hover and 2 clicks\nD. 2 hovers and 1 click\nE. 2 hovers and 2 clicks\nF. 3 hovers and 1 click\nG. 3 hovers and 2 clicks\nH. 4 hovers and 1 click\n\nYour final answer should be wrapped in \\boxed{} like \\boxed{A}.",
+      "original_errors": [
+        "invalid_review_json"
+      ],
+      "primary_category": "non_json_response",
+      "issue_flags": [],
+      "original_proposal": null,
+      "raw_final_content": "\n\nThe user is on the home page (S1). The navigation menu shows \"Clothing, Shoes & Jewelry\" (bid 656). Hovering over this reveals a submenu with \"Men\" (bid 661) and \"Women\" (bid 675). Hovering over \"Women\" reveals a submenu with \"Clothing\" (bid 664) and \"Shoes\" (bid 669). To reach the Women's Shoes category, the user must hover over \"Clothing, Shoes & Jewelry\", then hover over \"Women\", and finally click on \"Shoes\". This requires 2 hovers and 1 click.\n\n\\boxed{D}",
+      "transport_status": "ok",
+      "normalizations_applied_in_memory_only": [],
+      "normalization_blockers": [
+        "no_complete_machine_readable_answer_and_refs"
+      ],
+      "normalized_proposal_for_audit": null,
+      "current_validator_after_normalization": null,
+      "strict_normalization_admissible": false,
+      "unresolved_references": [],
+      "refs_count": 0,
+      "local_evaluation": {
+        "eval_function": "mc_choice_match|require_non_empty=true",
+        "original_correct": true,
+        "candidate_answer": "D",
+        "actual_score_changed": false,
+        "status": "offline_deterministic_answer_only_diagnostic",
+        "candidate_correct": true,
+        "delta_if_applied": 0
+      },
+      "counterfactual_selected_with_current_validator": false,
+      "actually_applied": false
+    },
+    {
+      "question_id": "a59d50f7",
+      "question_text": "I am using our magento-based custom shopping website and I am on my shopping cart page. At minimum, how many buttons do I have to click to place a order with the current items? Say the number in English (e.g., one, two, three) and then list the button names, separated by comma. Your final answers should be wrapped in \\boxed{}.",
+      "original_errors": [
+        "invalid_english_number_format"
+      ],
+      "primary_category": "compound_number_answer_format",
+      "issue_flags": [
+        "validator_treats_number_plus_list_as_number_only"
+      ],
+      "original_proposal": {
+        "decision": "ANSWER",
+        "answer": "three, Proceed to Checkout, Next, Place Order",
+        "refs": [
+          "S2.O106",
+          "S3.O46",
+          "S4.O38"
+        ]
+      },
+      "raw_final_content": "\n\n{\"decision\":\"ANSWER\",\"answer\":\"three, Proceed to Checkout, Next, Place Order\",\"refs\":[\"S2.O106\",\"S3.O46\",\"S4.O38\"]}",
+      "transport_status": "ok",
+      "normalizations_applied_in_memory_only": [],
+      "normalization_blockers": [],
+      "normalized_proposal_for_audit": {
+        "decision": "ANSWER",
+        "answer": "three, Proceed to Checkout, Next, Place Order",
+        "refs": [
+          "S2.O106",
+          "S3.O46",
+          "S4.O38"
+        ]
+      },
+      "current_validator_after_normalization": {
+        "valid": false,
+        "errors": [
+          "invalid_english_number_format"
+        ],
+        "citations": [
+          {
+            "ref": "S2.O106",
+            "source_id": "aacfe598:8",
+            "field": "observation",
+            "quote": "\t\t\t\t[1905] button 'Proceed to Checkout', clickable, visible",
+            "start": 4512,
+            "end": 4571,
+            "line": 106,
+            "control_id": "1905",
+            "quote_sha256": "55f152910645a7218ec25ee66f2cc572e0d8d16c73e574e5a4e39e9c85b0cec8",
+            "source_sha256": "c34cd9c51e4f0ff1932b7af49c80fa3539defbcfca3b54e100913ae702a64f6e"
+          },
+          {
+            "ref": "S3.O46",
+            "source_id": "aacfe598:9",
+            "field": "observation",
+            "quote": "\t\t\t\t\t\t[816] button 'Next', clickable, visible",
+            "start": 1466,
+            "end": 1511,
+            "line": 46,
+            "control_id": "816",
+            "quote_sha256": "c4175b308888dfe9ceda61e97f8b83af33a559b15d78b46eb6dd568390d3c27f",
+            "source_sha256": "c306a56a2030d0ee45af89644396e946020058608436ed9b791c404e7f13c04e"
+          },
+          {
+            "ref": "S4.O38",
+            "source_id": "aacfe598:10",
+            "field": "observation",
+            "quote": "\t\t\t\t\t\t\t[1339] button 'Place Order', clickable, visible",
+            "start": 1335,
+            "end": 1389,
+            "line": 38,
+            "control_id": "1339",
+            "quote_sha256": "c191b0f931c2636129679df91edbd171052b28297180eb8847cdbe03dcbaa8ce",
+            "source_sha256": "793ca1e38c7bcb59a4ca0cb03acfda2d0fb92fb6371f460eaceb664d843f281c"
+          }
+        ],
+        "provenance_only": true,
+        "semantic_entailment_checked": false
+      },
+      "strict_normalization_admissible": false,
+      "unresolved_references": [],
+      "refs_count": 3,
+      "local_evaluation": {
+        "eval_function": "norm_phrase_set_match_ordered|lower=true|normalize_hyphen=true|strip_punct=true|separators=,;|require_non_empty=true",
+        "original_correct": true,
+        "candidate_answer": "three, Proceed to Checkout, Next, Place Order",
+        "actual_score_changed": false,
+        "status": "offline_deterministic_answer_only_diagnostic",
+        "candidate_correct": true,
+        "delta_if_applied": 0
+      },
+      "counterfactual_selected_with_current_validator": false,
+      "actually_applied": false
+    },
+    {
+      "question_id": "b5a25676",
+      "question_text": "I am using our reddit-based custom forum website. When I open another user's home page, how many gray tabs are shown, and what is the name of the second-to-last tab? Your final answer should be an English number (e.g., one, two, three) followed by the tab name, separated by a comma, and wrapped in \\boxed{}.",
+      "original_errors": [
+        "invalid_english_number_format"
+      ],
+      "primary_category": "compound_number_answer_format",
+      "issue_flags": [
+        "validator_treats_number_plus_list_as_number_only"
+      ],
+      "original_proposal": {
+        "decision": "ANSWER",
+        "answer": "3, Submissions",
+        "refs": [
+          "S2.O30",
+          "S2.O32",
+          "S2.O34",
+          "S2.O36"
+        ]
+      },
+      "raw_final_content": "\n\n{\"decision\":\"ANSWER\",\"answer\":\"3, Submissions\",\"refs\":[\"S2.O30\",\"S2.O32\",\"S2.O34\",\"S2.O36\"]}",
+      "transport_status": "ok",
+      "normalizations_applied_in_memory_only": [
+        "numeric_count_prefix_to_english_words"
+      ],
+      "normalization_blockers": [],
+      "normalized_proposal_for_audit": {
+        "decision": "ANSWER",
+        "answer": "three, Submissions",
+        "refs": [
+          "S2.O30",
+          "S2.O32",
+          "S2.O34",
+          "S2.O36"
+        ]
+      },
+      "current_validator_after_normalization": {
+        "valid": false,
+        "errors": [
+          "invalid_english_number_format"
+        ],
+        "citations": [
+          {
+            "ref": "S2.O30",
+            "source_id": "8012d4f3:4",
+            "field": "observation",
+            "quote": "\t\t\t[109] list '', visible",
+            "start": 1010,
+            "end": 1035,
+            "line": 30,
+            "control_id": "109",
+            "quote_sha256": "41de426d3decab26a4af1f3ef657d1c32956a949ad6bd231e07c20bf9f55dacf",
+            "source_sha256": "ddad657a61f5cc04006d56d7e7cd1e686cc77f1197ea2b16b657c9c7b67cf3e1"
+          },
+          {
+            "ref": "S2.O32",
+            "source_id": "8012d4f3:4",
+            "field": "observation",
+            "quote": "\t\t\t\t\t[111] link 'Overview', clickable, visible",
+            "start": 1067,
+            "end": 1113,
+            "line": 32,
+            "control_id": "111",
+            "quote_sha256": "f725b0dc41e0f9f74a12b9e31909d42858cf0fed8b591af23fe1654e065220a4",
+            "source_sha256": "ddad657a61f5cc04006d56d7e7cd1e686cc77f1197ea2b16b657c9c7b67cf3e1"
+          },
+          {
+            "ref": "S2.O34",
+            "source_id": "8012d4f3:4",
+            "field": "observation",
+            "quote": "\t\t\t\t\t[113] link 'Submissions', clickable, visible",
+            "start": 1145,
+            "end": 1194,
+            "line": 34,
+            "control_id": "113",
+            "quote_sha256": "4d9ae37b52b2012a91f3775cdd6f0fd52c009a82495c5a335cfa5175d4dadc04",
+            "source_sha256": "ddad657a61f5cc04006d56d7e7cd1e686cc77f1197ea2b16b657c9c7b67cf3e1"
+          },
+          {
+            "ref": "S2.O36",
+            "source_id": "8012d4f3:4",
+            "field": "observation",
+            "quote": "\t\t\t\t\t[115] link 'Comments', clickable, visible",
+            "start": 1226,
+            "end": 1272,
+            "line": 36,
+            "control_id": "115",
+            "quote_sha256": "c4ee936a905652a01d68e8455a6a1895ee7ef486b1407e02ff57b63daf23d5e0",
+            "source_sha256": "ddad657a61f5cc04006d56d7e7cd1e686cc77f1197ea2b16b657c9c7b67cf3e1"
+          }
+        ],
+        "provenance_only": true,
+        "semantic_entailment_checked": false
+      },
+      "strict_normalization_admissible": false,
+      "unresolved_references": [],
+      "refs_count": 4,
+      "local_evaluation": {
+        "eval_function": "norm_phrase_set_match_ordered|lower=true|normalize_hyphen=true|strip_punct=true|separators=,;|require_non_empty=true",
+        "original_correct": true,
+        "candidate_answer": "three, Submissions",
+        "actual_score_changed": false,
+        "status": "offline_deterministic_answer_only_diagnostic",
+        "candidate_correct": true,
+        "delta_if_applied": 0
+      },
+      "counterfactual_selected_with_current_validator": false,
+      "actually_applied": false
+    },
+    {
+      "question_id": "bdf0e84b",
+      "question_text": "I am using our magento-based shopping admin dashboard. When I compare a completed order-detail page with a canceled order-detail page, how many top-toolbar action names are shared by both pages? Give your final answer as an English number followed by a comma-separated list of the shared actions, wrapped in \\boxed{}.",
+      "original_errors": [
+        "invalid_answer_fields"
+      ],
+      "primary_category": "answer_markup_or_literal_braces",
+      "issue_flags": [
+        "validator_treats_number_plus_list_as_number_only"
+      ],
+      "original_proposal": {
+        "decision": "ANSWER",
+        "answer": "\\boxed{three, Back, Login as Customer, Reorder}",
+        "refs": [
+          "S2.O48",
+          "S2.O51",
+          "S2.O57",
+          "S3.O48",
+          "S3.O51",
+          "S3.O53"
+        ]
+      },
+      "raw_final_content": "\n\n{\"decision\":\"ANSWER\",\"answer\":\"\\\\boxed{three, Back, Login as Customer, Reorder}\",\"refs\":[\"S2.O48\",\"S2.O51\",\"S2.O57\",\"S3.O48\",\"S3.O51\",\"S3.O53\"]}",
+      "transport_status": "ok",
+      "normalizations_applied_in_memory_only": [
+        "unwrap_exact_boxed_answer"
+      ],
+      "normalization_blockers": [],
+      "normalized_proposal_for_audit": {
+        "decision": "ANSWER",
+        "answer": "three, Back, Login as Customer, Reorder",
+        "refs": [
+          "S2.O48",
+          "S2.O51",
+          "S2.O57",
+          "S3.O48",
+          "S3.O51",
+          "S3.O53"
+        ]
+      },
+      "current_validator_after_normalization": {
+        "valid": false,
+        "errors": [
+          "invalid_english_number_format"
+        ],
+        "citations": [
+          {
+            "ref": "S2.O48",
+            "source_id": "2ab85f90:26",
+            "field": "observation",
+            "quote": "\t\t[729] button '\\ue626 Back', clickable, visible",
+            "start": 1682,
+            "end": 1730,
+            "line": 48,
+            "control_id": "729",
+            "quote_sha256": "bc86fbaab4e2cc97f75fe48aa06f43173b0c3e6fd8435d1b70129f8a40945413",
+            "source_sha256": "dc7d6e44c00476eb75d0411b3d9690db09fb253604a8a97cb02c9cad0b1e8c5b"
+          },
+          {
+            "ref": "S2.O51",
+            "source_id": "2ab85f90:26",
+            "field": "observation",
+            "quote": "\t\t[731] button 'Login as Customer', clickable, visible",
+            "start": 1775,
+            "end": 1829,
+            "line": 51,
+            "control_id": "731",
+            "quote_sha256": "62c5e8d865e9b2ea4ff0728ef99c47a26e61fdae692ad2061081c848d215edb8",
+            "source_sha256": "dc7d6e44c00476eb75d0411b3d9690db09fb253604a8a97cb02c9cad0b1e8c5b"
+          },
+          {
+            "ref": "S2.O57",
+            "source_id": "2ab85f90:26",
+            "field": "observation",
+            "quote": "\t\t[737] button 'Reorder', clickable, visible",
+            "start": 2002,
+            "end": 2046,
+            "line": 57,
+            "control_id": "737",
+            "quote_sha256": "ab0693222e9584b286659c7e25efa343b5802b8d0ee356644cb9e51a30dd7099",
+            "source_sha256": "dc7d6e44c00476eb75d0411b3d9690db09fb253604a8a97cb02c9cad0b1e8c5b"
+          },
+          {
+            "ref": "S3.O48",
+            "source_id": "2ab85f90:18",
+            "field": "observation",
+            "quote": "\t\t[729] button '\\ue626 Back', clickable, visible",
+            "start": 1682,
+            "end": 1730,
+            "line": 48,
+            "control_id": "729",
+            "quote_sha256": "bc86fbaab4e2cc97f75fe48aa06f43173b0c3e6fd8435d1b70129f8a40945413",
+            "source_sha256": "05ebc505983fe0dbb56af4d53e0754504a7297d3f9e02283c57f4a7188ae47e0"
+          },
+          {
+            "ref": "S3.O51",
+            "source_id": "2ab85f90:18",
+            "field": "observation",
+            "quote": "\t\t[731] button 'Login as Customer', clickable, visible",
+            "start": 1775,
+            "end": 1829,
+            "line": 51,
+            "control_id": "731",
+            "quote_sha256": "62c5e8d865e9b2ea4ff0728ef99c47a26e61fdae692ad2061081c848d215edb8",
+            "source_sha256": "05ebc505983fe0dbb56af4d53e0754504a7297d3f9e02283c57f4a7188ae47e0"
+          },
+          {
+            "ref": "S3.O53",
+            "source_id": "2ab85f90:18",
+            "field": "observation",
+            "quote": "\t\t[733] button 'Reorder', clickable, visible",
+            "start": 1864,
+            "end": 1908,
+            "line": 53,
+            "control_id": "733",
+            "quote_sha256": "396b1d2b53c6426dc00267f57ff76aab4f55385acb3a518bd7da7b8a824fc9e9",
+            "source_sha256": "05ebc505983fe0dbb56af4d53e0754504a7297d3f9e02283c57f4a7188ae47e0"
+          }
+        ],
+        "provenance_only": true,
+        "semantic_entailment_checked": false
+      },
+      "strict_normalization_admissible": false,
+      "unresolved_references": [],
+      "refs_count": 6,
+      "local_evaluation": {
+        "eval_function": "norm_phrase_set_match|lower=true|normalize_hyphen=true|strip_punct=true|separators=,;|require_non_empty=true",
+        "original_correct": false,
+        "candidate_answer": "three, Back, Login as Customer, Reorder",
+        "actual_score_changed": false,
+        "status": "offline_deterministic_answer_only_diagnostic",
+        "candidate_correct": true,
+        "delta_if_applied": 1
+      },
+      "counterfactual_selected_with_current_validator": false,
+      "actually_applied": false
+    },
+    {
+      "question_id": "be541aa6",
+      "question_text": "I am using our reddit-based custom forum website. Which statement is correct about accessing subreddit moderation pages directly from a subreddit page?\nA. Both Bans and Mods are directly accessible.\nB. Neither Bans nor Mods is directly accessible.\nC. Mods is directly accessible, but Bans is not.\nD. Bans is directly accessible, but Mods is not.\nYour final answer should be wrapped in \\boxed{} like \\boxed{A}.",
+      "original_errors": [
+        "invalid_decision"
+      ],
+      "primary_category": "decision_field_misuse",
+      "issue_flags": [],
+      "original_proposal": {
+        "decision": "D",
+        "answer": "D",
+        "refs": [
+          "S2.O85",
+          "S2.O95"
+        ]
+      },
+      "raw_final_content": "\n\n{\"decision\":\"D\",\"answer\":\"D\",\"refs\":[\"S2.O85\",\"S2.O95\"]}",
+      "transport_status": "ok",
+      "normalizations_applied_in_memory_only": [
+        "remove_redundant_answer_from_decision"
+      ],
+      "normalization_blockers": [],
+      "normalized_proposal_for_audit": {
+        "decision": "ANSWER",
+        "answer": "D",
+        "refs": [
+          "S2.O85",
+          "S2.O95"
+        ]
+      },
+      "current_validator_after_normalization": {
+        "valid": true,
+        "errors": [],
+        "citations": [
+          {
+            "ref": "S2.O85",
+            "source_id": "1ad1af4b:7",
+            "field": "observation",
+            "quote": "\t\t\t\t\t[189] link 'Bans', clickable, visible",
+            "start": 2883,
+            "end": 2925,
+            "line": 85,
+            "control_id": "189",
+            "quote_sha256": "20b42523cb636e5cfb29c108579d3e00310c9c6f352398573f0d892f230a76a1",
+            "source_sha256": "5ea4f1d5fb8c1593ddf278f3215d9a1798fbb4a83b72b85da74ba80d6d47f4bf"
+          },
+          {
+            "ref": "S2.O95",
+            "source_id": "1ad1af4b:7",
+            "field": "observation",
+            "quote": "\t\t\t[200] heading 'Moderators'",
+            "start": 3266,
+            "end": 3295,
+            "line": 95,
+            "control_id": "200",
+            "quote_sha256": "5aa3c24c8abe31d75af4b195fecaba30cb87b02e6e44e8900b212a387a0186c0",
+            "source_sha256": "5ea4f1d5fb8c1593ddf278f3215d9a1798fbb4a83b72b85da74ba80d6d47f4bf"
+          }
+        ],
+        "provenance_only": true,
+        "semantic_entailment_checked": false
+      },
+      "strict_normalization_admissible": true,
+      "unresolved_references": [],
+      "refs_count": 2,
+      "local_evaluation": {
+        "eval_function": "mc_choice_match|require_non_empty=true",
+        "original_correct": false,
+        "candidate_answer": "D",
+        "actual_score_changed": false,
+        "status": "offline_deterministic_answer_only_diagnostic",
+        "candidate_correct": true,
+        "delta_if_applied": 1
+      },
+      "counterfactual_selected_with_current_validator": true,
+      "actually_applied": false
+    },
+    {
+      "question_id": "c36b0d68",
+      "question_text": "I am using our magento-based shopping admin dashboard. I am using the bulk \"Update Attributes\" feature and I am inside the \"Advanced Inventory\" tab. I find that most of the fields are already marked \"Use Config Settings\" except one at the bottom. What is the name of that field? Your final answer should be wrapped in \\boxed{}.",
+      "original_errors": [
+        "unknown_citation_reference"
+      ],
+      "primary_category": "unknown_reference_or_kind",
+      "issue_flags": [
+        "unknown_reference_field_or_alias"
+      ],
+      "original_proposal": {
+        "decision": "ANSWER",
+        "answer": "Stock Availability",
+        "refs": [
+          "S2.O179",
+          "S2.S1"
+        ]
+      },
+      "raw_final_content": "\n\n{\"decision\":\"ANSWER\",\"answer\":\"Stock Availability\",\"refs\":[\"S2.O179\",\"S2.S1\"]}",
+      "transport_status": "ok",
+      "normalizations_applied_in_memory_only": [],
+      "normalization_blockers": [],
+      "normalized_proposal_for_audit": {
+        "decision": "ANSWER",
+        "answer": "Stock Availability",
+        "refs": [
+          "S2.O179",
+          "S2.S1"
+        ]
+      },
+      "current_validator_after_normalization": {
+        "valid": false,
+        "errors": [
+          "unknown_citation_reference"
+        ],
+        "citations": [
+          {
+            "ref": "S2.O179",
+            "source_id": "90d36b63:23",
+            "field": "observation",
+            "quote": "\t\t\t\t\t[1872] LabelText '', visible",
+            "start": 7197,
+            "end": 7230,
+            "line": 179,
+            "control_id": "1872",
+            "quote_sha256": "7868d145156c2d68d758b44d761ca301861173de17955ce148ff495868b61aaa",
+            "source_sha256": "7f30d4d4e42bd3254a8f1aa6e670cbf65275a830edd10ba0747ab4f779877da0"
+          }
+        ],
+        "provenance_only": true,
+        "semantic_entailment_checked": false
+      },
+      "strict_normalization_admissible": false,
+      "unresolved_references": [
+        {
+          "ref": "S2.S1",
+          "resolution": "unresolved",
+          "deterministic_existing_control_candidates": [],
+          "diagnosis": "unknown_reference_field_or_alias"
+        }
+      ],
+      "refs_count": 2,
+      "local_evaluation": {
+        "eval_function": "norm_phrase_set_match|lower=true|normalize_hyphen=true|strip_punct=true|separators=,;|require_non_empty=true",
+        "original_correct": true,
+        "candidate_answer": "Stock Availability",
+        "actual_score_changed": false,
+        "status": "offline_deterministic_answer_only_diagnostic",
+        "candidate_correct": true,
+        "delta_if_applied": 0
+      },
+      "counterfactual_selected_with_current_validator": false,
+      "actually_applied": false
+    },
+    {
+      "question_id": "c39f6edf",
+      "question_text": "I am using our magento-based custom shopping website. When I compare the `Recent Orders` section on the `My Account` page with the main `My Orders` page, which page directly shows a `Ship To` column in the order table?\n\nA. Only the `My Account` page\nB. Only the `My Orders` page\nC. Both pages\nD. Neither page\n\nYour final answer should be wrapped in \\boxed{} like \\boxed{A}.",
+      "original_errors": [
+        "invalid_choice_format",
+        "invalid_decision"
+      ],
+      "primary_category": "decision_field_misuse",
+      "issue_flags": [],
+      "original_proposal": {
+        "decision": "A",
+        "answer": "Only the My Account page",
+        "refs": [
+          "S2.O145",
+          "S3.O77",
+          "S3.O81"
+        ]
+      },
+      "raw_final_content": "\n\n{\"decision\":\"A\",\"answer\":\"Only the My Account page\",\"refs\":[\"S2.O145\",\"S3.O77\",\"S3.O81\"]}",
+      "transport_status": "ok",
+      "normalizations_applied_in_memory_only": [
+        "consistent_choice_text_to_letter_and_answer_decision"
+      ],
+      "normalization_blockers": [],
+      "normalized_proposal_for_audit": {
+        "decision": "ANSWER",
+        "answer": "A",
+        "refs": [
+          "S2.O145",
+          "S3.O77",
+          "S3.O81"
+        ]
+      },
+      "current_validator_after_normalization": {
+        "valid": true,
+        "errors": [],
+        "citations": [
+          {
+            "ref": "S2.O145",
+            "source_id": "6d5f3f24:1",
+            "field": "observation",
+            "quote": "\t\t\t\t\t[1453] columnheader 'Ship To'",
+            "start": 5804,
+            "end": 5838,
+            "line": 145,
+            "control_id": "1453",
+            "quote_sha256": "eb303ba8968acebf7c27a99996ca7207982ce8cfa3ce4b3701f4bcee430c6657",
+            "source_sha256": "1e5663a366aecd9ef78f6603060664667d1efa851bc37ef8c7f466ded775deab"
+          },
+          {
+            "ref": "S3.O77",
+            "source_id": "6d5f3f24:10",
+            "field": "observation",
+            "quote": "\t\t\t\t\t[1364] columnheader 'Order #', visible",
+            "start": 3280,
+            "end": 3323,
+            "line": 77,
+            "control_id": "1364",
+            "quote_sha256": "30b9d9dd8b0460e0b82ccb21d63a8f082cb198ac92585992328b24dcdd0ccf76",
+            "source_sha256": "e89fb8050866e9e2c2e0cd54e6964adc3005913f12f116a117a225674c43fa19"
+          },
+          {
+            "ref": "S3.O81",
+            "source_id": "6d5f3f24:10",
+            "field": "observation",
+            "quote": "\t\t\t\t\t[1368] columnheader 'Action', visible",
+            "start": 3456,
+            "end": 3498,
+            "line": 81,
+            "control_id": "1368",
+            "quote_sha256": "a2fae7e09be3e964981dbb762aee074440e75788453dc302f51c7ccbf8a58023",
+            "source_sha256": "e89fb8050866e9e2c2e0cd54e6964adc3005913f12f116a117a225674c43fa19"
+          }
+        ],
+        "provenance_only": true,
+        "semantic_entailment_checked": false
+      },
+      "strict_normalization_admissible": true,
+      "unresolved_references": [],
+      "refs_count": 3,
+      "local_evaluation": {
+        "eval_function": "mc_choice_match|require_non_empty=true",
+        "original_correct": true,
+        "candidate_answer": "A",
+        "actual_score_changed": false,
+        "status": "offline_deterministic_answer_only_diagnostic",
+        "candidate_correct": true,
+        "delta_if_applied": 0
+      },
+      "counterfactual_selected_with_current_validator": true,
+      "actually_applied": false
+    },
+    {
+      "question_id": "c56e69ca",
+      "question_text": "I am using our magento-based custom shopping website. On the address book page, what is the practical difference between clicking `Change Billing Address` and clicking `Change Shipping Address`?\n\nA. There is no difference.\nB. `Change Billing Address` updates both defaults, but `Change Shipping Address` updates only shipping.\nC. `Change Shipping Address` updates both defaults, but `Change Billing Address` updates only billing.\nD. `Change Billing Address` updates only billing, and `Change Shipping Address` updates only shipping.\n\nYour final answer should be wrapped in \\boxed{} like \\boxed{A}.",
+      "original_errors": [
+        "invalid_decision"
+      ],
+      "primary_category": "decision_field_misuse",
+      "issue_flags": [],
+      "original_proposal": {
+        "decision": "D",
+        "answer": "D",
+        "refs": [
+          "S2.O76",
+          "S2.O85",
+          "S2.O88",
+          "S2.O96",
+          "S3.O73"
+        ]
+      },
+      "raw_final_content": "\n\n{\"decision\":\"D\",\"answer\":\"D\",\"refs\":[\"S2.O76\",\"S2.O85\",\"S2.O88\",\"S2.O96\",\"S3.O73\"]}",
+      "transport_status": "ok",
+      "normalizations_applied_in_memory_only": [
+        "remove_redundant_answer_from_decision"
+      ],
+      "normalization_blockers": [],
+      "normalized_proposal_for_audit": {
+        "decision": "ANSWER",
+        "answer": "D",
+        "refs": [
+          "S2.O76",
+          "S2.O85",
+          "S2.O88",
+          "S2.O96",
+          "S3.O73"
+        ]
+      },
+      "current_validator_after_normalization": {
+        "valid": true,
+        "errors": [],
+        "citations": [
+          {
+            "ref": "S2.O76",
+            "source_id": "dbddeaa4:3",
+            "field": "observation",
+            "quote": "\t\t\tStaticText 'Default Billing Address'",
+            "start": 3270,
+            "end": 3309,
+            "line": 76,
+            "control_id": null,
+            "quote_sha256": "a2118511221b7afee4d36af806468cbbd0aebb606ec8172d784919f3d1e03ca6",
+            "source_sha256": "1fff1100baf19d4788a5cb771b7372dad2f7759076f1c83cd7b275c4e53e52b8"
+          },
+          {
+            "ref": "S2.O85",
+            "source_id": "dbddeaa4:3",
+            "field": "observation",
+            "quote": "\t\t[1378] link 'Change Billing Address', clickable, visible",
+            "start": 3563,
+            "end": 3621,
+            "line": 85,
+            "control_id": "1378",
+            "quote_sha256": "3313affde79542dbe1616e5b3ccc3e607774800bcfcb3278f4ec55aa7e86d134",
+            "source_sha256": "1fff1100baf19d4788a5cb771b7372dad2f7759076f1c83cd7b275c4e53e52b8"
+          },
+          {
+            "ref": "S2.O88",
+            "source_id": "dbddeaa4:3",
+            "field": "observation",
+            "quote": "\t\t\tStaticText 'Default Shipping Address'",
+            "start": 3689,
+            "end": 3729,
+            "line": 88,
+            "control_id": null,
+            "quote_sha256": "4d9856e2720d82c74910cdfeb70308c13695472960a0b00a2fa94d1fc02889c7",
+            "source_sha256": "1fff1100baf19d4788a5cb771b7372dad2f7759076f1c83cd7b275c4e53e52b8"
+          },
+          {
+            "ref": "S2.O96",
+            "source_id": "dbddeaa4:3",
+            "field": "observation",
+            "quote": "\t\t[1391] link 'Change Shipping Address', clickable, visible",
+            "start": 3959,
+            "end": 4018,
+            "line": 96,
+            "control_id": "1391",
+            "quote_sha256": "abd19fafd2f654a88355ad18d3806a93c4458b207fbbd7668b4aded53e0b653a",
+            "source_sha256": "1fff1100baf19d4788a5cb771b7372dad2f7759076f1c83cd7b275c4e53e52b8"
+          },
+          {
+            "ref": "S3.O73",
+            "source_id": "dbddeaa4:10",
+            "field": "observation",
+            "quote": "\t\t\tStaticText 'You saved the address.'",
+            "start": 3213,
+            "end": 3251,
+            "line": 73,
+            "control_id": null,
+            "quote_sha256": "5b84bceb83d7fad4a915ebc0a557969959f059308f818d52d4e44d5692b22119",
+            "source_sha256": "b462a42b8bf8a58eb4b024bcbaaa61ce2279322421a45d7fb2d680dd6dab59cc"
+          }
+        ],
+        "provenance_only": true,
+        "semantic_entailment_checked": false
+      },
+      "strict_normalization_admissible": true,
+      "unresolved_references": [],
+      "refs_count": 5,
+      "local_evaluation": {
+        "eval_function": "mc_choice_match|require_non_empty=true",
+        "original_correct": false,
+        "candidate_answer": "D",
+        "actual_score_changed": false,
+        "status": "offline_deterministic_answer_only_diagnostic",
+        "candidate_correct": false,
+        "delta_if_applied": 0
+      },
+      "counterfactual_selected_with_current_validator": true,
+      "actually_applied": false
+    },
+    {
+      "question_id": "dae9f7e9",
+      "question_text": "I am using our magento-based shopping admin dashboard. Which statement correctly captures two navigation oddities in this environment?\n\nA. The theme detail page has a second tab named Files below General, and the order-view left column has a Transactions tab before Shipments.\nB. The theme detail page has no tab below General, and the order-view left column has no Transactions tab at all.\nC. The theme detail page has a second tab named Content, and the order-view left column has Credit Memos between Transactions and Shipments.\nD. The theme detail page has no tab below General, but the order-view left column still has Transactions before Shipments.\n\nPut your final answer into \\boxed{} format like \\boxed{A}.",
+      "original_errors": [
+        "invalid_review_json"
+      ],
+      "primary_category": "non_json_response",
+      "issue_flags": [],
+      "original_proposal": null,
+      "raw_final_content": "\n\n{\"decision\":\"ANSWER\",\"answer\":\"B\",\"refs\":[\"S2.O78\",\"S2.O62\",\"S4.O383\",\"S4.O398\"]}\n\\boxed{B}",
+      "transport_status": "ok",
+      "normalizations_applied_in_memory_only": [
+        "extract_unique_json_object_with_unambiguous_surroundings"
+      ],
+      "normalization_blockers": [],
+      "normalized_proposal_for_audit": {
+        "decision": "ANSWER",
+        "answer": "B",
+        "refs": [
+          "S2.O78",
+          "S2.O62",
+          "S4.O383",
+          "S4.O398"
+        ]
+      },
+      "current_validator_after_normalization": {
+        "valid": true,
+        "errors": [],
+        "citations": [
+          {
+            "ref": "S2.O78",
+            "source_id": "dce5a79b:3",
+            "field": "observation",
+            "quote": "\t\t[772] tablist '', visible, multiselectable=False, orientation='horizontal'",
+            "start": 2663,
+            "end": 2739,
+            "line": 78,
+            "control_id": "772",
+            "quote_sha256": "37f0b99af8601446cbaf6f10c75ec905992c61d0b2fdc282d6bfa61c2de76a81",
+            "source_sha256": "94fe7c3eeabb4aa774d5511bdd081cef54c7d570cb243f2b052a7a10a734b5f6"
+          },
+          {
+            "ref": "S2.O62",
+            "source_id": "dce5a79b:3",
+            "field": "observation",
+            "quote": "\t\t\t[740] tabpanel 'General', visible",
+            "start": 2139,
+            "end": 2175,
+            "line": 62,
+            "control_id": "740",
+            "quote_sha256": "6e4c1845d063caea22c9501f483e485ed397c673aee186a1c90ca58aa2ff0ad5",
+            "source_sha256": "94fe7c3eeabb4aa774d5511bdd081cef54c7d570cb243f2b052a7a10a734b5f6"
+          },
+          {
+            "ref": "S4.O383",
+            "source_id": "11c4dfb8:10",
+            "field": "observation",
+            "quote": "\t\t[2355] tablist '', visible, multiselectable=False, orientation='horizontal'",
+            "start": 12459,
+            "end": 12536,
+            "line": 383,
+            "control_id": "2355",
+            "quote_sha256": "0bea4d5ca1eda5fbac048d654bde9a6d630991601cbe0e3df47fe1efb6ada9fd",
+            "source_sha256": "a6ee746734b36368a3e55eeb3d074aed334cd4bd158316796f7b890a87c20e5b"
+          },
+          {
+            "ref": "S4.O398",
+            "source_id": "11c4dfb8:10",
+            "field": "observation",
+            "quote": "\t\t\t\t\tStaticText 'Comments History'",
+            "start": 13496,
+            "end": 13530,
+            "line": 398,
+            "control_id": null,
+            "quote_sha256": "1511c333b80de0c1d0abecd08bfd54efe6ad7995983bc29db206d62bbb509b78",
+            "source_sha256": "a6ee746734b36368a3e55eeb3d074aed334cd4bd158316796f7b890a87c20e5b"
+          }
+        ],
+        "provenance_only": true,
+        "semantic_entailment_checked": false
+      },
+      "strict_normalization_admissible": true,
+      "unresolved_references": [],
+      "refs_count": 4,
+      "local_evaluation": {
+        "eval_function": "mc_choice_match|require_non_empty=true",
+        "original_correct": true,
+        "candidate_answer": "B",
+        "actual_score_changed": false,
+        "status": "offline_deterministic_answer_only_diagnostic",
+        "candidate_correct": true,
+        "delta_if_applied": 0
+      },
+      "counterfactual_selected_with_current_validator": true,
+      "actually_applied": false
+    },
+    {
+      "question_id": "e71f7c92",
+      "question_text": "I am using our reddit-based custom forum website. I am editing my own biography and notice that there is a preview block below the text section. When I click the \"Save\" button, the text changes in the block in the upper-right corner. There is a button in that block. What is the name of that button? Your final answer should be wrapped in \\boxed{}.",
+      "original_errors": [
+        "duplicate_citation_reference"
+      ],
+      "primary_category": "duplicate_references",
+      "issue_flags": [],
+      "original_proposal": {
+        "decision": "ANSWER",
+        "answer": "Save",
+        "refs": [
+          "S2.O45",
+          "S2.O46",
+          "S2.O45"
+        ]
+      },
+      "raw_final_content": "\n\n{\"decision\":\"ANSWER\",\"answer\":\"Save\",\"refs\":[\"S2.O45\", \"S2.O46\", \"S2.O45\"]}",
+      "transport_status": "ok",
+      "normalizations_applied_in_memory_only": [
+        "deduplicate_identical_references"
+      ],
+      "normalization_blockers": [],
+      "normalized_proposal_for_audit": {
+        "decision": "ANSWER",
+        "answer": "Save",
+        "refs": [
+          "S2.O45",
+          "S2.O46"
+        ]
+      },
+      "current_validator_after_normalization": {
+        "valid": true,
+        "errors": [],
+        "citations": [
+          {
+            "ref": "S2.O45",
+            "source_id": "3331c568:4",
+            "field": "observation",
+            "quote": "\t\t\t[250] button 'Save', clickable, visible",
+            "start": 1682,
+            "end": 1724,
+            "line": 45,
+            "control_id": "250",
+            "quote_sha256": "19ef35041bde7d0d524429bfd2aebab448db1bc827e4a43f6f77c5e20a11c0c3",
+            "source_sha256": "7f16f4068c2843e8f8203b1fc8993ab7b07745fbe8ba5e39604ad373cc28c5f8"
+          },
+          {
+            "ref": "S2.O46",
+            "source_id": "3331c568:4",
+            "field": "observation",
+            "quote": "\t[252] complementary '', visible",
+            "start": 1725,
+            "end": 1757,
+            "line": 46,
+            "control_id": "252",
+            "quote_sha256": "a70c1d3471775abcdbbfefa4118d3c9f0ef7fe2079931c82ad8ec9063dd3c758",
+            "source_sha256": "7f16f4068c2843e8f8203b1fc8993ab7b07745fbe8ba5e39604ad373cc28c5f8"
+          }
+        ],
+        "provenance_only": true,
+        "semantic_entailment_checked": false
+      },
+      "strict_normalization_admissible": true,
+      "unresolved_references": [],
+      "refs_count": 3,
+      "local_evaluation": {
+        "eval_function": "norm_phrase_set_match|lower=true|normalize_hyphen=true|strip_punct=true|separators=,;|require_non_empty=true",
+        "original_correct": true,
+        "candidate_answer": "Save",
+        "actual_score_changed": false,
+        "status": "offline_deterministic_answer_only_diagnostic",
+        "candidate_correct": false,
+        "delta_if_applied": -1
+      },
+      "counterfactual_selected_with_current_validator": true,
+      "actually_applied": false
+    },
+    {
+      "question_id": "edea0219",
+      "question_text": "I am using our reddit-based custom forum website. After I open a thread page, what are the two comment-view tabs above the comments? Your final answer should be a comma-separated list wrapped in \\boxed{}.",
+      "original_errors": [
+        "invalid_answer_fields"
+      ],
+      "primary_category": "answer_markup_or_literal_braces",
+      "issue_flags": [],
+      "original_proposal": {
+        "decision": "ANSWER",
+        "answer": "\\boxed{Nested, Linear}",
+        "refs": [
+          "S2.O78",
+          "S2.O80"
+        ]
+      },
+      "raw_final_content": "\n\n{\"decision\":\"ANSWER\",\"answer\":\"\\\\boxed{Nested, Linear}\",\"refs\":[\"S2.O78\",\"S2.O80\"]}",
+      "transport_status": "ok",
+      "normalizations_applied_in_memory_only": [
+        "unwrap_exact_boxed_answer"
+      ],
+      "normalization_blockers": [],
+      "normalized_proposal_for_audit": {
+        "decision": "ANSWER",
+        "answer": "Nested, Linear",
+        "refs": [
+          "S2.O78",
+          "S2.O80"
+        ]
+      },
+      "current_validator_after_normalization": {
+        "valid": true,
+        "errors": [],
+        "citations": [
+          {
+            "ref": "S2.O78",
+            "source_id": "2e8f6477:6",
+            "field": "observation",
+            "quote": "\t\t\t\t[319] link 'Nested', clickable, visible",
+            "start": 2848,
+            "end": 2891,
+            "line": 78,
+            "control_id": "319",
+            "quote_sha256": "3588a8f06c2d8aa78bb3b7d3018615ea62a7a1f6cacddc8fb284e35ade841fc9",
+            "source_sha256": "879a8ebfaff7206bb3f01198059ca2c1d48750f3a2a7cbb138f40ded15366724"
+          },
+          {
+            "ref": "S2.O80",
+            "source_id": "2e8f6477:6",
+            "field": "observation",
+            "quote": "\t\t\t\t[321] link 'Linear', clickable, visible",
+            "start": 2922,
+            "end": 2965,
+            "line": 80,
+            "control_id": "321",
+            "quote_sha256": "b49e665a75cca0ab1e408d6a513c34d50b27b001440124b4785915bc083fb574",
+            "source_sha256": "879a8ebfaff7206bb3f01198059ca2c1d48750f3a2a7cbb138f40ded15366724"
+          }
+        ],
+        "provenance_only": true,
+        "semantic_entailment_checked": false
+      },
+      "strict_normalization_admissible": true,
+      "unresolved_references": [],
+      "refs_count": 2,
+      "local_evaluation": {
+        "eval_function": "norm_phrase_set_match|lower=true|normalize_hyphen=true|strip_punct=true|separators=,;|require_non_empty=true",
+        "original_correct": true,
+        "candidate_answer": "Nested, Linear",
+        "actual_score_changed": false,
+        "status": "offline_deterministic_answer_only_diagnostic",
+        "candidate_correct": true,
+        "delta_if_applied": 0
+      },
+      "counterfactual_selected_with_current_validator": true,
+      "actually_applied": false
+    },
+    {
+      "question_id": "ee68431d",
+      "question_text": "I am using our reddit-based custom forum website. I am on the home page of a forum. If I click the sorting-criteria dropdown, how many criteria are displayed, and what is the name of the second-to-last criterion? Your final answer should be an English number (e.g., one, two, three) followed by the criterion name, separated by a comma, and wrapped in \\boxed{}.",
+      "original_errors": [
+        "invalid_answer_fields"
+      ],
+      "primary_category": "answer_markup_or_literal_braces",
+      "issue_flags": [
+        "validator_treats_number_plus_list_as_number_only"
+      ],
+      "original_proposal": {
+        "decision": "ANSWER",
+        "answer": "\boxed{six, Controversial}",
+        "refs": [
+          "S2.O41",
+          "S2.O55",
+          "S2.O57"
+        ]
+      },
+      "raw_final_content": "\n\n{\"decision\":\"ANSWER\",\"answer\":\"\\boxed{six, Controversial}\",\"refs\":[\"S2.O41\",\"S2.O55\",\"S2.O57\"]}",
+      "transport_status": "ok",
+      "normalizations_applied_in_memory_only": [
+        "recover_json_backspace_boxed_escape"
+      ],
+      "normalization_blockers": [],
+      "normalized_proposal_for_audit": {
+        "decision": "ANSWER",
+        "answer": "six, Controversial",
+        "refs": [
+          "S2.O41",
+          "S2.O55",
+          "S2.O57"
+        ]
+      },
+      "current_validator_after_normalization": {
+        "valid": false,
+        "errors": [
+          "invalid_english_number_format"
+        ],
+        "citations": [
+          {
+            "ref": "S2.O41",
+            "source_id": "4ae82e48:3",
+            "field": "observation",
+            "quote": "\t\t\t\t\t[128] button 'Sort by: Hot', visible, focused, hasPopup='menu', expanded=True",
+            "start": 1345,
+            "end": 1427,
+            "line": 41,
+            "control_id": "128",
+            "quote_sha256": "1e2db9edce37a8db351f75e0d3340c89e8f188a4052362136398de78af03a949",
+            "source_sha256": "5c72bf0a08ceff4a55afd8e8e442f6899819fc4a8af50eb2da7e0243c527c1db"
+          },
+          {
+            "ref": "S2.O55",
+            "source_id": "4ae82e48:3",
+            "field": "observation",
+            "quote": "\t\t\t\t\t\t\t[143] link 'Controversial', clickable, visible",
+            "start": 1878,
+            "end": 1931,
+            "line": 55,
+            "control_id": "143",
+            "quote_sha256": "995accd10ef9c5bf7fd5004201280c60063fe7345a2e08e01c930455a8067c9c",
+            "source_sha256": "5c72bf0a08ceff4a55afd8e8e442f6899819fc4a8af50eb2da7e0243c527c1db"
+          },
+          {
+            "ref": "S2.O57",
+            "source_id": "4ae82e48:3",
+            "field": "observation",
+            "quote": "\t\t\t\t\t\t\t[145] link 'Most commented', clickable, visible",
+            "start": 1965,
+            "end": 2019,
+            "line": 57,
+            "control_id": "145",
+            "quote_sha256": "5b95385a9df0a64e7ba363eebc83538254475230484e90c26f7a832414417f3f",
+            "source_sha256": "5c72bf0a08ceff4a55afd8e8e442f6899819fc4a8af50eb2da7e0243c527c1db"
+          }
+        ],
+        "provenance_only": true,
+        "semantic_entailment_checked": false
+      },
+      "strict_normalization_admissible": false,
+      "unresolved_references": [],
+      "refs_count": 3,
+      "local_evaluation": {
+        "eval_function": "norm_phrase_set_match_ordered|lower=true|normalize_hyphen=true|strip_punct=true|separators=,;|require_non_empty=true",
+        "original_correct": true,
+        "candidate_answer": "six, Controversial",
+        "actual_score_changed": false,
+        "status": "offline_deterministic_answer_only_diagnostic",
+        "candidate_correct": true,
+        "delta_if_applied": 0
+      },
+      "counterfactual_selected_with_current_validator": false,
+      "actually_applied": false
+    },
+    {
+      "question_id": "f078f429",
+      "question_text": "I am using our reddit-based custom forum website. I am on the page that lists all the forums and I would like to upvote the top three posts in the past hour in a forum. How many clicks do I need to complete the action? Your final answer should be in English (e.g., one, two, three) and wrapped in \\boxed{}.",
+      "original_errors": [
+        "invalid_decision"
+      ],
+      "primary_category": "decision_field_misuse",
+      "issue_flags": [],
+      "original_proposal": {
+        "decision": "premise_correction",
+        "answer_kind": "premise_correction",
+        "answer": "The current page is the /f/movies forum page, not the forums index page, and it contains no posts to upvote.",
+        "refs": [
+          "S2.O29",
+          "S2.O62"
+        ]
+      },
+      "raw_final_content": "\n\n{\"decision\":\"premise_correction\",\"answer_kind\":\"premise_correction\",\"answer\":\"The current page is the /f/movies forum page, not the forums index page, and it contains no posts to upvote.\",\"refs\":[\"S2.O29\",\"S2.O62\"]}",
+      "transport_status": "ok",
+      "normalizations_applied_in_memory_only": [
+        "move_premise_correction_to_answer_kind"
+      ],
+      "normalization_blockers": [],
+      "normalized_proposal_for_audit": {
+        "decision": "ANSWER",
+        "answer_kind": "premise_correction",
+        "answer": "The current page is the /f/movies forum page, not the forums index page, and it contains no posts to upvote.",
+        "refs": [
+          "S2.O29",
+          "S2.O62"
+        ]
+      },
+      "current_validator_after_normalization": {
+        "valid": true,
+        "errors": [],
+        "citations": [
+          {
+            "ref": "S2.O29",
+            "source_id": "4ae82e48:5",
+            "field": "observation",
+            "quote": "\t\t[116] heading '/f/movies', visible",
+            "start": 972,
+            "end": 1008,
+            "line": 29,
+            "control_id": "116",
+            "quote_sha256": "6427264c7be2121beb3414d169905a3983bd475aaf48697f86596071a5577651",
+            "source_sha256": "6e5290eca1ea3715a9082129b1b811a943e24177521a0edf8e087dfb2be5a3e9"
+          },
+          {
+            "ref": "S2.O62",
+            "source_id": "4ae82e48:5",
+            "field": "observation",
+            "quote": "\t\tStaticText \"There's nothing here…\"",
+            "start": 2200,
+            "end": 2236,
+            "line": 62,
+            "control_id": null,
+            "quote_sha256": "2e95dfed2c9df386416f5c46b2b79155b3cd0aac1a0f214e4d74f0746a3d37c8",
+            "source_sha256": "6e5290eca1ea3715a9082129b1b811a943e24177521a0edf8e087dfb2be5a3e9"
+          }
+        ],
+        "provenance_only": true,
+        "semantic_entailment_checked": false
+      },
+      "strict_normalization_admissible": true,
+      "unresolved_references": [],
+      "refs_count": 2,
+      "local_evaluation": {
+        "eval_function": "llm_abstention_checker|require_non_empty=true",
+        "original_correct": true,
+        "candidate_answer": "The current page is the /f/movies forum page, not the forums index page, and it contains no posts to upvote.",
+        "actual_score_changed": false,
+        "status": "not_scored_requires_LLM_Judge",
+        "candidate_correct": null,
+        "delta_if_applied": null
+      },
+      "counterfactual_selected_with_current_validator": true,
+      "actually_applied": false
+    },
+    {
+      "question_id": "f13eb38d",
+      "question_text": "I am using our magento-based custom shopping website and I am on the home page. Given the following action space, how many actions do I need to perform at least to search for something and display the details of the cheapest item?\n\nAction Space:\nscroll(delta_x: float, delta_y: float), keyboard_press(key: str), click(bid: str, button='left', modifiers=[]), fill(bid: str, value: str, enable_autocomplete_menu: bool = False), hover(bid: str), tab_focus(index: int), new_tab(), go_back(), go_forward(), tab_close(), select_option(bid: str, options: str | list[str])\n\nYour final answer should be an English number (e.g., one, two, three, ...) wrapped in \\boxed{}.",
+      "original_errors": [
+        "invalid_review_json"
+      ],
+      "primary_category": "non_json_response",
+      "issue_flags": [],
+      "original_proposal": null,
+      "raw_final_content": "\n\nThe user wants to search for \"iphone 12 phone case\" and display the details of the cheapest item.\n1.  **Fill the search bar**: `fill('272', 'iphone 12 phone case', True)` (S3.A1). This is 1 action.\n2.  **Click the search button**: `click('277')` (S4.A1). This executes the search. This is 1 action.\n3.  **Sort by Price**: The default sort is \"Relevance\" (S4.O97). The user needs to select \"Price\" from the sort dropdown. `select_option('1387', 'Price')` (S5.A1). This is 1 action.\n4.  **Click the cheapest item**: To display the details of the cheapest item, the user must click on the link of the first item in the sorted list (e.g., `[1406] link 'Image'` in S6). This is 1 action.\n\nTotal actions: 4.\n\n{\"decision\":\"ANSWER\",\"answer\":\"four\",\"refs\":[\"S3.A1\",\"S4.A1\",\"S5.A1\",\"S6.O120\"]}",
+      "transport_status": "ok",
+      "normalizations_applied_in_memory_only": [
+        "extract_unique_json_object_with_unambiguous_surroundings"
+      ],
+      "normalization_blockers": [],
+      "normalized_proposal_for_audit": {
+        "decision": "ANSWER",
+        "answer": "four",
+        "refs": [
+          "S3.A1",
+          "S4.A1",
+          "S5.A1",
+          "S6.O120"
+        ]
+      },
+      "current_validator_after_normalization": {
+        "valid": true,
+        "errors": [],
+        "citations": [
+          {
+            "ref": "S3.A1",
+            "source_id": "028ee25f:1",
+            "field": "action",
+            "quote": "fill('272', 'iphone 12 phone case', True)",
+            "start": 0,
+            "end": 41,
+            "line": 1,
+            "control_id": null,
+            "quote_sha256": "8d8df5e96ba607304562845b0d5703b724de3cab63374b05685890308b6eda9c",
+            "source_sha256": "8d8df5e96ba607304562845b0d5703b724de3cab63374b05685890308b6eda9c"
+          },
+          {
+            "ref": "S4.A1",
+            "source_id": "028ee25f:2",
+            "field": "action",
+            "quote": "click('277')",
+            "start": 0,
+            "end": 12,
+            "line": 1,
+            "control_id": null,
+            "quote_sha256": "1ebb6d6fe4c0506cf37900974253f61ba8edca3f817f205a6b9b7d11aaac65de",
+            "source_sha256": "1ebb6d6fe4c0506cf37900974253f61ba8edca3f817f205a6b9b7d11aaac65de"
+          },
+          {
+            "ref": "S5.A1",
+            "source_id": "028ee25f:3",
+            "field": "action",
+            "quote": "select_option('1387', 'Price')",
+            "start": 0,
+            "end": 30,
+            "line": 1,
+            "control_id": null,
+            "quote_sha256": "57967cf601d6b8cd51ef9dbf2ddc6e16ac16d164f0bb7e874695ec063e51be35",
+            "source_sha256": "57967cf601d6b8cd51ef9dbf2ddc6e16ac16d164f0bb7e874695ec063e51be35"
+          },
+          {
+            "ref": "S6.O120",
+            "source_id": "028ee25f:4",
+            "field": "observation",
+            "quote": "\t\t\t\t\t[1414] link 'Sugoi 80X100 Mini Portable Monocular Handheld Telescope BAK4 Prism FMC, Waterproof Shockproof Scope for Birds Animals Watching Hunting Camping Travelling Scenery', clickable",
+            "start": 4866,
+            "end": 5057,
+            "line": 120,
+            "control_id": "1414",
+            "quote_sha256": "a20d5812bbe5673d5820f70356fa894ced4438e2e325b4d5bf1a488b8747dbac",
+            "source_sha256": "0bd73c3dbc45fbe6e72f456c8bc526821f4bb5d5cb262e3d1ffdd7667b9df00d"
+          }
+        ],
+        "provenance_only": true,
+        "semantic_entailment_checked": false
+      },
+      "strict_normalization_admissible": true,
+      "unresolved_references": [],
+      "refs_count": 4,
+      "local_evaluation": {
+        "eval_function": "norm_phrase_set_match|lower=true|normalize_hyphen=true|strip_punct=true|separators=,;|require_non_empty=true",
+        "original_correct": true,
+        "candidate_answer": "four",
+        "actual_score_changed": false,
+        "status": "offline_deterministic_answer_only_diagnostic",
+        "candidate_correct": false,
+        "delta_if_applied": -1
+      },
+      "counterfactual_selected_with_current_validator": true,
+      "actually_applied": false
+    },
+    {
+      "question_id": "f61a096f",
+      "question_text": "I am using our magento-based shopping admin dashboard. On customer detail pages, how many actions are there in the top toolbar, including the \"Back\" and \"Save Customer\" buttons? Your final answer should be in English (e.g., one, two, three) and wrapped in \\boxed{}.",
+      "original_errors": [
+        "unknown_citation_reference"
+      ],
+      "primary_category": "unknown_reference_or_kind",
+      "issue_flags": [
+        "unsupported_image_reference_alias"
+      ],
+      "original_proposal": {
+        "decision": "ANSWER",
+        "answer": "nine",
+        "refs": [
+          "S2.O58",
+          "S2.O75",
+          "Image"
+        ]
+      },
+      "raw_final_content": "\n\n{\"decision\":\"ANSWER\",\"answer\":\"nine\",\"refs\":[\"S2.O58\",\"S2.O75\",\"Image\"]}",
+      "transport_status": "ok",
+      "normalizations_applied_in_memory_only": [],
+      "normalization_blockers": [],
+      "normalized_proposal_for_audit": {
+        "decision": "ANSWER",
+        "answer": "nine",
+        "refs": [
+          "S2.O58",
+          "S2.O75",
+          "Image"
+        ]
+      },
+      "current_validator_after_normalization": {
+        "valid": false,
+        "errors": [
+          "unknown_citation_reference"
+        ],
+        "citations": [
+          {
+            "ref": "S2.O58",
+            "source_id": "06c70de4:39",
+            "field": "observation",
+            "quote": "\t\t[739] button '\\ue626 Back', clickable, visible",
+            "start": 2006,
+            "end": 2054,
+            "line": 58,
+            "control_id": "739",
+            "quote_sha256": "223d56eb6906ec9daf3860e8edf5b9fb3fce91966bde42b59fc0b8f796cf939e",
+            "source_sha256": "5c8f24f8e61a7e3f5140ea70c7be78646c5b1be7e1e5f33b82b2ac422ac713e1"
+          },
+          {
+            "ref": "S2.O75",
+            "source_id": "06c70de4:39",
+            "field": "observation",
+            "quote": "\t\t[755] button 'Save Customer', clickable, visible",
+            "start": 2680,
+            "end": 2730,
+            "line": 75,
+            "control_id": "755",
+            "quote_sha256": "9d3e3687928d9375071b2fb7f9ac78594a0e42b09117571d339b42afb5afb5e1",
+            "source_sha256": "5c8f24f8e61a7e3f5140ea70c7be78646c5b1be7e1e5f33b82b2ac422ac713e1"
+          }
+        ],
+        "provenance_only": true,
+        "semantic_entailment_checked": false
+      },
+      "strict_normalization_admissible": false,
+      "unresolved_references": [
+        {
+          "ref": "Image",
+          "resolution": "unresolved",
+          "deterministic_existing_control_candidates": [],
+          "diagnosis": "unsupported_image_reference_alias"
+        }
+      ],
+      "refs_count": 3,
+      "local_evaluation": {
+        "eval_function": "norm_phrase_set_match|lower=true|normalize_hyphen=true|strip_punct=true|separators=,;|require_non_empty=true",
+        "original_correct": true,
+        "candidate_answer": "nine",
+        "actual_score_changed": false,
+        "status": "offline_deterministic_answer_only_diagnostic",
+        "candidate_correct": true,
+        "delta_if_applied": 0
+      },
+      "counterfactual_selected_with_current_validator": false,
+      "actually_applied": false
+    }
+  ],
+  "limits": [
+    "Source-reference validity does not prove semantic entailment.",
+    "Eight LLM-evaluated rejected answers remain unscored; textual rubric comparisons are qualitative only.",
+    "Question IDs identify audit records only; all transformations use payload structure and question formatting, never labels or gold answers.",
+    "Pure prose answers cannot be promoted to cited JSON by guessing refs.",
+    "Explicit decision/answer disagreement remains blocked.",
+    "All original result files remain unchanged."
+  ],
+  "normalization_rule_descriptions": {
+    "unwrap_exact_boxed_answer": "Remove one whole-string \\boxed{...} wrapper only when it is the complete answer with one matching brace pair; preserve enclosed text.",
+    "recover_json_backspace_boxed_escape": "Only recover a complete answer starting U+0008 + oxed{ and ending one matching brace; this exact sequence is JSON \\b escape damage, not a general control-character cleanup.",
+    "remove_redundant_answer_from_decision": "Set decision=ANSWER only when invalid decision equals the independently present nonempty answer ignoring case; preserve answer and refs.",
+    "consistent_choice_text_to_letter_and_answer_decision": "If invalid decision is a displayed choice letter and answer matches that choice text after punctuation/markup normalization, represent the same choice by that letter and decision=ANSWER. Reject disagreeing choice letters.",
+    "remove_consistent_yes_no_prefix_from_decision": "When invalid decision is Yes/No/True/False and answer explicitly begins with the same token, use decision=ANSWER and preserve the answer.",
+    "move_premise_correction_to_answer_kind": "Move exact misplaced premise_correction to answer_kind when no conflicting answer_kind is present; use decision=ANSWER.",
+    "extract_unique_json_object_with_unambiguous_surroundings": "Recover one complete strict JSON object with decision+refs from the response only if it is unique and suffix is empty or an exact matching boxed echo; do not extract a candidate from competing objects or invent refs for prose.",
+    "numeric_count_prefix_to_english_words": "For questions explicitly requesting an English number, spell an unambiguous 0-20 numeric answer/prefix in words while preserving the following list. No inference of count.",
+    "deduplicate_identical_references": "Remove repeated identical citation strings with stable order; never remove any unique reference, unknown reference, or excess reference to make validation pass."
+  }
+}

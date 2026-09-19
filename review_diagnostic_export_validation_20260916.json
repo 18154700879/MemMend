@@ -1,0 +1,14 @@
+{
+  "scope": "Read-only A2 all-question diagnosis export; no model calls or changes to review fingerprints.",
+  "validation": {
+    "command": "PYTHONDONTWRITEBYTECODE=1 python3 -S -m unittest tests.test_export_review_diagnostics -v",
+    "passed": 12,
+    "failed": 0,
+    "real_remote_export_run": false
+  },
+  "files": {
+    "export_abstention_review_cases.py": "d51e751acad818dd1521721e9811f155613d2dc46d78fc725e89d27860e1b2d0",
+    "REVIEW_DIAGNOSTIC_EXPORT_20260916.md": "fa962e5eb020714e40369deb9315833efe2f63cf19b1563b11cbd92b74f8fc84"
+  },
+  "test_file_sha256": "93493bb0a8311cf6e5d0ee4d152e48e1d7efdaa0665b31ae6ff1a7ec79f71722"
+}

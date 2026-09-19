@@ -1,0 +1,10 @@
+{
+  "wrong_keep_count": 32,
+  "valid_final_reviews": 32,
+  "resolved_evidence_entries_checked": 175,
+  "quote_or_provenance_mismatches": [],
+  "validation_replay_mismatches": [],
+  "support_analysis_first_entry_count": 32,
+  "support_analysis_explicit_local_warning_count": 0,
+  "note": "Offline replay and provenance verification only. valid=True is not semantic entailment; no model calls, answer changes or rescoring."
+}

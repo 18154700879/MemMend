@@ -1,0 +1,89 @@
+{
+  "decision": "ANSWER",
+  "answer": "Login as Customer",
+  "answer_kind": "direct",
+  "checks": [
+    {
+      "id": "scope",
+      "status": "supported",
+      "refs": [
+        "S2.O1"
+      ],
+      "reason": "Customer detail page in Magento Admin observed.",
+      "bindings": [
+        {
+          "kind": "property",
+          "ref": "S2.O1",
+          "property": "name",
+          "value": "Jane Smith / Customers / Customers / Magento Admin"
+        }
+      ]
+    },
+    {
+      "id": "premise",
+      "status": "supported",
+      "refs": [
+        "S2.O58",
+        "S2.O63"
+      ],
+      "reason": "Toolbar buttons 'Back' and 'Delete Customer' observed.",
+      "bindings": [
+        {
+          "kind": "property",
+          "ref": "S2.O58",
+          "property": "name",
+          "value": " Back"
+        },
+        {
+          "kind": "property",
+          "ref": "S2.O63",
+          "property": "name",
+          "value": "Delete Customer"
+        }
+      ]
+    },
+    {
+      "id": "answer",
+      "status": "supported",
+      "refs": [
+        "S2.O61"
+      ],
+      "reason": "Button 'Login as Customer' observed between 'Back' and 'Delete Customer'.",
+      "bindings": [
+        {
+          "kind": "property",
+          "ref": "S2.O61",
+          "property": "name",
+          "value": "Login as Customer"
+        }
+      ]
+    },
+    {
+      "id": "order",
+      "status": "supported",
+      "refs": [
+        "S2.O57",
+        "S2.O58",
+        "S2.O61",
+        "S2.O63"
+      ],
+      "reason": "Saved sibling order under S2.O57: Back, Login as Customer, Delete Customer.",
+      "bindings": [
+        {
+          "kind": "order",
+          "parent": "S2.O57",
+          "left": "S2.O58",
+          "right": "S2.O61",
+          "relation": "before"
+        },
+        {
+          "kind": "order",
+          "parent": "S2.O57",
+          "left": "S2.O61",
+          "right": "S2.O63",
+          "relation": "before"
+        }
+      ]
+    }
+  ]
+}

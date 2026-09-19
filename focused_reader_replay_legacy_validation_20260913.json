@@ -1,0 +1,14 @@
+{
+  "baseline": "20260910 original archive + previously transferred eight focused runtime files + current offline analyzer",
+  "runtime_files_to_transfer": [
+    "evaluation/replay_reader.py",
+    "evaluation/harness.py",
+    "run_reader_replay_foreground.sh"
+  ],
+  "validation": {
+    "tests_run": 34,
+    "failures": [],
+    "errors": [],
+    "successful": true
+  }
+}

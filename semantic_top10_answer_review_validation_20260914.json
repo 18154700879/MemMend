@@ -1,0 +1,68 @@
+{
+  "created_at_utc": "2026-09-14T03:14:06.011162+00:00",
+  "scope": "Phase 1 saved-answer review; offline validation only",
+  "python_version": "3.11.15",
+  "openai_python_sdk_version": "2.54.0",
+  "tests": {
+    "test_modules": [
+      "tests.test_answer_verification",
+      "tests.test_reader_review",
+      "tests.test_reader_review_launcher",
+      "tests.test_reader_replay",
+      "tests.test_reader_replay_launcher",
+      "tests.test_atomic_checkpoints",
+      "tests.test_evidence_result_analysis",
+      "tests.test_evaluation_resumability.PromptCheckpointTest",
+      "tests.test_focused_search"
+    ],
+    "tests_run": 126,
+    "failure_ids": [],
+    "error_ids": [],
+    "skipped": 0,
+    "passed": true
+  },
+  "new_tests": 41,
+  "existing_regression_tests": 85,
+  "cli_dry_run": {
+    "passed": true,
+    "api_calls": 0,
+    "output_directory_created": false,
+    "concurrency": 8
+  },
+  "shell_syntax": "passed",
+  "structural_audit": {
+    "source_file": "focused_result_audit_20260913.json",
+    "source_sha256": "4fbfd3d1fa0fbb3ae080b59e77a706d7f435db393595b3cf874a66485b3ec2c6",
+    "counts": {
+      "cases": 74,
+      "nonempty_memory": 67,
+      "cases_with_state_sources": 67,
+      "parsed_state_sources": 213,
+      "routed_by_question_and_candidate": 63
+    },
+    "warnings": {},
+    "note": "Renderer compatibility only. This audit derives trajectory IDs from span headers; actual saved-prompt haystack membership is checked at runtime. No original images were available locally."
+  },
+  "runtime_files": [
+    "memory_modules/answer_verification.py",
+    "evaluation/review_reader.py",
+    "run_reader_review_foreground.sh"
+  ],
+  "implementation_sha256": {
+    "memory_modules/answer_verification.py": "160191392b9d2314c5f415b516c4f916065f17af74d9ef55e15e1e87d79ad12b",
+    "evaluation/review_reader.py": "311cff579fc4d58dba9860797d78751776cc95c6c2f992418e76a98f4e98b59d",
+    "run_reader_review_foreground.sh": "9d793ef52f4fa8313dee4d13a011e67213b75118a4f54eacce779b6a2a68f10e",
+    "tests/review_fixtures.py": "a9168fe85a47d8c42b7d0e67ddf83203d48a5b6abb22ffdb6ddb1a282f852c7f",
+    "tests/test_answer_verification.py": "a78b2b58cd59d7e4c54365b0d01f36ae44c4d4a8738c370b5c4712b35a8db913",
+    "tests/test_reader_review.py": "00ca82bc3ee77ce3f5bd2403b8f894a2d6d073c66a99a277a30b4aedcf9a5001",
+    "tests/test_reader_review_launcher.py": "93cc70820f10dbb18fb4b3b9fdca55457cf0ac673ae340cec465c23e6df3cdd2"
+  },
+  "remote_model_calls": 0,
+  "new_accuracy": null,
+  "limitations": [
+    "Citation and scope checks do not prove semantic entailment.",
+    "Evidence missing from a question’s saved memory cannot be recovered in this phase.",
+    "No new online retrieval or fault-event index is implemented.",
+    "Historical cases and development samples are not independent generalization evidence."
+  ]
+}

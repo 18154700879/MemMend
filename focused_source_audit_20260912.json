@@ -1,0 +1,120 @@
+{
+  "schema_version": 1,
+  "source_audit_sha256": "bd6118185febabcc45aa149b4f132d93fb4df69aec7536136d6cc4d7a750cb09",
+  "offline_only": true,
+  "evaluated_accuracy": null,
+  "review_cases": 21,
+  "full_observations_checked": 56,
+  "unique_trajectory_state_pairs": 50,
+  "observations_over_12000_chars": 42,
+  "max_observation_chars": 49850,
+  "observation_page_roundtrips": 151,
+  "control_page_roundtrips": 168,
+  "sampled_controls_checked": 168,
+  "sampled_controls_starting_after_12000_chars": 51,
+  "exact_source_roundtrips_passed": true,
+  "source_control_cases": [
+    {
+      "question_id": "5b249b5c",
+      "trajectory_id": "afa62eac",
+      "source_state": 0,
+      "label": "Owner",
+      "source_line_start": 74,
+      "control_complete": true,
+      "returned_characters": 248
+    },
+    {
+      "question_id": "5b249b5c",
+      "trajectory_id": "454485ca",
+      "source_state": 0,
+      "label": "Owner",
+      "source_line_start": 75,
+      "control_complete": true,
+      "returned_characters": 242
+    },
+    {
+      "question_id": "45d1e7f1",
+      "trajectory_id": "16eb5333",
+      "source_state": 5,
+      "label": "Justification",
+      "source_line_start": 202,
+      "control_complete": true,
+      "returned_characters": 161
+    },
+    {
+      "question_id": "45d1e7f1",
+      "trajectory_id": "16eb5333",
+      "source_state": 6,
+      "label": "Justification",
+      "source_line_start": 202,
+      "control_complete": true,
+      "returned_characters": 161
+    },
+    {
+      "question_id": "45d1e7f1",
+      "trajectory_id": "16eb5333",
+      "source_state": 7,
+      "label": "Justification",
+      "source_line_start": 202,
+      "control_complete": true,
+      "returned_characters": 161
+    },
+    {
+      "question_id": "45d1e7f1",
+      "trajectory_id": "16eb5333",
+      "source_state": 8,
+      "label": "Justification",
+      "source_line_start": 203,
+      "control_complete": true,
+      "returned_characters": 161
+    },
+    {
+      "question_id": "45d1e7f1",
+      "trajectory_id": "16eb5333",
+      "source_state": 9,
+      "label": "Justification",
+      "source_line_start": 207,
+      "control_complete": true,
+      "returned_characters": 161
+    },
+    {
+      "question_id": "45d1e7f1",
+      "trajectory_id": "16eb5333",
+      "source_state": 10,
+      "label": "Justification",
+      "source_line_start": 208,
+      "control_complete": true,
+      "returned_characters": 161
+    },
+    {
+      "question_id": "45d1e7f1",
+      "trajectory_id": "16eb5333",
+      "source_state": 11,
+      "label": "Justification",
+      "source_line_start": 215,
+      "control_complete": true,
+      "returned_characters": 315
+    },
+    {
+      "question_id": "45d1e7f1",
+      "trajectory_id": "6cd3cdc4",
+      "source_state": 0,
+      "label": "Justification",
+      "source_line_start": 203,
+      "control_complete": true,
+      "returned_characters": 161
+    }
+  ],
+  "source_subset_search_timing": {
+    "scope": "First 10 distinct trajectories represented by observations in the audit, with incomplete state histories",
+    "queries": 21,
+    "observations": 33,
+    "total_seconds": 0.4445,
+    "mean_seconds": 0.0212
+  },
+  "limitations": [
+    "Audit has selected observations only; original Top-10 retrieval recall and full-trajectory action alignment were not measured.",
+    "Local question images and original trajectory screenshots are unavailable; live gateway vision capability was not tested.",
+    "No answer labels were passed into the helper. This report is not an accuracy estimate."
+  ]
+}

@@ -1,0 +1,154 @@
+{
+  "schema_version": 1,
+  "created_at_utc": "2026-09-16T09:34:22.629604+00:00",
+  "method": "saved_web_evidence_review_b1",
+  "method_version": 1,
+  "scope": "Web-only implementation and offline validation; no new benchmark accuracy measured.",
+  "real_model_calls": 0,
+  "real_judge_calls": 0,
+  "new_experimental_accuracy": null,
+  "test_environment": {
+    "python": "/opt/anaconda3/bin/python",
+    "isolated_dependency_path": "/private/tmp/web_b1_test_deps",
+    "offline_environment": {
+      "HF_HUB_OFFLINE": "1",
+      "TRANSFORMERS_OFFLINE": "1"
+    },
+    "remote_requires": "Existing working A2 environment and saved original Web run; isolated local dependency directory is not packaged."
+  },
+  "integration_test": {
+    "command": "PYTHONPATH=/private/tmp/web_b1_test_deps HF_HUB_OFFLINE=1 TRANSFORMERS_OFFLINE=1 /opt/anaconda3/bin/python -m unittest tests.test_web_review_packet tests.test_web_evidence_review tests.test_review_web_evidence tests.test_web_evidence_review_launcher tests.test_reader_conditions_v2 tests.test_answer_conditions_v2 tests.test_reader_review -q",
+    "modules": [
+      "tests.test_web_review_packet",
+      "tests.test_web_evidence_review",
+      "tests.test_review_web_evidence",
+      "tests.test_web_evidence_review_launcher",
+      "tests.test_reader_conditions_v2",
+      "tests.test_answer_conditions_v2",
+      "tests.test_reader_review"
+    ],
+    "tests_run": 136,
+    "elapsed_seconds": 4.396,
+    "exit_code": 0,
+    "result": "OK",
+    "new_web_tests": 80,
+    "existing_review_regression_tests": 56,
+    "external_calls": "Mocked transport; synthetic local phrase grader only."
+  },
+  "syntax_checks": {
+    "python_files_parsed": 7,
+    "bash_n_exit_code": 0
+  },
+  "cli_smoke": {
+    "result": "passed",
+    "invocation": "Actual bash launcher with a temporary synthetic source run and --dry-run",
+    "credentials_file": "absent",
+    "network_calls": 0,
+    "output_created": false,
+    "removed_legacy_analysis": 1,
+    "old_answer_visible_to_model": false
+  },
+  "diagnostic_export_structure_check": {
+    "note": "Offline structure-only compatibility test. Missing images/messages reconstructed with synthetic non-image placeholders; not an authentic prompt replay, not a model dry run or scoring result. No requests or writes to source data.",
+    "count": 240,
+    "web_count": 240,
+    "statuses": {
+      "ok": 233,
+      "no_saved_sources": 7
+    },
+    "removed_analysis_items": 233,
+    "errors": []
+  },
+  "frozen_existing_files": {
+    "memory_modules/answer_conditions_v2.py": {
+      "before_sha256": "405bfcd7d029f39a10da3221ed36e200d8e3d35b239f381cdc372a30d4f5e218",
+      "after_sha256": "405bfcd7d029f39a10da3221ed36e200d8e3d35b239f381cdc372a30d4f5e218",
+      "unchanged": true
+    },
+    "memory_modules/answer_conditions.py": {
+      "before_sha256": "0aa0b336d2b6e97e3fb6696e2f1e429efd0b4a89979bc0a678d1fae3573f9811",
+      "after_sha256": "0aa0b336d2b6e97e3fb6696e2f1e429efd0b4a89979bc0a678d1fae3573f9811",
+      "unchanged": true
+    },
+    "memory_modules/condition_evidence.py": {
+      "before_sha256": "ec6cda9da0ed709a4b3eaa0784faf694634a4595b739fc23705d339255f662c7",
+      "after_sha256": "ec6cda9da0ed709a4b3eaa0784faf694634a4595b739fc23705d339255f662c7",
+      "unchanged": true
+    },
+    "memory_modules/answer_verification.py": {
+      "before_sha256": "bdd94550e64ed62245603076126c800cad3f0fd42a6600ef5bc8e070072aa7e8",
+      "after_sha256": "bdd94550e64ed62245603076126c800cad3f0fd42a6600ef5bc8e070072aa7e8",
+      "unchanged": true
+    },
+    "memory_modules/focused_search.py": {
+      "before_sha256": "67bb9adf70549177460d54454de9d0eb2b61a1a9a5bd6e833ed7fa2f6eacd7f5",
+      "after_sha256": "67bb9adf70549177460d54454de9d0eb2b61a1a9a5bd6e833ed7fa2f6eacd7f5",
+      "unchanged": true
+    },
+    "evaluation/review_reader_conditions_v2.py": {
+      "before_sha256": "6286455c904544b9a6d114580836bf549b261a6956f732afb09b2615fd2a3e27",
+      "after_sha256": "6286455c904544b9a6d114580836bf549b261a6956f732afb09b2615fd2a3e27",
+      "unchanged": true
+    }
+  },
+  "diagnostic_export_integrity": {
+    "file": "web_a2_diagnostic_cases_20260916.json",
+    "expected_sha256": "654181ba79674287c6af8382b49302c5b9d1b3275a448b48a4520fce45d9a2d4",
+    "actual_sha256": "654181ba79674287c6af8382b49302c5b9d1b3275a448b48a4520fce45d9a2d4",
+    "unchanged": true
+  },
+  "new_runtime_sha256": {
+    "memory_modules/web_review_packet.py": "e305ddc1a4f7d0a2c6648ffbea0d802a3775369b5126104e5453b5481caac785",
+    "memory_modules/web_evidence_review.py": "392d18a4ce0e7f783853586b8d5ec48cf42e130683d0fe549f38b8b2f2e68a16",
+    "evaluation/review_web_evidence.py": "6c3470f67fd5405277de047f11403369bf6344bfb6a6f399855e5a01e2cba617",
+    "run_web_evidence_review_foreground.sh": "d6d21a9baf091833144f92894a3c1e71efe530de89b162a5208d9dca7dfe8eb2"
+  },
+  "new_test_sha256": {
+    "tests/test_web_review_packet.py": "52be5c999f3f55749eb79ffc329b571caaee657a851d89741561fae0cea4b9e3",
+    "tests/test_web_evidence_review.py": "5a81b9dfe1d8b139b1f98598d6828940280ce9059a8bd559ee958410a85059c3",
+    "tests/test_review_web_evidence.py": "001a346db8ffa95a5013ade42de3e2c4cdc5f3425781939f9fa143a6270cc1f4",
+    "tests/test_web_evidence_review_launcher.py": "ad89b3b542c8fb8f0140cca0c763b044b4ce5ed94a793bf0905c55c9413562e0"
+  },
+  "method_defaults": {
+    "selection": "all",
+    "sample_seed": "20260916",
+    "model": "inherit original run, unless --reader-model is supplied",
+    "max_completion_tokens": "inherit original run, unless supplied",
+    "recommended_comparison_reader": "userprofile_reader_2",
+    "recommended_comparison_max_completion_tokens": 20000,
+    "concurrency": 1,
+    "question_timeout_seconds": 300,
+    "request_timeout_seconds": 180,
+    "transport_attempts": 2,
+    "sdk_retries": 0,
+    "max_review_rounds": 2,
+    "max_local_lookup_batches": 1,
+    "lookup_budget_chars": 24000,
+    "lookup_and_repair_share_followup_round": true,
+    "fresh_retrieval": false,
+    "old_answer_visible_to_model": false,
+    "retrieval_analysis_visible_to_model": false,
+    "retain_full_source_denominator": true
+  },
+  "limitations": [
+    "Authentic saved image data is unavailable locally; remote --dry-run must validate original prompt/image fidelity.",
+    "No new retrieval is added; the seven no-source questions retain original results.",
+    "Text references and structural bindings do not prove all free-text semantic entailment; visual-only facts may remain unresolved.",
+    "Accuracy, regression rate and true model latency remain unmeasured for B1.",
+    "Runtime hashes freeze the new method for resume; changing source or method requires a new output directory."
+  ],
+  "package_expected_files": [
+    "memory_modules/web_review_packet.py",
+    "memory_modules/web_evidence_review.py",
+    "evaluation/review_web_evidence.py",
+    "run_web_evidence_review_foreground.sh",
+    "tests/test_web_review_packet.py",
+    "tests/test_web_evidence_review.py",
+    "tests/test_review_web_evidence.py",
+    "tests/test_web_evidence_review_launcher.py",
+    "WEB_EVIDENCE_B1_20260916.md",
+    "web_evidence_b1_validation_20260916.json",
+    "WEB_EVIDENCE_B1_UPDATE_SHA256SUMS"
+  ],
+  "archive_verification_record": "web_evidence_b1_bundle_verification_20260916.json (generated after archive verification; outside the archive to avoid self-referential hashes)"
+}

@@ -1,0 +1,59 @@
+{
+  "schema_version": 1,
+  "completed_at_utc": "2026-09-12T07:24:50.433445+00:00",
+  "archive": "semantic_top10_focused_update_20260912.tar.gz",
+  "archive_sha256": "eb724c6cedda5c4b250cdff84b41689d7d2fa23af52e646e9a673d42202ce61b",
+  "archive_bytes": 239489,
+  "manifest_files_verified": 60,
+  "tests": {
+    "tests_run": 111,
+    "passed": 111,
+    "failures": [],
+    "errors": [],
+    "skipped": 0,
+    "modules": [
+      "tests.test_complete_evidence",
+      "tests.test_evidence_first",
+      "tests.test_evidence_recovery",
+      "tests.test_evidence_result_analysis",
+      "tests.test_reader_replay",
+      "tests.test_focused_search",
+      "tests.test_focused_config"
+    ],
+    "imports_from_extracted_bundle": true
+  },
+  "cli_checks": [
+    {
+      "command": [
+        "-n",
+        "run_navigation_mode_foreground.sh",
+        "run_semantic_top10_focused_foreground.sh"
+      ],
+      "exit_code": 0
+    },
+    {
+      "command": [
+        "evaluation/run_eval.py",
+        "--help"
+      ],
+      "exit_code": 0
+    },
+    {
+      "command": [
+        "evaluation/analyze_evidence_results.py",
+        "--help"
+      ],
+      "exit_code": 0
+    },
+    {
+      "command": [
+        "-m",
+        "memory_modules.focused_search",
+        "--help"
+      ],
+      "exit_code": 0
+    }
+  ],
+  "network_requests": "No live calls; SDK request tests use httpx.MockTransport",
+  "all_passed": true
+}

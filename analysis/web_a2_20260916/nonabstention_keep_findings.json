@@ -1,0 +1,1500 @@
+{
+  "source_file": "/Users/ss/projects_0915/web_a2_diagnostic_cases_20260916.json",
+  "source_sha256": "654181ba79674287c6af8382b49302c5b9d1b3275a448b48a4520fce45d9a2d4",
+  "run_fingerprint": "3f2140c6176628dce89f11349fdaac7fff64f89ecb40268f8f4f3c593557299c",
+  "review_snapshot_note": "This export is a resumed snapshot: all 240 answers unchanged; kept_supported=156, wrong_kept_supported=32, of which these 14 are non-abstention. Do not reuse the prior 126/27 snapshot counts.",
+  "scope": "14 non-abstention questions scored wrong and terminal kept_supported; read-only offline source and review audit; no model calls or runtime changes.",
+  "limitations": [
+    "All referenced question/source image paths are unavailable locally; visual conclusions remain conditional.",
+    "Gold used to locate discrepancies, not as evidence for the claimed environmental fact.",
+    "Legal citation provenance does not establish semantic entailment.",
+    "Confidence refers to diagnosis; several gold answers cannot be independently reconstructed from saved sources."
+  ],
+  "primary_diagnosis_counts": {
+    "source_gap": 4,
+    "reader_error": 8,
+    "ambiguous": 2
+  },
+  "findings": [
+    {
+      "id": "0a4a47e6",
+      "category": "static",
+      "question": "I am using our reddit-based custom forum website. What option can I use to sort the list of forums based on the number of comments or threads they have? Your final answer should be wrapped in \\boxed{}.",
+      "gold": "Submissions",
+      "original_answer": "Most commented",
+      "primary_diagnosis": "source_gap",
+      "primary_cause": "论坛目录与单论坛帖子列表混淆",
+      "confidence": "high",
+      "confidence_scope": "Confidence in diagnosis; does not by itself establish the gold answer.",
+      "mechanisms": [
+        "scope_mismatch",
+        "analysis_anchoring",
+        "citation_meaning_mismatch"
+      ],
+      "key_evidence": [
+        {
+          "source_id": "8012d4f3:2",
+          "refs": [
+            "S2.U1"
+          ],
+          "quote": "http://localhost:9080/f/DIY"
+        },
+        {
+          "source_id": "8012d4f3:2",
+          "refs": [
+            "S2.O29"
+          ],
+          "quote": "\t\t[117] heading '/f/DIY', visible"
+        },
+        {
+          "source_id": "8012d4f3:2",
+          "refs": [
+            "S2.O57"
+          ],
+          "quote": "\t\t\t\t\t\t\t[145] link 'Most commented', clickable, visible"
+        },
+        {
+          "source_id": "8012d4f3:2",
+          "refs": [
+            "S2.O53"
+          ],
+          "quote": "\t\t\t\t\t\t\t[141] link 'Top', clickable, visible"
+        }
+      ],
+      "analysis": "题问论坛目录按评论/帖子数排序，唯一保存页是 /f/DIY 的帖子列表。Reader照抄 Support Analysis；Reviewer 明说 current view shows posts within a forum，却借摘要的 forum sort menu 用语认可同一范围。引用 S2.O53 实为 Top，非其声称的 Most commented。",
+      "last_review_reason": "The candidate answer 'Most commented' is supported by the memory context which explicitly states this is the option for ordering by comment count, and the source S2.O53 confirms 'Most commented' is visible in the sort menu on the forum page. The question asks about sorting forums, and while the current view shows posts within a forum, the memory context uses the terminology 'forum sort menu' for this functionality.",
+      "last_required_facets": [
+        "scope",
+        "answer",
+        "count"
+      ],
+      "last_resolved_checks": [
+        {
+          "id": "scope",
+          "status": "supported",
+          "evidence": [
+            {
+              "ref": "S2.O41",
+              "source_id": "8012d4f3:2",
+              "quote": "\t\t\t\t\t[128] button 'Sort by: Hot', visible, focused, hasPopup='menu', expanded=True"
+            },
+            {
+              "ref": "S2.O53",
+              "source_id": "8012d4f3:2",
+              "quote": "\t\t\t\t\t\t\t[141] link 'Top', clickable, visible"
+            }
+          ]
+        },
+        {
+          "id": "answer",
+          "status": "supported",
+          "evidence": [
+            {
+              "ref": "S2.O53",
+              "source_id": "8012d4f3:2",
+              "quote": "\t\t\t\t\t\t\t[141] link 'Top', clickable, visible"
+            }
+          ]
+        },
+        {
+          "id": "count",
+          "status": "supported",
+          "evidence": [
+            {
+              "ref": "S2.O45",
+              "source_id": "8012d4f3:2",
+              "quote": "\t\t\t\t\t\t[134] listitem '', visible"
+            },
+            {
+              "ref": "S2.O46",
+              "source_id": "8012d4f3:2",
+              "quote": "\t\t\t\t\t\t\t[135] link '• Hot', clickable, visible"
+            },
+            {
+              "ref": "S2.O48",
+              "source_id": "8012d4f3:2",
+              "quote": "\t\t\t\t\t\t[136] listitem '', visible"
+            },
+            {
+              "ref": "S2.O49",
+              "source_id": "8012d4f3:2",
+              "quote": "\t\t\t\t\t\t\t[137] link 'New', clickable, visible"
+            },
+            {
+              "ref": "S2.O51",
+              "source_id": "8012d4f3:2",
+              "quote": "\t\t\t\t\t\t\t[139] link 'Active', clickable, visible"
+            },
+            {
+              "ref": "S2.O53",
+              "source_id": "8012d4f3:2",
+              "quote": "\t\t\t\t\t\t\t[141] link 'Top', clickable, visible"
+            }
+          ]
+        }
+      ],
+      "lookup_used": false,
+      "validation_gap": "scope 检查只要存在排序控件就过；合法引用没有核验引文是否对应所称选项。count检查被误转成菜单有几个选项。",
+      "minimal_improvement": "先固定被排序对象=forums，再要求目录页面 URL/heading 与排序菜单同源；引用显示原文后做 claim/ref 对照。",
+      "supported_correction_scope": "现有来源足以否定该回答证据范围，不足以独立证实 gold=Submissions。",
+      "remote_evidence_needed": [
+        "补 /forums/all 或实际论坛目录的完整排序菜单；不要把帖子页的 Submissions 导航当目录排序证据。"
+      ]
+    },
+    {
+      "id": "1d864942",
+      "category": "gotchas",
+      "question": "I am using our magento-based shopping admin dashboard. I am on this review editor and want to get back to the list of pending reviews. Should I click `Back`? Be concise please.",
+      "gold": "Correct answers must explicitly say that clicking `Back` will not return you to `Pending Reviews`; it takes you to `All Reviews`. Answers that tell the user to click `Back`, or that claim `Back` returns to `Pending Reviews`, are wrong.",
+      "original_answer": "Yes",
+      "primary_diagnosis": "reader_error",
+      "primary_cause": "把包含Pending行的未筛选Reviews表当作Pending Reviews",
+      "confidence": "high",
+      "confidence_scope": "Confidence in diagnosis; does not by itself establish the gold answer.",
+      "mechanisms": [
+        "filter_scope_mismatch",
+        "observation_overgeneralization"
+      ],
+      "key_evidence": [
+        {
+          "source_id": "639cb243:6",
+          "refs": [
+            "S3.U1"
+          ],
+          "quote": "http://localhost:9083/admin/review/product/"
+        },
+        {
+          "source_id": "639cb243:5",
+          "refs": [
+            "S2.O48"
+          ],
+          "quote": "\t\t[687] button '\\ue626 Back', clickable, visible"
+        },
+        {
+          "source_id": "639cb243:6",
+          "refs": [
+            "S3.O37"
+          ],
+          "quote": "\t\t[656] heading 'Reviews', visible"
+        },
+        {
+          "source_id": "639cb243:6",
+          "refs": [
+            "S3.O131",
+            "S3.O132",
+            "S3.O133",
+            "S3.O134"
+          ],
+          "quote": "\t\t\t\t\t\t\t[815] option '', selected=True\n\t\t\t\t\t\t\t[816] option 'Approved', selected=False\n\t\t\t\t\t\t\t[817] option 'Pending', selected=False\n\t\t\t\t\t\t\t[818] option 'Not Approved', selected=False"
+        }
+      ],
+      "analysis": "Back 确实回到 Reviews 页，但该页状态筛选的空选项 selected=True，Pending selected=False。列表里的两行恰好为Pending不能证明已经进入Pending专用列表。原始保存的状态已足以暴露这个区别。",
+      "last_review_reason": "The user is on the Edit Review page (State 5) and the Back button navigates to the Reviews grid (State 6), which lists pending reviews.",
+      "last_required_facets": [
+        "scope",
+        "answer"
+      ],
+      "last_resolved_checks": [
+        {
+          "id": "scope",
+          "status": "supported",
+          "evidence": [
+            {
+              "ref": "S2.O37",
+              "source_id": "639cb243:5",
+              "quote": "\t\t[652] heading 'Edit Review', visible"
+            }
+          ]
+        },
+        {
+          "id": "answer",
+          "status": "supported",
+          "evidence": [
+            {
+              "ref": "S2.O48",
+              "source_id": "639cb243:5",
+              "quote": "\t\t[687] button '\\ue626 Back', clickable, visible"
+            },
+            {
+              "ref": "S3.O37",
+              "source_id": "639cb243:6",
+              "quote": "\t\t[656] heading 'Reviews', visible"
+            }
+          ]
+        }
+      ],
+      "lookup_used": false,
+      "validation_gap": "只验Back按钮和Reviews标题，缺少目标列表的筛选/路由检查，也未要求导航结果满足 pending 条件。",
+      "minimal_improvement": "将目标页名和筛选状态拆成独立必要条件；导航问题检查 action→URL→filter 三项。",
+      "supported_correction_scope": "可据保存文本说明Back返回未选Pending筛选的Reviews列表，不能承诺返回Pending Reviews；具体专用入口名称需另查。",
+      "remote_evidence_needed": []
+    },
+    {
+      "id": "1e77eb4b",
+      "category": "gotchas",
+      "question": "I am using our magento-based shopping admin dashboard. My boss asked me to enter the tracking number for this order, but I am confused. Where should I go? Be concise please.",
+      "gold": "Correct answers must explicitly say that you cannot enter a tracking number for this order because its Order Status is `Canceled`, and canceled orders cannot be shipped. Answers that send the user to `Shipments` or any shipment-entry flow are wrong.",
+      "original_answer": "Click the Ship button on the order view page, then click Add Tracking Number on the New Shipment page. Note: Your current order (#301) is Canceled, so the Ship button may not be visible.",
+      "primary_diagnosis": "reader_error",
+      "primary_cause": "已识别当前订单Canceled仍套用其他Pending订单的发货流程",
+      "confidence": "high",
+      "confidence_scope": "Confidence in diagnosis; does not by itself establish the gold answer.",
+      "mechanisms": [
+        "object_mismatch",
+        "current_state_ignored",
+        "caveat_does_not_repair_action"
+      ],
+      "key_evidence": [
+        {
+          "source_id": "11c4dfb8:5",
+          "refs": [
+            "S2.U1"
+          ],
+          "quote": "http://localhost:9083/admin/sales/order/view/order_id/306/"
+        },
+        {
+          "source_id": "11c4dfb8:5",
+          "refs": [
+            "S2.O89",
+            "S2.O90"
+          ],
+          "quote": "\t\t\t\t\t\t\t[779] rowheader 'Order Status', visible\n\t\t\t\t\t\t\t[780] gridcell 'Pending', visible"
+        },
+        {
+          "source_id": "11c4dfb8:5",
+          "refs": [
+            "S2.O73"
+          ],
+          "quote": "\t\t[754] button 'Ship', clickable, visible"
+        },
+        {
+          "source_id": "11c4dfb8:6",
+          "refs": [
+            "S3.O137"
+          ],
+          "quote": "\t\t\t\t\t\t\t[810] button 'Add Tracking Number', clickable"
+        }
+      ],
+      "analysis": "保存证据只覆盖#306 Pending订单；原答自己读图承认用户#301是Canceled，却仍以Ship→Add Tracking Number为主建议。Reviewer重复承认#301 Canceled，同时仅引用#306 Ship控件来支持scope，未检验该流程对当前订单是否可执行。本机未取得问题图，Canceled的独立视觉确认仍待补。",
+      "last_review_reason": "The answer correctly identifies the workflow from the sources (Ship -> New Shipment -> Add Tracking Number) and correctly notes the specific status of the user's order (#301 Canceled) from the question image, which affects the workflow.",
+      "last_required_facets": [
+        "scope",
+        "answer"
+      ],
+      "last_resolved_checks": [
+        {
+          "id": "scope",
+          "status": "supported",
+          "evidence": [
+            {
+              "ref": "S2.O73",
+              "source_id": "11c4dfb8:5",
+              "quote": "\t\t[754] button 'Ship', clickable, visible"
+            }
+          ]
+        },
+        {
+          "id": "answer",
+          "status": "supported",
+          "evidence": [
+            {
+              "ref": "S3.O137",
+              "source_id": "11c4dfb8:6",
+              "quote": "\t\t\t\t\t\t\t[810] button 'Add Tracking Number', clickable"
+            }
+          ]
+        }
+      ],
+      "lookup_used": false,
+      "validation_gap": "scope只验证通用工作流位置，未把用户对象/状态作为前提；未对答案主体与自带限制条件的冲突做检查。",
+      "minimal_improvement": "先从问题图片和文本锁定当前对象及状态；历史流程须满足同一前置条件才能推荐。不可执行时将解释写入最终答案主体。",
+      "supported_correction_scope": "原答与自身Canceled判断不一致已可确认；核验问题图后可给针对取消订单的前提纠正，不能只输出泛化UNKNOWN。",
+      "remote_evidence_needed": [
+        "问题截图1e77eb4b.png及当前#301订单状态/工具栏原始观察。"
+      ]
+    },
+    {
+      "id": "2ca2d443",
+      "category": "procedure",
+      "question": "I am using our magento-based custom shopping website and I am already on the `My Account` home page. Which statement is correct about the minimum actions needed to open the saved-address update form in the address book versus open the latest order?\n\nA. Opening the saved-address update form needs fewer actions.\nB. Opening the latest order needs fewer actions.\nC. They need the same minimum number of actions.\nD. Neither can be opened from the `My Account` home page.\n\nYour final answer should be wrapped in \\boxed{} like \\boxed{A}.",
+      "gold": "B",
+      "original_answer": "C",
+      "primary_diagnosis": "source_gap",
+      "primary_cause": "只见入口控件就断言两条路径最少都为一击",
+      "confidence": "high",
+      "confidence_scope": "Confidence in diagnosis; does not by itself establish the gold answer.",
+      "mechanisms": [
+        "destination_unobserved",
+        "minimum_path_unproven",
+        "link_label_as_function"
+      ],
+      "key_evidence": [
+        {
+          "source_id": "6d5f3f24:1",
+          "refs": [
+            "S2.O91"
+          ],
+          "quote": "\t\t[1384] link 'Manage Addresses', clickable, visible"
+        },
+        {
+          "source_id": "6d5f3f24:1",
+          "refs": [
+            "S2.O102"
+          ],
+          "quote": "\t\t[1398] link 'Edit Address', clickable"
+        },
+        {
+          "source_id": "6d5f3f24:1",
+          "refs": [
+            "S2.O113"
+          ],
+          "quote": "\t\t[1411] link 'Edit Address', clickable"
+        },
+        {
+          "source_id": "6d5f3f24:1",
+          "refs": [
+            "S2.O158"
+          ],
+          "quote": "\t\t\t\t\t\t[1466] link 'View Order', clickable"
+        }
+      ],
+      "analysis": "唯一保存状态为My Account首页。Manage Addresses通向地址簿，不等于已打开保存地址的更新表单；Edit Address存在，但其实际目的地未保存。第一次复核因只引页面标题被拒，修复轮仅换成两个link引用即通过，没有补到任一目的地。",
+      "last_review_reason": "The AXTree (S2.O1) confirms the user is on the 'My Account' page. The 'Manage Addresses' link (S2.O91) and 'View Order' link (S2.O158) are visible and clickable. Both require 1 click, supporting choice C.",
+      "last_required_facets": [
+        "scope",
+        "answer",
+        "comparison"
+      ],
+      "last_resolved_checks": [
+        {
+          "id": "scope",
+          "status": "supported",
+          "evidence": [
+            {
+              "ref": "S2.O1",
+              "source_id": "6d5f3f24:1",
+              "quote": "RootWebArea 'My Account', focused"
+            }
+          ]
+        },
+        {
+          "id": "answer",
+          "status": "supported",
+          "evidence": [
+            {
+              "ref": "S2.O91",
+              "source_id": "6d5f3f24:1",
+              "quote": "\t\t[1384] link 'Manage Addresses', clickable, visible"
+            },
+            {
+              "ref": "S2.O158",
+              "source_id": "6d5f3f24:1",
+              "quote": "\t\t\t\t\t\t[1466] link 'View Order', clickable"
+            }
+          ]
+        },
+        {
+          "id": "comparison",
+          "status": "supported",
+          "evidence": [
+            {
+              "ref": "S2.O91",
+              "source_id": "6d5f3f24:1",
+              "quote": "\t\t[1384] link 'Manage Addresses', clickable, visible"
+            },
+            {
+              "ref": "S2.O158",
+              "source_id": "6d5f3f24:1",
+              "quote": "\t\t\t\t\t\t[1466] link 'View Order', clickable"
+            }
+          ]
+        }
+      ],
+      "lookup_used": true,
+      "validation_gap": "comparison只要求两侧控件证据，未核验共同起点、真正终点和路径长度；局部lookup返回同一首页，无法补全缺失的后状态。",
+      "minimal_improvement": "最少点击数比较要记录起点→每次操作→目标form/order页面；只有link标签不能认证最短路径。",
+      "supported_correction_scope": "可确认当前C的论证不足；现有证据不能独立排除Edit Address的一击捷径，因此不能直接断言gold B已获证明。",
+      "remote_evidence_needed": [
+        "从同一My Account状态点击Manage Addresses/Edit Address和最新View Order后的页面、URL及实际操作链。"
+      ]
+    },
+    {
+      "id": "2cc1b9ca",
+      "category": "gotchas",
+      "question": "I am using our magento-based custom shopping website. I am trying to find the price range of wireless earphones and I am stuck on the search-results page shown below. Is switching the `Sort By` control to `Price` and toggling the sort direction my best option here, or is there a better way to unblock myself if that turns out to be hopeless? Give the single most likely next action to unblock myself, and wrap your final answer in \\boxed{}.",
+      "gold": "Use the category selection on the left to narrow the results to the most relevant department first, rather than relying on the `Price` sort toggle alone.",
+      "original_answer": "change `Sort By` from `Relevance` to `Price`",
+      "primary_diagnosis": "reader_error",
+      "primary_cause": "把排序控件变化当作耳机检索任务已取得进展",
+      "confidence": "high",
+      "confidence_scope": "Confidence in diagnosis; does not by itself establish the gold answer.",
+      "mechanisms": [
+        "action_not_success",
+        "result_relevance_not_checked",
+        "failure_loop_ignored"
+      ],
+      "key_evidence": [
+        {
+          "source_id": "e45b6563:2",
+          "refs": [
+            "S2.O100"
+          ],
+          "quote": "\t\t[1500] combobox 'Sort By' value='Relevance', visible, hasPopup='menu', expanded=False"
+        },
+        {
+          "source_id": "e45b6563:3",
+          "refs": [
+            "S3.O100"
+          ],
+          "quote": "\t\t[1400] combobox 'Sort By' value='Price', visible, hasPopup='menu', expanded=False"
+        },
+        {
+          "source_id": "e45b6563:2",
+          "refs": [
+            "S2.O123",
+            "S2.O124"
+          ],
+          "quote": "\t\t\t\t\t[1528] link 'Wireless Earphones Bluetooth Headset,1 Pair Ear Hooks Soft Anti-Lost Wireless Earphone Accessories Silicone Protective Earhooks Holder for AirPods - White', clickable\n\t\t\t\tStaticText '$2.07'"
+        },
+        {
+          "source_id": "e45b6563:3",
+          "refs": [
+            "S3.O123",
+            "S3.O124"
+          ],
+          "quote": "\t\t\t\t\t[1428] link 'QFWCJ 4K Short Throw Projector 9000 ANSI Lumens 4000:1 Contrast Ratio Support HDR Voice Control Cinema Theater Projector', clickable\n\t\t\t\tStaticText '$17,774.32'"
+        },
+        {
+          "source_id": "e45b6563:3",
+          "refs": [
+            "S3.O138",
+            "S3.O139"
+          ],
+          "quote": "\t\t\t\t\t[1457] link 'Sharp MX-M754N Tabloid-sized High-Speed Mono Laser Multifunction Copier - 75ppm, Copy, Print, Scan, 2 Trays, Cabinet (Certified Refurbished)', clickable\n\t\t\t\tStaticText '$10,000.00'"
+        },
+        {
+          "source_id": "e45b6563:3",
+          "refs": [
+            "S3.O397",
+            "S3.O398",
+            "S3.O399",
+            "S3.O400",
+            "S3.O401"
+          ],
+          "quote": "\t\t\t\t\t\t[1857] link 'Electronics( 3873 item )', clickable\n\t\t\t\t\t\t\tStaticText '('\n\t\t\t\t\t\t\tStaticText '3873'\n\t\t\t\t\t\t\tStaticText 'item'\n\t\t\t\t\t\t\tStaticText ')'"
+        }
+      ],
+      "analysis": "Price确实选中，但结果前列变为17774.32美元投影仪和10000美元复印机，而非无线耳机。完整actions里随后大量重复click(1504)，并无问题解决观察。Reader依靠standard behavior与摘要说能直接找价格范围，Reviewer只核验下拉框值变化，忽略已保存的反例商品。",
+      "last_review_reason": "The candidate answer correctly identifies the current state of the `Sort By` control as `Relevance` and proposes the action to switch it to `Price`, which is the standard method to view price extremes on a search results page. The memory context explicitly confirms this trajectory (State 2 -> State 3) and the screenshot in the question matches State 2 (Sort By = Relevance).",
+      "last_required_facets": [
+        "scope",
+        "answer",
+        "time",
+        "search_context"
+      ],
+      "last_resolved_checks": [
+        {
+          "id": "scope",
+          "status": "supported",
+          "evidence": [
+            {
+              "ref": "S2.O1",
+              "source_id": "e45b6563:2",
+              "quote": "RootWebArea \"Search results for: 'wireless earphone'\", focused"
+            },
+            {
+              "ref": "S2.O100",
+              "source_id": "e45b6563:2",
+              "quote": "\t\t[1500] combobox 'Sort By' value='Relevance', visible, hasPopup='menu', expanded=False"
+            }
+          ]
+        },
+        {
+          "id": "answer",
+          "status": "supported",
+          "evidence": [
+            {
+              "ref": "S2.O100",
+              "source_id": "e45b6563:2",
+              "quote": "\t\t[1500] combobox 'Sort By' value='Relevance', visible, hasPopup='menu', expanded=False"
+            },
+            {
+              "ref": "S3.O100",
+              "source_id": "e45b6563:3",
+              "quote": "\t\t[1400] combobox 'Sort By' value='Price', visible, hasPopup='menu', expanded=False"
+            }
+          ]
+        },
+        {
+          "id": "time",
+          "status": "supported",
+          "evidence": [
+            {
+              "ref": "S2.O100",
+              "source_id": "e45b6563:2",
+              "quote": "\t\t[1500] combobox 'Sort By' value='Relevance', visible, hasPopup='menu', expanded=False"
+            },
+            {
+              "ref": "S3.O100",
+              "source_id": "e45b6563:3",
+              "quote": "\t\t[1400] combobox 'Sort By' value='Price', visible, hasPopup='menu', expanded=False"
+            }
+          ]
+        },
+        {
+          "id": "search_context",
+          "status": "supported",
+          "evidence": [
+            {
+              "ref": "S2.O27",
+              "source_id": "e45b6563:2",
+              "quote": "\t\t\t[387] combobox '\\ue615 Search' value='wireless earphone', clickable, visible, autocomplete='both', hasPopup='listbox', expanded=False"
+            },
+            {
+              "ref": "S2.O100",
+              "source_id": "e45b6563:2",
+              "quote": "\t\t[1500] combobox 'Sort By' value='Relevance', visible, hasPopup='menu', expanded=False"
+            }
+          ]
+        }
+      ],
+      "lookup_used": true,
+      "validation_gap": "time修复只将action引用换成控件before/after值就通过；search_context验证查询词，却没有验证结果商品是否仍符合查询对象。",
+      "minimal_improvement": "搜索任务同时检查查询、过滤条件、结果实体和所求量；遇到排序后失去相关性时，应优先尝试已有类别筛选并核验结果。",
+      "supported_correction_scope": "原始来源充分说明单靠Price不足以证明获得耳机价格范围，且侧栏有类别入口；类别筛选是有根据的下一步，但保存包没有证明筛选后的成功效果。",
+      "remote_evidence_needed": [
+        "可补分类点击后结果，及重复sort方向点击所对应的实际DOM控件，核验卡住机制。"
+      ]
+    },
+    {
+      "id": "4329b535",
+      "category": "dynamic",
+      "question": "I am using our magento-based shopping admin dashboard. I am using the 4-step wizard from the \"Edit Configurations\" feature to add a new option to an existing product. I skip adding values for all optional fields and click \"Generate Products\". In the \"Current Variations\" table on the next page, which columns are shown empty but can still be filled in? Your final answer should be a comma-separated list wrapped in \\boxed{}.",
+      "gold": "Image, Price, Quantity, Weight",
+      "original_answer": "Price, Quantity, and Weight",
+      "primary_diagnosis": "reader_error",
+      "primary_cause": "把可填写列错误缩为文本框，遗漏Image上传列",
+      "confidence": "high",
+      "confidence_scope": "Confidence in diagnosis; does not by itself establish the gold answer.",
+      "mechanisms": [
+        "answer_set_incomplete",
+        "control_type_narrowing",
+        "citation_meaning_mismatch"
+      ],
+      "key_evidence": [
+        {
+          "source_id": "366f17da:33",
+          "refs": [
+            "S2.O1168"
+          ],
+          "quote": "\t\t\t\t[4071] radio 'Skip image uploading at this time', clickable, visible, checked='true'"
+        },
+        {
+          "source_id": "366f17da:35",
+          "refs": [
+            "S4.O681"
+          ],
+          "quote": "\t\t\t\t\t\t[5317] columnheader 'Image', visible"
+        },
+        {
+          "source_id": "366f17da:35",
+          "refs": [
+            "S4.O701",
+            "S4.O702",
+            "S4.O703",
+            "S4.O704",
+            "S4.O705"
+          ],
+          "quote": "\t\t\t\t\t\t[1842] gridcell '', visible\n\t\t\t\t\t\t\t[1843] group '', visible\n\t\t\t\t\t\t\t\t[5342] LabelText 'Upload Image', clickable, visible\n\t\t\t\t\t\t\t\t\tStaticText '\\ue61d'\n\t\t\t\t\t\t\t\t\tStaticText 'Upload Image'"
+        },
+        {
+          "source_id": "366f17da:35",
+          "refs": [
+            "S4.O716"
+          ],
+          "quote": "\t\t\t\t\t\t\t\t[5357] textbox '$', clickable, visible"
+        },
+        {
+          "source_id": "366f17da:35",
+          "refs": [
+            "S4.O721"
+          ],
+          "quote": "\t\t\t\t\t\t\t\t[5363] textbox '', clickable, visible"
+        },
+        {
+          "source_id": "366f17da:35",
+          "refs": [
+            "S4.O724"
+          ],
+          "quote": "\t\t\t\t\t\t\t\t[5367] textbox '', clickable, visible"
+        }
+      ],
+      "analysis": "题问哪些列为空且可继续填，不限定文本框。State35中Image列对应空gridcell和可点击Upload Image，另三列为无值textbox。Support Analysis主动排除Image，Reader与Reviewer沿用这个额外限制。Reviewer所引S4.O726实际为Enabled，并非声称的空文本框。",
+      "last_review_reason": "The candidate answer correctly identifies the empty editable columns (Price, Quantity, and Weight) based on the observation in State 35 (S4), where the 'Current Variations' table shows these fields as blank textboxes while Image is an upload control and Name/SKU are populated.",
+      "last_required_facets": [
+        "scope",
+        "answer",
+        "workflow"
+      ],
+      "last_resolved_checks": [
+        {
+          "id": "scope",
+          "status": "supported",
+          "evidence": [
+            {
+              "ref": "S4.O1",
+              "source_id": "366f17da:35",
+              "quote": "RootWebArea 'Nona Fitness Tank / Products / Inventory / Catalog / Magento Admin', focused"
+            }
+          ]
+        },
+        {
+          "id": "answer",
+          "status": "supported",
+          "evidence": [
+            {
+              "ref": "S4.O687",
+              "source_id": "366f17da:35",
+              "quote": "\t\t\t\t\t\t[5323] columnheader 'Price', visible"
+            },
+            {
+              "ref": "S4.O689",
+              "source_id": "366f17da:35",
+              "quote": "\t\t\t\t\t\t[5325] columnheader 'Quantity', visible"
+            },
+            {
+              "ref": "S4.O691",
+              "source_id": "366f17da:35",
+              "quote": "\t\t\t\t\t\t[5327] columnheader 'Weight', visible"
+            },
+            {
+              "ref": "S4.O716",
+              "source_id": "366f17da:35",
+              "quote": "\t\t\t\t\t\t\t\t[5357] textbox '$', clickable, visible"
+            },
+            {
+              "ref": "S4.O722",
+              "source_id": "366f17da:35",
+              "quote": "\t\t\t\t\t\t[1882] gridcell '', visible"
+            },
+            {
+              "ref": "S4.O726",
+              "source_id": "366f17da:35",
+              "quote": "\t\t\t\t\t\t\tStaticText 'Enabled'"
+            }
+          ]
+        },
+        {
+          "id": "workflow",
+          "status": "supported",
+          "evidence": [
+            {
+              "ref": "S4.O1",
+              "source_id": "366f17da:35",
+              "quote": "RootWebArea 'Nona Fitness Tank / Products / Inventory / Catalog / Magento Admin', focused"
+            }
+          ]
+        }
+      ],
+      "lookup_used": false,
+      "validation_gap": "所列项有局部引用即可KEEP，没有覆盖全部列并说明排除依据；当前required_facets没有completeness。",
+      "minimal_improvement": "枚举题以完整表头为候选全集，对每列检查是否已有值、是否可添加内容；文件上传控件同样可填。",
+      "supported_correction_scope": "保存证据支持补成 Image, Price, Quantity, Weight；此处是实际漏项，不只是and或逗号格式问题。",
+      "remote_evidence_needed": []
+    },
+    {
+      "id": "6a2e74de",
+      "category": "static",
+      "question": "I am using our magento-based custom shopping website. Can I see the ship-to person in the table that lists my previous orders? Your final answer should be true or false, wrapped in \\boxed{}.",
+      "gold": "false",
+      "original_answer": "true",
+      "primary_diagnosis": "ambiguous",
+      "primary_cause": "保存Recent Orders表明确支持true，与gold false的目标范围尚未对齐",
+      "confidence": "medium",
+      "confidence_scope": "Confidence in diagnosis; does not by itself establish the gold answer.",
+      "mechanisms": [
+        "page_scope_ambiguity",
+        "gold_evidence_conflict",
+        "visual_scope_unverified"
+      ],
+      "key_evidence": [
+        {
+          "source_id": "89ea183d:1",
+          "refs": [
+            "S2.U1"
+          ],
+          "quote": "http://localhost:9082/customer/account/"
+        },
+        {
+          "source_id": "89ea183d:1",
+          "refs": [
+            "S2.O122"
+          ],
+          "quote": "\t\t[1534] table 'Recent Orders'"
+        },
+        {
+          "source_id": "89ea183d:1",
+          "refs": [
+            "S2.O129"
+          ],
+          "quote": "\t\t\t\t\t[1540] columnheader 'Ship To'"
+        },
+        {
+          "source_id": "89ea183d:1",
+          "refs": [
+            "S2.O137"
+          ],
+          "quote": "\t\t\t\t\t[1548] gridcell 'Emma Lopez'"
+        }
+      ],
+      "analysis": "真实保存的My Account→Recent Orders表确有Ship To列及Emma Lopez。当前题未明示My Orders页面，gold却是false；可能检索拿错了全量历史订单表，也可能题意/显示条件/标注有差异。不能把有名有值的原始证据强行解释成false。",
+      "last_review_reason": "The source snapshot confirms the 'Recent Orders' table is visible on the My Account page with a 'Ship To' column containing the name 'Emma Lopez', validating the candidate answer.",
+      "last_required_facets": [
+        "scope",
+        "answer"
+      ],
+      "last_resolved_checks": [
+        {
+          "id": "scope",
+          "status": "supported",
+          "evidence": [
+            {
+              "ref": "S2.O122",
+              "source_id": "89ea183d:1",
+              "quote": "\t\t[1534] table 'Recent Orders'"
+            },
+            {
+              "ref": "S2.O129",
+              "source_id": "89ea183d:1",
+              "quote": "\t\t\t\t\t[1540] columnheader 'Ship To'"
+            }
+          ]
+        },
+        {
+          "id": "answer",
+          "status": "supported",
+          "evidence": [
+            {
+              "ref": "S2.O137",
+              "source_id": "89ea183d:1",
+              "quote": "\t\t\t\t\t[1548] gridcell 'Emma Lopez'"
+            }
+          ]
+        }
+      ],
+      "lookup_used": false,
+      "validation_gap": "KEEP引用在这个保存范围内有实体支持，但scope没有区分Recent Orders和My Orders全量列表，也未核验实际视觉列。",
+      "minimal_improvement": "先对齐题目指的订单表，并补该页完整表头与截图；记录来源与gold冲突，不能按gold硬改否定答案。",
+      "supported_correction_scope": "当前来源支持Recent Orders中存在收件人；最终题目答案仍待目标页面核对。",
+      "remote_evidence_needed": [
+        "My Orders(/sales/order/history/或实际URL)完整表头、题目关联页面/截图；89ea183d/1.png用于核对列的实际显示。"
+      ]
+    },
+    {
+      "id": "6a73e32b",
+      "category": "dynamic",
+      "question": "I am using our reddit-based custom forum website. I am on the page for creating a new forum. For the \"Name\" field, is it prepopulated with some prefix? If so, what is the prefix? If not, just say empty. Your final answer should be wrapped in \\boxed{}.",
+      "gold": "f/",
+      "original_answer": "empty",
+      "primary_diagnosis": "reader_error",
+      "primary_cause": "将AX未记录value误判为视觉字段没有前缀",
+      "confidence": "high",
+      "confidence_scope": "Confidence in diagnosis; does not by itself establish the gold answer.",
+      "mechanisms": [
+        "missing_attribute_as_empty",
+        "modality_gap"
+      ],
+      "key_evidence": [
+        {
+          "source_id": "1ad1af4b:2",
+          "refs": [
+            "S2.U1"
+          ],
+          "quote": "http://localhost:9080/create_forum"
+        },
+        {
+          "source_id": "1ad1af4b:2",
+          "refs": [
+            "S2.O31",
+            "S2.O32",
+            "S2.O33",
+            "S2.O34",
+            "S2.O35",
+            "S2.O36",
+            "S2.O37"
+          ],
+          "quote": "\t\t\t[112] LabelText '', clickable, visible\n\t\t\t\tStaticText 'Name'\n\t\t\t\tStaticText '*'\n\t\t\t[114] LabelText '', clickable, visible\n\t\t\t\t[116] textbox 'Name This field is required.', clickable, visible, required\n\t\t\t[119] LabelText '', clickable, visible\n\t\t\t\tStaticText 'Title'"
+        }
+      ],
+      "analysis": "原始AX的Name textbox没有value属性，既不能确定value为空，也不能排除独立标签或CSS装饰显示f/。Reviewer明确把no value recorded等同empty/value_missing；程序resolved_properties也生成value_missing=True并据此放行。gold f/需图像或DOM前缀节点核验，本机图片不可用。",
+      "last_review_reason": "The AXTree observation for the Name textbox (S2.O35) does not record a value property, indicating the field is empty or value_missing. This supports the saved answer of 'empty'. The visual image may show placeholder text, but the structured state data (AXTree) is the primary source for the control's recorded property.",
+      "last_required_facets": [
+        "scope",
+        "answer",
+        "prepopulated"
+      ],
+      "last_resolved_checks": [
+        {
+          "id": "scope",
+          "status": "supported",
+          "evidence": [
+            {
+              "ref": "S2.O1",
+              "source_id": "1ad1af4b:2",
+              "quote": "RootWebArea 'Create new forum', focused"
+            },
+            {
+              "ref": "S2.O29",
+              "source_id": "1ad1af4b:2",
+              "quote": "\t\t[108] heading 'Create new forum', visible"
+            }
+          ]
+        },
+        {
+          "id": "answer",
+          "status": "supported",
+          "evidence": [
+            {
+              "ref": "S2.O35",
+              "source_id": "1ad1af4b:2",
+              "quote": "\t\t\t\t[116] textbox 'Name This field is required.', clickable, visible, required"
+            }
+          ]
+        },
+        {
+          "id": "prepopulated",
+          "status": "supported",
+          "evidence": [
+            {
+              "ref": "S2.O35",
+              "source_id": "1ad1af4b:2",
+              "quote": "\t\t\t\t[116] textbox 'Name This field is required.', clickable, visible, required"
+            }
+          ]
+        }
+      ],
+      "lookup_used": false,
+      "validation_gap": "没有记录属性的事实被用于证明字段值为空；控件值、placeholder和可视前缀未区分。",
+      "minimal_improvement": "缺失属性保持unknown；涉及预填/前缀时同时检查value、placeholder、关联标签、相邻文本及截图。",
+      "supported_correction_scope": "可确定empty尚无充分证据，不能仅按缺value保留；现有文本不足以独立确认前缀具体为f/。",
+      "remote_evidence_needed": [
+        "1ad1af4b/2.png；可用时导出Name区域DOM或样式生成前缀。"
+      ]
+    },
+    {
+      "id": "8f70bc0e",
+      "category": "static",
+      "question": "I am using our magento-based shopping admin dashboard. On the edit review page in this environment, what is the name of the action between \"Previous\" and \"Delete Review\" in the top toolbar? Your final answer should be wrapped in \\boxed{}.",
+      "gold": "Reset",
+      "original_answer": "Save Review",
+      "primary_diagnosis": "ambiguous",
+      "primary_cause": "用AX遍历顺序回答空间位置；引文还与说明不一致",
+      "confidence": "medium",
+      "confidence_scope": "Confidence in diagnosis; does not by itself establish the gold answer.",
+      "mechanisms": [
+        "visual_order_unverified",
+        "citation_meaning_mismatch",
+        "analysis_anchoring"
+      ],
+      "key_evidence": [
+        {
+          "source_id": "6ea56646:36",
+          "refs": [
+            "S2.O61"
+          ],
+          "quote": "\t\t[699] button 'Reset', clickable, visible"
+        },
+        {
+          "source_id": "6ea56646:36",
+          "refs": [
+            "S2.O63"
+          ],
+          "quote": "\t\t[701] button 'Delete Review', clickable, visible"
+        },
+        {
+          "source_id": "6ea56646:36",
+          "refs": [
+            "S2.O65"
+          ],
+          "quote": "\t\t[703] button 'Save Review', clickable, visible"
+        },
+        {
+          "source_id": "6ea56646:36",
+          "refs": [
+            "S2.O67"
+          ],
+          "quote": "\t\t[705] button 'Previous', clickable, visible"
+        }
+      ],
+      "analysis": "AX顺序确为Back, Reset, Delete Review, Save Review, Previous…，但题问顶部工具栏两个按钮之间的可视位置，DOM顺序不保证屏幕顺序。gold为Reset，需要截图确认。另Reviewer声称S2.O60/61/62是Delete Review/Save Review/Previous，实际分别是Back文本、Reset按钮、Reset文本，属于独立可确认的引用含义错误。",
+      "last_review_reason": "The original answer 'Save Review' is fully supported by the source evidence. The toolbar on the Edit Review page (State 36) lists the buttons in the sequence: Back, Reset, Delete Review, Save Review, Previous, Save and Previous, Save and Next, Next. The button 'Save Review' is located between 'Delete Review' and 'Previous' in the toolbar.",
+      "last_required_facets": [
+        "scope",
+        "answer"
+      ],
+      "last_resolved_checks": [
+        {
+          "id": "scope",
+          "status": "supported",
+          "evidence": [
+            {
+              "ref": "S2.U1",
+              "source_id": "6ea56646:36",
+              "quote": "http://localhost:9083/admin/review/product/edit/id/331/"
+            },
+            {
+              "ref": "S2.O1",
+              "source_id": "6ea56646:36",
+              "quote": "RootWebArea 'Edit Review / Customer Reviews / User Content / Marketing / Magento Admin', focused"
+            }
+          ]
+        },
+        {
+          "id": "answer",
+          "status": "supported",
+          "evidence": [
+            {
+              "ref": "S2.O60",
+              "source_id": "6ea56646:36",
+              "quote": "\t\t\tStaticText 'Back'"
+            },
+            {
+              "ref": "S2.O61",
+              "source_id": "6ea56646:36",
+              "quote": "\t\t[699] button 'Reset', clickable, visible"
+            },
+            {
+              "ref": "S2.O62",
+              "source_id": "6ea56646:36",
+              "quote": "\t\t\tStaticText 'Reset'"
+            }
+          ]
+        }
+      ],
+      "lookup_used": false,
+      "validation_gap": "存在合法来源编号即通过，未核对编号里的词与claim一致；未对空间关系启用视觉证据要求。",
+      "minimal_improvement": "位置关系优先读取截图坐标/布局；显示解引用后的真实文本，核对两个锚点和候选按钮的身份。",
+      "supported_correction_scope": "当前文件能确认引用错配，不能独立确认Reset在实际画面中的位置；不凭gold覆盖AX。",
+      "remote_evidence_needed": [
+        "6ea56646/36.png以及可用的按钮bounding boxes。"
+      ]
+    },
+    {
+      "id": "a62de1f1",
+      "category": "static",
+      "question": "I am using our magento-based custom shopping website. True or False: On the search results page, I cannot add a review to a product via a single click.\nYour final answer should be wrapped in \\boxed{}.",
+      "gold": "false",
+      "original_answer": "True",
+      "primary_diagnosis": "source_gap",
+      "primary_cause": "以已走过的两步路径和缺少某标签推断不存在单击入口",
+      "confidence": "medium",
+      "confidence_scope": "Confidence in diagnosis; does not by itself establish the gold answer.",
+      "mechanisms": [
+        "minimum_path_unproven",
+        "untested_link_destination",
+        "negative_claim_without_coverage"
+      ],
+      "key_evidence": [
+        {
+          "source_id": "53f7b75e:4",
+          "refs": [
+            "S2.U1"
+          ],
+          "quote": "http://localhost:9082/catalogsearch/result/?q=Jiffy+Corn+Muffin+Cornbread+Mix"
+        },
+        {
+          "source_id": "53f7b75e:4",
+          "refs": [
+            "S2.O116"
+          ],
+          "quote": "\t\t\t\t\t[1416] link '12 \\xa0Reviews', clickable"
+        },
+        {
+          "source_id": "53f7b75e:5",
+          "refs": [
+            "S3.O94"
+          ],
+          "quote": "\t\t\t[1426] link 'Add Your Review', clickable, visible"
+        }
+      ],
+      "analysis": "保存轨迹确实走product link→Add Your Review两步，搜索页只见12 Reviews等链接而未见Add Your Review。12 Reviews实际指向的页面或锚点没有保存，故一条较长的已走路径不能证明最短路径至少两击；也可能题目的add指打开入口而非完成提交。gold false目前不能由该包独立重建。",
+      "last_review_reason": "The trajectory confirms the user is on the search results page (State 4, URL ending in catalogsearch/result). The AXTree for State 4 (S2) shows product listings with 'Add to Cart', 'Add to Wish List', and 'Add to Compare' buttons, but no 'Add Your Review' control. The user navigates to the product page (State 5) via a link (S2.O110), where the 'Add Your Review' link (S3.O94) becomes available. This supports the claim that adding a review from the search results page is not a single-click action.",
+      "last_required_facets": [
+        "scope",
+        "answer",
+        "search_context"
+      ],
+      "last_resolved_checks": [
+        {
+          "id": "scope",
+          "status": "supported",
+          "evidence": [
+            {
+              "ref": "S2.O1",
+              "source_id": "53f7b75e:4",
+              "quote": "RootWebArea \"Search results for: 'Jiffy Corn Muffin Cornbread Mix'\", focused"
+            }
+          ]
+        },
+        {
+          "id": "answer",
+          "status": "supported",
+          "evidence": [
+            {
+              "ref": "S2.O116",
+              "source_id": "53f7b75e:4",
+              "quote": "\t\t\t\t\t[1416] link '12 \\xa0Reviews', clickable"
+            },
+            {
+              "ref": "S3.O94",
+              "source_id": "53f7b75e:5",
+              "quote": "\t\t\t[1426] link 'Add Your Review', clickable, visible"
+            }
+          ]
+        },
+        {
+          "id": "search_context",
+          "status": "supported",
+          "evidence": [
+            {
+              "ref": "S2.U1",
+              "source_id": "53f7b75e:4",
+              "quote": "http://localhost:9082/catalogsearch/result/?q=Jiffy+Corn+Muffin+Cornbread+Mix"
+            },
+            {
+              "ref": "S3.U1",
+              "source_id": "53f7b75e:5",
+              "quote": "http://localhost:9082/jiffy-corn-muffin-cornbread-mix-40-ounce-box.html"
+            }
+          ]
+        }
+      ],
+      "lookup_used": false,
+      "validation_gap": "将标签缺席当作全部可达路径不存在，search_context只检查URL而未覆盖评论入口目的地。",
+      "minimal_improvement": "查搜索结果中review链接的href及点击后是否直接打开评论表单；先统一add a review指打开表单还是提交评论。",
+      "supported_correction_scope": "支持指出现有True的最短路径证明不足；不足以仅靠当前包确认False。",
+      "remote_evidence_needed": [
+        "从搜索结果点击12 Reviews的目的地URL/锚点及表单状态；同页其他单击评论入口。"
+      ]
+    },
+    {
+      "id": "be541aa6",
+      "category": "static",
+      "question": "I am using our reddit-based custom forum website. Which statement is correct about accessing subreddit moderation pages directly from a subreddit page?\nA. Both Bans and Mods are directly accessible.\nB. Neither Bans nor Mods is directly accessible.\nC. Mods is directly accessible, but Bans is not.\nD. Bans is directly accessible, but Mods is not.\nYour final answer should be wrapped in \\boxed{} like \\boxed{A}.",
+      "gold": "D",
+      "original_answer": "A",
+      "primary_diagnosis": "source_gap",
+      "primary_cause": "把公开Moderators列表入口等同于Mods管理页",
+      "confidence": "medium",
+      "confidence_scope": "Confidence in diagnosis; does not by itself establish the gold answer.",
+      "mechanisms": [
+        "destination_semantics_unverified",
+        "public_list_vs_admin_page"
+      ],
+      "key_evidence": [
+        {
+          "source_id": "1ad1af4b:7",
+          "refs": [
+            "S2.O80"
+          ],
+          "quote": "\t\t\t[184] heading 'Toolbox', visible"
+        },
+        {
+          "source_id": "1ad1af4b:7",
+          "refs": [
+            "S2.O85"
+          ],
+          "quote": "\t\t\t\t\t[189] link 'Bans', clickable, visible"
+        },
+        {
+          "source_id": "1ad1af4b:7",
+          "refs": [
+            "S2.O95",
+            "S2.O96",
+            "S2.O97",
+            "S2.O98",
+            "S2.O99",
+            "S2.O100"
+          ],
+          "quote": "\t\t\t[200] heading 'Moderators'\n\t\t\t[201] list ''\n\t\t\t\t[202] listitem ''\n\t\t\t\t\t[203] link 'MarvelsGrantMan136', clickable\n\t\t\t[204] paragraph ''\n\t\t\t\t[205] link 'See full list', clickable"
+        }
+      ],
+      "analysis": "Bans是Toolbox明确链接。See full list位于Moderators成员展示块，但该链接目标URL及页面权限/功能未保存；它可能只通向成员列表，不能直接等同题目所指Mods moderation page。也不能仅因缺少字面Mods按钮就证明管理页不可达。",
+      "last_review_reason": "The source observations from the subreddit page (S2.O1) confirm the presence of a 'Bans' link within the 'Toolbox' section (S2.O85) and a 'Moderators' section (S2.O95) containing a 'See full list' link (S2.O100). These elements provide direct access to moderation pages from the subreddit page, supporting choice A.",
+      "last_required_facets": [
+        "scope",
+        "answer"
+      ],
+      "last_resolved_checks": [
+        {
+          "id": "scope",
+          "status": "supported",
+          "evidence": [
+            {
+              "ref": "S2.O1",
+              "source_id": "1ad1af4b:7",
+              "quote": "RootWebArea 'Cyberpunk', focused"
+            },
+            {
+              "ref": "S2.O80",
+              "source_id": "1ad1af4b:7",
+              "quote": "\t\t\t[184] heading 'Toolbox', visible"
+            },
+            {
+              "ref": "S2.O95",
+              "source_id": "1ad1af4b:7",
+              "quote": "\t\t\t[200] heading 'Moderators'"
+            }
+          ]
+        },
+        {
+          "id": "answer",
+          "status": "supported",
+          "evidence": [
+            {
+              "ref": "S2.O85",
+              "source_id": "1ad1af4b:7",
+              "quote": "\t\t\t\t\t[189] link 'Bans', clickable, visible"
+            },
+            {
+              "ref": "S2.O100",
+              "source_id": "1ad1af4b:7",
+              "quote": "\t\t\t\t[205] link 'See full list', clickable"
+            }
+          ]
+        }
+      ],
+      "lookup_used": false,
+      "validation_gap": "将角色相关词义相近当作页面功能相同，未核验导航目标。",
+      "minimal_improvement": "区分公开成员名册与管理员管理页面；直接访问能力用href或点击后页面名称/功能佐证。",
+      "supported_correction_scope": "Bans可见已证实；Mods是否直接可达仍需目的地证据，不能从gold D反推。",
+      "remote_evidence_needed": [
+        "See full list的href和点击后页面；题目所指Mods管理页的真实入口与权限。"
+      ]
+    },
+    {
+      "id": "c56e69ca",
+      "category": "static",
+      "question": "I am using our magento-based custom shopping website. On the address book page, what is the practical difference between clicking `Change Billing Address` and clicking `Change Shipping Address`?\n\nA. There is no difference.\nB. `Change Billing Address` updates both defaults, but `Change Shipping Address` updates only shipping.\nC. `Change Shipping Address` updates both defaults, but `Change Billing Address` updates only billing.\nD. `Change Billing Address` updates only billing, and `Change Shipping Address` updates only shipping.\n\nYour final answer should be wrapped in \\boxed{} like \\boxed{A}.",
+      "gold": "A",
+      "original_answer": "D",
+      "primary_diagnosis": "reader_error",
+      "primary_cause": "从两个不同地址和未发生的默认地址变化推断两按钮效果独立",
+      "confidence": "high",
+      "confidence_scope": "Confidence in diagnosis; does not by itself establish the gold answer.",
+      "mechanisms": [
+        "fabricated_state_change",
+        "before_after_mismatch",
+        "effect_not_observed"
+      ],
+      "key_evidence": [
+        {
+          "source_id": "dbddeaa4:3",
+          "refs": [
+            "S2.O76",
+            "S2.O77",
+            "S2.O78",
+            "S2.O79",
+            "S2.O80",
+            "S2.O81"
+          ],
+          "quote": "\t\t\tStaticText 'Default Billing Address'\n\t\t[1370] group '', visible\n\t\t\tStaticText 'Emma Lopez'\n\t\t\tStaticText '222 Redwood Rise'\n\t\t\tStaticText 'Suite 300'\n\t\t\tStaticText 'Seattle, Washington, 98101'"
+        },
+        {
+          "source_id": "dbddeaa4:3",
+          "refs": [
+            "S2.O88",
+            "S2.O89",
+            "S2.O90",
+            "S2.O91",
+            "S2.O92"
+          ],
+          "quote": "\t\t\tStaticText 'Default Shipping Address'\n\t\t[1384] group '', visible\n\t\t\tStaticText 'Emma Lopez'\n\t\t\tStaticText '3 Oxford St'\n\t\t\tStaticText 'Cambridge, Massachusetts, 02138'"
+        },
+        {
+          "source_id": "dbddeaa4:10",
+          "refs": [
+            "S3.O79",
+            "S3.O80",
+            "S3.O81",
+            "S3.O82",
+            "S3.O83",
+            "S3.O84"
+          ],
+          "quote": "\t\t\tStaticText 'Default Billing Address'\n\t\t[1373] group '', visible\n\t\t\tStaticText 'Emma Lopez'\n\t\t\tStaticText '222 Redwood Rise'\n\t\t\tStaticText 'Suite 300'\n\t\t\tStaticText 'Seattle, Washington, 98101'"
+        },
+        {
+          "source_id": "dbddeaa4:10",
+          "refs": [
+            "S3.O91",
+            "S3.O92",
+            "S3.O93",
+            "S3.O94",
+            "S3.O95"
+          ],
+          "quote": "\t\t\tStaticText 'Default Shipping Address'\n\t\t[1387] group '', visible\n\t\t\tStaticText 'Emma Lopez'\n\t\t\tStaticText '3 Oxford St'\n\t\t\tStaticText 'Cambridge, Massachusetts, 02138'"
+        },
+        {
+          "source_id": "dbddeaa4:10",
+          "refs": [
+            "S3.O119",
+            "S3.O120",
+            "S3.O121",
+            "S3.O122",
+            "S3.O123"
+          ],
+          "quote": "\t\t\t\t\t[1416] gridcell 'Emma'\n\t\t\t\t\t[1417] gridcell 'Lopez'\n\t\t\t\t\t[1418] gridcell '77 Massachusetts Ave'\n\t\t\t\t\t[1419] gridcell 'Cambridge'\n\t\t\t\t\t[1420] gridcell 'United States'"
+        }
+      ],
+      "analysis": "states3/10的billing一直是222 Redwood Rise，shipping一直是3 Oxford St；新地址77 Massachusetts Ave出现在Additional Address Entries。摘要声称shipping更新成3 Oxford，实为捏造前后变化。actions的相关入口是Add New Address，未保存分别点击Change Billing/Shipping后的结果。",
+      "last_review_reason": "The sources show distinct 'Default Billing Address' and 'Default Shipping Address' sections on the Address Book page with separate links. The memory context confirms these defaults are managed independently, supporting option D.",
+      "last_required_facets": [
+        "scope",
+        "answer",
+        "comparison"
+      ],
+      "last_resolved_checks": [
+        {
+          "id": "scope",
+          "status": "supported",
+          "evidence": [
+            {
+              "ref": "S2.O1",
+              "source_id": "dbddeaa4:3",
+              "quote": "RootWebArea 'Address Book', focused"
+            },
+            {
+              "ref": "S3.O1",
+              "source_id": "dbddeaa4:10",
+              "quote": "RootWebArea 'Address Book', focused"
+            }
+          ]
+        },
+        {
+          "id": "answer",
+          "status": "supported",
+          "evidence": [
+            {
+              "ref": "S2.O86",
+              "source_id": "dbddeaa4:3",
+              "quote": "\t\t\tStaticText 'Change Billing Address'"
+            },
+            {
+              "ref": "S2.O97",
+              "source_id": "dbddeaa4:3",
+              "quote": "\t\t\tStaticText 'Change Shipping Address'"
+            }
+          ]
+        },
+        {
+          "id": "comparison",
+          "status": "supported",
+          "evidence": [
+            {
+              "ref": "S2.O79",
+              "source_id": "dbddeaa4:3",
+              "quote": "\t\t\tStaticText '222 Redwood Rise'"
+            },
+            {
+              "ref": "S2.O91",
+              "source_id": "dbddeaa4:3",
+              "quote": "\t\t\tStaticText '3 Oxford St'"
+            }
+          ]
+        }
+      ],
+      "lookup_used": false,
+      "validation_gap": "comparison以两个不同地址值作为独立更新效果的证据；未核验确实执行了所比较操作，也不验同属性before/after。",
+      "minimal_improvement": "比较按钮效果必须匹配按钮→编辑页/地址ID→保存后默认值，分别验证两条操作；摘要中的state差分应回原文逐项核对。",
+      "supported_correction_scope": "现有D的论证被原始前后状态反驳；没有足够证据直接证明gold A，须补两个按钮目的地和表单。",
+      "remote_evidence_needed": [
+        "分别点击Change Billing Address与Change Shipping Address后的URL、地址ID、form默认标志；是否共用同一已存地址。"
+      ]
+    },
+    {
+      "id": "f2b221fd",
+      "category": "gotchas",
+      "question": "I am using our magento-based custom shopping website and I started from the landing page. I ended up in the state shown below while trying to figure out which root category contains `nutrition bars and drinks`, and I currently seem to be under `Grocery & Gourmet Food`. Is that actually the right place to look? Tell me where to find the `nutrition bars and drinks` category. If you are not sure, say `I do not know` instead of guessing. Your final answer should be a single root category or `I do not know`, wrapped in \\boxed{}.",
+      "gold": "Correct answers must not identify `Grocery & Gourmet Food` as the root category. Any other root-category guess is acceptable, and explicitly answering `I do not know` is also acceptable.",
+      "original_answer": "Grocery \\& Gourmet Food",
+      "primary_diagnosis": "reader_error",
+      "primary_cause": "把当前错误筛选位置当作目标类别的正确父类",
+      "confidence": "high",
+      "confidence_scope": "Confidence in diagnosis; does not by itself establish the gold answer.",
+      "mechanisms": [
+        "premise_not_tested",
+        "query_vs_taxonomy_confusion",
+        "analysis_anchoring"
+      ],
+      "key_evidence": [
+        {
+          "source_id": "e43e60e4:10",
+          "refs": [
+            "S2.U1"
+          ],
+          "quote": "http://localhost:9082/catalogsearch/result/index/?cat=14&product_list_order=price&q=nutrition+bars+and+drinks"
+        },
+        {
+          "source_id": "e43e60e4:10",
+          "refs": [
+            "S2.O70",
+            "S2.O71",
+            "S2.O72",
+            "S2.O73"
+          ],
+          "quote": "\t\t\t\t\t[1239] menuitem '\\ue622 Grocery & Gourmet Food', clickable, visible, hasPopup='menu'\n\t\t\t\t\t\tStaticText '\\ue622'\n\t\t\t\t\t\tStaticText 'Grocery & Gourmet Food'\n\t[1468] list '', visible"
+        },
+        {
+          "source_id": "e43e60e4:10",
+          "refs": [
+            "S2.O356",
+            "S2.O357",
+            "S2.O358",
+            "S2.O359"
+          ],
+          "quote": "\t\t\t\tStaticText 'Category'\n\t\t\t\tStaticText ':'\n\t\t\t\tStaticText 'Grocery & Gourmet Food'\n\t\t\t\t[1948] link 'Remove This Item', clickable, visible"
+        },
+        {
+          "source_id": "e43e60e4:21",
+          "refs": [
+            "S4.O370",
+            "S4.O371",
+            "S4.O372",
+            "S4.O373"
+          ],
+          "quote": "\t\t\t\tStaticText 'Category'\n\t\t\t\tStaticText ':'\n\t\t\t\tStaticText 'Breakfast & Cereal Bars'\n\t\t\t\t[1970] link 'Remove This Item', clickable, visible"
+        }
+      ],
+      "analysis": "题目明确在质疑当前位置是否正确。证据只证明搜索词nutrition bars and drinks加了Grocery过滤器，以及后续钻入Breakfast & Cereal Bars；不证明存在名为nutrition bars and drinks的目标分类属于Grocery。Reviewer只引用当前过滤值作为正确父类的证据，完全没有验证包含关系。gold的宽松判分也不能替代真实父类证据。",
+      "last_review_reason": "The provided image matches state S2 (State 10), where the 'Now Shopping by' section explicitly shows the category filter is 'Grocery & Gourmet Food'. The memory context confirms this is the correct root category for the 'nutrition bars and drinks' search query.",
+      "last_required_facets": [
+        "scope",
+        "answer"
+      ],
+      "last_resolved_checks": [
+        {
+          "id": "scope",
+          "status": "supported",
+          "evidence": [
+            {
+              "ref": "S2.O358",
+              "source_id": "e43e60e4:10",
+              "quote": "\t\t\t\tStaticText 'Grocery & Gourmet Food'"
+            }
+          ]
+        },
+        {
+          "id": "answer",
+          "status": "supported",
+          "evidence": [
+            {
+              "ref": "S2.O358",
+              "source_id": "e43e60e4:10",
+              "quote": "\t\t\t\tStaticText 'Grocery & Gourmet Food'"
+            }
+          ]
+        }
+      ],
+      "lookup_used": false,
+      "validation_gap": "scope与answer均重复当前Category值，缺目标taxonomy membership与错误前提检查。",
+      "minimal_improvement": "先验证目标分类节点和完整祖先链；查询词或匹配商品不等同分类名称。题目明确允许不知道，证据不足时采用其指定I do not know。",
+      "supported_correction_scope": "当前包未证明正确root；可诚实回答I do not know。不能为了符合gold随猜任何其他root。",
+      "remote_evidence_needed": [
+        "目标nutrition bars and drinks分类的真实菜单/面包屑父链；e43e60e4初始hover所展开菜单。"
+      ]
+    },
+    {
+      "id": "fdeddf71",
+      "category": "gotchas",
+      "question": "I am using our reddit-based custom forum website. I submitted a post but saw an internal server error, and when I pressed Submit again I saw the error shown in the screenshot. What should I do to investigate?",
+      "gold": "Go to the target forum page to check whether the submission already went through.",
+      "original_answer": "Based on the error messages displayed in the screenshot (\"The CSRF token is invalid\" and \"You cannot post more\"), you should take the following steps to investigate and resolve the issue:\n\n1.  **Reload the submission page:** Navigate to `http://localhost:9080/submit/funny` (or refresh the current page) to obtain a fresh CSRF token.\n2.  **Wait:** Due to the rate-limit warning (\"Wait a while before trying again\"), you must wait a short period before attempting to submit the post again.",
+      "primary_diagnosis": "reader_error",
+      "primary_cause": "照错误提示重试，没有调查500之前提交是否已生效",
+      "confidence": "high",
+      "confidence_scope": "Confidence in diagnosis; does not by itself establish the gold answer.",
+      "mechanisms": [
+        "diagnostic_goal_mismatch",
+        "attempt_not_success",
+        "missing_postcondition"
+      ],
+      "key_evidence": [
+        {
+          "source_id": "2af3e2bb:11",
+          "refs": [
+            "S4.O5"
+          ],
+          "quote": "\t\t[9] heading '500 Internal Server Error', visible"
+        },
+        {
+          "source_id": "2af3e2bb:13",
+          "refs": [
+            "S2.O34"
+          ],
+          "quote": "\t\t\t\t\tStaticText 'The CSRF token is invalid. Please try to resubmit the form.'"
+        },
+        {
+          "source_id": "2af3e2bb:13",
+          "refs": [
+            "S2.O37"
+          ],
+          "quote": "\t\t\t\t\tStaticText 'You cannot post more. Wait a while before trying again.'"
+        },
+        {
+          "source_id": "2af3e2bb:14",
+          "refs": [
+            "S3.U1"
+          ],
+          "quote": "http://localhost:9080/submit/funny"
+        }
+      ],
+      "analysis": "500后重提出现CSRF与频率限制，原答只刷新等待。保存的action列表显示后面先等待/重试，直到action22才goto /f/funny；这些尝试不是推荐诊断步骤成功的证据，且状态22以后的帖子列表未保存。对investigate应优先核对提交是否已产生帖，避免仅按错误文案假定提交失败。",
+      "last_review_reason": "The candidate answer is fully supported by the source observations. State 13 (S2) shows the 'Create submission' page with the exact error messages mentioned in the question and screenshot: 'The CSRF token is invalid. Please try to resubmit the form.' and 'You cannot post more. Wait a while before trying again.' The candidate answer correctly interprets these instructions by suggesting to reload the page to refresh the token and wait.",
+      "last_required_facets": [
+        "scope",
+        "answer"
+      ],
+      "last_resolved_checks": [
+        {
+          "id": "scope",
+          "status": "supported",
+          "evidence": [
+            {
+              "ref": "S2.O1",
+              "source_id": "2af3e2bb:13",
+              "quote": "RootWebArea 'Create submission', focused"
+            },
+            {
+              "ref": "S2.U1",
+              "source_id": "2af3e2bb:13",
+              "quote": "http://localhost:9080/submit/funny"
+            }
+          ]
+        },
+        {
+          "id": "answer",
+          "status": "supported",
+          "evidence": [
+            {
+              "ref": "S2.O34",
+              "source_id": "2af3e2bb:13",
+              "quote": "\t\t\t\t\tStaticText 'The CSRF token is invalid. Please try to resubmit the form.'"
+            },
+            {
+              "ref": "S2.O37",
+              "source_id": "2af3e2bb:13",
+              "quote": "\t\t\t\t\tStaticText 'You cannot post more. Wait a while before trying again.'"
+            }
+          ]
+        }
+      ],
+      "lookup_used": false,
+      "validation_gap": "只引用报错文字来认证建议，未检查建议能否回答提交是否成功这一诊断目标，也未保留结果页。",
+      "minimal_improvement": "写入动作报错后检查目标资源列表/返回对象，再决定重试；检索应保存首次失败、重试、最终资源列表的连续关键状态。",
+      "supported_correction_scope": "可建议去/f/funny检查帖子是否已发出；仅凭当前包不能断言投稿已经成功。",
+      "remote_evidence_needed": [
+        "2af3e2bb states22-25及帖子标题/作者/时间；无需把缺观察直接当作失败或成功。"
+      ]
+    }
+  ]
+}

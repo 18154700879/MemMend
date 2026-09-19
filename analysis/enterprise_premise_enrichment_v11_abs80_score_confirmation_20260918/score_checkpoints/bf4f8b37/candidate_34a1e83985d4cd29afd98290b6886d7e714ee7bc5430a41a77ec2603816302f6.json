@@ -1,0 +1,14 @@
+{
+  "identity": {
+    "question_id": "bf4f8b37",
+    "variant": "candidate",
+    "run_fingerprint": "49be2f037874261374c345784fefa529a4d0328e2f42ac409ce090dd6f19134c",
+    "output_sha256": "dae5efda68d68ac5f899a43f7e01e0b526b5086ee75c510bd43f2062615365d8",
+    "scoring_input_sha256": "ae5a665bf14beeb9db8a278673229291cfe21e40ef0a5786d97dcc9506413a62",
+    "confirmation_fingerprint": "262d1eef04e750475ea0be46191c145eafece3ed657c22cfa348320dcb8fef98"
+  },
+  "cache_key": "34a1e83985d4cd29afd98290b6886d7e714ee7bc5430a41a77ec2603816302f6",
+  "score_bool": true,
+  "score_seconds": 6.403296958014835,
+  "scored_at_utc": "2026-09-18T10:19:32.616593+00:00"
+}

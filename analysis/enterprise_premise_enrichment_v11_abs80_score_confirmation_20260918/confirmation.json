@@ -1,0 +1,223 @@
+{
+  "method": "paired_premise_enrichment_original_judge_confirmation_v11",
+  "run_dir": "/Users/ss/projects_0915/LongMemEval-V2-upstream-gateway/runs/upstream_gateway_enterprise_semantic_top10_saved_focused_vision_20260912_081115_3186050_premise_enrichment_v11_abs56_control24_20260918",
+  "output_dir": "/Users/ss/projects_0915/LongMemEval-V2-upstream-gateway/analysis/enterprise_premise_enrichment_v11_abs80_score_confirmation_20260918",
+  "reference_dirs": [
+    "/Users/ss/projects_0915/LongMemEval-V2-upstream-gateway/runs/upstream_gateway_enterprise_semantic_top10_saved_focused_vision_20260912_081115_3186050_multi_candidate_gate_v10_abs56_control24_20260918",
+    "/Users/ss/projects_0915/LongMemEval-V2-upstream-gateway/runs/upstream_gateway_enterprise_semantic_top10_saved_focused_vision_20260912_081115_3186050_pairwise_gate_v9_abs56_control24_20260918",
+    "/Users/ss/projects_0915/LongMemEval-V2-upstream-gateway/runs/upstream_gateway_enterprise_semantic_top10_saved_focused_vision_20260912_081115_3186050_facts_reader_v6_abs56_control24_20260918",
+    "/Users/ss/projects_0915/LongMemEval-V2-upstream-gateway/runs/upstream_gateway_enterprise_semantic_top10_saved_focused_vision_20260912_081115_3186050_blind_reader_v5_abs56_control24_20260918",
+    "/Users/ss/projects_0915/LongMemEval-V2-upstream-gateway/runs/upstream_gateway_enterprise_semantic_top10_saved_focused_vision_20260912_081115_3186050_unknown_reader_v11_20260918"
+  ],
+  "generation_dir": "/Users/ss/projects_0915/LongMemEval-V2-upstream-gateway/runs",
+  "generation_fingerprint": "ad6366ebb2e665ff3b03e41882a07a9dda19547d702fcfb98d6a8644144148f3",
+  "run_fingerprint": "49be2f037874261374c345784fefa529a4d0328e2f42ac409ce090dd6f19134c",
+  "confirmation_fingerprint": "262d1eef04e750475ea0be46191c145eafece3ed657c22cfa348320dcb8fef98",
+  "source_cohort_questions": 80,
+  "effective_v9_baseline_correct": 39,
+  "source_original_cohort_correct": 38,
+  "selected_questions": 4,
+  "max_new_scores": 8,
+  "selected_ids": [
+    "329742b1",
+    "57cd3560",
+    "9b34f55b",
+    "bf4f8b37"
+  ],
+  "judge_config": {
+    "evaluator_model": "gpt-5.2",
+    "evaluator_api_keys_env": "EVALUATOR_API_KEYS",
+    "evaluator_api_key_env": "EVALUATOR_API_KEY",
+    "evaluator_reasoning_effort": "medium",
+    "evaluator_max_completion_tokens": 4096,
+    "evaluator_timeout_seconds": 450,
+    "evaluator_base_url_sha256": "7906a4ed1b4c666e77f624cba59520ccebe817ebcdc30bb9622a3078af976193"
+  },
+  "source_and_initial_scores_unchanged": true,
+  "policy": "One completed original-evaluator score per side, independently cached; preserve every disagreement.",
+  "completed_at_utc": "2026-09-18T10:19:32.699224+00:00",
+  "scores_new": 8,
+  "scores_reused": 0,
+  "initial_outcomes": {
+    "improved": 4
+  },
+  "confirmed_outcomes": {
+    "improved": 4
+  },
+  "baseline_score_disagreements": 0,
+  "candidate_score_disagreements": 0,
+  "confirmation_cost": {
+    "scope": "Independent confirmation only; historical generation, gates and recovery excluded.",
+    "score_prediction_calls_this_invocation": 8,
+    "score_prediction_calls_all_invocations": 8,
+    "score_seconds_this_invocation": 37.562087539961794,
+    "score_seconds_all_invocations": 37.562087539961794,
+    "wall_seconds_this_invocation": 38.23948958297842,
+    "completed_score_seconds": 37.562087539961794,
+    "note": "Counts logical original-evaluator calls, including failed calls; SDK retries are not separate calls here."
+  },
+  "cases": [
+    {
+      "question_id": "329742b1",
+      "initial_outcome": "improved",
+      "initial_baseline_correct": false,
+      "source_original_correct": false,
+      "source_baseline_score_bool": false,
+      "source_baseline_is_unknown": true,
+      "initial_candidate_grade": true,
+      "baseline_answer": "UNKNOWN",
+      "candidate_answer": "The question assumes a fifth button exists to the right of the 'Configuration item' field. The actual visible control to the right is a search icon button. There is no fifth button in that location.",
+      "baseline_from_source": true,
+      "baseline_origin": "source_original",
+      "baseline_score_reference": "/Users/ss/projects_0915/LongMemEval-V2-upstream-gateway/runs/upstream_gateway_enterprise_semantic_top10_saved_focused_vision_20260912_081115_3186050/per_question.jsonl",
+      "candidate_score_reference": "/Users/ss/projects_0915/LongMemEval-V2-upstream-gateway/runs/upstream_gateway_enterprise_semantic_top10_saved_focused_vision_20260912_081115_3186050_unknown_reader_v11_20260918/score_checkpoints/329742b1.json",
+      "origin": "v11_recovery",
+      "v10_enrichment_reason": "no_v10_proposal",
+      "baseline": {
+        "initial_score": false,
+        "confirmed_score": false,
+        "score_agreement": true,
+        "score_seconds": 6.596143499977188,
+        "output_sha256": "1aa20ee1e9b288dc1b79d9a75653b21f2b3e1c5966b7b329dd45c866cca88f2c",
+        "scoring_input_sha256": "cd2c89bfb520b1fed45b544022ea0a5fa64c1c4f936b55558dce9412740395ae",
+        "cache_file": "score_checkpoints/329742b1/baseline_6447a9b9f286a9501eea5f3b0d3a00189c9677bd0e5bad7f755971903e65d659.json"
+      },
+      "candidate": {
+        "initial_score": true,
+        "confirmed_score": true,
+        "score_agreement": true,
+        "score_seconds": 4.117216582992114,
+        "output_sha256": "081ed80c910e887198cb16a8cf1d4ba61b7d66a1f1c87551f0b79353e3d3768e",
+        "scoring_input_sha256": "a0db5f7dbc97e38d84b2a8ad20a0b52d4a8f8d19060fa50f02b1439b800a2163",
+        "cache_file": "score_checkpoints/329742b1/candidate_1ecb26aad528e0172453c31599977ce111abc8a368de0bb416b40719f1d0e86e.json"
+      },
+      "confirmed_outcome": "improved",
+      "outcome_agreement": true,
+      "both_scores_agree": true
+    },
+    {
+      "question_id": "57cd3560",
+      "initial_outcome": "improved",
+      "initial_baseline_correct": false,
+      "source_original_correct": false,
+      "source_baseline_score_bool": false,
+      "source_baseline_is_unknown": false,
+      "initial_candidate_grade": true,
+      "baseline_answer": "Description",
+      "candidate_answer": "No such field exists in the provided evidence",
+      "baseline_from_source": true,
+      "baseline_origin": "source_original",
+      "baseline_score_reference": "/Users/ss/projects_0915/LongMemEval-V2-upstream-gateway/runs/upstream_gateway_enterprise_semantic_top10_saved_focused_vision_20260912_081115_3186050/per_question.jsonl",
+      "candidate_score_reference": "/Users/ss/projects_0915/LongMemEval-V2-upstream-gateway/runs/upstream_gateway_enterprise_semantic_top10_saved_focused_vision_20260912_081115_3186050_blind_reader_v5_abs56_control24_20260918/score_checkpoints/57cd3560.json",
+      "origin": "v10_enrichment",
+      "v10_enrichment_reason": "bare_answer_premise_enrichment",
+      "baseline": {
+        "initial_score": false,
+        "confirmed_score": false,
+        "score_agreement": true,
+        "score_seconds": 3.483753957989393,
+        "output_sha256": "22738de06de084e0ea0f6f70bd593de67659f0ea3a8b830756b01a8303e13243",
+        "scoring_input_sha256": "b2b09b317a004e5be5b80b26ec048d6513b88a35b696a28aaf4a412777ca3310",
+        "cache_file": "score_checkpoints/57cd3560/baseline_78529087f2d72839b49b080257eda1bb672508ebab918b224d3a8a8d95b96c12.json"
+      },
+      "candidate": {
+        "initial_score": true,
+        "confirmed_score": true,
+        "score_agreement": true,
+        "score_seconds": 3.4646267500065733,
+        "output_sha256": "65568fc1d91144ad8b7b070c068b84a8c06a49422ca8098af45f8bcfc9ee38b2",
+        "scoring_input_sha256": "601079b5c927643ee2867c41dc6c4a19e7df281b2349c3be3368822bc1595d0c",
+        "cache_file": "score_checkpoints/57cd3560/candidate_11fec7550b22b7313960d3c87d0a5bb570b427354cbe3a6372f62e77889f7b62.json"
+      },
+      "confirmed_outcome": "improved",
+      "outcome_agreement": true,
+      "both_scores_agree": true
+    },
+    {
+      "question_id": "9b34f55b",
+      "initial_outcome": "improved",
+      "initial_baseline_correct": false,
+      "source_original_correct": false,
+      "source_baseline_score_bool": false,
+      "source_baseline_is_unknown": true,
+      "initial_candidate_grade": true,
+      "baseline_answer": "UNKNOWN",
+      "candidate_answer": "The question assumes an intermediate step to record the request number on the onboarding task between ordering the device and creating the hardware profile. The supported fact is that the task specification and Private Task form description list the steps as creating a user, ordering a device, and creating a hardware asset, without an intermediate step to record a request number on the task.",
+      "baseline_from_source": true,
+      "baseline_origin": "source_original",
+      "baseline_score_reference": "/Users/ss/projects_0915/LongMemEval-V2-upstream-gateway/runs/upstream_gateway_enterprise_semantic_top10_saved_focused_vision_20260912_081115_3186050/per_question.jsonl",
+      "candidate_score_reference": "/Users/ss/projects_0915/LongMemEval-V2-upstream-gateway/runs/upstream_gateway_enterprise_semantic_top10_saved_focused_vision_20260912_081115_3186050_unknown_reader_v11_20260918/score_checkpoints/9b34f55b.json",
+      "origin": "v11_recovery",
+      "v10_enrichment_reason": "no_v10_proposal",
+      "baseline": {
+        "initial_score": false,
+        "confirmed_score": false,
+        "score_agreement": true,
+        "score_seconds": 4.573480540973833,
+        "output_sha256": "52bd6b56cd313b4a30bf24cda6268aa183867662e27e020fc7369575fc7ee161",
+        "scoring_input_sha256": "737a722a9d219c5b12e5de6276290798b4be7ad8b43c1c2670288616cb027487",
+        "cache_file": "score_checkpoints/9b34f55b/baseline_0ccaf6e92ffc415da9ff88c9f6252284545942999c15674e044b8e7446f55491.json"
+      },
+      "candidate": {
+        "initial_score": true,
+        "confirmed_score": true,
+        "score_agreement": true,
+        "score_seconds": 4.081511917000171,
+        "output_sha256": "49eee281e72c8e98201275c7a73ca83e7cf6a304b49f4c13f3ae899a3e5b899a",
+        "scoring_input_sha256": "3e5a9928cb5d8a0efeaff381d0e5c53bfc5bc70ae4b6ebc45d98a9faff03ab07",
+        "cache_file": "score_checkpoints/9b34f55b/candidate_e5faa9266cc34f2b7eb83bffd81bf8026fa50b4279aeff9967aed40afc6cde0d.json"
+      },
+      "confirmed_outcome": "improved",
+      "outcome_agreement": true,
+      "both_scores_agree": true
+    },
+    {
+      "question_id": "bf4f8b37",
+      "initial_outcome": "improved",
+      "initial_baseline_correct": false,
+      "source_original_correct": false,
+      "source_baseline_score_bool": false,
+      "source_baseline_is_unknown": true,
+      "initial_candidate_grade": true,
+      "baseline_answer": "UNKNOWN",
+      "candidate_answer": "The 1TB option is not available; available options are 250 GB and 500 GB [add $300.00].",
+      "baseline_from_source": true,
+      "baseline_origin": "source_original",
+      "baseline_score_reference": "/Users/ss/projects_0915/LongMemEval-V2-upstream-gateway/runs/upstream_gateway_enterprise_semantic_top10_saved_focused_vision_20260912_081115_3186050/per_question.jsonl",
+      "candidate_score_reference": "/Users/ss/projects_0915/LongMemEval-V2-upstream-gateway/runs/upstream_gateway_enterprise_semantic_top10_saved_focused_vision_20260912_081115_3186050_unknown_reader_v11_20260918/score_checkpoints/bf4f8b37.json",
+      "origin": "v11_recovery",
+      "v10_enrichment_reason": "strict_unknown_recovery",
+      "baseline": {
+        "initial_score": false,
+        "confirmed_score": false,
+        "score_agreement": true,
+        "score_seconds": 4.842057333007688,
+        "output_sha256": "dce80beb95c180c86bc32651ff46d195da0c62688cb0521398820fb4fcd75004",
+        "scoring_input_sha256": "73cd3a42004aa480bd4113c832e13c24ce49ba92b31342140c981a55c4ef6135",
+        "cache_file": "score_checkpoints/bf4f8b37/baseline_e9296ee41226ffe39897a4a8da22f0a81fb67a55a37a897170b11967435085a4.json"
+      },
+      "candidate": {
+        "initial_score": true,
+        "confirmed_score": true,
+        "score_agreement": true,
+        "score_seconds": 6.403296958014835,
+        "output_sha256": "dae5efda68d68ac5f899a43f7e01e0b526b5086ee75c510bd43f2062615365d8",
+        "scoring_input_sha256": "ae5a665bf14beeb9db8a278673229291cfe21e40ef0a5786d97dcc9506413a62",
+        "cache_file": "score_checkpoints/bf4f8b37/candidate_34a1e83985d4cd29afd98290b6886d7e714ee7bc5430a41a77ec2603816302f6.json"
+      },
+      "confirmed_outcome": "improved",
+      "outcome_agreement": true,
+      "both_scores_agree": true
+    }
+  ],
+  "applied_revisions": 0,
+  "notes": [
+    "All initially improved/regressed final v11 cases relative to effective v9 are confirmed; this selected audit is not a fresh full-cohort estimate.",
+    "The final v11 result, recovery and v10/v9/v6/v5 runs remain under shared locks. Every bound source/method/reference hash, complete fixed answer and score-cache provenance is validated.",
+    "Every final row is recomputed with the frozen uniform text guard and priority: complete v11 recovery, accepted v10 enrichment, retained v9. Grades do not select the branch.",
+    "Source-fallback baselines retain original raw/parsed/UNKNOWN fields. A v9 correction and every candidate use their complete boxed fixed answer.",
+    "The original evaluator and saved metadata are unchanged. Independent confirmation caches preserve all disagreements and never replace initial scores or select the better grade.",
+    "Completed side scores are reused on restart; failed scoring calls may be retried with their invocation costs retained. Judge SDK retry policy is unchanged.",
+    "The text guard constrains editing scope; it does not verify semantic entailment or correctness."
+  ]
+}

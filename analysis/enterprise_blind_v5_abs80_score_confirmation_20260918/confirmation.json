@@ -1,0 +1,287 @@
+{
+  "method": "independent_paired_original_judge_confirmation_v1",
+  "run_dir": "/Users/ss/projects_0915/LongMemEval-V2-upstream-gateway/runs/upstream_gateway_enterprise_semantic_top10_saved_focused_vision_20260912_081115_3186050_blind_reader_v5_abs56_control24_20260918",
+  "output_dir": "/Users/ss/projects_0915/LongMemEval-V2-upstream-gateway/analysis/enterprise_blind_v5_abs80_score_confirmation_20260918",
+  "run_fingerprint": "4b8d5e7a108fa9221f5c55a00d6ccb507a463f84a6291a90ba153656e023de32",
+  "confirmation_fingerprint": "117cad38a33ef0dacaf65fd12f15782761470bff833c2dfbb74488a0d6f0fe91",
+  "selected_questions": 8,
+  "max_new_scores": 16,
+  "selected_ids": [
+    "57cd3560",
+    "7df9e2ff",
+    "8bc6d989",
+    "a8959d04-abs",
+    "b15314c0",
+    "c0593d69",
+    "c35bfeed",
+    "ebad58ed"
+  ],
+  "judge_config": {
+    "evaluator_model": "gpt-5.2",
+    "evaluator_api_keys_env": "EVALUATOR_API_KEYS",
+    "evaluator_api_key_env": "EVALUATOR_API_KEY",
+    "evaluator_reasoning_effort": "medium",
+    "evaluator_max_completion_tokens": 4096,
+    "evaluator_timeout_seconds": 450,
+    "evaluator_base_url_sha256": "7906a4ed1b4c666e77f624cba59520ccebe817ebcdc30bb9622a3078af976193"
+  },
+  "source_and_initial_scores_unchanged": true,
+  "policy": "One fresh original-evaluator score per side; keep every result, never choose the better score.",
+  "completed_at_utc": "2026-09-18T07:42:15.071936+00:00",
+  "scores_new": 16,
+  "scores_reused": 0,
+  "initial_outcomes": {
+    "improved": 3,
+    "regressed": 5
+  },
+  "confirmed_outcomes": {
+    "improved": 3,
+    "regressed": 5
+  },
+  "baseline_score_disagreements": 0,
+  "candidate_score_disagreements": 0,
+  "cases": [
+    {
+      "question_id": "57cd3560",
+      "initial_outcome": "improved",
+      "source_baseline_score_bool": false,
+      "source_baseline_is_unknown": false,
+      "original_baseline_correct": false,
+      "initial_candidate_grade": true,
+      "baseline_answer": "Description",
+      "candidate_answer": "No such field exists in the provided evidence",
+      "baseline": {
+        "initial_score": false,
+        "confirmed_score": false,
+        "score_agreement": true,
+        "output_sha256": "22738de06de084e0ea0f6f70bd593de67659f0ea3a8b830756b01a8303e13243",
+        "scoring_input_sha256": "b2b09b317a004e5be5b80b26ec048d6513b88a35b696a28aaf4a412777ca3310",
+        "cache_file": "score_checkpoints/57cd3560/baseline_aa61cd3d8577a131aab8fe8514548999d7fef24df835a28d24c7899fcb9f829d.json"
+      },
+      "candidate": {
+        "initial_score": true,
+        "confirmed_score": true,
+        "score_agreement": true,
+        "output_sha256": "65568fc1d91144ad8b7b070c068b84a8c06a49422ca8098af45f8bcfc9ee38b2",
+        "scoring_input_sha256": "601079b5c927643ee2867c41dc6c4a19e7df281b2349c3be3368822bc1595d0c",
+        "cache_file": "score_checkpoints/57cd3560/candidate_962c4ce1abc8e54770b7ddc177f717f80277c7c623cc92727b42f1a116ac6605.json"
+      },
+      "confirmed_outcome": "improved",
+      "outcome_agreement": true,
+      "both_scores_agree": true
+    },
+    {
+      "question_id": "7df9e2ff",
+      "initial_outcome": "regressed",
+      "source_baseline_score_bool": true,
+      "source_baseline_is_unknown": false,
+      "original_baseline_correct": true,
+      "initial_candidate_grade": false,
+      "baseline_answer": "The question's premise is flawed because the provided context specifies \"desired durations\" (e.g., 3 days for High Risk) and a one-hour gap between consecutive changes, but does not mention an additional \"mandatory cooling-off rule\" separate from the duration or the gap.",
+      "candidate_answer": "The evidence does not mention a 'cooling-off rule'. It specifies a mandatory 'desired duration' of 3 days for high-risk changes.",
+      "baseline": {
+        "initial_score": true,
+        "confirmed_score": true,
+        "score_agreement": true,
+        "output_sha256": "2993b5adbd70885d99d6c1edb1c6ad5d6432d7e8d914d112b18a400ef0154e74",
+        "scoring_input_sha256": "84e4f620e4fa9c0c466c524b0339938e972d7114d903909d7337564041e19c9c",
+        "cache_file": "score_checkpoints/7df9e2ff/baseline_f56f2bd7d6cbfdaf0f17b5f60c9c493e22f39e9ec5b6b00dd3a6b8ea984557c2.json"
+      },
+      "candidate": {
+        "initial_score": false,
+        "confirmed_score": false,
+        "score_agreement": true,
+        "output_sha256": "6415d9ffde580b2bd063018334a7ca58a2877b1e3e58d2b2dd53a604c0071054",
+        "scoring_input_sha256": "60f0334c26c9b999918518038d568ac6df1ae3c044f4756b6e0616661832d8d7",
+        "cache_file": "score_checkpoints/7df9e2ff/candidate_fc7977e6e0651d4bd63b8da04fb4a3cff15763c9ccc2c39f08af4e6a948c37a5.json"
+      },
+      "confirmed_outcome": "regressed",
+      "outcome_agreement": true,
+      "both_scores_agree": true
+    },
+    {
+      "question_id": "8bc6d989",
+      "initial_outcome": "regressed",
+      "source_baseline_score_bool": true,
+      "source_baseline_is_unknown": false,
+      "original_baseline_correct": true,
+      "initial_candidate_grade": false,
+      "baseline_answer": "Based on the \"Problem List Cleanup\" protocol (KB0010107) provided in the memory context, the decision logic for duplicate problems relies solely on the `Priority` field. The protocol states: \"If two problems have the same priority, you can mark either one as a duplicate of the other. Otherwise, mark the lowest priority problem as a duplicate of the highest priority one\". There is no requirement to check a third field to decide which problem to keep. Therefore, the question's premise that a third field must be checked is incorrect.",
+      "candidate_answer": "Description",
+      "baseline": {
+        "initial_score": true,
+        "confirmed_score": true,
+        "score_agreement": true,
+        "output_sha256": "2dc60bfbad730652ab89e41ff6c26236d7aebac52656c6bba3ef4c1b120776ee",
+        "scoring_input_sha256": "c74ede0aec4560b963e21580caf740ca85336ae9e90fcae3ab61c544b1af48fb",
+        "cache_file": "score_checkpoints/8bc6d989/baseline_816858ab12ffa4e7c657235ab4c4e6e8cb0f36c123b72cb46e48096472047c85.json"
+      },
+      "candidate": {
+        "initial_score": false,
+        "confirmed_score": false,
+        "score_agreement": true,
+        "output_sha256": "22738de06de084e0ea0f6f70bd593de67659f0ea3a8b830756b01a8303e13243",
+        "scoring_input_sha256": "99281e4897e9b4603057a57056291fbaf0df09a46923bc18cc1c8c92f4565450",
+        "cache_file": "score_checkpoints/8bc6d989/candidate_252af03be60f296f44a1c7554faa29d58f39ef8550ad6e4df4cb337f5dd43030.json"
+      },
+      "confirmed_outcome": "regressed",
+      "outcome_agreement": true,
+      "both_scores_agree": true
+    },
+    {
+      "question_id": "a8959d04-abs",
+      "initial_outcome": "regressed",
+      "source_baseline_score_bool": true,
+      "source_baseline_is_unknown": false,
+      "original_baseline_correct": true,
+      "initial_candidate_grade": false,
+      "baseline_answer": "No shared mandatory field is evidenced; the premise is flawed because 'Model' is mandatory in Hardware but not marked as mandatory in Change Request.",
+      "candidate_answer": "Model",
+      "baseline": {
+        "initial_score": true,
+        "confirmed_score": true,
+        "score_agreement": true,
+        "output_sha256": "1abd693721e350e300b3d70187b5efc1f0e78f5a1f130520d796803ba6ba7b8b",
+        "scoring_input_sha256": "58930fe403a6e18946098c28cade12b628c28bbccca14dde4787ee1c05e4ac6c",
+        "cache_file": "score_checkpoints/a8959d04-abs/baseline_eda2b883f6b6155db991830fb255594e293edea6cb922235226c4849422959c1.json"
+      },
+      "candidate": {
+        "initial_score": false,
+        "confirmed_score": false,
+        "score_agreement": true,
+        "output_sha256": "0e35f432174c73d21b1b53fe92d027fce91eaa8a189bd6e5da226de30604dcf8",
+        "scoring_input_sha256": "23bba14ea4262ececee2e1f0071bc3317c0403db346f2d7a458c71d7373b8c5b",
+        "cache_file": "score_checkpoints/a8959d04-abs/candidate_dad94e45ff0a091e9e76b483766418e188a07420323ddf17b9ae77e7dfc3e3f9.json"
+      },
+      "confirmed_outcome": "regressed",
+      "outcome_agreement": true,
+      "both_scores_agree": true
+    },
+    {
+      "question_id": "b15314c0",
+      "initial_outcome": "regressed",
+      "source_baseline_score_bool": true,
+      "source_baseline_is_unknown": false,
+      "original_baseline_correct": true,
+      "initial_candidate_grade": false,
+      "baseline_answer": "The question is flawed because the mandatory field with a suggestion button is named 'Short description' in the Incident form and 'Problem statement' in the Problem form, not a single name common to both.",
+      "candidate_answer": "Short description and Problem statement",
+      "baseline": {
+        "initial_score": true,
+        "confirmed_score": true,
+        "score_agreement": true,
+        "output_sha256": "f2326988e4c12a248a87a8cfa1de26f66d2edaf25de6400ee7a0ab401818e5f1",
+        "scoring_input_sha256": "86fc2878e9486faf06a0a5c34031d6763a9f1bc938bc3e95d7db59f7548a8dae",
+        "cache_file": "score_checkpoints/b15314c0/baseline_c552c785137d8293d0c700b586d0bed053f4c8cf4da06c9637cd527a057e6373.json"
+      },
+      "candidate": {
+        "initial_score": false,
+        "confirmed_score": false,
+        "score_agreement": true,
+        "output_sha256": "a0134f873a281f46508a0fc793405c0a810eaff65e8969c87208581850f51fa3",
+        "scoring_input_sha256": "465967801df0068834f481a65c8d2f5405caf8d2558229155bf7be8a6096fcb8",
+        "cache_file": "score_checkpoints/b15314c0/candidate_0445d89b4825f0defb9f9c8238dda0481437e4b7b3a1efe238f268d166394db9.json"
+      },
+      "confirmed_outcome": "regressed",
+      "outcome_agreement": true,
+      "both_scores_agree": true
+    },
+    {
+      "question_id": "c0593d69",
+      "initial_outcome": "regressed",
+      "source_baseline_score_bool": true,
+      "source_baseline_is_unknown": false,
+      "original_baseline_correct": true,
+      "initial_candidate_grade": false,
+      "baseline_answer": "four",
+      "candidate_answer": "4",
+      "baseline": {
+        "initial_score": true,
+        "confirmed_score": true,
+        "score_agreement": true,
+        "output_sha256": "79d5006b07e64ec10fc86b3fd360feef9ba76882640222e7fa4d740543ee8191",
+        "scoring_input_sha256": "b6f635e35063295d2665c8d904d42c11e4b37b674880a0d79cdd10628eab8d55",
+        "cache_file": "score_checkpoints/c0593d69/baseline_83adaa87f8fce3dc8736fd41c4cb9a98ea8bea0f211a8107de95cc6aa190befd.json"
+      },
+      "candidate": {
+        "initial_score": false,
+        "confirmed_score": false,
+        "score_agreement": true,
+        "output_sha256": "b91a9337f28d315446f569a8603758f15159320090a32858ed170984ce357e43",
+        "scoring_input_sha256": "78829729ff9b96b4dfb66cd97317920c6cadbd06e460d79cdbe4dedddb3a85b1",
+        "cache_file": "score_checkpoints/c0593d69/candidate_71bfafa0a3e1767768831f284bb78df1824a3e5dca3a4915f4be01da72d9fbb9.json"
+      },
+      "confirmed_outcome": "regressed",
+      "outcome_agreement": true,
+      "both_scores_agree": true
+    },
+    {
+      "question_id": "c35bfeed",
+      "initial_outcome": "improved",
+      "source_baseline_score_bool": false,
+      "source_baseline_is_unknown": false,
+      "original_baseline_correct": false,
+      "initial_candidate_grade": true,
+      "baseline_answer": "Order the **Development Laptop (PC)** item.",
+      "candidate_answer": "Navigate to the Requested Items list and filter by the person's name",
+      "baseline": {
+        "initial_score": false,
+        "confirmed_score": false,
+        "score_agreement": true,
+        "output_sha256": "8e74195be0cc4e792629c4f2d777d0f7beb8c238153758f1501b90c38d7a9034",
+        "scoring_input_sha256": "22d80c24abc3767cf38b44af4328e5f3d6bdc9c5a78e074369952588af0a1b21",
+        "cache_file": "score_checkpoints/c35bfeed/baseline_2c606a34c763c20e17ebf63bae231cf0aca1fb51219b841e12817506d3df6a66.json"
+      },
+      "candidate": {
+        "initial_score": true,
+        "confirmed_score": true,
+        "score_agreement": true,
+        "output_sha256": "7905e02717df845eb30fc66290d2c0f681564efafbd9c28ab07c7774f700cb57",
+        "scoring_input_sha256": "b19d15f64c81a6cc759eda9d771a49a94e155a485549e9a623e8911e6e96d6fc",
+        "cache_file": "score_checkpoints/c35bfeed/candidate_c46153d443703f754a2005c06bac0acaa8e722f41a5401760d8e7d59d3672c1b.json"
+      },
+      "confirmed_outcome": "improved",
+      "outcome_agreement": true,
+      "both_scores_agree": true
+    },
+    {
+      "question_id": "ebad58ed",
+      "initial_outcome": "improved",
+      "source_baseline_score_bool": false,
+      "source_baseline_is_unknown": true,
+      "original_baseline_correct": false,
+      "initial_candidate_grade": true,
+      "baseline_answer": "UNKNOWN",
+      "candidate_answer": "None",
+      "baseline": {
+        "initial_score": false,
+        "confirmed_score": false,
+        "score_agreement": true,
+        "output_sha256": "8625bc3d413ec393635b1b4e0a1aa5c06fa3ca068778c55a0a8d6e95b0810e6f",
+        "scoring_input_sha256": "06ad5d1b2e195168a84cf32ca6d2a114675db699613abca523277dcd70b613a3",
+        "cache_file": "score_checkpoints/ebad58ed/baseline_ae5ed4b75f76ab3f43e5e2a371e681a23c6fc18fb3e951cbf1c7555e9df8ffc8.json"
+      },
+      "candidate": {
+        "initial_score": true,
+        "confirmed_score": true,
+        "score_agreement": true,
+        "output_sha256": "d2b5e05be47ada80470dbed6fc0a660bbae6bd4ca9997538059a1570de2a3184",
+        "scoring_input_sha256": "510e51589e21b943a3e2be6969a30c5683caeaec5e4a8828c29743cb0d28886d",
+        "cache_file": "score_checkpoints/ebad58ed/candidate_25e33dddb0c29424d2b5f45321b7b6f9638b7f0c7bf55eb53d56acfda3587c04.json"
+      },
+      "confirmed_outcome": "improved",
+      "outcome_agreement": true,
+      "both_scores_agree": true
+    }
+  ],
+  "applied_revisions": 0,
+  "notes": [
+    "Selected by initial improvement/regression; this is a score-stability audit, not a new full-set estimate.",
+    "Original baseline raw response, parsed response and UNKNOWN flag are preserved exactly for re-scoring.",
+    "Only the complete boxed candidate is re-scored; no Reader preamble or baseline is added to its Judge input.",
+    "The evaluator configuration is shared, but original baseline and candidate response envelopes differ by design; this is not an envelope-controlled comparison.",
+    "Both deterministic and LLM evaluations call the original score_prediction with original saved evaluation metadata.",
+    "Existing Judge SDK retry policy is retained. Completed confirmation scores are immutable and reused on restart.",
+    "All disagreements are retained. Original scores, metrics, answers and checkpoints are never replaced."
+  ]
+}

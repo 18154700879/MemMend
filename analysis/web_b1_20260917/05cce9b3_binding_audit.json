@@ -1,0 +1,687 @@
+{
+  "question_id": "05cce9b3",
+  "question": "I am using our magento-based shopping admin dashboard. On customer detail pages, what is the name of the action between \"Delete Customer\" and \"Back\" in the top toolbar? Your final answer should be wrapped in \\boxed{}.",
+  "source_export_file": "web_a2_diagnostic_cases_20260916.json",
+  "source_export_sha256": "654181ba79674287c6af8382b49302c5b9d1b3275a448b48a4520fce45d9a2d4",
+  "model_content_sha256_verified_against_user_artifact": true,
+  "model_content_sha256": "9931cd3b9e9f0c9499b304601f3adab01546ac0abb3364a47d0489bcdd64cb8c",
+  "original_answer": "Login as Customer",
+  "original_correct": true,
+  "candidate_answer": "Login as Customer",
+  "source_catalog_warnings": [],
+  "source_references": {
+    "S2.O1": {
+      "ref": "S2.O1",
+      "source_id": "06c70de4:38",
+      "field": "observation",
+      "quote": "RootWebArea 'Jane Smith / Customers / Customers / Magento Admin', focused",
+      "start": 0,
+      "end": 73,
+      "line": 1,
+      "control_id": null,
+      "quote_sha256": "10df366c44b8776e656b1cdaed630c52cac62978a0f958d41273eab2c631d827",
+      "source_sha256": "eb583f6b6561eac14cc50570b9bbcae928d851af7fafe29eb6279236e1c40ae6"
+    },
+    "S2.O53": {
+      "ref": "S2.O53",
+      "source_id": "06c70de4:38",
+      "field": "observation",
+      "quote": "\t\t[721] Section '', visible",
+      "start": 1799,
+      "end": 1826,
+      "line": 53,
+      "control_id": "721",
+      "quote_sha256": "2aa100942e6bc37e7831e6acecf00479b79d94a3b053d8dd35a2bdf63bd8b9c0",
+      "source_sha256": "eb583f6b6561eac14cc50570b9bbcae928d851af7fafe29eb6279236e1c40ae6"
+    },
+    "S2.O57": {
+      "ref": "S2.O57",
+      "source_id": "06c70de4:38",
+      "field": "observation",
+      "quote": "\t[733] main '', visible",
+      "start": 1939,
+      "end": 1962,
+      "line": 57,
+      "control_id": "733",
+      "quote_sha256": "b3256b7aff2787e15ab665f476be70bbb17949664125e5570ee8b7b8cf2d4cbb",
+      "source_sha256": "eb583f6b6561eac14cc50570b9bbcae928d851af7fafe29eb6279236e1c40ae6"
+    },
+    "S2.O58": {
+      "ref": "S2.O58",
+      "source_id": "06c70de4:38",
+      "field": "observation",
+      "quote": "\t\t[739] button '\\ue626 Back', clickable, visible",
+      "start": 1963,
+      "end": 2011,
+      "line": 58,
+      "control_id": "739",
+      "quote_sha256": "223d56eb6906ec9daf3860e8edf5b9fb3fce91966bde42b59fc0b8f796cf939e",
+      "source_sha256": "eb583f6b6561eac14cc50570b9bbcae928d851af7fafe29eb6279236e1c40ae6"
+    },
+    "S2.O60": {
+      "ref": "S2.O60",
+      "source_id": "06c70de4:38",
+      "field": "observation",
+      "quote": "\t\t\tStaticText 'Back'",
+      "start": 2035,
+      "end": 2055,
+      "line": 60,
+      "control_id": null,
+      "quote_sha256": "1fedcf8e2be340fab28e68c2455c764284e590423acac5dcc0bdd008eeb2c6a1",
+      "source_sha256": "eb583f6b6561eac14cc50570b9bbcae928d851af7fafe29eb6279236e1c40ae6"
+    },
+    "S2.O61": {
+      "ref": "S2.O61",
+      "source_id": "06c70de4:38",
+      "field": "observation",
+      "quote": "\t\t[741] button 'Login as Customer', clickable, visible",
+      "start": 2056,
+      "end": 2110,
+      "line": 61,
+      "control_id": "741",
+      "quote_sha256": "b3d7e2f30b2b53a3287e73fbf474e3761c1bd79c37d643074c5e9ae1d3e45c39",
+      "source_sha256": "eb583f6b6561eac14cc50570b9bbcae928d851af7fafe29eb6279236e1c40ae6"
+    },
+    "S2.O63": {
+      "ref": "S2.O63",
+      "source_id": "06c70de4:38",
+      "field": "observation",
+      "quote": "\t\t[743] button 'Delete Customer', clickable, visible",
+      "start": 2145,
+      "end": 2197,
+      "line": 63,
+      "control_id": "743",
+      "quote_sha256": "05b0a61505421d0187dff77f3860ca5283dc6be047457a8d1e2281a0cd557a2c",
+      "source_sha256": "eb583f6b6561eac14cc50570b9bbcae928d851af7fafe29eb6279236e1c40ae6"
+    }
+  },
+  "original_assessment": {
+    "valid": false,
+    "decision": "ANSWER",
+    "errors": [
+      "condition_binding_required",
+      "order_not_observed",
+      "property_value_mismatch"
+    ],
+    "issues": [
+      {
+        "code": "property_value_mismatch",
+        "path": "/checks/1/bindings/0",
+        "message": "Typed fact does not match the recorded source or bounded scope.",
+        "check_id": "premise"
+      },
+      {
+        "code": "order_not_observed",
+        "path": "/checks/3/bindings/0",
+        "message": "Typed fact does not match the recorded source or bounded scope.",
+        "check_id": "order"
+      },
+      {
+        "code": "condition_binding_required",
+        "path": "/checks/3/bindings",
+        "message": "This condition needs an applicable observed typed fact.",
+        "check_id": "order"
+      }
+    ],
+    "required_facets": [
+      "scope",
+      "premise",
+      "answer",
+      "order"
+    ],
+    "checked_facets": [
+      "answer",
+      "order",
+      "premise",
+      "scope"
+    ],
+    "missing_facets": [],
+    "unresolved_facets": [],
+    "cited_sources": [
+      "06c70de4:38"
+    ],
+    "resolved_checks": [
+      {
+        "id": "scope",
+        "status": "supported",
+        "reason": "Customer detail page in Magento Admin observed.",
+        "evidence": [
+          {
+            "ref": "S2.O1",
+            "source_id": "06c70de4:38",
+            "field": "observation",
+            "quote": "RootWebArea 'Jane Smith / Customers / Customers / Magento Admin', focused",
+            "start": 0,
+            "end": 73,
+            "line": 1,
+            "control_id": null,
+            "quote_sha256": "10df366c44b8776e656b1cdaed630c52cac62978a0f958d41273eab2c631d827",
+            "source_sha256": "eb583f6b6561eac14cc50570b9bbcae928d851af7fafe29eb6279236e1c40ae6"
+          }
+        ],
+        "bindings": [
+          {
+            "kind": "property",
+            "binding": {
+              "kind": "property",
+              "ref": "S2.O1",
+              "property": "name",
+              "value": "Jane Smith / Customers / Customers / Magento Admin"
+            },
+            "values": [
+              "Jane Smith / Customers / Customers / Magento Admin"
+            ],
+            "negative": false,
+            "targets": [],
+            "names": [
+              "Jane Smith / Customers / Customers / Magento Admin"
+            ]
+          }
+        ]
+      },
+      {
+        "id": "premise",
+        "status": "supported",
+        "reason": "Toolbar buttons 'Back' and 'Delete Customer' observed.",
+        "evidence": [
+          {
+            "ref": "S2.O58",
+            "source_id": "06c70de4:38",
+            "field": "observation",
+            "quote": "\t\t[739] button '\\ue626 Back', clickable, visible",
+            "start": 1963,
+            "end": 2011,
+            "line": 58,
+            "control_id": "739",
+            "quote_sha256": "223d56eb6906ec9daf3860e8edf5b9fb3fce91966bde42b59fc0b8f796cf939e",
+            "source_sha256": "eb583f6b6561eac14cc50570b9bbcae928d851af7fafe29eb6279236e1c40ae6"
+          },
+          {
+            "ref": "S2.O63",
+            "source_id": "06c70de4:38",
+            "field": "observation",
+            "quote": "\t\t[743] button 'Delete Customer', clickable, visible",
+            "start": 2145,
+            "end": 2197,
+            "line": 63,
+            "control_id": "743",
+            "quote_sha256": "05b0a61505421d0187dff77f3860ca5283dc6be047457a8d1e2281a0cd557a2c",
+            "source_sha256": "eb583f6b6561eac14cc50570b9bbcae928d851af7fafe29eb6279236e1c40ae6"
+          }
+        ],
+        "bindings": [
+          {
+            "kind": "property",
+            "binding": {
+              "kind": "property",
+              "ref": "S2.O63",
+              "property": "name",
+              "value": "Delete Customer"
+            },
+            "values": [
+              "Delete Customer"
+            ],
+            "negative": false,
+            "targets": [],
+            "names": [
+              "Delete Customer"
+            ]
+          }
+        ]
+      },
+      {
+        "id": "answer",
+        "status": "supported",
+        "reason": "Button 'Login as Customer' observed between 'Back' and 'Delete Customer'.",
+        "evidence": [
+          {
+            "ref": "S2.O61",
+            "source_id": "06c70de4:38",
+            "field": "observation",
+            "quote": "\t\t[741] button 'Login as Customer', clickable, visible",
+            "start": 2056,
+            "end": 2110,
+            "line": 61,
+            "control_id": "741",
+            "quote_sha256": "b3d7e2f30b2b53a3287e73fbf474e3761c1bd79c37d643074c5e9ae1d3e45c39",
+            "source_sha256": "eb583f6b6561eac14cc50570b9bbcae928d851af7fafe29eb6279236e1c40ae6"
+          }
+        ],
+        "bindings": [
+          {
+            "kind": "property",
+            "binding": {
+              "kind": "property",
+              "ref": "S2.O61",
+              "property": "name",
+              "value": "Login as Customer"
+            },
+            "values": [
+              "Login as Customer"
+            ],
+            "negative": false,
+            "targets": [],
+            "names": [
+              "Login as Customer"
+            ]
+          }
+        ]
+      },
+      {
+        "id": "order",
+        "status": "supported",
+        "reason": "Buttons ordered Back, Login as Customer, Delete Customer in the toolbar section.",
+        "evidence": [
+          {
+            "ref": "S2.O53",
+            "source_id": "06c70de4:38",
+            "field": "observation",
+            "quote": "\t\t[721] Section '', visible",
+            "start": 1799,
+            "end": 1826,
+            "line": 53,
+            "control_id": "721",
+            "quote_sha256": "2aa100942e6bc37e7831e6acecf00479b79d94a3b053d8dd35a2bdf63bd8b9c0",
+            "source_sha256": "eb583f6b6561eac14cc50570b9bbcae928d851af7fafe29eb6279236e1c40ae6"
+          },
+          {
+            "ref": "S2.O58",
+            "source_id": "06c70de4:38",
+            "field": "observation",
+            "quote": "\t\t[739] button '\\ue626 Back', clickable, visible",
+            "start": 1963,
+            "end": 2011,
+            "line": 58,
+            "control_id": "739",
+            "quote_sha256": "223d56eb6906ec9daf3860e8edf5b9fb3fce91966bde42b59fc0b8f796cf939e",
+            "source_sha256": "eb583f6b6561eac14cc50570b9bbcae928d851af7fafe29eb6279236e1c40ae6"
+          },
+          {
+            "ref": "S2.O61",
+            "source_id": "06c70de4:38",
+            "field": "observation",
+            "quote": "\t\t[741] button 'Login as Customer', clickable, visible",
+            "start": 2056,
+            "end": 2110,
+            "line": 61,
+            "control_id": "741",
+            "quote_sha256": "b3d7e2f30b2b53a3287e73fbf474e3761c1bd79c37d643074c5e9ae1d3e45c39",
+            "source_sha256": "eb583f6b6561eac14cc50570b9bbcae928d851af7fafe29eb6279236e1c40ae6"
+          },
+          {
+            "ref": "S2.O63",
+            "source_id": "06c70de4:38",
+            "field": "observation",
+            "quote": "\t\t[743] button 'Delete Customer', clickable, visible",
+            "start": 2145,
+            "end": 2197,
+            "line": 63,
+            "control_id": "743",
+            "quote_sha256": "05b0a61505421d0187dff77f3860ca5283dc6be047457a8d1e2281a0cd557a2c",
+            "source_sha256": "eb583f6b6561eac14cc50570b9bbcae928d851af7fafe29eb6279236e1c40ae6"
+          }
+        ],
+        "bindings": []
+      }
+    ],
+    "resolved_completeness": [],
+    "format_checked_by_program": true,
+    "provenance_only": true
+  },
+  "offline_binding_correction": {
+    "decision": "ANSWER",
+    "answer": "Login as Customer",
+    "answer_kind": "direct",
+    "checks": [
+      {
+        "id": "scope",
+        "status": "supported",
+        "refs": [
+          "S2.O1"
+        ],
+        "reason": "Customer detail page in Magento Admin observed.",
+        "bindings": [
+          {
+            "kind": "property",
+            "ref": "S2.O1",
+            "property": "name",
+            "value": "Jane Smith / Customers / Customers / Magento Admin"
+          }
+        ]
+      },
+      {
+        "id": "premise",
+        "status": "supported",
+        "refs": [
+          "S2.O58",
+          "S2.O63"
+        ],
+        "reason": "Toolbar buttons 'Back' and 'Delete Customer' observed.",
+        "bindings": [
+          {
+            "kind": "property",
+            "ref": "S2.O58",
+            "property": "name",
+            "value": " Back"
+          },
+          {
+            "kind": "property",
+            "ref": "S2.O63",
+            "property": "name",
+            "value": "Delete Customer"
+          }
+        ]
+      },
+      {
+        "id": "answer",
+        "status": "supported",
+        "refs": [
+          "S2.O61"
+        ],
+        "reason": "Button 'Login as Customer' observed between 'Back' and 'Delete Customer'.",
+        "bindings": [
+          {
+            "kind": "property",
+            "ref": "S2.O61",
+            "property": "name",
+            "value": "Login as Customer"
+          }
+        ]
+      },
+      {
+        "id": "order",
+        "status": "supported",
+        "refs": [
+          "S2.O57",
+          "S2.O58",
+          "S2.O61",
+          "S2.O63"
+        ],
+        "reason": "Saved sibling order under S2.O57: Back, Login as Customer, Delete Customer.",
+        "bindings": [
+          {
+            "kind": "order",
+            "parent": "S2.O57",
+            "left": "S2.O58",
+            "right": "S2.O61",
+            "relation": "before"
+          },
+          {
+            "kind": "order",
+            "parent": "S2.O57",
+            "left": "S2.O61",
+            "right": "S2.O63",
+            "relation": "before"
+          }
+        ]
+      }
+    ]
+  },
+  "corrected_assessment": {
+    "valid": true,
+    "decision": "ANSWER",
+    "errors": [],
+    "issues": [],
+    "required_facets": [
+      "scope",
+      "premise",
+      "answer",
+      "order"
+    ],
+    "checked_facets": [
+      "answer",
+      "order",
+      "premise",
+      "scope"
+    ],
+    "missing_facets": [],
+    "unresolved_facets": [],
+    "cited_sources": [
+      "06c70de4:38"
+    ],
+    "resolved_checks": [
+      {
+        "id": "scope",
+        "status": "supported",
+        "reason": "Customer detail page in Magento Admin observed.",
+        "evidence": [
+          {
+            "ref": "S2.O1",
+            "source_id": "06c70de4:38",
+            "field": "observation",
+            "quote": "RootWebArea 'Jane Smith / Customers / Customers / Magento Admin', focused",
+            "start": 0,
+            "end": 73,
+            "line": 1,
+            "control_id": null,
+            "quote_sha256": "10df366c44b8776e656b1cdaed630c52cac62978a0f958d41273eab2c631d827",
+            "source_sha256": "eb583f6b6561eac14cc50570b9bbcae928d851af7fafe29eb6279236e1c40ae6"
+          }
+        ],
+        "bindings": [
+          {
+            "kind": "property",
+            "binding": {
+              "kind": "property",
+              "ref": "S2.O1",
+              "property": "name",
+              "value": "Jane Smith / Customers / Customers / Magento Admin"
+            },
+            "values": [
+              "Jane Smith / Customers / Customers / Magento Admin"
+            ],
+            "negative": false,
+            "targets": [],
+            "names": [
+              "Jane Smith / Customers / Customers / Magento Admin"
+            ]
+          }
+        ]
+      },
+      {
+        "id": "premise",
+        "status": "supported",
+        "reason": "Toolbar buttons 'Back' and 'Delete Customer' observed.",
+        "evidence": [
+          {
+            "ref": "S2.O58",
+            "source_id": "06c70de4:38",
+            "field": "observation",
+            "quote": "\t\t[739] button '\\ue626 Back', clickable, visible",
+            "start": 1963,
+            "end": 2011,
+            "line": 58,
+            "control_id": "739",
+            "quote_sha256": "223d56eb6906ec9daf3860e8edf5b9fb3fce91966bde42b59fc0b8f796cf939e",
+            "source_sha256": "eb583f6b6561eac14cc50570b9bbcae928d851af7fafe29eb6279236e1c40ae6"
+          },
+          {
+            "ref": "S2.O63",
+            "source_id": "06c70de4:38",
+            "field": "observation",
+            "quote": "\t\t[743] button 'Delete Customer', clickable, visible",
+            "start": 2145,
+            "end": 2197,
+            "line": 63,
+            "control_id": "743",
+            "quote_sha256": "05b0a61505421d0187dff77f3860ca5283dc6be047457a8d1e2281a0cd557a2c",
+            "source_sha256": "eb583f6b6561eac14cc50570b9bbcae928d851af7fafe29eb6279236e1c40ae6"
+          }
+        ],
+        "bindings": [
+          {
+            "kind": "property",
+            "binding": {
+              "kind": "property",
+              "ref": "S2.O58",
+              "property": "name",
+              "value": " Back"
+            },
+            "values": [
+              " Back"
+            ],
+            "negative": false,
+            "targets": [],
+            "names": [
+              " Back"
+            ]
+          },
+          {
+            "kind": "property",
+            "binding": {
+              "kind": "property",
+              "ref": "S2.O63",
+              "property": "name",
+              "value": "Delete Customer"
+            },
+            "values": [
+              "Delete Customer"
+            ],
+            "negative": false,
+            "targets": [],
+            "names": [
+              "Delete Customer"
+            ]
+          }
+        ]
+      },
+      {
+        "id": "answer",
+        "status": "supported",
+        "reason": "Button 'Login as Customer' observed between 'Back' and 'Delete Customer'.",
+        "evidence": [
+          {
+            "ref": "S2.O61",
+            "source_id": "06c70de4:38",
+            "field": "observation",
+            "quote": "\t\t[741] button 'Login as Customer', clickable, visible",
+            "start": 2056,
+            "end": 2110,
+            "line": 61,
+            "control_id": "741",
+            "quote_sha256": "b3d7e2f30b2b53a3287e73fbf474e3761c1bd79c37d643074c5e9ae1d3e45c39",
+            "source_sha256": "eb583f6b6561eac14cc50570b9bbcae928d851af7fafe29eb6279236e1c40ae6"
+          }
+        ],
+        "bindings": [
+          {
+            "kind": "property",
+            "binding": {
+              "kind": "property",
+              "ref": "S2.O61",
+              "property": "name",
+              "value": "Login as Customer"
+            },
+            "values": [
+              "Login as Customer"
+            ],
+            "negative": false,
+            "targets": [],
+            "names": [
+              "Login as Customer"
+            ]
+          }
+        ]
+      },
+      {
+        "id": "order",
+        "status": "supported",
+        "reason": "Saved sibling order under S2.O57: Back, Login as Customer, Delete Customer.",
+        "evidence": [
+          {
+            "ref": "S2.O57",
+            "source_id": "06c70de4:38",
+            "field": "observation",
+            "quote": "\t[733] main '', visible",
+            "start": 1939,
+            "end": 1962,
+            "line": 57,
+            "control_id": "733",
+            "quote_sha256": "b3256b7aff2787e15ab665f476be70bbb17949664125e5570ee8b7b8cf2d4cbb",
+            "source_sha256": "eb583f6b6561eac14cc50570b9bbcae928d851af7fafe29eb6279236e1c40ae6"
+          },
+          {
+            "ref": "S2.O58",
+            "source_id": "06c70de4:38",
+            "field": "observation",
+            "quote": "\t\t[739] button '\\ue626 Back', clickable, visible",
+            "start": 1963,
+            "end": 2011,
+            "line": 58,
+            "control_id": "739",
+            "quote_sha256": "223d56eb6906ec9daf3860e8edf5b9fb3fce91966bde42b59fc0b8f796cf939e",
+            "source_sha256": "eb583f6b6561eac14cc50570b9bbcae928d851af7fafe29eb6279236e1c40ae6"
+          },
+          {
+            "ref": "S2.O61",
+            "source_id": "06c70de4:38",
+            "field": "observation",
+            "quote": "\t\t[741] button 'Login as Customer', clickable, visible",
+            "start": 2056,
+            "end": 2110,
+            "line": 61,
+            "control_id": "741",
+            "quote_sha256": "b3d7e2f30b2b53a3287e73fbf474e3761c1bd79c37d643074c5e9ae1d3e45c39",
+            "source_sha256": "eb583f6b6561eac14cc50570b9bbcae928d851af7fafe29eb6279236e1c40ae6"
+          },
+          {
+            "ref": "S2.O63",
+            "source_id": "06c70de4:38",
+            "field": "observation",
+            "quote": "\t\t[743] button 'Delete Customer', clickable, visible",
+            "start": 2145,
+            "end": 2197,
+            "line": 63,
+            "control_id": "743",
+            "quote_sha256": "05b0a61505421d0187dff77f3860ca5283dc6be047457a8d1e2281a0cd557a2c",
+            "source_sha256": "eb583f6b6561eac14cc50570b9bbcae928d851af7fafe29eb6279236e1c40ae6"
+          }
+        ],
+        "bindings": [
+          {
+            "kind": "order",
+            "binding": {
+              "kind": "order",
+              "parent": "S2.O57",
+              "left": "S2.O58",
+              "right": "S2.O61",
+              "relation": "before"
+            },
+            "values": [
+              " Back",
+              "Login as Customer"
+            ],
+            "negative": false,
+            "targets": []
+          },
+          {
+            "kind": "order",
+            "binding": {
+              "kind": "order",
+              "parent": "S2.O57",
+              "left": "S2.O61",
+              "right": "S2.O63",
+              "relation": "before"
+            },
+            "values": [
+              "Login as Customer",
+              "Delete Customer"
+            ],
+            "negative": false,
+            "targets": []
+          }
+        ]
+      }
+    ],
+    "resolved_completeness": [],
+    "format_checked_by_program": true,
+    "provenance_only": true
+  },
+  "endpoint_only_variant_valid": true,
+  "endpoint_only_variant_errors": [],
+  "endpoint_only_semantic_gap": "Before(Back, Delete Customer) does not bind the answer node between them; the full correction above uses both edges.",
+  "model_calls": 0,
+  "judge_calls": 0,
+  "applied_revisions": 0,
+  "note": "Offline diagnostic using exported unchanged saved sources. Corrected bindings are not a model result or a score improvement. No experiment code, answers, or scores changed."
+}

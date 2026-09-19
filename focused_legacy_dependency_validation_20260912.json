@@ -1,0 +1,25 @@
+{
+  "baseline_archive": "semantic_top10_evidence_first_update_20260910.tar.gz",
+  "reported_error_reproduced": true,
+  "already_requested_files": [
+    "memory_modules/focused_search.py",
+    "memory_modules/agentrunbook_c_v2.py",
+    "memory_modules/oai_agents_sdk.py",
+    "evaluation/run_eval.py",
+    "run_navigation_mode_foreground.sh",
+    "run_semantic_top10_focused_foreground.sh"
+  ],
+  "additional_required_files": [
+    "memory_modules/evidence_first.py",
+    "memory_modules/memory_output.py"
+  ],
+  "validation": {
+    "tests_run": 28,
+    "passed": 28,
+    "failures": [],
+    "errors": [],
+    "import_check_passed": true
+  },
+  "runtime_patch_scope": "Only the six previously requested runtime files plus these two dependencies were overlaid on the initial evidence-first archive.",
+  "all_passed": true
+}

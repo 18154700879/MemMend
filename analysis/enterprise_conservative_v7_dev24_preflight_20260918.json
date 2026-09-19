@@ -1,0 +1,51 @@
+{
+  "method": "enterprise_conservative_reader_v7",
+  "scope": "conservative_reader_revision",
+  "source_run_dir": "/Users/ss/projects_0915/LongMemEval-V2-upstream-gateway/runs/upstream_gateway_enterprise_semantic_top10_saved_focused_vision_20260912_081115_3186050",
+  "output_dir": "/Users/ss/projects_0915/LongMemEval-V2-upstream-gateway/runs/upstream_gateway_enterprise_semantic_top10_saved_focused_vision_20260912_081115_3186050_conservative_reader_v7_dev24_20260918",
+  "source_questions": 211,
+  "source_correct": 144,
+  "selected_questions": 24,
+  "groups": {
+    "audited_source_issues": 4,
+    "audited_evidence_gaps": 4,
+    "historically_correct_controls": 7,
+    "hash_controls": 9
+  },
+  "reader_model": "userprofile_reader_2",
+  "reader_enable_thinking": true,
+  "source_reader_enable_thinking": true,
+  "thinking_request_policy": "explicit_chat_template_kwargs_enable_thinking_true",
+  "runtime_policy": {
+    "scope": "conservative_reader_revision",
+    "candidate_answer_visible": true,
+    "concurrency": 4,
+    "max_completion_tokens": 16384,
+    "request_timeout_seconds": 450,
+    "stream": true,
+    "sdk_retries": 0,
+    "transport_attempts_per_invocation": 1,
+    "response_body_limit_bytes": 33554432,
+    "requires_stop_and_done": true,
+    "automatic_retrieval": false,
+    "automatic_repair_rounds": 0
+  },
+  "judge_policy": {
+    "unchanged_original_evaluator": true,
+    "sdk_max_retries": 10,
+    "per_request_timeout_seconds": 450,
+    "absolute_wall_clock_deadline": false,
+    "note": "Reader one-attempt policy does not change the existing Judge SDK retry policy."
+  },
+  "preflight_skips": {
+    "no_saved_sources": 1
+  },
+  "candidate_answer_visible": true,
+  "retrieval_analysis_visible": false,
+  "gold_visible": false,
+  "provenance_policy": "program_owned_packet_provenance",
+  "citation_policy": "no_model_citation_claim",
+  "candidate_application": "disabled",
+  "web_included": false,
+  "selection_note": "Development diagnostics with historically audited cases and controls; not an unbiased benchmark."
+}

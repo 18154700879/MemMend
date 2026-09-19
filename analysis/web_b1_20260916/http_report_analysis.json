@@ -1,0 +1,110 @@
+{
+  "source_report_file": "report.json",
+  "source_report_sha256": "8f1d3793783a0a7fc9dfd050ae08204fa6a936ab008f0b6cb7c5dd213cfd4b3b",
+  "question_id": "05cce9b3",
+  "selected_key_index": 1,
+  "credential_pool_size": 5,
+  "observations": [
+    {
+      "name": "demo_requests",
+      "elapsed_seconds": 0.9547599498182535,
+      "status": "output_token_limit",
+      "body_bytes": 677,
+      "complete": false,
+      "usage": {
+        "prompt_tokens": 16,
+        "completion_tokens": 50,
+        "total_tokens": 66
+      },
+      "review_validation": null
+    },
+    {
+      "name": "demo_sdk",
+      "elapsed_seconds": 1.4250161796808243,
+      "status": "output_token_limit",
+      "body_bytes": 757,
+      "complete": false,
+      "usage": {
+        "prompt_tokens": 16,
+        "completion_tokens": 50,
+        "total_tokens": 66
+      },
+      "review_validation": null
+    },
+    {
+      "name": "saved_reader_requests",
+      "elapsed_seconds": 5.191810900345445,
+      "status": "complete",
+      "body_bytes": 3003,
+      "complete": true,
+      "usage": {
+        "prompt_tokens": 3818,
+        "completion_tokens": 584,
+        "total_tokens": 4402
+      },
+      "review_validation": null
+    },
+    {
+      "name": "b1_requests",
+      "elapsed_seconds": 50.66083757393062,
+      "status": "empty_http_body",
+      "body_bytes": 0,
+      "complete": false,
+      "usage": null,
+      "review_validation": null
+    },
+    {
+      "name": "b1_sdk_raw",
+      "elapsed_seconds": 50.57121826335788,
+      "status": "empty_http_body",
+      "body_bytes": 0,
+      "complete": false,
+      "usage": null,
+      "review_validation": null
+    },
+    {
+      "name": "b1_sdk_sse",
+      "elapsed_seconds": 33.682541962713,
+      "status": "complete",
+      "body_bytes": 1909580,
+      "complete": true,
+      "usage": {
+        "prompt_tokens": 5613,
+        "completion_tokens": 4321,
+        "total_tokens": 9934
+      },
+      "review_validation": {
+        "valid": false,
+        "errors": [
+          "invalid_review_json"
+        ]
+      }
+    }
+  ],
+  "controls_verified": {
+    "actual_urls_match": true,
+    "selected_credential_headers_match": true,
+    "actual_json_matches_expected": true,
+    "b1_nonstream_clients_same_json": true,
+    "b1_sse_same_messages_parameters_except_stream": true,
+    "proxy_environment_variables_set": false
+  },
+  "ratios": {
+    "text_char_ratio": 1.7802224666911135,
+    "prompt_token_ratio": 1.4701414353064433,
+    "completion_token_ratio": 7.398972602739726,
+    "successful_elapsed_ratio": 6.487628807989114
+  },
+  "conclusions": [
+    "Requests and SDK both reproduced empty B1 HTTP bodies around 50.6 seconds.",
+    "SSE completed this one B1 generation in 33.68 seconds, with stop and DONE.",
+    "The application-level assessment did not pass; the old diagnostic folded parse and validator exceptions together.",
+    "This run does not support an environment-proxy explanation."
+  ],
+  "limits": [
+    "One sequential case does not establish stable SSE recovery or accuracy improvement.",
+    "SSE ended before 50 seconds; this does not prove a fixed deadline or demonstrate surviving it.",
+    "Backend instance was not pinned and server request IDs were absent.",
+    "Final model content was not stored in the supplied report and cannot be reconstructed from its metadata."
+  ]
+}

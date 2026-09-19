@@ -1,0 +1,263 @@
+{
+  "method": "enterprise_evidence_review_v4",
+  "run_dir": "/Users/ss/projects_0915/LongMemEval-V2-upstream-gateway/runs/upstream_gateway_enterprise_semantic_top10_saved_focused_vision_20260912_081115_3186050_evidence_review_v4_abs56_control24_20260918",
+  "run_fingerprint": "83609c70944a419e2a1909a7780e83f154c47bd1c2a9701bb7d5a1ed95650e46",
+  "completed_at_utc": "2026-09-18T03:45:48.324809+00:00",
+  "invocations": 1,
+  "verified": {
+    "manifest_identity": true,
+    "frozen_cohort": true,
+    "review_and_attempt_bindings": true,
+    "review_checkpoints": true,
+    "source_files_and_metadata": true,
+    "source_grades": true,
+    "candidate_score_checkpoints": true
+  },
+  "source_metadata_sha256": "1963440d43d63a8f95643a92f3b5a6856e0097f09b3a9046bff9624b9ba862d7",
+  "source_baseline": {
+    "all": {
+      "questions": 211,
+      "correct": 144,
+      "unknown_answers": 14
+    },
+    "abs": {
+      "questions": 56,
+      "correct": 19,
+      "unknown_answers": 12
+    },
+    "normal": {
+      "questions": 155,
+      "correct": 125,
+      "unknown_answers": 2
+    }
+  },
+  "cohorts": {
+    "abs_dev24": {
+      "questions": 12,
+      "baseline_correct": 5,
+      "if_proposals_applied_correct": 5,
+      "net_correct_change": 0,
+      "improved_ids": [],
+      "regressed_ids": [],
+      "scored_corrections": 1,
+      "valid_assessments": 10,
+      "transport_completed_questions": 11,
+      "kept_questions": 7,
+      "model_evidence_gaps": 2,
+      "preflight_skips": 0,
+      "transport_failed_questions": 1,
+      "invalid_assessments": 1,
+      "counterfactual_baseline_fallback_questions": 11,
+      "scope_overridden_verdicts": 0,
+      "scope_suppressed_corrections": 0,
+      "statuses": {
+        "correction_proposed": 1,
+        "invalid_review": 1,
+        "kept": 7,
+        "needs_evidence": 2,
+        "review_failed": 1
+      }
+    },
+    "abs_non_dev24": {
+      "questions": 44,
+      "baseline_correct": 14,
+      "if_proposals_applied_correct": 14,
+      "net_correct_change": 0,
+      "improved_ids": [],
+      "regressed_ids": [],
+      "scored_corrections": 0,
+      "valid_assessments": 32,
+      "transport_completed_questions": 35,
+      "kept_questions": 24,
+      "model_evidence_gaps": 8,
+      "preflight_skips": 3,
+      "transport_failed_questions": 6,
+      "invalid_assessments": 3,
+      "counterfactual_baseline_fallback_questions": 44,
+      "scope_overridden_verdicts": 0,
+      "scope_suppressed_corrections": 0,
+      "statuses": {
+        "invalid_review": 3,
+        "kept": 24,
+        "needs_evidence": 8,
+        "no_saved_sources": 3,
+        "review_failed": 6
+      }
+    },
+    "normal_dev24": {
+      "questions": 12,
+      "baseline_correct": 9,
+      "if_proposals_applied_correct": 9,
+      "net_correct_change": 0,
+      "improved_ids": [],
+      "regressed_ids": [],
+      "scored_corrections": 0,
+      "valid_assessments": 11,
+      "transport_completed_questions": 11,
+      "kept_questions": 10,
+      "model_evidence_gaps": 1,
+      "preflight_skips": 1,
+      "transport_failed_questions": 0,
+      "invalid_assessments": 0,
+      "counterfactual_baseline_fallback_questions": 12,
+      "scope_overridden_verdicts": 0,
+      "scope_suppressed_corrections": 0,
+      "statuses": {
+        "kept": 10,
+        "needs_evidence": 1,
+        "no_saved_sources": 1
+      }
+    },
+    "normal_hash_control": {
+      "questions": 12,
+      "baseline_correct": 10,
+      "if_proposals_applied_correct": 10,
+      "net_correct_change": 0,
+      "improved_ids": [],
+      "regressed_ids": [],
+      "scored_corrections": 1,
+      "valid_assessments": 9,
+      "transport_completed_questions": 9,
+      "kept_questions": 7,
+      "model_evidence_gaps": 1,
+      "preflight_skips": 1,
+      "transport_failed_questions": 2,
+      "invalid_assessments": 0,
+      "counterfactual_baseline_fallback_questions": 11,
+      "scope_overridden_verdicts": 0,
+      "scope_suppressed_corrections": 0,
+      "statuses": {
+        "correction_proposed": 1,
+        "kept": 7,
+        "needs_evidence": 1,
+        "no_saved_sources": 1,
+        "review_failed": 2
+      }
+    },
+    "abs56": {
+      "questions": 56,
+      "baseline_correct": 19,
+      "if_proposals_applied_correct": 19,
+      "net_correct_change": 0,
+      "improved_ids": [],
+      "regressed_ids": [],
+      "scored_corrections": 1,
+      "valid_assessments": 42,
+      "transport_completed_questions": 46,
+      "kept_questions": 31,
+      "model_evidence_gaps": 10,
+      "preflight_skips": 3,
+      "transport_failed_questions": 7,
+      "invalid_assessments": 4,
+      "counterfactual_baseline_fallback_questions": 55,
+      "scope_overridden_verdicts": 0,
+      "scope_suppressed_corrections": 0,
+      "statuses": {
+        "correction_proposed": 1,
+        "invalid_review": 4,
+        "kept": 31,
+        "needs_evidence": 10,
+        "no_saved_sources": 3,
+        "review_failed": 7
+      }
+    },
+    "normal24": {
+      "questions": 24,
+      "baseline_correct": 19,
+      "if_proposals_applied_correct": 19,
+      "net_correct_change": 0,
+      "improved_ids": [],
+      "regressed_ids": [],
+      "scored_corrections": 1,
+      "valid_assessments": 20,
+      "transport_completed_questions": 20,
+      "kept_questions": 17,
+      "model_evidence_gaps": 2,
+      "preflight_skips": 2,
+      "transport_failed_questions": 2,
+      "invalid_assessments": 0,
+      "counterfactual_baseline_fallback_questions": 23,
+      "scope_overridden_verdicts": 0,
+      "scope_suppressed_corrections": 0,
+      "statuses": {
+        "correction_proposed": 1,
+        "kept": 17,
+        "needs_evidence": 2,
+        "no_saved_sources": 2,
+        "review_failed": 2
+      }
+    },
+    "original_dev24": {
+      "questions": 24,
+      "baseline_correct": 14,
+      "if_proposals_applied_correct": 14,
+      "net_correct_change": 0,
+      "improved_ids": [],
+      "regressed_ids": [],
+      "scored_corrections": 1,
+      "valid_assessments": 21,
+      "transport_completed_questions": 22,
+      "kept_questions": 17,
+      "model_evidence_gaps": 3,
+      "preflight_skips": 1,
+      "transport_failed_questions": 1,
+      "invalid_assessments": 1,
+      "counterfactual_baseline_fallback_questions": 23,
+      "scope_overridden_verdicts": 0,
+      "scope_suppressed_corrections": 0,
+      "statuses": {
+        "correction_proposed": 1,
+        "invalid_review": 1,
+        "kept": 17,
+        "needs_evidence": 3,
+        "no_saved_sources": 1,
+        "review_failed": 1
+      }
+    },
+    "all80": {
+      "questions": 80,
+      "baseline_correct": 38,
+      "if_proposals_applied_correct": 38,
+      "net_correct_change": 0,
+      "improved_ids": [],
+      "regressed_ids": [],
+      "scored_corrections": 2,
+      "valid_assessments": 62,
+      "transport_completed_questions": 66,
+      "kept_questions": 48,
+      "model_evidence_gaps": 12,
+      "preflight_skips": 5,
+      "transport_failed_questions": 9,
+      "invalid_assessments": 4,
+      "counterfactual_baseline_fallback_questions": 78,
+      "scope_overridden_verdicts": 0,
+      "scope_suppressed_corrections": 0,
+      "statuses": {
+        "correction_proposed": 2,
+        "invalid_review": 4,
+        "kept": 48,
+        "needs_evidence": 12,
+        "no_saved_sources": 5,
+        "review_failed": 9
+      }
+    }
+  },
+  "transport": {
+    "saved_attempts_all_invocations": 75,
+    "attempt_statuses_all_invocations": {
+      "ok": 66,
+      "output_token_limit": 9
+    },
+    "latest_attempt_statuses": {
+      "ok": 66,
+      "output_token_limit": 9
+    }
+  },
+  "applied_revisions": 0,
+  "counterfactual_only": true,
+  "notes": [
+    "Before/after is paired counterfactual scoring with original-answer fallback, not independent answering accuracy.",
+    "abs_non_dev24 means outside the original dev24; other historical exposure is not ruled out.",
+    "scope_overridden_verdicts counts all verdict overrides; scope_suppressed_corrections counts only original ANSWER_ERROR/PREMISE_ERROR overrides."
+  ]
+}

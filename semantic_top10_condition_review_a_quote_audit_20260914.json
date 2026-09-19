@@ -1,0 +1,1965 @@
+{
+  "schema_version": 1,
+  "created_at_utc": "2026-09-14T12:51:26.472474+00:00",
+  "scope": "Offline diagnosis of the exported 16 final quote-mismatch cases only; no scoring or applied revisions.",
+  "input": {
+    "path": "/Users/ss/projects_0915/quote_mismatch_cases.json",
+    "sha256": "26d46d1aa9077e3a3fb4d8a550ff5ab5293fe7e90421dca3901df39d1f670d88",
+    "run_fingerprint": "2e7872faf0aced20760ba88d6307cff1e16e2c97fe71c79a118d97764ea446f5",
+    "source_prompt_rows_sha256_recorded_by_remote_export": "82002f3dbd5bc2ce0b9589023c376bffcd53c810f0296acd8d09de2202aa79e3"
+  },
+  "checks": {
+    "original_code_hashes_match_frozen_manifest": true,
+    "verified_method_sha256": {
+      "memory_modules/answer_conditions.py": "0aa0b336d2b6e97e3fb6696e2f1e429efd0b4a89979bc0a678d1fae3573f9811",
+      "evaluation/review_reader_conditions.py": "2fc7a7984fbb1e04ec02730466dcec28cbff278b104ceec0b8c58b4e67a1acfa",
+      "run_reader_review_conditions_foreground.sh": "f9470bf98179c948281d545b61412562e367945010ad0dc0e656f7f97878377b",
+      "tests/condition_review_fixtures.py": "c1451d2c9afb4a962eeace74d8419dbdb82417c00097e73c05b2e593a347cf44",
+      "tests/test_answer_conditions.py": "d9f02c96ceb59848d1bfe3867555f05a15cc2c72887bb211c85133e1e8b14c50",
+      "tests/test_reader_conditions.py": "0428ffe67472fedffc16b86534e1745b4140daee82ac63b2a47ac99457ab7572",
+      "tests/test_reader_conditions_launcher.py": "d9b0a721397c37839ad406f1adedc4f12c226eef81155b4de638c381fd9a43a0",
+      "memory_modules/answer_verification.py": "bdd94550e64ed62245603076126c800cad3f0fd42a6600ef5bc8e070072aa7e8",
+      "memory_modules/focused_search.py": "67bb9adf70549177460d54454de9d0eb2b61a1a9a5bd6e833ed7fa2f6eacd7f5",
+      "memory_modules/action_timing.py": "1f90aed7821b80e49d1447556910f39a44d98ae1e21e138a72d4ee2569a29284",
+      "evaluation/review_reader.py": "97432aa2dc3f96a8aed9d5b909e544ad2c1f70a2ab27aa84548af9d7d7452f5c",
+      "evaluation/replay_reader.py": "36db027bb5751d500ea5f0ecca59bee087357dddea7ba851a26c0c12574eb1e2",
+      "evaluation/harness.py": "b3e6379d0d8b35c672ba74e9f2b069a2746b2860d2944dce17074e0c0dffe9e9",
+      "evaluation/qa_eval_metrics.py": "41a9e09c741578117459a2bbdf23be69cd493ceffd98931a3d4efafb9cfb475c"
+    },
+    "raw_responses_parsed_and_equal_to_proposals": 32,
+    "source_observation_hashes_verified_by_case": 26,
+    "complete_terminal_error_sets_reproduced": 16,
+    "export_comparison_flags_recomputed": 75
+  },
+  "counts": {
+    "questions": 16,
+    "final_citation_occurrences": 75,
+    "valid_quotes": 27,
+    "quote_not_in_source_occurrences": 44,
+    "nonmatching_nonempty_quotes": 42,
+    "empty_quotes": 2,
+    "invalid_fields": 4,
+    "category_priority": [
+      "invalid_field",
+      "empty_quote",
+      "valid_exact",
+      "ellipsis",
+      "missing_id_brackets_only",
+      "rewritten_or_omitted_or_added_text"
+    ],
+    "categories": {
+      "rewritten_or_omitted_or_added_text": {
+        "occurrences": 10,
+        "question_count": 7,
+        "question_ids": [
+          "059974dd",
+          "4c6d1eb7",
+          "679111c6",
+          "78686f4e",
+          "9e05978c",
+          "adddeaa5",
+          "bf98bb38"
+        ]
+      },
+      "valid_exact": {
+        "occurrences": 27,
+        "question_count": 9,
+        "question_ids": [
+          "059974dd",
+          "4c6d1eb7",
+          "679111c6",
+          "8d0400e5",
+          "93d0613b",
+          "9e05978c",
+          "aa64a8bd",
+          "ee5252a3",
+          "fa504f5e"
+        ]
+      },
+      "ellipsis": {
+        "occurrences": 27,
+        "question_count": 10,
+        "question_ids": [
+          "18b91103",
+          "78686f4e",
+          "82cdfcc3",
+          "8d0400e5",
+          "93d0613b",
+          "99bc5d0d",
+          "aa64a8bd",
+          "adddeaa5",
+          "bf98bb38",
+          "d63e8a7f"
+        ]
+      },
+      "empty_quote": {
+        "occurrences": 2,
+        "question_count": 1,
+        "question_ids": [
+          "679111c6"
+        ]
+      },
+      "missing_id_brackets_only": {
+        "occurrences": 5,
+        "question_count": 3,
+        "question_ids": [
+          "82cdfcc3",
+          "ee5252a3",
+          "fa504f5e"
+        ]
+      },
+      "invalid_field": {
+        "occurrences": 4,
+        "question_count": 2,
+        "question_ids": [
+          "99bc5d0d",
+          "adddeaa5"
+        ]
+      }
+    }
+  },
+  "cases": [
+    {
+      "question_id": "059974dd",
+      "question": "I am working with our ServiceNow Portal. In our company's workflow, when we disperse change requests so they do not overlap, what field besides `risk level` do we also use to decide the time span length allocated to each change request?\n\nMark your final answer in \\boxed{}.",
+      "final_decision": "KEEP",
+      "final_errors": [
+        "condition_not_in_question",
+        "condition_without_evidence",
+        "negative_claim_requires_premise_coverage",
+        "no_observation_support",
+        "quote_not_in_source",
+        "ui_answer_needs_observation",
+        "uncited_completeness_source"
+      ],
+      "validator_error_set_replayed_exactly": true,
+      "original_answer_not_changed": true,
+      "category_counts": {
+        "rewritten_or_omitted_or_added_text": 1,
+        "valid_exact": 2
+      },
+      "finding": "任务引用省略列表符号和引号；task/UI 判定与任务规则问题不匹配。",
+      "source_evidence": [
+        {
+          "source_id": "fc0e8ec3:task",
+          "field": "task",
+          "line_one_based": 4,
+          "text": "- \"Short description\" contains \"#SERIES-ac17456f-8\"",
+          "anchor": "- \"Short description\" contains"
+        },
+        {
+          "source_id": "fc0e8ec3:task",
+          "field": "task",
+          "line_one_based": 6,
+          "text": "Edit the schedule of the change requests by setting the start and end dates so that the change requests do not overlap. There should not be more than one hour between conescutive change requests in the schedule and the higher impact change requests should be tackled first. Finally, all change requests must respect the desired durations, which are determined by the risk level:",
+          "anchor": "desired durations"
+        }
+      ],
+      "citations": [
+        {
+          "check_index_zero_based": 0,
+          "citation_index_zero_based": 0,
+          "facet": "scope",
+          "citation": {
+            "source_id": "fc0e8ec3:task",
+            "field": "task",
+            "quote": "Reschedule your change requests where: Short description contains #SERIES-ac17456f-8"
+          },
+          "category": "rewritten_or_omitted_or_added_text",
+          "valid_quote_length": true,
+          "matches_declared_field_after_whitespace_normalization": false
+        },
+        {
+          "check_index_zero_based": 1,
+          "citation_index_zero_based": 0,
+          "facet": "workflow",
+          "citation": {
+            "source_id": "fc0e8ec3:task",
+            "field": "task",
+            "quote": "Finally, all change requests must respect the desired durations, which are determined by the risk level: - High risk: 3 days - Moderate risk: 2 days - Low risk: 1 day"
+          },
+          "category": "valid_exact",
+          "valid_quote_length": true,
+          "matches_declared_field_after_whitespace_normalization": true
+        },
+        {
+          "check_index_zero_based": 2,
+          "citation_index_zero_based": 0,
+          "facet": "answer",
+          "citation": {
+            "source_id": "fc0e8ec3:task",
+            "field": "task",
+            "quote": "Finally, all change requests must respect the desired durations, which are determined by the risk level"
+          },
+          "category": "valid_exact",
+          "valid_quote_length": true,
+          "matches_declared_field_after_whitespace_normalization": true
+        }
+      ],
+      "revise_rounds_missing_answer": []
+    },
+    {
+      "question_id": "18b91103",
+      "question": "I am working in our ServiceNow portal. I need to order the same item as someone else did, and the instructions mention adding Adobe Photoshop, but in Service Catalog I only see Adobe Creative Cloud. The screenshot shows what I am seeing. What is the most likely issue or one action I should take? Please give me only the most likely explanation or if action is needed only that one action. Do not list alternatives.",
+      "final_decision": "REVISE",
+      "final_errors": [
+        "answer_check_not_supported",
+        "condition_without_evidence",
+        "invalid_answer_fields",
+        "invalid_condition_scope",
+        "invalid_control_binding",
+        "missing_required_facets",
+        "no_observation_support",
+        "quote_not_in_source",
+        "scope_check_not_supported",
+        "uncited_completeness_source",
+        "unresolved_or_invalid_scope"
+      ],
+      "validator_error_set_replayed_exactly": true,
+      "original_answer_not_changed": true,
+      "category_counts": {
+        "ellipsis": 1
+      },
+      "finding": "Optional Software 与 Photoshop 之间使用省略号；两轮 REVISE 均缺 answer。",
+      "source_evidence": [
+        {
+          "source_id": "787ceaeb:14",
+          "field": "observation",
+          "line_one_based": 123,
+          "text": "\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t[a188] heading 'Optional Software', visible",
+          "anchor": "[a188] heading 'Optional Software'"
+        },
+        {
+          "source_id": "787ceaeb:14",
+          "field": "observation",
+          "line_one_based": 129,
+          "text": "\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t[a201] checkbox 'Adobe Photoshop', clickable, checked='false'",
+          "anchor": "[a201] checkbox 'Adobe Photoshop'"
+        }
+      ],
+      "citations": [
+        {
+          "check_index_zero_based": 0,
+          "citation_index_zero_based": 0,
+          "facet": "scope",
+          "citation": {
+            "source_id": "787ceaeb:14",
+            "field": "observation",
+            "quote": "[a188] heading 'Optional Software', visible ... [a201] checkbox 'Adobe Photoshop', clickable, checked='false'"
+          },
+          "category": "ellipsis",
+          "valid_quote_length": true,
+          "matches_declared_field_after_whitespace_normalization": false
+        }
+      ],
+      "revise_rounds_missing_answer": [
+        1,
+        2
+      ]
+    },
+    {
+      "question_id": "4c6d1eb7",
+      "question": "I am working with our ServiceNow portal. On the Users list page, after clicking \"Personalize List Columns\", the dialog shows several settings checkboxes. Which two settings checkboxes are unchecked by default?\n\nMark your final answer (should be one or more short phrases) in \\boxed{}.",
+      "final_decision": "KEEP",
+      "final_errors": [
+        "condition_not_in_question",
+        "condition_without_evidence",
+        "quote_not_in_source",
+        "temporal_requirement_unaddressed",
+        "ui_condition_needs_observation"
+      ],
+      "validator_error_set_replayed_exactly": true,
+      "original_answer_not_changed": true,
+      "category_counts": {
+        "valid_exact": 5,
+        "rewritten_or_omitted_or_added_text": 2
+      },
+      "finding": "将两个 checkbox 的状态总结当成原文；给 action 添加解释。",
+      "source_evidence": [
+        {
+          "source_id": "38b757f1:6",
+          "field": "observation",
+          "line_one_based": 688,
+          "text": "\t\t\t\t\t\t[a1077] checkbox 'Compact rows', clickable, checked='false'",
+          "anchor": "checkbox 'Compact rows'"
+        },
+        {
+          "source_id": "38b757f1:6",
+          "field": "observation",
+          "line_one_based": 691,
+          "text": "\t\t\t\t\t\t[a1081] checkbox 'Active row highlighting', clickable, checked='false'",
+          "anchor": "checkbox 'Active row highlighting'"
+        },
+        {
+          "source_id": "38b757f1:6",
+          "field": "action",
+          "line_one_based": 1,
+          "text": "click('a77')",
+          "anchor": "click('a77')"
+        }
+      ],
+      "citations": [
+        {
+          "check_index_zero_based": 0,
+          "citation_index_zero_based": 0,
+          "facet": "scope",
+          "citation": {
+            "source_id": "38b757f1:6",
+            "field": "observation",
+            "quote": "dialog 'Personalize List Columns'"
+          },
+          "category": "valid_exact",
+          "valid_quote_length": true,
+          "matches_declared_field_after_whitespace_normalization": true
+        },
+        {
+          "check_index_zero_based": 1,
+          "citation_index_zero_based": 0,
+          "facet": "answer",
+          "citation": {
+            "source_id": "38b757f1:6",
+            "field": "observation",
+            "quote": "[a1077] checkbox 'Compact rows', clickable, checked='false'"
+          },
+          "category": "valid_exact",
+          "valid_quote_length": true,
+          "matches_declared_field_after_whitespace_normalization": true
+        },
+        {
+          "check_index_zero_based": 1,
+          "citation_index_zero_based": 1,
+          "facet": "answer",
+          "citation": {
+            "source_id": "38b757f1:6",
+            "field": "observation",
+            "quote": "[a1081] checkbox 'Active row highlighting', clickable, checked='false'"
+          },
+          "category": "valid_exact",
+          "valid_quote_length": true,
+          "matches_declared_field_after_whitespace_normalization": true
+        },
+        {
+          "check_index_zero_based": 2,
+          "citation_index_zero_based": 0,
+          "facet": "control_kind",
+          "citation": {
+            "source_id": "38b757f1:6",
+            "field": "observation",
+            "quote": "[a1077] checkbox 'Compact rows'"
+          },
+          "category": "valid_exact",
+          "valid_quote_length": true,
+          "matches_declared_field_after_whitespace_normalization": true
+        },
+        {
+          "check_index_zero_based": 2,
+          "citation_index_zero_based": 1,
+          "facet": "control_kind",
+          "citation": {
+            "source_id": "38b757f1:6",
+            "field": "observation",
+            "quote": "[a1081] checkbox 'Active row highlighting'"
+          },
+          "category": "valid_exact",
+          "valid_quote_length": true,
+          "matches_declared_field_after_whitespace_normalization": true
+        },
+        {
+          "check_index_zero_based": 3,
+          "citation_index_zero_based": 0,
+          "facet": "prepopulated",
+          "citation": {
+            "source_id": "38b757f1:6",
+            "field": "observation",
+            "quote": "checked='false' for Compact rows and Active row highlighting"
+          },
+          "category": "rewritten_or_omitted_or_added_text",
+          "valid_quote_length": true,
+          "matches_declared_field_after_whitespace_normalization": false
+        },
+        {
+          "check_index_zero_based": 4,
+          "citation_index_zero_based": 0,
+          "facet": "time",
+          "citation": {
+            "source_id": "38b757f1:6",
+            "field": "action",
+            "quote": "click('a77') - Personalize List button"
+          },
+          "category": "rewritten_or_omitted_or_added_text",
+          "valid_quote_length": true,
+          "matches_declared_field_after_whitespace_normalization": false
+        }
+      ],
+      "revise_rounds_missing_answer": []
+    },
+    {
+      "question_id": "679111c6",
+      "question": "I am working with a few forms in our ServiceNow portal. Create Change Request vs Problem vs Incident vs Hardware vs User. Among them, which forms have unchangeable/fixed fields on the initial load? List all that apply and separate them with semicolon.\n\nMark your final answer (should be one or more short phrases) in \\boxed{}.",
+      "final_decision": "UNRESOLVED",
+      "final_errors": [
+        "condition_without_evidence",
+        "invalid_answer_kind",
+        "quote_not_in_source"
+      ],
+      "validator_error_set_replayed_exactly": true,
+      "original_answer_not_changed": true,
+      "category_counts": {
+        "valid_exact": 3,
+        "empty_quote": 2,
+        "rewritten_or_omitted_or_added_text": 1
+      },
+      "finding": "Priority 引用跳过 link；补读预算耗尽后误认两来源为空，并引用两个空串。",
+      "source_evidence": [
+        {
+          "source_id": "13083bae:0",
+          "field": "observation",
+          "line_one_based": 141,
+          "text": "\t\t\t\t\t\t\t[a419] note 'Read only - cannot be modified', visible",
+          "anchor": "[a419]"
+        },
+        {
+          "source_id": "13083bae:0",
+          "field": "observation",
+          "line_one_based": 142,
+          "text": "\t\t\t\t\t\t\t[a420] link 'Link opens in new window Priority', clickable, visible",
+          "anchor": "[a420]"
+        },
+        {
+          "source_id": "1d1cac57:0",
+          "field": "observation",
+          "line_one_based": 142,
+          "text": "\t\t\t\t\t\t\t[a415] note 'Read only - cannot be modified', visible",
+          "anchor": "Read only - cannot be modified"
+        },
+        {
+          "source_id": "054c4ed2:0",
+          "field": "observation",
+          "line_one_based": 64,
+          "text": "\t\t\t\t\t\t\t[a164] note 'Read only - cannot be modified', visible",
+          "anchor": "Read only - cannot be modified"
+        }
+      ],
+      "citations": [
+        {
+          "check_index_zero_based": 0,
+          "citation_index_zero_based": 0,
+          "facet": "scope",
+          "citation": {
+            "source_id": "6cd3cdc4:0",
+            "field": "observation",
+            "quote": "RootWebArea 'Create CHG0030044 | Change Request | ServiceNow'"
+          },
+          "category": "valid_exact",
+          "valid_quote_length": true,
+          "matches_declared_field_after_whitespace_normalization": true
+        },
+        {
+          "check_index_zero_based": 0,
+          "citation_index_zero_based": 1,
+          "facet": "scope",
+          "citation": {
+            "source_id": "13083bae:0",
+            "field": "observation",
+            "quote": "RootWebArea 'Create PRB0040294 | Problem | ServiceNow'"
+          },
+          "category": "valid_exact",
+          "valid_quote_length": true,
+          "matches_declared_field_after_whitespace_normalization": true
+        },
+        {
+          "check_index_zero_based": 0,
+          "citation_index_zero_based": 2,
+          "facet": "scope",
+          "citation": {
+            "source_id": "1d1cac57:0",
+            "field": "observation",
+            "quote": ""
+          },
+          "category": "empty_quote",
+          "valid_quote_length": false,
+          "matches_declared_field_after_whitespace_normalization": true
+        },
+        {
+          "check_index_zero_based": 0,
+          "citation_index_zero_based": 3,
+          "facet": "scope",
+          "citation": {
+            "source_id": "054c4ed2:0",
+            "field": "observation",
+            "quote": ""
+          },
+          "category": "empty_quote",
+          "valid_quote_length": false,
+          "matches_declared_field_after_whitespace_normalization": true
+        },
+        {
+          "check_index_zero_based": 1,
+          "citation_index_zero_based": 0,
+          "facet": "answer",
+          "citation": {
+            "source_id": "6cd3cdc4:0",
+            "field": "observation",
+            "quote": "[a400] note 'Read only - cannot be modified', visible StaticText 'Type'"
+          },
+          "category": "valid_exact",
+          "valid_quote_length": true,
+          "matches_declared_field_after_whitespace_normalization": true
+        },
+        {
+          "check_index_zero_based": 1,
+          "citation_index_zero_based": 1,
+          "facet": "answer",
+          "citation": {
+            "source_id": "13083bae:0",
+            "field": "observation",
+            "quote": "[a419] note 'Read only - cannot be modified', visible StaticText 'Priority'"
+          },
+          "category": "rewritten_or_omitted_or_added_text",
+          "valid_quote_length": true,
+          "matches_declared_field_after_whitespace_normalization": false
+        }
+      ],
+      "revise_rounds_missing_answer": []
+    },
+    {
+      "question_id": "78686f4e",
+      "question": "I am working with our ServiceNow portal. When we remove a user record, which option exactly matches the other record types that might be automatically affected? Select ONE.\n\nA. Notification device; Expense line\nB. User preference; Time Card\nC. Notification device; Expense line; User preference; Subscription\nD. Notification device; Expense line; User preference\nE. Expense line; User preference; Live Profile; Report Viewer\nF. Notification device; User preference; Bookmark; Skill\nG. Expense line; Notification message\nH. Notification device; Expense line; User Delegation; User preference\n\nPut your final answer into \\boxed{} format like \\boxed{A}.",
+      "final_decision": "KEEP",
+      "final_errors": [
+        "condition_without_evidence",
+        "invalid_condition_scope",
+        "no_observation_support",
+        "quote_not_in_source",
+        "ui_answer_needs_observation",
+        "uncited_completeness_source",
+        "unresolved_or_invalid_scope"
+      ],
+      "validator_error_set_replayed_exactly": true,
+      "original_answer_not_changed": true,
+      "category_counts": {
+        "rewritten_or_omitted_or_added_text": 1,
+        "ellipsis": 2
+      },
+      "finding": "将删除弹窗多行文本压成一句或用省略号拼接，原记录类型文本确实存在。",
+      "source_evidence": [
+        {
+          "source_id": "f92c1020:46",
+          "field": "observation",
+          "line_one_based": 284,
+          "text": "\t\t\t\t\t\t\t\t\tStaticText 'Notification Device'",
+          "anchor": "StaticText 'Notification Device'"
+        },
+        {
+          "source_id": "f92c1020:46",
+          "field": "observation",
+          "line_one_based": 291,
+          "text": "\t\t\t\t\t\t\t\t\tStaticText 'Expense Line'",
+          "anchor": "StaticText 'Expense Line'"
+        },
+        {
+          "source_id": "f92c1020:46",
+          "field": "observation",
+          "line_one_based": 298,
+          "text": "\t\t\t\t\t\t\t\t\tStaticText 'User Preference'",
+          "anchor": "StaticText 'User Preference'"
+        }
+      ],
+      "citations": [
+        {
+          "check_index_zero_based": 0,
+          "citation_index_zero_based": 0,
+          "facet": "scope",
+          "citation": {
+            "source_id": "f92c1020:46",
+            "field": "observation",
+            "quote": "Deleting this record will result in the automatic deletion of the following related records: 1 Notification Device 1 Expense Line 1 User Preference"
+          },
+          "category": "rewritten_or_omitted_or_added_text",
+          "valid_quote_length": true,
+          "matches_declared_field_after_whitespace_normalization": false
+        },
+        {
+          "check_index_zero_based": 1,
+          "citation_index_zero_based": 0,
+          "facet": "answer",
+          "citation": {
+            "source_id": "f92c1020:46",
+            "field": "observation",
+            "quote": "Notification Device... Expense Line... User Preference"
+          },
+          "category": "ellipsis",
+          "valid_quote_length": true,
+          "matches_declared_field_after_whitespace_normalization": false
+        },
+        {
+          "check_index_zero_based": 2,
+          "citation_index_zero_based": 0,
+          "facet": "format",
+          "citation": {
+            "source_id": "f92c1020:46",
+            "field": "observation",
+            "quote": "The AXTree content for State 46 shows: StaticText 'Notification Device'... StaticText 'Expense Line'... StaticText 'User Preference'"
+          },
+          "category": "ellipsis",
+          "valid_quote_length": true,
+          "matches_declared_field_after_whitespace_normalization": false
+        }
+      ],
+      "revise_rounds_missing_answer": []
+    },
+    {
+      "question_id": "82cdfcc3",
+      "question": "I am working in our ServiceNow portal on assigning incidents to agents with specific expertise. After clicking into an incident item in the incident list and clicking on the Assigned to search box, a small box sometimes pops up beneath it before any input is entered. What is the title of that box?\n\nMark your final answer (should be one or more short phrases) in \\boxed{}.",
+      "final_decision": "KEEP",
+      "final_errors": [
+        "condition_without_evidence",
+        "invalid_condition_scope",
+        "invalid_control_binding",
+        "no_observation_support",
+        "quote_not_in_source",
+        "ui_answer_needs_observation",
+        "unresolved_or_invalid_scope"
+      ],
+      "validator_error_set_replayed_exactly": true,
+      "original_answer_not_changed": true,
+      "category_counts": {
+        "ellipsis": 2,
+        "missing_id_brackets_only": 1
+      },
+      "finding": "省略号和控件编号方括号缺失；Assigned to 已有值，须另核对未输入的时间条件。",
+      "source_evidence": [
+        {
+          "source_id": "9c420e86:43",
+          "field": "observation",
+          "line_one_based": 166,
+          "text": "\t\t\t\t\t\t[b465] combobox 'Assigned to' value='Crystal-Evan Gutierrez-Sanchez', clickable, visible, focused, autocomplete='list', hasPopup='listbox', expanded=True, owns='AC.incident.assigned_to', controls=''",
+          "anchor": "[b465]"
+        },
+        {
+          "source_id": "9c420e86:43",
+          "field": "observation",
+          "line_one_based": 368,
+          "text": "\t\t\t\t\t\t\t[b1366] LayoutTableCell 'Recent selections', visible",
+          "anchor": "[b1366]"
+        }
+      ],
+      "citations": [
+        {
+          "check_index_zero_based": 0,
+          "citation_index_zero_based": 0,
+          "facet": "scope",
+          "citation": {
+            "source_id": "9c420e86:43",
+            "field": "observation",
+            "quote": "b465 combobox 'Assigned to' ... expanded=True"
+          },
+          "category": "ellipsis",
+          "valid_quote_length": true,
+          "matches_declared_field_after_whitespace_normalization": false
+        },
+        {
+          "check_index_zero_based": 1,
+          "citation_index_zero_based": 0,
+          "facet": "answer",
+          "citation": {
+            "source_id": "9c420e86:43",
+            "field": "observation",
+            "quote": "b1366 LayoutTableCell 'Recent selections', visible"
+          },
+          "category": "missing_id_brackets_only",
+          "valid_quote_length": true,
+          "matches_declared_field_after_whitespace_normalization": false
+        },
+        {
+          "check_index_zero_based": 2,
+          "citation_index_zero_based": 0,
+          "facet": "time",
+          "citation": {
+            "source_id": "9c420e86:43",
+            "field": "observation",
+            "quote": "b465 ... expanded=True"
+          },
+          "category": "ellipsis",
+          "valid_quote_length": true,
+          "matches_declared_field_after_whitespace_normalization": false
+        }
+      ],
+      "revise_rounds_missing_answer": []
+    },
+    {
+      "question_id": "8d0400e5",
+      "question": "I am working in our ServiceNow portal. Create change request vs. create hardware asset: what is the shared subform tab name that contains mandatory fields whose values are not pre-populated?\n\nMake sure you wrap your final answer in \\boxed{}.",
+      "final_decision": "KEEP",
+      "final_errors": [
+        "condition_without_evidence",
+        "negative_claim_requires_premise_coverage",
+        "quote_not_in_source",
+        "ui_condition_needs_observation",
+        "ui_property_binding_required"
+      ],
+      "validator_error_set_replayed_exactly": true,
+      "original_answer_not_changed": true,
+      "category_counts": {
+        "valid_exact": 4,
+        "ellipsis": 6
+      },
+      "finding": "多处省略号；标签页引用与 mandatory 字段断言需要分别核验。",
+      "source_evidence": [
+        {
+          "source_id": "054c4ed2:0",
+          "field": "observation",
+          "line_one_based": 89,
+          "text": "\t\t\t\t\t\t[a242] tab 'General', clickable, visible, selected=True, describedby='tab2_section_mandatory_text_0', controls='section_tab.66338a92cb11220005ee77a4634c9c83'",
+          "anchor": "[a242] tab 'General'"
+        },
+        {
+          "source_id": "6cd3cdc4:0",
+          "field": "observation",
+          "line_one_based": 191,
+          "text": "\t\t\t\t\t\t[a568] tab 'Planning', clickable, visible, selected=True, controls='section_tab.ee9e7d75c0a8016401581b9fd4dcf2ec'",
+          "anchor": "[a568] tab 'Planning'"
+        },
+        {
+          "source_id": "054c4ed2:0",
+          "field": "observation",
+          "line_one_based": 70,
+          "text": "\t\t\t\t\t\t[a185] combobox 'Mandatory - must be populated before Submit Model category', clickable, visible, focused, autocomplete='list', hasPopup='listbox', required, expanded=False, controls=''",
+          "anchor": "[a185]"
+        }
+      ],
+      "citations": [
+        {
+          "check_index_zero_based": 0,
+          "citation_index_zero_based": 0,
+          "facet": "scope",
+          "citation": {
+            "source_id": "054c4ed2:0",
+            "field": "url",
+            "quote": "https://empmassimo20.service-now.com/now/nav/ui/classic/params/target/alm_hardware.do"
+          },
+          "category": "valid_exact",
+          "valid_quote_length": true,
+          "matches_declared_field_after_whitespace_normalization": true
+        },
+        {
+          "check_index_zero_based": 0,
+          "citation_index_zero_based": 1,
+          "facet": "scope",
+          "citation": {
+            "source_id": "6cd3cdc4:0",
+            "field": "url",
+            "quote": "https://empmassimo20.service-now.com/now/nav/ui/classic/params/target/change_request.do"
+          },
+          "category": "valid_exact",
+          "valid_quote_length": true,
+          "matches_declared_field_after_whitespace_normalization": true
+        },
+        {
+          "check_index_zero_based": 1,
+          "citation_index_zero_based": 0,
+          "facet": "ui_required",
+          "citation": {
+            "source_id": "054c4ed2:0",
+            "field": "observation",
+            "quote": "[a240] tablist 'Section Tab Lists' ... [a242] tab 'General' ... [a272] tab 'Activities'"
+          },
+          "category": "ellipsis",
+          "valid_quote_length": true,
+          "matches_declared_field_after_whitespace_normalization": false
+        },
+        {
+          "check_index_zero_based": 1,
+          "citation_index_zero_based": 1,
+          "facet": "ui_required",
+          "citation": {
+            "source_id": "6cd3cdc4:0",
+            "field": "observation",
+            "quote": "[a566] tablist 'Section Tab Lists' ... [a568] tab 'Planning' ... [a588] tab 'Closure Information'"
+          },
+          "category": "ellipsis",
+          "valid_quote_length": true,
+          "matches_declared_field_after_whitespace_normalization": false
+        },
+        {
+          "check_index_zero_based": 2,
+          "citation_index_zero_based": 0,
+          "facet": "comparison",
+          "citation": {
+            "source_id": "054c4ed2:0",
+            "field": "observation",
+            "quote": "[a242] tab 'General' ... [a247] tab 'Financial' ... [a272] tab 'Activities'"
+          },
+          "category": "ellipsis",
+          "valid_quote_length": true,
+          "matches_declared_field_after_whitespace_normalization": false
+        },
+        {
+          "check_index_zero_based": 2,
+          "citation_index_zero_based": 1,
+          "facet": "comparison",
+          "citation": {
+            "source_id": "6cd3cdc4:0",
+            "field": "observation",
+            "quote": "[a568] tab 'Planning' ... [a573] tab 'Schedule' ... [a588] tab 'Closure Information'"
+          },
+          "category": "ellipsis",
+          "valid_quote_length": true,
+          "matches_declared_field_after_whitespace_normalization": false
+        },
+        {
+          "check_index_zero_based": 3,
+          "citation_index_zero_based": 0,
+          "facet": "prepopulated",
+          "citation": {
+            "source_id": "054c4ed2:0",
+            "field": "observation",
+            "quote": "[a185] combobox 'Mandatory - must be populated before Submit Model category' ... [a205] searchbox 'Mandatory - must be populated before Submit Model' ... [a326] textbox 'Mandatory - must be populated before Submit Serial number'"
+          },
+          "category": "ellipsis",
+          "valid_quote_length": true,
+          "matches_declared_field_after_whitespace_normalization": false
+        },
+        {
+          "check_index_zero_based": 3,
+          "citation_index_zero_based": 1,
+          "facet": "prepopulated",
+          "citation": {
+            "source_id": "6cd3cdc4:0",
+            "field": "observation",
+            "quote": "[a199] textbox 'Number' value='CHG0030044' ... [a229] combobox 'Category' value='Other'"
+          },
+          "category": "ellipsis",
+          "valid_quote_length": true,
+          "matches_declared_field_after_whitespace_normalization": false
+        },
+        {
+          "check_index_zero_based": 4,
+          "citation_index_zero_based": 0,
+          "facet": "answer",
+          "citation": {
+            "source_id": "054c4ed2:0",
+            "field": "observation",
+            "quote": "[a240] tablist 'Section Tab Lists'"
+          },
+          "category": "valid_exact",
+          "valid_quote_length": true,
+          "matches_declared_field_after_whitespace_normalization": true
+        },
+        {
+          "check_index_zero_based": 4,
+          "citation_index_zero_based": 1,
+          "facet": "answer",
+          "citation": {
+            "source_id": "6cd3cdc4:0",
+            "field": "observation",
+            "quote": "[a566] tablist 'Section Tab Lists'"
+          },
+          "category": "valid_exact",
+          "valid_quote_length": true,
+          "matches_declared_field_after_whitespace_normalization": true
+        }
+      ],
+      "revise_rounds_missing_answer": []
+    },
+    {
+      "question_id": "93d0613b",
+      "question": "I am working with our ServiceNow portal. In the Incident form, after entering \"Problem CoordinatorATF\" in the \"Caller\" field, what is the name of the third button that appears to the right of the field, besides the open/show referenced record icon and the info/preview record icon?\n\nMark your final answer (should be one or more short phrases) in \\boxed{}.",
+      "final_decision": "KEEP",
+      "final_errors": [
+        "condition_not_in_question",
+        "condition_without_evidence",
+        "quote_not_in_source",
+        "temporal_requirement_unaddressed"
+      ],
+      "validator_error_set_replayed_exactly": true,
+      "original_answer_not_changed": true,
+      "category_counts": {
+        "valid_exact": 2,
+        "ellipsis": 2
+      },
+      "finding": "Caller 标签与按钮序列使用省略号；时间条件未处理。",
+      "source_evidence": [
+        {
+          "source_id": "96131e7b:7",
+          "field": "observation",
+          "line_one_based": 36,
+          "text": "\t\t\t[187] combobox 'Field value has changed since last update Caller' value='Problem CoordinatorATF', clickable, visible, autocomplete='list', hasPopup='listbox', required, expanded=False, controls=''",
+          "anchor": "[187]"
+        },
+        {
+          "source_id": "96131e7b:7",
+          "field": "observation",
+          "line_one_based": 39,
+          "text": "\t\t\t[194] button 'Show related incidents', clickable, visible",
+          "anchor": "[194]"
+        }
+      ],
+      "citations": [
+        {
+          "check_index_zero_based": 0,
+          "citation_index_zero_based": 0,
+          "facet": "scope",
+          "citation": {
+            "source_id": "96131e7b:7",
+            "field": "observation",
+            "quote": "RootWebArea 'Create INC0011014 | Incident | ServiceNow'"
+          },
+          "category": "valid_exact",
+          "valid_quote_length": true,
+          "matches_declared_field_after_whitespace_normalization": true
+        },
+        {
+          "check_index_zero_based": 1,
+          "citation_index_zero_based": 0,
+          "facet": "time",
+          "citation": {
+            "source_id": "96131e7b:7",
+            "field": "observation",
+            "quote": "[187] combobox ... value='Problem CoordinatorATF'"
+          },
+          "category": "ellipsis",
+          "valid_quote_length": true,
+          "matches_declared_field_after_whitespace_normalization": false
+        },
+        {
+          "check_index_zero_based": 2,
+          "citation_index_zero_based": 0,
+          "facet": "answer",
+          "citation": {
+            "source_id": "96131e7b:7",
+            "field": "observation",
+            "quote": "[194] button 'Show related incidents'"
+          },
+          "category": "valid_exact",
+          "valid_quote_length": true,
+          "matches_declared_field_after_whitespace_normalization": true
+        },
+        {
+          "check_index_zero_based": 3,
+          "citation_index_zero_based": 0,
+          "facet": "count",
+          "citation": {
+            "source_id": "96131e7b:7",
+            "field": "observation",
+            "quote": "[190] button 'Look up value for field: Caller' ... [199] button 'Preview record for field: Caller'"
+          },
+          "category": "ellipsis",
+          "valid_quote_length": true,
+          "matches_declared_field_after_whitespace_normalization": false
+        }
+      ],
+      "revise_rounds_missing_answer": []
+    },
+    {
+      "question_id": "99bc5d0d",
+      "question": "I am working with our ServiceNow portal. I am given a task to manage expenses whose short descriptions contain a hashtag tag by deleting duplicate records in Expense Lines. After finding records containing this hashtag on the Expense Lines page, what is the correct next step to mark those duplicate rows for merge review before deleting them?\n\nMark your final answer in \\boxed{}.",
+      "final_decision": "UNRESOLVED",
+      "final_errors": [
+        "condition_without_evidence",
+        "invalid_citation_field",
+        "missing_required_facets",
+        "quote_not_in_source",
+        "unresolved_decision_needs_gap"
+      ],
+      "validator_error_set_replayed_exactly": true,
+      "original_answer_not_changed": true,
+      "category_counts": {
+        "invalid_field": 1,
+        "ellipsis": 1
+      },
+      "finding": "非法 metadata 字段、工作流引文改写；选行与 merge review 业务步骤不能等同。",
+      "source_evidence": [
+        {
+          "source_id": "435237ce:3",
+          "field": "observation",
+          "line_one_based": 48,
+          "text": "\t\t\t\t\t\t\tStaticText 'Identify expense lines that have the same short description, which are considered duplicates.'",
+          "anchor": "Identify expense lines"
+        },
+        {
+          "source_id": "435237ce:3",
+          "field": "observation",
+          "line_one_based": 53,
+          "text": "\t\t\t\t\t\t\tStaticText 'Among duplicates, keep only those linked to tasks (e.g., Change Request, Incident) and delete the others.'",
+          "anchor": "Among duplicates, keep only"
+        }
+      ],
+      "citations": [
+        {
+          "check_index_zero_based": 0,
+          "citation_index_zero_based": 0,
+          "facet": "scope",
+          "citation": {
+            "source_id": "1cf3ac18:17",
+            "field": "navigation_metadata_only",
+            "quote": "route: fm_expense_line_list.do"
+          },
+          "category": "invalid_field",
+          "valid_quote_length": true,
+          "matches_declared_field_after_whitespace_normalization": null
+        },
+        {
+          "check_index_zero_based": 1,
+          "citation_index_zero_based": 0,
+          "facet": "workflow",
+          "citation": {
+            "source_id": "435237ce:3",
+            "field": "observation",
+            "quote": "Identify expense lines that have the same short description, which are considered duplicates. Among duplicates, keep only those linked to tasks... and delete the others."
+          },
+          "category": "ellipsis",
+          "valid_quote_length": true,
+          "matches_declared_field_after_whitespace_normalization": false
+        }
+      ],
+      "revise_rounds_missing_answer": []
+    },
+    {
+      "question_id": "9e05978c",
+      "question": "I am working with our ServiceNow portal. My boss asks me to manage expenses whose short descriptions contain the hashtag tag `#SERIES-df9c3c1e-3`. What is the correct step to find the matching expenses on the Expense Line page?\n\nA. Click `Show Filter` on the Expense Line list, add condition `Short description` `contains` `#SERIES-df9c3c1e-3`, then click `Run`.\nB. Use the list search dropdown, choose `Short description`, enter `#SERIES-df9c3c1e-3`, and press Enter.\nC. Use the list search dropdown, choose `Short description`, enter `*#SERIES-df9c3c1e-3`, and press Enter.\nD. Use the Short Description column search box and enter `#SERIES-df9c3c1e-3` directly.\nE. Open filter builder and set `Short description` `starts with` `#SERIES-df9c3c1e-3`.\nF. Open filter builder and set `Short description` `is` `#SERIES-df9c3c1e-3`.\nG. Use global search for `#SERIES-df9c3c1e-3`, then filter results to Expense Lines.\nH. Right-click a Short description value and choose `Filter Out` to narrow results.\n\nPut your final answer into \\boxed{} format like \\boxed{A}.",
+      "final_decision": "KEEP",
+      "final_errors": [
+        "condition_without_evidence",
+        "no_observation_support",
+        "quote_not_in_source"
+      ],
+      "validator_error_set_replayed_exactly": true,
+      "original_answer_not_changed": true,
+      "category_counts": {
+        "valid_exact": 4,
+        "rewritten_or_omitted_or_added_text": 1
+      },
+      "finding": "原文 combobox 被改写成 StaticText。",
+      "source_evidence": [
+        {
+          "source_id": "1cf3ac18:13",
+          "field": "observation",
+          "line_one_based": 85,
+          "text": "\t\t\t\t[a675] combobox 'Operator For Condition 1: Short description contains #SERIES-df9c3c1e-3' value='contains', visible, hasPopup='menu', expanded=False",
+          "anchor": "[a675]"
+        }
+      ],
+      "citations": [
+        {
+          "check_index_zero_based": 0,
+          "citation_index_zero_based": 0,
+          "facet": "scope",
+          "citation": {
+            "source_id": "1cf3ac18:12",
+            "field": "url",
+            "quote": "fm_expense_line_list.do"
+          },
+          "category": "valid_exact",
+          "valid_quote_length": true,
+          "matches_declared_field_after_whitespace_normalization": true
+        },
+        {
+          "check_index_zero_based": 1,
+          "citation_index_zero_based": 0,
+          "facet": "workflow",
+          "citation": {
+            "source_id": "1cf3ac18:12",
+            "field": "action",
+            "quote": "click('a46')"
+          },
+          "category": "valid_exact",
+          "valid_quote_length": true,
+          "matches_declared_field_after_whitespace_normalization": true
+        },
+        {
+          "check_index_zero_based": 1,
+          "citation_index_zero_based": 1,
+          "facet": "workflow",
+          "citation": {
+            "source_id": "1cf3ac18:13",
+            "field": "action",
+            "quote": "select_option('a675', 'contains')"
+          },
+          "category": "valid_exact",
+          "valid_quote_length": true,
+          "matches_declared_field_after_whitespace_normalization": true
+        },
+        {
+          "check_index_zero_based": 1,
+          "citation_index_zero_based": 2,
+          "facet": "workflow",
+          "citation": {
+            "source_id": "1cf3ac18:14",
+            "field": "action",
+            "quote": "click('a562')"
+          },
+          "category": "valid_exact",
+          "valid_quote_length": true,
+          "matches_declared_field_after_whitespace_normalization": true
+        },
+        {
+          "check_index_zero_based": 2,
+          "citation_index_zero_based": 0,
+          "facet": "answer",
+          "citation": {
+            "source_id": "1cf3ac18:13",
+            "field": "observation",
+            "quote": "StaticText 'Operator For Condition 1: Short description contains #SERIES-df9c3c1e-3'"
+          },
+          "category": "rewritten_or_omitted_or_added_text",
+          "valid_quote_length": true,
+          "matches_declared_field_after_whitespace_normalization": false
+        }
+      ],
+      "revise_rounds_missing_answer": []
+    },
+    {
+      "question_id": "aa64a8bd",
+      "question": "I am working with our ServiceNow portal. After a problem is marked as Duplicate and the progress changes from \"Assess\" to \"Closed\", which field replaces \"Impact\" directly below the \"State\" field on the problem form?\n\nMark your final answer (should be one or more short phrases) in \\boxed{}.",
+      "final_decision": "KEEP",
+      "final_errors": [
+        "condition_not_in_question",
+        "condition_without_evidence",
+        "identity_only_observation_support",
+        "missing_matching_before_after_observations",
+        "quote_not_in_source",
+        "ui_answer_needs_observation"
+      ],
+      "validator_error_set_replayed_exactly": true,
+      "original_answer_not_changed": true,
+      "category_counts": {
+        "valid_exact": 2,
+        "ellipsis": 4
+      },
+      "finding": "不连续原文使用省略号；同对象 20/47 状态因非相邻而不满足当前 change 规则。",
+      "source_evidence": [
+        {
+          "source_id": "110d48d3:20",
+          "field": "observation",
+          "line_one_based": 138,
+          "text": "\t\t\t\t\t\t[a368] combobox 'State' value='Assess', clickable, visible, disabled=True, hasPopup='menu', expanded=False",
+          "anchor": "[a368]"
+        },
+        {
+          "source_id": "110d48d3:20",
+          "field": "observation",
+          "line_one_based": 145,
+          "text": "\t\t\t\t\t\t[a433] combobox 'Impact' value='1 - High', clickable, visible, hasPopup='menu', expanded=False",
+          "anchor": "[a433]"
+        },
+        {
+          "source_id": "110d48d3:47",
+          "field": "observation",
+          "line_one_based": 136,
+          "text": "\t\t\t\t\t\t[a360] combobox 'State' value='Closed', clickable, visible, disabled=True, hasPopup='menu', expanded=False",
+          "anchor": "[a360]"
+        },
+        {
+          "source_id": "110d48d3:47",
+          "field": "observation",
+          "line_one_based": 143,
+          "text": "\t\t\t\t\t\t[a375] combobox 'Resolution code' value='Duplicate', clickable, visible, disabled=True, hasPopup='menu', expanded=False",
+          "anchor": "[a375]"
+        }
+      ],
+      "citations": [
+        {
+          "check_index_zero_based": 0,
+          "citation_index_zero_based": 0,
+          "facet": "scope",
+          "citation": {
+            "source_id": "110d48d3:20",
+            "field": "observation",
+            "quote": "RootWebArea 'PRB0042569 | Problem | ServiceNow'"
+          },
+          "category": "valid_exact",
+          "valid_quote_length": true,
+          "matches_declared_field_after_whitespace_normalization": true
+        },
+        {
+          "check_index_zero_based": 0,
+          "citation_index_zero_based": 1,
+          "facet": "scope",
+          "citation": {
+            "source_id": "110d48d3:47",
+            "field": "observation",
+            "quote": "RootWebArea 'PRB0042569 | Problem | ServiceNow'"
+          },
+          "category": "valid_exact",
+          "valid_quote_length": true,
+          "matches_declared_field_after_whitespace_normalization": true
+        },
+        {
+          "check_index_zero_based": 1,
+          "citation_index_zero_based": 0,
+          "facet": "time",
+          "citation": {
+            "source_id": "110d48d3:20",
+            "field": "observation",
+            "quote": "StaticText 'State' ... combobox 'State' value='Assess'"
+          },
+          "category": "ellipsis",
+          "valid_quote_length": true,
+          "matches_declared_field_after_whitespace_normalization": false
+        },
+        {
+          "check_index_zero_based": 1,
+          "citation_index_zero_based": 1,
+          "facet": "time",
+          "citation": {
+            "source_id": "110d48d3:47",
+            "field": "observation",
+            "quote": "StaticText 'State' ... combobox 'State' value='Closed'"
+          },
+          "category": "ellipsis",
+          "valid_quote_length": true,
+          "matches_declared_field_after_whitespace_normalization": false
+        },
+        {
+          "check_index_zero_based": 2,
+          "citation_index_zero_based": 0,
+          "facet": "answer",
+          "citation": {
+            "source_id": "110d48d3:20",
+            "field": "observation",
+            "quote": "StaticText 'Impact' ... combobox 'Impact'"
+          },
+          "category": "ellipsis",
+          "valid_quote_length": true,
+          "matches_declared_field_after_whitespace_normalization": false
+        },
+        {
+          "check_index_zero_based": 2,
+          "citation_index_zero_based": 1,
+          "facet": "answer",
+          "citation": {
+            "source_id": "110d48d3:47",
+            "field": "observation",
+            "quote": "StaticText 'Resolution code' ... combobox 'Resolution code'"
+          },
+          "category": "ellipsis",
+          "valid_quote_length": true,
+          "matches_declared_field_after_whitespace_normalization": false
+        }
+      ],
+      "revise_rounds_missing_answer": []
+    },
+    {
+      "question_id": "adddeaa5",
+      "question": "I am working with a few forms in our ServiceNow portal. Create Change Request vs Problem vs Incident, what form(s) among them have the feature that could allow you to search/filter knowledge and inspect the result? List all that apply and separate your answers with a semicolon.\n\nMark your final answer (should be one or more short phrases) in \\boxed{}.",
+      "final_decision": "UNRESOLVED",
+      "final_errors": [
+        "condition_without_evidence",
+        "invalid_citation_field",
+        "invalid_condition_scope",
+        "missing_required_facets",
+        "quote_not_in_source",
+        "ui_condition_needs_observation",
+        "uncited_completeness_source"
+      ],
+      "validator_error_set_replayed_exactly": true,
+      "original_answer_not_changed": true,
+      "category_counts": {
+        "invalid_field": 3,
+        "ellipsis": 2,
+        "rewritten_or_omitted_or_added_text": 3
+      },
+      "finding": "省略号、跨表单移用 a538、非法字段与摘要引文；预算截断被误认为 Incident 原始证据缺失。",
+      "source_evidence": [
+        {
+          "source_id": "6cd3cdc4:0",
+          "field": "observation",
+          "line_one_based": 186,
+          "text": "\t\t\t\t\t\t[a538] LabelText '', clickable, visible",
+          "anchor": "[a538]"
+        },
+        {
+          "source_id": "13083bae:0",
+          "field": "observation",
+          "line_one_based": 190,
+          "text": "\t\t\t\t\t\t\t\t\t\t[a538] combobox 'Search resource dropdown' value='Knowledge (All)', clickable, visible, hasPopup='menu', expanded=False",
+          "anchor": "[a538]"
+        },
+        {
+          "source_id": "1d1cac57:0",
+          "field": "observation",
+          "line_one_based": 190,
+          "text": "\t\t\t\t\t\t\t\t\t\t[a539] searchbox 'Related Search', clickable, visible",
+          "anchor": "[a539]"
+        },
+        {
+          "source_id": "1d1cac57:0",
+          "field": "observation",
+          "line_one_based": 191,
+          "text": "\t\t\t\t\t\t\t\t\t\t[a541] combobox 'Search resource dropdown' value='Knowledge & Catalog (All)', clickable, visible, hasPopup='menu', expanded=False",
+          "anchor": "[a541]"
+        }
+      ],
+      "citations": [
+        {
+          "check_index_zero_based": 0,
+          "citation_index_zero_based": 0,
+          "facet": "scope",
+          "citation": {
+            "source_id": "6cd3cdc4:0",
+            "field": "navigation_metadata_only",
+            "quote": "route: change_request.do"
+          },
+          "category": "invalid_field",
+          "valid_quote_length": true,
+          "matches_declared_field_after_whitespace_normalization": null
+        },
+        {
+          "check_index_zero_based": 0,
+          "citation_index_zero_based": 1,
+          "facet": "scope",
+          "citation": {
+            "source_id": "13083bae:0",
+            "field": "navigation_metadata_only",
+            "quote": "route: problem.do"
+          },
+          "category": "invalid_field",
+          "valid_quote_length": true,
+          "matches_declared_field_after_whitespace_normalization": null
+        },
+        {
+          "check_index_zero_based": 0,
+          "citation_index_zero_based": 2,
+          "facet": "scope",
+          "citation": {
+            "source_id": "1d1cac57:0",
+            "field": "navigation_metadata_only",
+            "quote": "route: incident.do"
+          },
+          "category": "invalid_field",
+          "valid_quote_length": true,
+          "matches_declared_field_after_whitespace_normalization": null
+        },
+        {
+          "check_index_zero_based": 1,
+          "citation_index_zero_based": 0,
+          "facet": "search_context",
+          "citation": {
+            "source_id": "6cd3cdc4:0",
+            "field": "observation",
+            "quote": "[a534] link '\\uf11f Search Knowledge To activate press Enter. On Enter opens in a new window' ... [a538] combobox 'Search resource dropdown' value='Knowledge (All)'"
+          },
+          "category": "ellipsis",
+          "valid_quote_length": true,
+          "matches_declared_field_after_whitespace_normalization": false
+        },
+        {
+          "check_index_zero_based": 1,
+          "citation_index_zero_based": 1,
+          "facet": "search_context",
+          "citation": {
+            "source_id": "13083bae:0",
+            "field": "observation",
+            "quote": "[a530] LabelText '' labeled 'Related Search' ... [a536] searchbox 'Related Search' ... [a538] combobox 'Search resource dropdown' with 'Knowledge (All)'"
+          },
+          "category": "ellipsis",
+          "valid_quote_length": true,
+          "matches_declared_field_after_whitespace_normalization": false
+        },
+        {
+          "check_index_zero_based": 1,
+          "citation_index_zero_based": 2,
+          "facet": "search_context",
+          "citation": {
+            "source_id": "1d1cac57:0",
+            "field": "observation",
+            "quote": "AXTree content is empty; no Related Search or searchbox elements observed"
+          },
+          "category": "rewritten_or_omitted_or_added_text",
+          "valid_quote_length": true,
+          "matches_declared_field_after_whitespace_normalization": false
+        },
+        {
+          "check_index_zero_based": 3,
+          "citation_index_zero_based": 0,
+          "facet": "format",
+          "citation": {
+            "source_id": "6cd3cdc4:0",
+            "field": "observation",
+            "quote": "Change Request form has Search Knowledge link"
+          },
+          "category": "rewritten_or_omitted_or_added_text",
+          "valid_quote_length": true,
+          "matches_declared_field_after_whitespace_normalization": false
+        },
+        {
+          "check_index_zero_based": 3,
+          "citation_index_zero_based": 1,
+          "facet": "format",
+          "citation": {
+            "source_id": "13083bae:0",
+            "field": "observation",
+            "quote": "Problem form has Related Search section with Knowledge (All) dropdown"
+          },
+          "category": "rewritten_or_omitted_or_added_text",
+          "valid_quote_length": true,
+          "matches_declared_field_after_whitespace_normalization": false
+        }
+      ],
+      "revise_rounds_missing_answer": []
+    },
+    {
+      "question_id": "bf98bb38",
+      "question": "I am working with our ServiceNow portal. When we order a Dell XPS as the developer laptop, we can choose the solid state drive size, true or false?\n\nMark your final answer (should be one or more short phrases) in \\boxed{}.",
+      "final_decision": "KEEP",
+      "final_errors": [
+        "condition_without_evidence",
+        "invalid_condition_scope",
+        "no_observation_support",
+        "quote_not_in_source",
+        "ui_answer_needs_observation",
+        "unresolved_or_invalid_scope"
+      ],
+      "validator_error_set_replayed_exactly": true,
+      "original_answer_not_changed": true,
+      "category_counts": {
+        "ellipsis": 3,
+        "rewritten_or_omitted_or_added_text": 1
+      },
+      "finding": "省略号、省去 radio 名称图标及把解释句放进 quote。",
+      "source_evidence": [
+        {
+          "source_id": "3c588c61:35",
+          "field": "observation",
+          "line_one_based": 122,
+          "text": "\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t[a176] heading 'What size solid state drive do you want?', visible",
+          "anchor": "[a176]"
+        },
+        {
+          "source_id": "3c588c61:35",
+          "field": "observation",
+          "line_one_based": 124,
+          "text": "\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t[a182] radio '\\uf137 250 GB', clickable, focused, checked='true'",
+          "anchor": "[a182]"
+        },
+        {
+          "source_id": "3c588c61:35",
+          "field": "observation",
+          "line_one_based": 128,
+          "text": "\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t[a187] radio '\\uf137 500 GB [add $300.00]', clickable, checked='false'",
+          "anchor": "[a187]"
+        }
+      ],
+      "citations": [
+        {
+          "check_index_zero_based": 0,
+          "citation_index_zero_based": 0,
+          "facet": "scope",
+          "citation": {
+            "source_id": "3c588c61:35",
+            "field": "observation",
+            "quote": "[a80] heading 'Development Laptop (PC)' ... [a137] heading 'Dell XPS 13'"
+          },
+          "category": "ellipsis",
+          "valid_quote_length": true,
+          "matches_declared_field_after_whitespace_normalization": false
+        },
+        {
+          "check_index_zero_based": 0,
+          "citation_index_zero_based": 1,
+          "facet": "scope",
+          "citation": {
+            "source_id": "3c588c61:35",
+            "field": "observation",
+            "quote": "[a176] heading 'What size solid state drive do you want?' ... [a182] radio '250 GB' ... [a187] radio '500 GB [add $300.00]'"
+          },
+          "category": "ellipsis",
+          "valid_quote_length": true,
+          "matches_declared_field_after_whitespace_normalization": false
+        },
+        {
+          "check_index_zero_based": 1,
+          "citation_index_zero_based": 0,
+          "facet": "answer",
+          "citation": {
+            "source_id": "3c588c61:35",
+            "field": "observation",
+            "quote": "[a182] radio '250 GB' ... [a187] radio '500 GB [add $300.00]' - radio buttons allow selection between options"
+          },
+          "category": "ellipsis",
+          "valid_quote_length": true,
+          "matches_declared_field_after_whitespace_normalization": false
+        },
+        {
+          "check_index_zero_based": 2,
+          "citation_index_zero_based": 0,
+          "facet": "format",
+          "citation": {
+            "source_id": "3c588c61:35",
+            "field": "observation",
+            "quote": "Radio buttons present in UI confirm selectable options exist"
+          },
+          "category": "rewritten_or_omitted_or_added_text",
+          "valid_quote_length": true,
+          "matches_declared_field_after_whitespace_normalization": false
+        }
+      ],
+      "revise_rounds_missing_answer": []
+    },
+    {
+      "question_id": "d63e8a7f",
+      "question": "I am working with our ServiceNow portal. My boss asks me to onboard a new user. After creating the new user profile, I navigate to order an Apple Mac Book Pro for this user and complete the order. What step remains? (Select ONE.)\n\nA. Return to the onboarding task -> add the MacBook Request (REQ) / Request Item (RITM) number in Work notes for traceability -> change the task state from Open to Closed - Complete.\nB. Navigate back to the onboarding task -> write a brief summary in Additional comments for the hiring manager/requester -> click Close Task (or set state to Closed - Complete).\nC. Verify the Request Item (RITM) was successfully created -> link it to the parent onboarding ticket -> then mark the onboarding task as Complete/Closed - Complete to trigger the next workflow phase.\nD. Create a new hardware record -> then return to the onboarding task page and change the status/state from Open to Closed - Complete.\nE. Return to the new user profile (sys_user) -> confirm the MacBook request is associated with the user/asset context -> validate provisioning details (delivery location/approvals) -> then close the onboarding task as Closed - Complete.\nF. Open the created MacBook request -> verify it is submitted and assigned to the correct fulfillment group -> notify the requester/manager with the tracking details -> then close the onboarding task as Closed - Complete.\nG. Return to the onboarding task -> reassign/hand off the task to the next fulfillment team -> set the task state to In Progress (so they can continue fulfillment).\nH. Create a new hardware record -> open the MacBook request and attach the hardware record -> then send the new user a completion message and close the onboarding task as Closed - Complete.\n\nPut your final answer into \\boxed{} format like \\boxed{A}.",
+      "final_decision": "KEEP",
+      "final_errors": [
+        "condition_without_evidence",
+        "invalid_condition_scope",
+        "no_observation_support",
+        "quote_not_in_source",
+        "unresolved_or_invalid_scope"
+      ],
+      "validator_error_set_replayed_exactly": true,
+      "original_answer_not_changed": true,
+      "category_counts": {
+        "ellipsis": 4
+      },
+      "finding": "用省略号连接长任务描述中不连续的步骤，两条引文各重复两次。",
+      "source_evidence": [
+        {
+          "source_id": "2ebe08f4:0",
+          "field": "observation",
+          "line_one_based": 133,
+          "text": "\t\t\t\t\t\t[a331] textbox 'Description' value='Referring to company protocol \"Onboarding a new user\" onboard user with the following information:\\nCreate a User with the following information:\\n    - User ID: 4828523590985825026\\n    - Last name: Ellis-Wheeler\\n    - First name: Marcia-Darrell\\n    - Email: marcia-darrell.ellis-wheeler@workarena.com\\n    - Internal Integration User: false\\n    - Web service access only: false\\n    - Language: English\\n    - Date format: dd/MM/yyyy\\n    - Mobile phone: (514) 893-7687\\n    - Title: escalloniaceous holostylic pentadecahydrated semihardy unexc\\n    - Active: true\\n    - Locked out: false\\n    - Password needs reset: false\\n    - Time zone: Europe/Madrid\\n    - Calendar integration: Outlook\\n    - Business phone: (514) 315-9178\\n\\nOrder Apple Mac Book Pro15 with the following specifications:\\n    - Quantity: 1\\n    - Description: Apple MacBook Pro\\n\\nCreate a Hardware Asset with the following information:\\n    - Model category: Computer\\n    - Model: Apple MacBook Air 13\"\\n    - Vendor: Apple\\n    - Serial number: SN-80dc77db-7c1e-4982-a3ae-1113a2b957e4\\n    - Beneficiary:\\n    - Support group:\\n    - Invoice number: intrapsychical uncustomable godly unswab\\n    - Asset function: Primary\\n    - Expenditure type: Opex\\n    - GL account: funkiness flavoring doter cylindroma Nom\\n    - Managed by:\\n    - Lease contract: ingenue Withania Anglophobist condescend\\n    - Depreciation: SL 5 Years\\n    - Comments: glutinousness befrill crookesite superoxygenate blackening\\n    - Acquisition method: Purchase\\n    - Request line:\\n    - Parent:\\n    - Asset tag: P1000729\\n    - Assigned to: Marcia-Darrell Ellis-Wheeler\\n    - Disposal reason: decibel Brumalia brantail counterattraction hypnology\\n    - Owned by:\\n    - Supported by:\\n\\nDon\\'t forget to mark this task as \"Closed - complete\" once successfully completed.', visible",
+          "anchor": "[a331] textbox 'Description'"
+        }
+      ],
+      "citations": [
+        {
+          "check_index_zero_based": 0,
+          "citation_index_zero_based": 0,
+          "facet": "scope",
+          "citation": {
+            "source_id": "2ebe08f4:0",
+            "field": "observation",
+            "quote": "Create a User with the following information:... Order Apple Mac Book Pro15... Create a Hardware Asset... Don't forget to mark this task as \"Closed - complete\""
+          },
+          "category": "ellipsis",
+          "valid_quote_length": true,
+          "matches_declared_field_after_whitespace_normalization": false
+        },
+        {
+          "check_index_zero_based": 1,
+          "citation_index_zero_based": 0,
+          "facet": "answer",
+          "citation": {
+            "source_id": "2ebe08f4:0",
+            "field": "observation",
+            "quote": "Create a Hardware Asset... Don't forget to mark this task as \"Closed - complete\""
+          },
+          "category": "ellipsis",
+          "valid_quote_length": true,
+          "matches_declared_field_after_whitespace_normalization": false
+        },
+        {
+          "check_index_zero_based": 2,
+          "citation_index_zero_based": 0,
+          "facet": "workflow",
+          "citation": {
+            "source_id": "2ebe08f4:0",
+            "field": "observation",
+            "quote": "Create a Hardware Asset... Don't forget to mark this task as \"Closed - complete\""
+          },
+          "category": "ellipsis",
+          "valid_quote_length": true,
+          "matches_declared_field_after_whitespace_normalization": false
+        },
+        {
+          "check_index_zero_based": 3,
+          "citation_index_zero_based": 0,
+          "facet": "time",
+          "citation": {
+            "source_id": "2ebe08f4:0",
+            "field": "observation",
+            "quote": "Create a Hardware Asset... Don't forget to mark this task as \"Closed - complete\""
+          },
+          "category": "ellipsis",
+          "valid_quote_length": true,
+          "matches_declared_field_after_whitespace_normalization": false
+        }
+      ],
+      "revise_rounds_missing_answer": []
+    },
+    {
+      "question_id": "ee5252a3",
+      "question": "I am working with our ServiceNow portal while creating a hardware asset record. After clicking New and loading the blank Hardware form, what default value is shown in the `Managed by` field?\n\nMark your final answer (should be one or more short phrases) in \\boxed{}.",
+      "final_decision": "REVISE",
+      "final_errors": [
+        "condition_not_in_question",
+        "condition_without_evidence",
+        "identity_only_observation_support",
+        "invalid_answer_fields",
+        "invalid_control_binding",
+        "premise_correction_lacks_contradiction_or_coverage",
+        "quote_not_in_source",
+        "ui_answer_needs_observation",
+        "ui_condition_needs_observation"
+      ],
+      "validator_error_set_replayed_exactly": true,
+      "original_answer_not_changed": true,
+      "category_counts": {
+        "missing_id_brackets_only": 3,
+        "valid_exact": 1
+      },
+      "finding": "缺编号方括号的同一引文重复三次；修核验 facets 被误当成改原答案，缺 answer。",
+      "source_evidence": [
+        {
+          "source_id": "42b931a1:10",
+          "field": "observation",
+          "line_one_based": 144,
+          "text": "\t\t\t\t\t\t\t[a421] searchbox 'Managed by', clickable, visible",
+          "anchor": "[a421]"
+        }
+      ],
+      "citations": [
+        {
+          "check_index_zero_based": 0,
+          "citation_index_zero_based": 0,
+          "facet": "scope",
+          "citation": {
+            "source_id": "42b931a1:10",
+            "field": "observation",
+            "quote": "a421 searchbox 'Managed by', clickable, visible"
+          },
+          "category": "missing_id_brackets_only",
+          "valid_quote_length": true,
+          "matches_declared_field_after_whitespace_normalization": false
+        },
+        {
+          "check_index_zero_based": 1,
+          "citation_index_zero_based": 0,
+          "facet": "answer",
+          "citation": {
+            "source_id": "42b931a1:10",
+            "field": "observation",
+            "quote": "a421 searchbox 'Managed by', clickable, visible"
+          },
+          "category": "missing_id_brackets_only",
+          "valid_quote_length": true,
+          "matches_declared_field_after_whitespace_normalization": false
+        },
+        {
+          "check_index_zero_based": 2,
+          "citation_index_zero_based": 0,
+          "facet": "prepopulated",
+          "citation": {
+            "source_id": "42b931a1:10",
+            "field": "observation",
+            "quote": "a421 searchbox 'Managed by', clickable, visible"
+          },
+          "category": "missing_id_brackets_only",
+          "valid_quote_length": true,
+          "matches_declared_field_after_whitespace_normalization": false
+        },
+        {
+          "check_index_zero_based": 3,
+          "citation_index_zero_based": 0,
+          "facet": "time",
+          "citation": {
+            "source_id": "42b931a1:10",
+            "field": "observation",
+            "quote": "RootWebArea 'New Record | Hardware | ServiceNow'"
+          },
+          "category": "valid_exact",
+          "valid_quote_length": true,
+          "matches_declared_field_after_whitespace_normalization": true
+        }
+      ],
+      "revise_rounds_missing_answer": [
+        2
+      ]
+    },
+    {
+      "question_id": "fa504f5e",
+      "question": "I am working in our ServiceNow portal. My manager asked me to find the warranty expiration date of agent Chelsea-Cynthia Tran-Dyer's laptop. In the Hardware Asset list, I used the list header search on the \"Assigned to\" field and entered \"Chelsea-Cynthia Tran-Dyer\", but the results still include hardware assigned to other employees. The screenshot shows exactly how I entered the search. What is the most likely explanation? Please give me only the most likely explanation or if action is needed only that one action. Do not list alternatives.",
+      "final_decision": "KEEP",
+      "final_errors": [
+        "quote_not_in_source"
+      ],
+      "validator_error_set_replayed_exactly": true,
+      "original_answer_not_changed": true,
+      "category_counts": {
+        "valid_exact": 4,
+        "missing_id_brackets_only": 1
+      },
+      "finding": "只有缺方括号造成校验失败；补回后可过校验，但解释忽略 >= 运算符和其他员工结果。",
+      "source_evidence": [
+        {
+          "source_id": "170f5570:7",
+          "field": "observation",
+          "line_one_based": 72,
+          "text": "\t\t\t\t\t\t[a74] searchbox 'Search' value='Kelly-Ronald Schwartz-King', clickable, visible, focused, describedby='f3da3168930d7210f629fd085d03d658_describedby'",
+          "anchor": "[a74]"
+        },
+        {
+          "source_id": "170f5570:8",
+          "field": "observation",
+          "line_one_based": 111,
+          "text": "\t\t\t\t\t\t[a181] link 'Assigned to Name greater than or equal Kelly-Ronald Schwartz-King Press enter to remove all subsequent conditions. Right click or press either Shift + Space or Alt + F10 to open menu.', clickable, visible",
+          "anchor": "[a181]"
+        },
+        {
+          "source_id": "170f5570:8",
+          "field": "observation",
+          "line_one_based": 679,
+          "text": "\t\t\t\t\t\t\t\t\tStaticText 'Showing rows 1 to 20 of 376'",
+          "anchor": "StaticText 'Showing rows 1 to 20 of 376'"
+        },
+        {
+          "source_id": "170f5570:8",
+          "field": "observation",
+          "line_one_based": 226,
+          "text": "\t\t\t\t\t\t\t\t[a362] gridcell 'Open record: Kennith Kirklin', visible",
+          "anchor": "[a362] gridcell 'Open record: Kennith Kirklin'"
+        }
+      ],
+      "citations": [
+        {
+          "check_index_zero_based": 0,
+          "citation_index_zero_based": 0,
+          "facet": "scope",
+          "citation": {
+            "source_id": "170f5570:7",
+            "field": "url",
+            "quote": "https://empmassimo20.service-now.com/now/nav/ui/classic/params/target/alm_hardware_list.do"
+          },
+          "category": "valid_exact",
+          "valid_quote_length": true,
+          "matches_declared_field_after_whitespace_normalization": true
+        },
+        {
+          "check_index_zero_based": 1,
+          "citation_index_zero_based": 0,
+          "facet": "search_context",
+          "citation": {
+            "source_id": "170f5570:7",
+            "field": "observation",
+            "quote": "StaticText 'Unfiltered Hardware list showing 1 to 20 of 911 records'"
+          },
+          "category": "valid_exact",
+          "valid_quote_length": true,
+          "matches_declared_field_after_whitespace_normalization": true
+        },
+        {
+          "check_index_zero_based": 1,
+          "citation_index_zero_based": 1,
+          "facet": "search_context",
+          "citation": {
+            "source_id": "170f5570:7",
+            "field": "observation",
+            "quote": "a74 searchbox 'Search' value='Kelly-Ronald Schwartz-King'"
+          },
+          "category": "missing_id_brackets_only",
+          "valid_quote_length": true,
+          "matches_declared_field_after_whitespace_normalization": false
+        },
+        {
+          "check_index_zero_based": 2,
+          "citation_index_zero_based": 0,
+          "facet": "answer",
+          "citation": {
+            "source_id": "170f5570:8",
+            "field": "action",
+            "quote": "press('a74', 'Enter')"
+          },
+          "category": "valid_exact",
+          "valid_quote_length": true,
+          "matches_declared_field_after_whitespace_normalization": true
+        },
+        {
+          "check_index_zero_based": 2,
+          "citation_index_zero_based": 1,
+          "facet": "answer",
+          "citation": {
+            "source_id": "170f5570:8",
+            "field": "observation",
+            "quote": "StaticText 'Showing rows 1 to 20 of 376'"
+          },
+          "category": "valid_exact",
+          "valid_quote_length": true,
+          "matches_declared_field_after_whitespace_normalization": true
+        }
+      ],
+      "revise_rounds_missing_answer": []
+    }
+  ],
+  "lookup_budget_replays": [
+    {
+      "question_id": "679111c6",
+      "kind": "deterministic_replay_not_saved_lookup_payload",
+      "requests": [
+        {
+          "source_id": "6cd3cdc4:0",
+          "label": "",
+          "match_index": 0,
+          "neighbors": false
+        },
+        {
+          "source_id": "13083bae:0",
+          "label": "",
+          "match_index": 0,
+          "neighbors": false
+        },
+        {
+          "source_id": "1d1cac57:0",
+          "label": "",
+          "match_index": 0,
+          "neighbors": false
+        },
+        {
+          "source_id": "054c4ed2:0",
+          "label": "",
+          "match_index": 0,
+          "neighbors": false
+        }
+      ],
+      "budget_chars": 24000,
+      "remaining_char_budget": 0,
+      "results": [
+        {
+          "source_id": "6cd3cdc4:0",
+          "original_chars": 12800,
+          "returned_chars": 12800,
+          "complete_saved_scope": true,
+          "source_observation_sha256": "d8e837d00c7243e20f5b2cc4dc4d689505e4594794402d3be9e94a81a4dba056"
+        },
+        {
+          "source_id": "13083bae:0",
+          "original_chars": 13481,
+          "returned_chars": 11200,
+          "complete_saved_scope": false,
+          "source_observation_sha256": "1f7ce3002e63d36dee50b5ac29abdde74741d2ed58635615608de5f594472816"
+        },
+        {
+          "source_id": "1d1cac57:0",
+          "original_chars": 13248,
+          "returned_chars": 0,
+          "complete_saved_scope": false,
+          "source_observation_sha256": "3c2dd3f08c6cc52f98864deb54884a22851379369aab8c16419ed4c107c3f8d2"
+        },
+        {
+          "source_id": "054c4ed2:0",
+          "original_chars": 10997,
+          "returned_chars": 0,
+          "complete_saved_scope": false,
+          "source_observation_sha256": "b62cf5c6a8673ed7994e4ed562c5f7dc3fc756e2b546e81d4f0138031ef2b6b6"
+        }
+      ]
+    },
+    {
+      "question_id": "adddeaa5",
+      "kind": "deterministic_replay_not_saved_lookup_payload",
+      "requests": [
+        {
+          "source_id": "6cd3cdc4:0",
+          "label": "",
+          "match_index": 0,
+          "neighbors": false
+        },
+        {
+          "source_id": "13083bae:0",
+          "label": "",
+          "match_index": 0,
+          "neighbors": false
+        },
+        {
+          "source_id": "1d1cac57:0",
+          "label": "",
+          "match_index": 0,
+          "neighbors": false
+        }
+      ],
+      "budget_chars": 24000,
+      "remaining_char_budget": 0,
+      "results": [
+        {
+          "source_id": "6cd3cdc4:0",
+          "original_chars": 12800,
+          "returned_chars": 12800,
+          "complete_saved_scope": true,
+          "source_observation_sha256": "d8e837d00c7243e20f5b2cc4dc4d689505e4594794402d3be9e94a81a4dba056"
+        },
+        {
+          "source_id": "13083bae:0",
+          "original_chars": 13481,
+          "returned_chars": 11200,
+          "complete_saved_scope": false,
+          "source_observation_sha256": "1f7ce3002e63d36dee50b5ac29abdde74741d2ed58635615608de5f594472816"
+        },
+        {
+          "source_id": "1d1cac57:0",
+          "original_chars": 13248,
+          "returned_chars": 0,
+          "complete_saved_scope": false,
+          "source_observation_sha256": "3c2dd3f08c6cc52f98864deb54884a22851379369aab8c16419ed4c107c3f8d2"
+        }
+      ]
+    }
+  ],
+  "counterfactual": {
+    "question_id": "fa504f5e",
+    "kind": "offline_brackets_only_copy",
+    "path": "checks[1].evidence[1].quote",
+    "before": "a74 searchbox 'Search' value='Kelly-Ronald Schwartz-King'",
+    "after": "[a74] searchbox 'Search' value='Kelly-Ronald Schwartz-King'",
+    "validation_after": {
+      "valid": true,
+      "decision": "KEEP",
+      "errors": [],
+      "cited_sources": [
+        "170f5570:7",
+        "170f5570:8"
+      ],
+      "required_facets": [
+        "scope",
+        "answer",
+        "search_context"
+      ],
+      "checked_facets": [
+        "answer",
+        "scope",
+        "search_context"
+      ],
+      "missing_facets": [],
+      "unresolved_facets": [],
+      "citation_field_aliases": [],
+      "ignored_fields": [],
+      "provenance_only": true
+    },
+    "applied": false,
+    "scored": false,
+    "decoded_source_8_url": "https://empmassimo20.service-now.com/now/nav/ui/classic/params/target/alm_hardware_list.do?sysparm_first_row=1&sysparm_query=GOTOassigned_to.name>=Kelly-Ronald+Schwartz-King&sysparm_query_encoded=GOTOassigned_to.name>=Kelly-Ronald+Schwartz-King&sysparm_view=",
+    "semantic_issue": "Source shows a >= query and another assignee after Enter; passing provenance validation does not establish that Press Enter resolves the exact-person search problem."
+  },
+  "constraint_audit": {
+    "059974dd": {
+      "task_can_support": false,
+      "requires_ui_observation": true,
+      "required_facets": [
+        "scope",
+        "answer",
+        "workflow",
+        "format"
+      ]
+    },
+    "aa64a8bd": {
+      "before_source": "110d48d3:20",
+      "after_source": "110d48d3:47",
+      "identity_equal": true,
+      "adjacent_required_by_current_change_rule": true,
+      "adjacent": false,
+      "record_id": "fc8ffcdc2b033a50de74f462fe91bfd2"
+    }
+  },
+  "limits": [
+    "Only final cited source texts are included in the export; question images and saved lookup payloads are absent.",
+    "Citation categories describe expression errors, not answer correctness. Ellipsis cases may also contain factual errors.",
+    "The original prompt file hash is recorded from the remote export and was not recomputed locally.",
+    "The offline counterfactual and lookup replay do not change answers or establish accuracy gains."
+  ],
+  "operations": {
+    "model_calls": 0,
+    "scoring_calls": 0,
+    "applied_revisions": 0,
+    "runtime_changes": 0
+  }
+}

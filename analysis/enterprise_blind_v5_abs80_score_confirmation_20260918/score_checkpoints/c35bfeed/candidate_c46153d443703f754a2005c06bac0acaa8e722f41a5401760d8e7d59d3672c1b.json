@@ -1,0 +1,13 @@
+{
+  "identity": {
+    "question_id": "c35bfeed",
+    "variant": "candidate",
+    "run_fingerprint": "4b8d5e7a108fa9221f5c55a00d6ccb507a463f84a6291a90ba153656e023de32",
+    "output_sha256": "7905e02717df845eb30fc66290d2c0f681564efafbd9c28ab07c7774f700cb57",
+    "scoring_input_sha256": "b19d15f64c81a6cc759eda9d771a49a94e155a485549e9a623e8911e6e96d6fc",
+    "confirmation_fingerprint": "117cad38a33ef0dacaf65fd12f15782761470bff833c2dfbb74488a0d6f0fe91"
+  },
+  "cache_key": "c46153d443703f754a2005c06bac0acaa8e722f41a5401760d8e7d59d3672c1b",
+  "score_bool": true,
+  "scored_at_utc": "2026-09-18T07:42:06.966576+00:00"
+}

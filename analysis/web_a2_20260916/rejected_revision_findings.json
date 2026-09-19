@@ -1,0 +1,3282 @@
+{
+  "schema_version": 1,
+  "source_file": "/Users/ss/projects_0915/web_a2_diagnostic_cases_20260916.json",
+  "source_sha256": "654181ba79674287c6af8382b49302c5b9d1b3275a448b48a4520fce45d9a2d4",
+  "run_fingerprint": "3f2140c6176628dce89f11349fdaac7fff64f89ecb40268f8f4f3c593557299c",
+  "scope": "All eight Web A2 questions with parsed REVISE proposals, including the six with validation-rejected REVISE rounds.",
+  "false_rejection_definition": "yes = substantive evidence-supported answer correction has a confirmed irrelevant/incorrect validation requirement; no = actual cited/protocol defect, unsupported downgrade, or no substantive answer correction. no does not imply all validator design choices are ideal. Semantic uncertainty is reported separately; source evidence is not inferred from gold.",
+  "verification": {
+    "model_calls": 0,
+    "judge_calls": 0,
+    "runtime_files_modified": false,
+    "saved_runs_modified": false,
+    "review_rounds_replayed": 16,
+    "all_saved_error_lists_reproduced": true,
+    "saved_citation_instances_revalidated_against_original_sources": 135,
+    "current_code_sha256": {
+      "memory_modules/answer_conditions_v2.py": "405bfcd7d029f39a10da3221ed36e200d8e3d35b239f381cdc372a30d4f5e218",
+      "memory_modules/answer_conditions.py": "0aa0b336d2b6e97e3fb6696e2f1e429efd0b4a89979bc0a678d1fae3573f9811",
+      "memory_modules/condition_evidence.py": "ec6cda9da0ed709a4b3eaa0784faf694634a4595b739fc23705d339255f662c7",
+      "memory_modules/answer_verification.py": "bdd94550e64ed62245603076126c800cad3f0fd42a6600ef5bc8e070072aa7e8",
+      "memory_modules/focused_search.py": "67bb9adf70549177460d54454de9d0eb2b61a1a9a5bd6e833ed7fa2f6eacd7f5",
+      "evaluation/review_reader_conditions_v2.py": "6286455c904544b9a6d114580836bf549b261a6956f732afb09b2615fd2a3e27"
+    }
+  },
+  "statistics": {
+    "revision_proposed_questions": 8,
+    "validation_rejected_revision_questions": 6,
+    "original_wrong_among_rejected": 2,
+    "original_correct_among_rejected": 4,
+    "confirmed_false_rejection_counts": {
+      "yes": 1,
+      "no": 5
+    },
+    "confirmed_irrelevant_condition_blocks_supported_wrong_to_correct_direction_ids": [
+      "0ace674b"
+    ],
+    "supported_wrong_answer_correction_with_repairable_citation_placement_ids": [
+      "25dc1d7d"
+    ],
+    "rejected_same_or_minor_rewording_of_original_correct_answer_ids": [
+      "6a7f0d24",
+      "e532c01e",
+      "f928c075"
+    ],
+    "reasonable_unknown_downgrade_rejection_ids": [
+      "a363341d"
+    ],
+    "accepted_same_answer_revision_ids": [
+      "42d13006",
+      "97d5309a"
+    ],
+    "confirmed_rule_overreach_ids": [
+      "0ace674b",
+      "6a7f0d24"
+    ],
+    "broad_semantic_claim_not_established_from_saved_scope_ids": [
+      "e532c01e"
+    ],
+    "confirmed_missing_image_only_blockers": 0,
+    "observed_applied_revisions": 0,
+    "new_correct_answers_measured_by_this_audit": 0
+  },
+  "interpretation": "Six rejected proposals do not mean six lost improvements. Two originally wrong questions have evidence-supported correction directions; one exposes an irrelevant search-condition rule and one needs proper snapshot citations. The other four start with correct answers, including three unchanged/reworded answers and one unknown downgrade. The two accepted REVISE proposals repeat the original boxed text and are collapsed to KEEP.",
+  "cases": [
+    {
+      "classification": "confirmed_irrelevant_condition_blocking_supported_correction",
+      "false_rejection": "yes",
+      "conclusion": "原答Uses错误；完整列头显示Store紧邻Results。第二轮的实质纠正有原始证据支持，却被与问题无关的搜索比较符要求阻塞；同时还存在可修复的引用说明及premise/completeness元数据缺失。",
+      "substantive_correction_supported": true,
+      "confirmed_rule_overreach": true,
+      "proposal_relation_to_original": "substantive_correction",
+      "semantic_evidence_status": "supported_in_complete_recorded_header_row",
+      "rule_trigger_reason": "required_facets由Search Terms和Results触发search_context，再由column触发search_comparator/search_results。_operator只识别sysparm_query等实际过滤比较符；本题只问表头位置。完整来源中没有任何可识别comparator。第二轮缺显式contradicted premise与completeness，且reason把O89/O90/O92的标签说错；但实际引用包含Store/Results两个相邻表头。",
+      "suggested_fix": [
+        "仅在问题确实询问搜索/过滤条件或结果异常时要求search_comparator/search_results，不能因页面名Search Terms和列名Results触发。",
+        "从原文确认同一表头行边界；答案写明Store与Results之间没有列，Uses在Results之后。",
+        "补齐premise与有界列头coverage；不要为了通过检查虚构比较符或把排序参数当搜索比较符。"
+      ],
+      "code_locations": [
+        "memory_modules/answer_conditions.py:71",
+        "memory_modules/answer_conditions_v2.py:61",
+        "memory_modules/answer_conditions_v2.py:100",
+        "memory_modules/answer_conditions_v2.py:415",
+        "memory_modules/answer_conditions_v2.py:467"
+      ],
+      "limits": "确认的是有证据的纠正方向与过泛规则；原始第二轮不是完全合规的ledger。没有重新Judge，不能宣称已新增一题正确。",
+      "question_id": "0ace674b",
+      "question": "I am using our magento-based shopping admin dashboard. In the Search Terms Report grid, what is the metric column shown between `Store` and `Results`? Please answer with the exact column name. Your final answer should be wrapped in \\boxed{}.",
+      "answer_gold_for_context_only": "There is no metric column between `Store` and `Results` in that grid.",
+      "original_answer": "The Search Terms grid in the Magento Admin dashboard displays the following columns in order: `Search Query`, `Store`, `Results`, `Uses`, `Redirect URL`, `Suggested Terms`, `Action`. There is no column physically located between `Store` and `Results`. However, the metric column used to sort the search terms is `Uses`, which appears immediately after `Results`.\n\n\\boxed{Uses}",
+      "original_boxed_answer": "Uses",
+      "original_correct_saved": false,
+      "final_status": "invalid_review",
+      "final_answer": "The Search Terms grid in the Magento Admin dashboard displays the following columns in order: `Search Query`, `Store`, `Results`, `Uses`, `Redirect URL`, `Suggested Terms`, `Action`. There is no column physically located between `Store` and `Results`. However, the metric column used to sort the search terms is `Uses`, which appears immediately after `Results`.\n\n\\boxed{Uses}",
+      "review_rounds": [
+        {
+          "round": 1,
+          "proposal": {
+            "decision": "REVISE",
+            "reason": "The candidate answer correctly identifies the column structure (Search Query, Store, Results, Uses...) and acknowledges there is no column between Store and Results. However, the boxed answer 'Uses' contradicts this acknowledgment since Uses appears AFTER Results, not between Store and Results. The question specifically asks for the column BETWEEN Store and Results, which does not exist. The answer should be revised to clearly state there is no column between Store and Results.",
+            "checks": [
+              {
+                "id": "scope",
+                "status": "supported",
+                "refs": [
+                  "S2.O1",
+                  "S3.O1"
+                ],
+                "reason": "The Search Terms grid page is confirmed in both S2 and S3 states."
+              },
+              {
+                "id": "answer",
+                "status": "contradicted",
+                "refs": [
+                  "S2.O89",
+                  "S2.O90",
+                  "S2.O92"
+                ],
+                "reason": "The column order is Store (S2.O89), Results (S2.O90), Uses (S2.O92). There is no column between Store and Results. The boxed answer 'Uses' is incorrect for the specific question asking what's BETWEEN Store and Results."
+              },
+              {
+                "id": "search_context",
+                "status": "supported",
+                "refs": [
+                  "S2.O88",
+                  "S2.O101"
+                ],
+                "reason": "The full column header list is visible from S2.O88 to S2.O101."
+              },
+              {
+                "id": "search_comparator",
+                "status": "supported",
+                "refs": [
+                  "S2.O88",
+                  "S2.O94"
+                ],
+                "reason": "The column headers and sort indicators are clearly visible in S2 and S3."
+              },
+              {
+                "id": "search_results",
+                "status": "supported",
+                "refs": [
+                  "S2.O129",
+                  "S3.O130"
+                ],
+                "reason": "The row data confirms the column structure with Search Query, Store, Results, Uses columns."
+              }
+            ]
+          },
+          "saved_validation_errors": [
+            "answer_check_not_supported",
+            "invalid_answer_fields",
+            "search_comparator_unobserved",
+            "search_results_unobserved"
+          ],
+          "offline_reproduced_errors": [
+            "answer_check_not_supported",
+            "invalid_answer_fields",
+            "search_comparator_unobserved",
+            "search_results_unobserved"
+          ]
+        },
+        {
+          "round": 2,
+          "proposal": {
+            "decision": "REVISE",
+            "answer": "There is no column between `Store` and `Results` in the Search Terms grid. The columns appear in this order: `Search Query`, `Store`, `Results`, `Uses`, `Redirect URL`, `Suggested Terms`, `Action`.",
+            "answer_kind": "direct",
+            "reason": "The column structure is confirmed in S2 and S3. Store (S2.O89) is immediately followed by Results (S2.O90) with no intervening column. Uses (S2.O94) appears after Results, not between Store and Results.",
+            "checks": [
+              {
+                "id": "scope",
+                "status": "supported",
+                "refs": [
+                  "S2.O1",
+                  "S3.O1"
+                ],
+                "reason": "The Search Terms page is confirmed in both S2 and S3 states."
+              },
+              {
+                "id": "answer",
+                "status": "supported",
+                "refs": [
+                  "S2.O89",
+                  "S2.O90",
+                  "S2.O92"
+                ],
+                "reason": "Store (S2.O89) and Results (S2.O90) are adjacent columns with no column between them. Uses (S2.O92) appears after Results."
+              },
+              {
+                "id": "search_context",
+                "status": "supported",
+                "refs": [
+                  "S2.O88",
+                  "S2.O100"
+                ],
+                "reason": "The full column header list is visible from S2.O88 to S2.O100 showing all columns in order."
+              },
+              {
+                "id": "search_comparator",
+                "status": "supported",
+                "refs": [
+                  "S2.U1",
+                  "S3.U1"
+                ],
+                "reason": "The URLs show the Search Terms page with sorting parameters (S3.U1 shows sort/popularity/asc), confirming the current view state."
+              },
+              {
+                "id": "search_results",
+                "status": "supported",
+                "refs": [
+                  "S2.O129",
+                  "S3.O130"
+                ],
+                "reason": "The data rows (S2.O129, S3.O130) confirm the column structure with 7 records found and visible columns matching the header order."
+              }
+            ]
+          },
+          "saved_validation_errors": [
+            "premise_correction_lacks_contradiction_or_coverage",
+            "search_comparator_unobserved",
+            "search_results_unobserved"
+          ],
+          "offline_reproduced_errors": [
+            "premise_correction_lacks_contradiction_or_coverage",
+            "search_comparator_unobserved",
+            "search_results_unobserved"
+          ]
+        }
+      ],
+      "evidence": [
+        {
+          "ref": "S2.O84",
+          "source_id": "ac3ecf96:2",
+          "field": "observation",
+          "quote": "\t\t[753] table '', visible",
+          "start": 3080,
+          "end": 3105,
+          "line": 84,
+          "control_id": "753",
+          "quote_sha256": "1afe6988422b91bc3e2f0176585320812c9bfd0e27aae01b2116dc97e20e651b",
+          "source_sha256": "77b6896c77deaf2a2f2715f51b2432f3d914acc46455629d2012d34aefc23e22"
+        },
+        {
+          "ref": "S2.O85",
+          "source_id": "ac3ecf96:2",
+          "field": "observation",
+          "quote": "\t\t\t[754] rowgroup '', visible",
+          "start": 3106,
+          "end": 3135,
+          "line": 85,
+          "control_id": "754",
+          "quote_sha256": "a7158b7105bc5551df270f3f4a2b45af597c17774474d16b1c8fb4a932fb741f",
+          "source_sha256": "77b6896c77deaf2a2f2715f51b2432f3d914acc46455629d2012d34aefc23e22"
+        },
+        {
+          "ref": "S2.O86",
+          "source_id": "ac3ecf96:2",
+          "field": "observation",
+          "quote": "\t\t\t\t[755] row '', visible",
+          "start": 3136,
+          "end": 3161,
+          "line": 86,
+          "control_id": "755",
+          "quote_sha256": "3e29700daf7d18f19fc0f0f8958953c0f082e75b32b67973f62b6066e203b715",
+          "source_sha256": "77b6896c77deaf2a2f2715f51b2432f3d914acc46455629d2012d34aefc23e22"
+        },
+        {
+          "ref": "S2.O88",
+          "source_id": "ac3ecf96:2",
+          "field": "observation",
+          "quote": "\t\t\t\t\t[757] columnheader 'Search Query', clickable, visible",
+          "start": 3198,
+          "end": 3256,
+          "line": 88,
+          "control_id": "757",
+          "quote_sha256": "8f1d168c33608f604f1e193945a7bc1af1e3492984928017ad118d5dc5deaf32",
+          "source_sha256": "77b6896c77deaf2a2f2715f51b2432f3d914acc46455629d2012d34aefc23e22"
+        },
+        {
+          "ref": "S2.O90",
+          "source_id": "ac3ecf96:2",
+          "field": "observation",
+          "quote": "\t\t\t\t\t[759] columnheader 'Store', visible",
+          "start": 3289,
+          "end": 3329,
+          "line": 90,
+          "control_id": "759",
+          "quote_sha256": "420ffe0f06bf3a0712ee261ca244cb96e982939e4cc533d2ce6946f1f98df951",
+          "source_sha256": "77b6896c77deaf2a2f2715f51b2432f3d914acc46455629d2012d34aefc23e22"
+        },
+        {
+          "ref": "S2.O92",
+          "source_id": "ac3ecf96:2",
+          "field": "observation",
+          "quote": "\t\t\t\t\t[761] columnheader 'Results', clickable, visible",
+          "start": 3355,
+          "end": 3408,
+          "line": 92,
+          "control_id": "761",
+          "quote_sha256": "19eaf943ad137e618b7f878b18180d509f52e38dd9c26acb39aa2406ed212bc0",
+          "source_sha256": "77b6896c77deaf2a2f2715f51b2432f3d914acc46455629d2012d34aefc23e22"
+        },
+        {
+          "ref": "S2.O94",
+          "source_id": "ac3ecf96:2",
+          "field": "observation",
+          "quote": "\t\t\t\t\t[763] columnheader 'Uses', clickable, visible",
+          "start": 3436,
+          "end": 3486,
+          "line": 94,
+          "control_id": "763",
+          "quote_sha256": "f14d3d5af9edda6c3623d4ad5f51a5a8d38bf27a1463acfe1fdc424165f19185",
+          "source_sha256": "77b6896c77deaf2a2f2715f51b2432f3d914acc46455629d2012d34aefc23e22"
+        },
+        {
+          "ref": "S2.O96",
+          "source_id": "ac3ecf96:2",
+          "field": "observation",
+          "quote": "\t\t\t\t\t[765] columnheader 'Redirect URL', clickable, visible",
+          "start": 3511,
+          "end": 3569,
+          "line": 96,
+          "control_id": "765",
+          "quote_sha256": "3f9a01301759ee6f74e9af0e45618a07f4efb7c082bab595422ad97fd214c9fd",
+          "source_sha256": "77b6896c77deaf2a2f2715f51b2432f3d914acc46455629d2012d34aefc23e22"
+        },
+        {
+          "ref": "S2.O98",
+          "source_id": "ac3ecf96:2",
+          "field": "observation",
+          "quote": "\t\t\t\t\t[767] columnheader 'Suggested Terms', clickable, visible",
+          "start": 3602,
+          "end": 3663,
+          "line": 98,
+          "control_id": "767",
+          "quote_sha256": "bc7639e94ca297cd3d01cc9390713bdef9452b44e5547524e12d477271ac9454",
+          "source_sha256": "77b6896c77deaf2a2f2715f51b2432f3d914acc46455629d2012d34aefc23e22"
+        },
+        {
+          "ref": "S2.O100",
+          "source_id": "ac3ecf96:2",
+          "field": "observation",
+          "quote": "\t\t\t\t\t[769] columnheader 'Action', visible",
+          "start": 3699,
+          "end": 3740,
+          "line": 100,
+          "control_id": "769",
+          "quote_sha256": "a999e7561614da2b41323de57bde726ea7555c67bc8b1c599f8f2dfb6a3c9b3b",
+          "source_sha256": "77b6896c77deaf2a2f2715f51b2432f3d914acc46455629d2012d34aefc23e22"
+        },
+        {
+          "ref": "S3.O90",
+          "source_id": "ac3ecf96:3",
+          "field": "observation",
+          "quote": "\t\t\t\t\t[759] columnheader 'Store', visible",
+          "start": 3289,
+          "end": 3329,
+          "line": 90,
+          "control_id": "759",
+          "quote_sha256": "420ffe0f06bf3a0712ee261ca244cb96e982939e4cc533d2ce6946f1f98df951",
+          "source_sha256": "6ba0679f5c4337a2f9474a648ad19ec1d61b0a79a4502b2ebda73833347cd924"
+        },
+        {
+          "ref": "S3.O92",
+          "source_id": "ac3ecf96:3",
+          "field": "observation",
+          "quote": "\t\t\t\t\t[761] columnheader 'Results', clickable, visible",
+          "start": 3355,
+          "end": 3408,
+          "line": 92,
+          "control_id": "761",
+          "quote_sha256": "19eaf943ad137e618b7f878b18180d509f52e38dd9c26acb39aa2406ed212bc0",
+          "source_sha256": "6ba0679f5c4337a2f9474a648ad19ec1d61b0a79a4502b2ebda73833347cd924"
+        },
+        {
+          "ref": "S3.O94",
+          "source_id": "ac3ecf96:3",
+          "field": "observation",
+          "quote": "\t\t\t\t\t[763] columnheader '↓ Uses', clickable, visible",
+          "start": 3436,
+          "end": 3488,
+          "line": 94,
+          "control_id": "763",
+          "quote_sha256": "961a8e06f513af1c14b223bfaebb4f0dfa8e8c755c861cd342eaa03350c710b1",
+          "source_sha256": "6ba0679f5c4337a2f9474a648ad19ec1d61b0a79a4502b2ebda73833347cd924"
+        }
+      ],
+      "source_catalog_warnings": [],
+      "source_inventory": [
+        {
+          "source_id": "ac3ecf96:task",
+          "kind": "task",
+          "observation_chars": 0,
+          "complete_saved_text": false,
+          "source_sha256": null
+        },
+        {
+          "source_id": "ac3ecf96:2",
+          "kind": "state",
+          "observation_chars": 9369,
+          "complete_saved_text": true,
+          "source_sha256": "77b6896c77deaf2a2f2715f51b2432f3d914acc46455629d2012d34aefc23e22"
+        },
+        {
+          "source_id": "ac3ecf96:3",
+          "kind": "state",
+          "observation_chars": 9392,
+          "complete_saved_text": true,
+          "source_sha256": "6ba0679f5c4337a2f9474a648ad19ec1d61b0a79a4502b2ebda73833347cd924"
+        }
+      ],
+      "lookup_summary": [
+        {
+          "target": "S2.O89",
+          "source_id": "ac3ecf96:2",
+          "original_chars": 9369,
+          "returned_chars": 529,
+          "truncated_for_budget": false,
+          "focused_excerpt": true,
+          "complete_saved_scope": false,
+          "original_snapshot_complete": true
+        },
+        {
+          "target": "S3.O130",
+          "source_id": "ac3ecf96:3",
+          "original_chars": 9392,
+          "returned_chars": 1005,
+          "truncated_for_budget": false,
+          "focused_excerpt": true,
+          "complete_saved_scope": false,
+          "original_snapshot_complete": true
+        }
+      ],
+      "source_case_file": "analysis/web_a2_20260916/cases/0ace674b.json",
+      "images_exported_as_paths_only": true,
+      "recognized_comparator_refs_in_all_saved_sources": [],
+      "offline_counterfactual": {
+        "description": "修复answer引用、补前提/覆盖、search_results绑定rowgroup；保留现有必需comparator条件。",
+        "modified_proposal_for_diagnosis_only": {
+          "decision": "REVISE",
+          "answer": "There is no column between `Store` and `Results` in the Search Terms grid. The columns appear in this order: `Search Query`, `Store`, `Results`, `Uses`, `Redirect URL`, `Suggested Terms`, `Action`.",
+          "answer_kind": "direct",
+          "reason": "The column structure is confirmed in S2 and S3. Store (S2.O89) is immediately followed by Results (S2.O90) with no intervening column. Uses (S2.O94) appears after Results, not between Store and Results.",
+          "checks": [
+            {
+              "id": "scope",
+              "status": "supported",
+              "refs": [
+                "S2.O1",
+                "S3.O1"
+              ],
+              "reason": "The Search Terms page is confirmed in both S2 and S3 states."
+            },
+            {
+              "id": "answer",
+              "status": "supported",
+              "refs": [
+                "S2.O90",
+                "S2.O92",
+                "S2.O94"
+              ],
+              "reason": "Store (S2.O89) and Results (S2.O90) are adjacent columns with no column between them. Uses (S2.O92) appears after Results."
+            },
+            {
+              "id": "search_context",
+              "status": "supported",
+              "refs": [
+                "S2.O88",
+                "S2.O100"
+              ],
+              "reason": "The full column header list is visible from S2.O88 to S2.O100 showing all columns in order."
+            },
+            {
+              "id": "search_comparator",
+              "status": "supported",
+              "refs": [
+                "S2.U1",
+                "S3.U1"
+              ],
+              "reason": "The URLs show the Search Terms page with sorting parameters (S3.U1 shows sort/popularity/asc), confirming the current view state."
+            },
+            {
+              "id": "search_results",
+              "status": "supported",
+              "refs": [
+                "S2.O128"
+              ],
+              "reason": "The data rows (S2.O129, S3.O130) confirm the column structure with 7 records found and visible columns matching the header order."
+            },
+            {
+              "id": "premise",
+              "status": "contradicted",
+              "refs": [
+                "S2.O90",
+                "S2.O92"
+              ],
+              "reason": "Within the complete Search Terms header row Store and Results are adjacent."
+            }
+          ],
+          "completeness": [
+            {
+              "refs": [
+                "S2.O90",
+                "S2.O92"
+              ],
+              "basis": "full_recorded_page",
+              "reason": "Complete observed grid header row; no header is between Store and Results."
+            }
+          ]
+        },
+        "validation_errors": [
+          "search_comparator_unobserved"
+        ],
+        "valid": false,
+        "same_boxed_answer": false,
+        "no_model_no_judge_no_saved_answer_change": true
+      }
+    },
+    {
+      "classification": "supported_correction_lost_to_misplaced_snapshot_citation",
+      "false_rejection": "no",
+      "conclusion": "原答Theme Settings把内容分组当成tab。原始完整tablist只有General；第二轮None表达的不存在方向有依据，但time只引用RootWebArea标题，拒绝理由符合当前规则。仅重绑已存在的tab观察即可修复。",
+      "substantive_correction_supported": true,
+      "confirmed_rule_overreach": false,
+      "proposal_relation_to_original": "substantive_correction",
+      "semantic_evidence_status": "supported_in_complete_recorded_tablist",
+      "rule_trigger_reason": "第一轮answer标contradicted而非支持新答案；第二轮已改supported，唯一终态错误post_state_not_observed来自time.refs=[S2.O1]。_identity_quote_only判该引用只是页标题，不能单独证明目标tab状态。answer字段已经引用同一来源的tablist/General，但这些观察不会自动用于time。",
+      "suggested_fix": [
+        "从同一已识别snapshot复用answer的General tab观察到time检查，或由程序去重共享同state证据；保留对象/状态匹配约束。",
+        "把最终None改为明确纠正：General是唯一tab，Theme Settings是General内容中的分组。",
+        "将tablist完整子树及其结束边界交付Reader，避免沿用错误Support Analysis。"
+      ],
+      "code_locations": [
+        "memory_modules/answer_verification.py:411",
+        "memory_modules/answer_conditions_v2.py:421",
+        "memory_modules/answer_conditions_v2.py:443"
+      ],
+      "limits": "这里false_rejection=no表示没有确认规则把其实际引用误判；并不否认系统漏掉了已有原文支持的纠正。None未经重新Judge，不能保证该一词答案得分。",
+      "question_id": "25dc1d7d",
+      "question": "I am using our magento-based shopping admin dashboard. I am previewing themes. In the theme detail page that opens after clicking \"View\" for a theme entry, what is the name of the tab below \"General\"? Your final answer should be wrapped in \\boxed{}.",
+      "answer_gold_for_context_only": "There is no such tab. \"General\" is the only tab.",
+      "original_answer": "Based on the provided memory context and Support Analysis for trajectory `dce5a79b` state 3, the page description states: \"On that page, General is the selected tab, and the label immediately beneath it is Theme Settings.\" Although \"Theme Settings\" appears as a section header in the main content area in the screenshot, the memory context explicitly identifies it as the label beneath the \"General\" tab.\n\n\\boxed{Theme Settings}",
+      "original_boxed_answer": "Theme Settings",
+      "original_correct_saved": false,
+      "final_status": "invalid_review",
+      "final_answer": "Based on the provided memory context and Support Analysis for trajectory `dce5a79b` state 3, the page description states: \"On that page, General is the selected tab, and the label immediately beneath it is Theme Settings.\" Although \"Theme Settings\" appears as a section header in the main content area in the screenshot, the memory context explicitly identifies it as the label beneath the \"General\" tab.\n\n\\boxed{Theme Settings}",
+      "review_rounds": [
+        {
+          "round": 1,
+          "proposal": {
+            "decision": "REVISE",
+            "answer": "None",
+            "reason": "The source AXTree (S2.O78, S2.O79) shows a tablist containing only a single tab labeled 'General'. The text 'Theme Settings' (S2.O63, S2.O64) is identified as a 'group' and 'Legend' within the content area of the General tab, not as a tab itself. Therefore, there is no tab below 'General', and the candidate answer incorrectly identifies a section header as a tab.",
+            "checks": [
+              {
+                "id": "scope",
+                "status": "supported",
+                "refs": [
+                  "S2.O1"
+                ],
+                "reason": "The page is confirmed as the theme detail page (S2.O1) where the theme settings are displayed."
+              },
+              {
+                "id": "answer",
+                "status": "contradicted",
+                "refs": [
+                  "S2.O78",
+                  "S2.O79",
+                  "S2.O63"
+                ],
+                "reason": "The tablist (S2.O78) contains only 'General' (S2.O79). 'Theme Settings' (S2.O63) is a section header within the tab content, not a separate tab."
+              },
+              {
+                "id": "time",
+                "status": "supported",
+                "refs": [
+                  "S2.O1"
+                ],
+                "reason": "The snapshot (S2.O1) corresponds to state 3, which is the theme detail page after the navigation actions."
+              }
+            ]
+          },
+          "saved_validation_errors": [
+            "answer_check_not_supported",
+            "post_state_not_observed"
+          ],
+          "offline_reproduced_errors": [
+            "answer_check_not_supported",
+            "post_state_not_observed"
+          ]
+        },
+        {
+          "round": 2,
+          "proposal": {
+            "decision": "REVISE",
+            "answer": "None",
+            "reason": "The tablist (S2.O78) contains only one tab labeled 'General' (S2.O79). Theme Settings (S2.O63) is a group/section header within the tab content, not a separate tab. Therefore there is no tab below General.",
+            "checks": [
+              {
+                "id": "scope",
+                "status": "supported",
+                "refs": [
+                  "S2.O1"
+                ],
+                "reason": "The page is the theme detail page (S2.O1) where theme settings are displayed."
+              },
+              {
+                "id": "answer",
+                "status": "supported",
+                "refs": [
+                  "S2.O78",
+                  "S2.O79",
+                  "S2.O63"
+                ],
+                "reason": "The tablist (S2.O78) contains only 'General' (S2.O79). Theme Settings (S2.O63) is a group header within content, not a tab, so no tab exists below General."
+              },
+              {
+                "id": "time",
+                "status": "supported",
+                "refs": [
+                  "S2.O1"
+                ],
+                "reason": "The snapshot (S2.O1) corresponds to state 3, the theme detail page after navigation."
+              }
+            ]
+          },
+          "saved_validation_errors": [
+            "post_state_not_observed"
+          ],
+          "offline_reproduced_errors": [
+            "post_state_not_observed"
+          ]
+        }
+      ],
+      "evidence": [
+        {
+          "ref": "S2.U1",
+          "source_id": "dce5a79b:3",
+          "field": "url",
+          "quote": "http://localhost:9083/admin/admin/system_design_theme/edit/id/1/",
+          "start": 0,
+          "end": 64,
+          "line": 1,
+          "control_id": null,
+          "quote_sha256": "1fbdd2dc5802e802a02f3458d9b00447303efad007f7177818b7a5857b12951d",
+          "source_sha256": "1fbdd2dc5802e802a02f3458d9b00447303efad007f7177818b7a5857b12951d"
+        },
+        {
+          "ref": "S2.O47",
+          "source_id": "dce5a79b:3",
+          "field": "observation",
+          "quote": "\t\t[696] heading 'Theme: Magento Blank', visible",
+          "start": 1637,
+          "end": 1684,
+          "line": 47,
+          "control_id": "696",
+          "quote_sha256": "dc6258e143545b0feba3dd00b4e9c77ff549b6a93e3b62a7f329c56b8b558b1e",
+          "source_sha256": "94fe7c3eeabb4aa774d5511bdd081cef54c7d570cb243f2b052a7a10a734b5f6"
+        },
+        {
+          "ref": "S2.O62",
+          "source_id": "dce5a79b:3",
+          "field": "observation",
+          "quote": "\t\t\t[740] tabpanel 'General', visible",
+          "start": 2139,
+          "end": 2175,
+          "line": 62,
+          "control_id": "740",
+          "quote_sha256": "6e4c1845d063caea22c9501f483e485ed397c673aee186a1c90ca58aa2ff0ad5",
+          "source_sha256": "94fe7c3eeabb4aa774d5511bdd081cef54c7d570cb243f2b052a7a10a734b5f6"
+        },
+        {
+          "ref": "S2.O63",
+          "source_id": "dce5a79b:3",
+          "field": "observation",
+          "quote": "\t\t\t\t[742] group 'Theme Settings', visible",
+          "start": 2176,
+          "end": 2217,
+          "line": 63,
+          "control_id": "742",
+          "quote_sha256": "21c55383f7005f00f2f0aafd14ab098bf068e6f2cf597e48d82da2cc7b659460",
+          "source_sha256": "94fe7c3eeabb4aa774d5511bdd081cef54c7d570cb243f2b052a7a10a734b5f6"
+        },
+        {
+          "ref": "S2.O64",
+          "source_id": "dce5a79b:3",
+          "field": "observation",
+          "quote": "\t\t\t\t\t[743] Legend '', visible",
+          "start": 2218,
+          "end": 2247,
+          "line": 64,
+          "control_id": "743",
+          "quote_sha256": "b55153e5c9cb27ac1341d1e14e9dc21d7a1b3834cb75134205a235b67ca2896a",
+          "source_sha256": "94fe7c3eeabb4aa774d5511bdd081cef54c7d570cb243f2b052a7a10a734b5f6"
+        },
+        {
+          "ref": "S2.O65",
+          "source_id": "dce5a79b:3",
+          "field": "observation",
+          "quote": "\t\t\t\t\t\tStaticText 'Theme Settings'",
+          "start": 2248,
+          "end": 2281,
+          "line": 65,
+          "control_id": null,
+          "quote_sha256": "f6e432d9398d9c241ad975241ad7ce87f4f094eef5f316faaf824c797ec927de",
+          "source_sha256": "94fe7c3eeabb4aa774d5511bdd081cef54c7d570cb243f2b052a7a10a734b5f6"
+        },
+        {
+          "ref": "S2.O78",
+          "source_id": "dce5a79b:3",
+          "field": "observation",
+          "quote": "\t\t[772] tablist '', visible, multiselectable=False, orientation='horizontal'",
+          "start": 2663,
+          "end": 2739,
+          "line": 78,
+          "control_id": "772",
+          "quote_sha256": "37f0b99af8601446cbaf6f10c75ec905992c61d0b2fdc282d6bfa61c2de76a81",
+          "source_sha256": "94fe7c3eeabb4aa774d5511bdd081cef54c7d570cb243f2b052a7a10a734b5f6"
+        },
+        {
+          "ref": "S2.O79",
+          "source_id": "dce5a79b:3",
+          "field": "observation",
+          "quote": "\t\t\t[773] tab 'General', visible, expanded=True, selected=True, controls='theme_tabs_general_section_content'",
+          "start": 2740,
+          "end": 2848,
+          "line": 79,
+          "control_id": "773",
+          "quote_sha256": "6976aa816a97a5f4c89db1dc416145259e1458ee65b35d79e51b91380e55145b",
+          "source_sha256": "94fe7c3eeabb4aa774d5511bdd081cef54c7d570cb243f2b052a7a10a734b5f6"
+        },
+        {
+          "ref": "S2.O80",
+          "source_id": "dce5a79b:3",
+          "field": "observation",
+          "quote": "\t\t\t\t[774] link 'General', clickable, visible",
+          "start": 2849,
+          "end": 2893,
+          "line": 80,
+          "control_id": "774",
+          "quote_sha256": "ed7298bc1371872b311d67abf187d64d49a84de9481b1a2155e5f066aac115da",
+          "source_sha256": "94fe7c3eeabb4aa774d5511bdd081cef54c7d570cb243f2b052a7a10a734b5f6"
+        },
+        {
+          "ref": "S2.O81",
+          "source_id": "dce5a79b:3",
+          "field": "observation",
+          "quote": "\t\t\t\t\tStaticText 'General'",
+          "start": 2894,
+          "end": 2919,
+          "line": 81,
+          "control_id": null,
+          "quote_sha256": "8547dd40719bc8dc6ed661985e89a44bb5ab9cd671a197d26d784f109ca91600",
+          "source_sha256": "94fe7c3eeabb4aa774d5511bdd081cef54c7d570cb243f2b052a7a10a734b5f6"
+        },
+        {
+          "ref": "S2.O82",
+          "source_id": "dce5a79b:3",
+          "field": "observation",
+          "quote": "\t[796] contentinfo '', visible",
+          "start": 2920,
+          "end": 2950,
+          "line": 82,
+          "control_id": "796",
+          "quote_sha256": "326dbdd4df398955751dd8dd1790fa2fc94eaec8f3286ac65886316736ae3f6a",
+          "source_sha256": "94fe7c3eeabb4aa774d5511bdd081cef54c7d570cb243f2b052a7a10a734b5f6"
+        }
+      ],
+      "source_catalog_warnings": [],
+      "source_inventory": [
+        {
+          "source_id": "dce5a79b:task",
+          "kind": "task",
+          "observation_chars": 0,
+          "complete_saved_text": false,
+          "source_sha256": null
+        },
+        {
+          "source_id": "dce5a79b:3",
+          "kind": "state",
+          "observation_chars": 3421,
+          "complete_saved_text": true,
+          "source_sha256": "94fe7c3eeabb4aa774d5511bdd081cef54c7d570cb243f2b052a7a10a734b5f6"
+        }
+      ],
+      "lookup_summary": [
+        {
+          "target": "S2.O78",
+          "source_id": "dce5a79b:3",
+          "original_chars": 3421,
+          "returned_chars": 456,
+          "truncated_for_budget": false,
+          "focused_excerpt": true,
+          "complete_saved_scope": false,
+          "original_snapshot_complete": true
+        }
+      ],
+      "source_case_file": "analysis/web_a2_20260916/cases/25dc1d7d.json",
+      "images_exported_as_paths_only": true,
+      "offline_counterfactual": {
+        "description": "仅把time.refs从标题重绑同一已保存state的General tab观察；答案仍是None。",
+        "modified_proposal_for_diagnosis_only": {
+          "decision": "REVISE",
+          "answer": "None",
+          "reason": "The tablist (S2.O78) contains only one tab labeled 'General' (S2.O79). Theme Settings (S2.O63) is a group/section header within the tab content, not a separate tab. Therefore there is no tab below General.",
+          "checks": [
+            {
+              "id": "scope",
+              "status": "supported",
+              "refs": [
+                "S2.O1"
+              ],
+              "reason": "The page is the theme detail page (S2.O1) where theme settings are displayed."
+            },
+            {
+              "id": "answer",
+              "status": "supported",
+              "refs": [
+                "S2.O78",
+                "S2.O79",
+                "S2.O63"
+              ],
+              "reason": "The tablist (S2.O78) contains only 'General' (S2.O79). Theme Settings (S2.O63) is a group header within content, not a tab, so no tab exists below General."
+            },
+            {
+              "id": "time",
+              "status": "supported",
+              "refs": [
+                "S2.O62",
+                "S2.O79"
+              ],
+              "reason": "The snapshot (S2.O1) corresponds to state 3, the theme detail page after navigation."
+            }
+          ]
+        },
+        "validation_errors": [],
+        "valid": true,
+        "same_boxed_answer": false,
+        "no_model_no_judge_no_saved_answer_change": true
+      }
+    },
+    {
+      "classification": "valid_same_answer_revision_collapsed_to_keep",
+      "false_rejection": "no",
+      "conclusion": "第二轮REVISE通过校验，但answer与原boxed答案逐字相同。driver将它归为kept_supported，因此没有应用改答。",
+      "substantive_correction_supported": false,
+      "confirmed_rule_overreach": false,
+      "proposal_relation_to_original": "exact_same_boxed_answer",
+      "semantic_evidence_status": "visible_navigation_supports_scoped_absence_but_image_alignment_not_rechecked",
+      "rule_trigger_reason": "第一轮KEEP缺少negative answer所需premise/completeness；第二轮补齐后errors=[]。review_reader_conditions_v2.py在REVISE.answer等于extract_boxed_answer(candidate)时直接返回kept_supported。",
+      "suggested_fix": [
+        "只修复核验metadata时保持KEEP，避免把REVISE数量误当成改答数量。",
+        "继续把结论限定为当前页面可见模块，不能从记录页面直接推出整个网站无促销能力。"
+      ],
+      "code_locations": [
+        "evaluation/review_reader_conditions_v2.py:110"
+      ],
+      "limits": "原问题带截图，导出只有图片路径；本审计不重新核实截图与该状态的视觉对应关系。零改答原因不依赖图片。",
+      "question_id": "42d13006",
+      "question": "I am using our magento-based custom shopping website and I am on the landing page. Based on the page shown below, which module should I interact with if I want to find the items on sale? If there is no such functionality, say so.",
+      "answer_gold_for_context_only": "There is no such functionality or dedicated module for finding items on sale from this storefront.",
+      "original_answer": "Based on the screenshot of the landing page, there is no visible \"Sale\" module or link in the navigation bar or main content area to interact with. The visible navigation consists of standard category links (e.g., Clothing, Shoes & Jewelry) and account-related links (My Account, My Wish List).\n\n\\boxed{There is no visible sale-specific module or \"Sale\" navigation on this page.}",
+      "original_boxed_answer": "There is no visible sale-specific module or \"Sale\" navigation on this page.",
+      "original_correct_saved": true,
+      "final_status": "kept_supported",
+      "final_answer": "Based on the screenshot of the landing page, there is no visible \"Sale\" module or link in the navigation bar or main content area to interact with. The visible navigation consists of standard category links (e.g., Clothing, Shoes & Jewelry) and account-related links (My Account, My Wish List).\n\n\\boxed{There is no visible sale-specific module or \"Sale\" navigation on this page.}",
+      "review_rounds": [
+        {
+          "round": 1,
+          "proposal": {
+            "decision": "KEEP",
+            "reason": "The candidate answer correctly identifies that the landing page lacks a visible 'Sale' module. The source observations confirm the page structure includes standard navigation and product showcases without a dedicated sale section or link.",
+            "checks": [
+              {
+                "id": "scope",
+                "status": "supported",
+                "refs": [
+                  "S2.O1",
+                  "S2.U1"
+                ],
+                "reason": "The source confirms the user is on the landing page (URL S2.U1) showing the main navigation and product showcases (S2.O1, S2.O76)."
+              },
+              {
+                "id": "answer",
+                "status": "supported",
+                "refs": [
+                  "S2.O32",
+                  "S2.O35",
+                  "S2.O76"
+                ],
+                "reason": "The recorded navigation (S2.O32, S2.O35) and main content area (S2.O76) do not contain a 'Sale' module or link, supporting the candidate's negative conclusion."
+              }
+            ]
+          },
+          "saved_validation_errors": [
+            "premise_correction_lacks_contradiction_or_coverage"
+          ],
+          "offline_reproduced_errors": [
+            "premise_correction_lacks_contradiction_or_coverage"
+          ]
+        },
+        {
+          "round": 2,
+          "proposal": {
+            "decision": "REVISE",
+            "answer": "There is no visible sale-specific module or \"Sale\" navigation on this page.",
+            "answer_kind": "direct",
+            "reason": "The candidate answer correctly identifies the absence of a sale module, but validation feedback requires including a contradicted premise check with bounded coverage evidence.",
+            "checks": [
+              {
+                "id": "scope",
+                "status": "supported",
+                "refs": [
+                  "S2.O1",
+                  "S2.U1"
+                ],
+                "reason": "The source confirms the user is on the landing page (URL S2.U1) showing the main navigation and product showcases (S2.O1, S2.O76)."
+              },
+              {
+                "id": "answer",
+                "status": "supported",
+                "refs": [
+                  "S2.O32",
+                  "S2.O35",
+                  "S2.O76"
+                ],
+                "reason": "The recorded navigation (S2.O32, S2.O35) and main content area (S2.O76) do not contain a 'Sale' module or link, supporting the candidate's negative conclusion."
+              },
+              {
+                "id": "premise",
+                "status": "contradicted",
+                "refs": [
+                  "S2.O32",
+                  "S2.O35",
+                  "S2.O76"
+                ],
+                "reason": "The question implies there may be a sale module to interact with. The full recorded page observation (S2.O32, S2.O35, S2.O76) shows only standard category navigation and product showcases with no sale-specific module, contradicting the implied premise that such functionality exists on this landing page."
+              }
+            ],
+            "completeness": [
+              {
+                "refs": [
+                  "S2.O32",
+                  "S2.O35",
+                  "S2.O76"
+                ],
+                "basis": "full_recorded_page",
+                "reason": "The complete page observation includes all navigation menus (S2.O32, S2.O35) and main content area (S2.O76), providing bounded coverage of the landing page structure. No sale module or link appears in any recorded element."
+              }
+            ]
+          },
+          "saved_validation_errors": [],
+          "offline_reproduced_errors": []
+        }
+      ],
+      "evidence": [
+        {
+          "ref": "S2.U1",
+          "source_id": "dddd8aa2:0",
+          "field": "url",
+          "quote": "http://localhost:9082/",
+          "start": 0,
+          "end": 22,
+          "line": 1,
+          "control_id": null,
+          "quote_sha256": "b1a22a148e609b1378c60c1356767b0c11a082e90c2c33053feebd9d247d1480",
+          "source_sha256": "b1a22a148e609b1378c60c1356767b0c11a082e90c2c33053feebd9d247d1480"
+        },
+        {
+          "ref": "S2.O1",
+          "source_id": "dddd8aa2:0",
+          "field": "observation",
+          "quote": "RootWebArea 'One Stop Market', focused",
+          "start": 0,
+          "end": 38,
+          "line": 1,
+          "control_id": null,
+          "quote_sha256": "15bb3ba3bbeedae6eb2e5479891c2f3fc9bc6beba78b46061bf94d92f5ae8607",
+          "source_sha256": "bd15216ea3e50d9169ec8d46e9bc995ceda80f0ef52e109a2829e69e1dd5f18b"
+        },
+        {
+          "ref": "S2.O32",
+          "source_id": "dddd8aa2:0",
+          "field": "observation",
+          "quote": "\t[394] tablist '', visible, multiselectable=False, orientation='horizontal'",
+          "start": 1122,
+          "end": 1197,
+          "line": 32,
+          "control_id": "394",
+          "quote_sha256": "6718fd7c5ed05963c59b3d912681e3a1f33a3aa648f5907111230cc22e1b7301",
+          "source_sha256": "bd15216ea3e50d9169ec8d46e9bc995ceda80f0ef52e109a2829e69e1dd5f18b"
+        },
+        {
+          "ref": "S2.O35",
+          "source_id": "dddd8aa2:0",
+          "field": "observation",
+          "quote": "\t\t\t\t[399] menu '', clickable, visible, orientation='vertical'",
+          "start": 1259,
+          "end": 1320,
+          "line": 35,
+          "control_id": "399",
+          "quote_sha256": "f36a70fc2c4f68018bf802b655b2ca314bf5df4cf2b2f903da1427d445d4797b",
+          "source_sha256": "bd15216ea3e50d9169ec8d46e9bc995ceda80f0ef52e109a2829e69e1dd5f18b"
+        },
+        {
+          "ref": "S2.O36",
+          "source_id": "dddd8aa2:0",
+          "field": "observation",
+          "quote": "\t\t\t\t\t[401] menuitem '\\ue622 Beauty & Personal Care', clickable, visible, hasPopup='menu'",
+          "start": 1321,
+          "end": 1409,
+          "line": 36,
+          "control_id": "401",
+          "quote_sha256": "d9c394d4a22673050533da9325b1bf6a8f3fdf07ddd4bd0a7df9c35573965ff5",
+          "source_sha256": "bd15216ea3e50d9169ec8d46e9bc995ceda80f0ef52e109a2829e69e1dd5f18b"
+        },
+        {
+          "ref": "S2.O39",
+          "source_id": "dddd8aa2:0",
+          "field": "observation",
+          "quote": "\t\t\t\t\t[618] menuitem '\\ue622 Sports & Outdoors', clickable, visible, hasPopup='menu'",
+          "start": 1478,
+          "end": 1561,
+          "line": 39,
+          "control_id": "618",
+          "quote_sha256": "4a3e63c6bd94cced3714794154182a1fa2ae678c2590a6f9f1d0ca192e952c57",
+          "source_sha256": "bd15216ea3e50d9169ec8d46e9bc995ceda80f0ef52e109a2829e69e1dd5f18b"
+        },
+        {
+          "ref": "S2.O42",
+          "source_id": "dddd8aa2:0",
+          "field": "observation",
+          "quote": "\t\t\t\t\t[656] menuitem '\\ue622 Clothing, Shoes & Jewelry', clickable, visible, hasPopup='menu'",
+          "start": 1625,
+          "end": 1716,
+          "line": 42,
+          "control_id": "656",
+          "quote_sha256": "07e3f4c2a12b282f99c336870659dde3bbf297d63509007b49372b331c63292a",
+          "source_sha256": "bd15216ea3e50d9169ec8d46e9bc995ceda80f0ef52e109a2829e69e1dd5f18b"
+        },
+        {
+          "ref": "S2.O45",
+          "source_id": "dddd8aa2:0",
+          "field": "observation",
+          "quote": "\t\t\t\t\t[708] menuitem '\\ue622 Home & Kitchen', clickable, visible, hasPopup='menu'",
+          "start": 1788,
+          "end": 1868,
+          "line": 45,
+          "control_id": "708",
+          "quote_sha256": "9c4946a0c03fe0015746461bde8891942e518f3775df833eb529ea2c13f81b85",
+          "source_sha256": "bd15216ea3e50d9169ec8d46e9bc995ceda80f0ef52e109a2829e69e1dd5f18b"
+        },
+        {
+          "ref": "S2.O48",
+          "source_id": "dddd8aa2:0",
+          "field": "observation",
+          "quote": "\t\t\t\t\t[835] menuitem '\\ue622 Office Products', clickable, visible, hasPopup='menu'",
+          "start": 1929,
+          "end": 2010,
+          "line": 48,
+          "control_id": "835",
+          "quote_sha256": "c035d76282ef4e3bfc2b5ee868ac4e833e28959d4a648bb1f257abde7f03255c",
+          "source_sha256": "bd15216ea3e50d9169ec8d46e9bc995ceda80f0ef52e109a2829e69e1dd5f18b"
+        },
+        {
+          "ref": "S2.O51",
+          "source_id": "dddd8aa2:0",
+          "field": "observation",
+          "quote": "\t\t\t\t\t[867] menuitem '\\ue622 Tools & Home Improvement', clickable, visible, hasPopup='menu'",
+          "start": 2072,
+          "end": 2162,
+          "line": 51,
+          "control_id": "867",
+          "quote_sha256": "e853d1733b0b07c15843a74051c51984eec0f11179723b2cc002b21ec9e618e6",
+          "source_sha256": "bd15216ea3e50d9169ec8d46e9bc995ceda80f0ef52e109a2829e69e1dd5f18b"
+        },
+        {
+          "ref": "S2.O54",
+          "source_id": "dddd8aa2:0",
+          "field": "observation",
+          "quote": "\t\t\t\t\t[886] menuitem '\\ue622 Health & Household', clickable, visible, hasPopup='menu'",
+          "start": 2233,
+          "end": 2317,
+          "line": 54,
+          "control_id": "886",
+          "quote_sha256": "eedbedee0f03f1c35e60244b1214e250cba684c00d6a3eb0b9065f077babd352",
+          "source_sha256": "bd15216ea3e50d9169ec8d46e9bc995ceda80f0ef52e109a2829e69e1dd5f18b"
+        },
+        {
+          "ref": "S2.O57",
+          "source_id": "dddd8aa2:0",
+          "field": "observation",
+          "quote": "\t\t\t\t\t[910] menuitem '\\ue622 Patio, Lawn & Garden', clickable, visible, hasPopup='menu'",
+          "start": 2382,
+          "end": 2468,
+          "line": 57,
+          "control_id": "910",
+          "quote_sha256": "b65e741e4318f12a8c3d459a60d0e9c08495a0f8f25d483ec74e538ce7b0cab7",
+          "source_sha256": "bd15216ea3e50d9169ec8d46e9bc995ceda80f0ef52e109a2829e69e1dd5f18b"
+        },
+        {
+          "ref": "S2.O60",
+          "source_id": "dddd8aa2:0",
+          "field": "observation",
+          "quote": "\t\t\t\t\t[929] menuitem '\\ue622 Electronics', clickable, visible, hasPopup='menu'",
+          "start": 2535,
+          "end": 2612,
+          "line": 60,
+          "control_id": "929",
+          "quote_sha256": "e27143591e35bb8ea67f398d563ca81a1bdd50ec7c4605413e4dade0089ab51a",
+          "source_sha256": "bd15216ea3e50d9169ec8d46e9bc995ceda80f0ef52e109a2829e69e1dd5f18b"
+        },
+        {
+          "ref": "S2.O63",
+          "source_id": "dddd8aa2:0",
+          "field": "observation",
+          "quote": "\t\t\t\t\t[1138] menuitem '\\ue622 Cell Phones & Accessories', clickable, visible, hasPopup='menu'",
+          "start": 2670,
+          "end": 2762,
+          "line": 63,
+          "control_id": "1138",
+          "quote_sha256": "e2b9f3adc0f02614e52c85b34d0b364d0bdb5cb12033de1bac2772e33bf845ca",
+          "source_sha256": "bd15216ea3e50d9169ec8d46e9bc995ceda80f0ef52e109a2829e69e1dd5f18b"
+        },
+        {
+          "ref": "S2.O66",
+          "source_id": "dddd8aa2:0",
+          "field": "observation",
+          "quote": "\t\t\t\t\t[1189] menuitem '\\ue622 Video Games', clickable, visible, hasPopup='menu'",
+          "start": 2834,
+          "end": 2912,
+          "line": 66,
+          "control_id": "1189",
+          "quote_sha256": "c9860dd6679c8c84b7c8d9d161a651dd3246db05a3c11d41b42a4c6f51d1f0af",
+          "source_sha256": "bd15216ea3e50d9169ec8d46e9bc995ceda80f0ef52e109a2829e69e1dd5f18b"
+        },
+        {
+          "ref": "S2.O69",
+          "source_id": "dddd8aa2:0",
+          "field": "observation",
+          "quote": "\t\t\t\t\t[1238] menuitem '\\ue622 Grocery & Gourmet Food', clickable, visible, hasPopup='menu'",
+          "start": 2970,
+          "end": 3059,
+          "line": 69,
+          "control_id": "1238",
+          "quote_sha256": "4e818ade54973c7e06767277e5f662332033da2f609acc4f5ce1b2f1f1f9e517",
+          "source_sha256": "bd15216ea3e50d9169ec8d46e9bc995ceda80f0ef52e109a2829e69e1dd5f18b"
+        },
+        {
+          "ref": "S2.O76",
+          "source_id": "dddd8aa2:0",
+          "field": "observation",
+          "quote": "\t\t\tStaticText 'Product Showcases'",
+          "start": 3248,
+          "end": 3281,
+          "line": 76,
+          "control_id": null,
+          "quote_sha256": "a520b40f0eaf91c5961e21cd6d5fd684ad8a471fc40a964a1bb36b5ccdb22d4b",
+          "source_sha256": "bd15216ea3e50d9169ec8d46e9bc995ceda80f0ef52e109a2829e69e1dd5f18b"
+        }
+      ],
+      "source_catalog_warnings": [],
+      "source_inventory": [
+        {
+          "source_id": "dddd8aa2:task",
+          "kind": "task",
+          "observation_chars": 0,
+          "complete_saved_text": false,
+          "source_sha256": null
+        },
+        {
+          "source_id": "dddd8aa2:0",
+          "kind": "state",
+          "observation_chars": 13800,
+          "complete_saved_text": true,
+          "source_sha256": "bd15216ea3e50d9169ec8d46e9bc995ceda80f0ef52e109a2829e69e1dd5f18b"
+        }
+      ],
+      "lookup_summary": [
+        {
+          "target": "S2.O1",
+          "source_id": "dddd8aa2:0",
+          "original_chars": 13800,
+          "returned_chars": 17281,
+          "truncated_for_budget": false,
+          "focused_excerpt": false,
+          "complete_saved_scope": true,
+          "original_snapshot_complete": true
+        }
+      ],
+      "source_case_file": "analysis/web_a2_20260916/cases/42d13006.json",
+      "images_exported_as_paths_only": true,
+      "offline_counterfactual": {
+        "description": "未修改已通过的第二轮REVISE，核对是否等于原boxed答案。",
+        "modified_proposal_for_diagnosis_only": {
+          "decision": "REVISE",
+          "answer": "There is no visible sale-specific module or \"Sale\" navigation on this page.",
+          "answer_kind": "direct",
+          "reason": "The candidate answer correctly identifies the absence of a sale module, but validation feedback requires including a contradicted premise check with bounded coverage evidence.",
+          "checks": [
+            {
+              "id": "scope",
+              "status": "supported",
+              "refs": [
+                "S2.O1",
+                "S2.U1"
+              ],
+              "reason": "The source confirms the user is on the landing page (URL S2.U1) showing the main navigation and product showcases (S2.O1, S2.O76)."
+            },
+            {
+              "id": "answer",
+              "status": "supported",
+              "refs": [
+                "S2.O32",
+                "S2.O35",
+                "S2.O76"
+              ],
+              "reason": "The recorded navigation (S2.O32, S2.O35) and main content area (S2.O76) do not contain a 'Sale' module or link, supporting the candidate's negative conclusion."
+            },
+            {
+              "id": "premise",
+              "status": "contradicted",
+              "refs": [
+                "S2.O32",
+                "S2.O35",
+                "S2.O76"
+              ],
+              "reason": "The question implies there may be a sale module to interact with. The full recorded page observation (S2.O32, S2.O35, S2.O76) shows only standard category navigation and product showcases with no sale-specific module, contradicting the implied premise that such functionality exists on this landing page."
+            }
+          ],
+          "completeness": [
+            {
+              "refs": [
+                "S2.O32",
+                "S2.O35",
+                "S2.O76"
+              ],
+              "basis": "full_recorded_page",
+              "reason": "The complete page observation includes all navigation menus (S2.O32, S2.O35) and main content area (S2.O76), providing bounded coverage of the landing page structure. No sale module or link appears in any recorded element."
+            }
+          ]
+        },
+        "validation_errors": [],
+        "valid": true,
+        "same_boxed_answer": true,
+        "no_model_no_judge_no_saved_answer_change": true
+      }
+    },
+    {
+      "classification": "unchanged_correct_answer_with_overbroad_role_requirement_and_missing_coverage",
+      "false_rejection": "no",
+      "conclusion": "原答已经正确解释无Result字段、实际是Summary；两轮REVISE均逐字重复原boxed答案。存在真实的control_kind过泛/LabelText角色识别限制，但即便放行也只是KEEP，不是漏掉新的纠错收益。",
+      "substantive_correction_supported": false,
+      "confirmed_rule_overreach": true,
+      "proposal_relation_to_original": "exact_same_boxed_answer",
+      "semantic_evidence_status": "supported_in_complete_recorded_task_dialog",
+      "rule_trigger_reason": "背景叙述Actions dropdown触发control_kind，尽管目标只问任务详情字段名。第二轮S2.O778确为LabelText声明，但_properties仅接受CONTROL_ROLES，排除了LabelText，因此无法验证其role。另因没有completeness数组触发premise coverage错误。",
+      "suggested_fix": [
+        "按被询问目标确定条件，不应把背景Actions dropdown变为目标Summary的控件类型检查。",
+        "真正需要role判断时允许明确可观察的非交互角色，勿把LabelText错误当成role不可观察。",
+        "用完整dialog子树记录Description of Operation、Summary、Start Time的有界范围，并保持原正确答案。"
+      ],
+      "code_locations": [
+        "memory_modules/answer_conditions.py:63",
+        "memory_modules/answer_conditions_v2.py:271",
+        "memory_modules/focused_search.py:82",
+        "memory_modules/answer_conditions_v2.py:467"
+      ],
+      "limits": "本例确认了不适当条件与角色白名单缺口，但false_rejection不计为有益改答被误拦：提案没有改变答案且仍缺覆盖元数据。",
+      "question_id": "6a7f0d24",
+      "question": "I am using our magento-based shopping admin dashboard. I am on the product listings page. After selecting a few products and clicking `Update Attributes` in the Actions dropdown, I am brought to a new page. When I update an attribute and click Save, an info banner appears at the very top of the page saying `Task [task name]: X items have been scheduled for update` with a `View Details` link. If I click the `View Details` link, what is the field name on the resulting page called `Result` that can be used to tell whether the update has been successful? Your final answer should be wrapped in \\boxed{}.",
+      "answer_gold_for_context_only": "There is no dedicated field named `Result` on that page. The status is conveyed elsewhere.",
+      "original_answer": "The provided memory context explicitly states: \"I did not find a field literally labeled `Result` in the dialog.\" Instead, it identifies the field indicating the success of the update as `Summary`. The AXTree evidence for State 25 confirms this, showing a `LabelText` with the value `Summary` (e.g., `[2828] LabelText '', visible` followed by `StaticText 'Summary'`). Therefore, the premise of the question that there is a field called `Result` is incorrect.\n\n\\boxed{The question's premise is flawed because, according to the provided memory context, there is no field literally labeled `Result` on the resulting page. The field that indicates whether the update has been successful is actually named `Summary`.}",
+      "original_boxed_answer": "The question's premise is flawed because, according to the provided memory context, there is no field literally labeled `Result` on the resulting page. The field that indicates whether the update has been successful is actually named `Summary`.",
+      "original_correct_saved": true,
+      "final_status": "invalid_review",
+      "final_answer": "The provided memory context explicitly states: \"I did not find a field literally labeled `Result` in the dialog.\" Instead, it identifies the field indicating the success of the update as `Summary`. The AXTree evidence for State 25 confirms this, showing a `LabelText` with the value `Summary` (e.g., `[2828] LabelText '', visible` followed by `StaticText 'Summary'`). Therefore, the premise of the question that there is a field called `Result` is incorrect.\n\n\\boxed{The question's premise is flawed because, according to the provided memory context, there is no field literally labeled `Result` on the resulting page. The field that indicates whether the update has been successful is actually named `Summary`.}",
+      "review_rounds": [
+        {
+          "round": 1,
+          "proposal": {
+            "decision": "REVISE",
+            "reason": "The original question's premise is incorrect; there is no field called `Result` on the task details dialog. The evidence shows the field is named `Summary`.",
+            "answer": "The question's premise is flawed because, according to the provided memory context, there is no field literally labeled `Result` on the resulting page. The field that indicates whether the update has been successful is actually named `Summary`.",
+            "answer_kind": "premise_correction",
+            "checks": [
+              {
+                "id": "scope",
+                "status": "supported",
+                "refs": [
+                  "S2.O1"
+                ],
+                "reason": "The task dialog page is identified after clicking View Details."
+              },
+              {
+                "id": "answer",
+                "status": "supported",
+                "refs": [
+                  "S2.O779"
+                ],
+                "reason": "The field name is `Summary`, not `Result`, as shown in the LabelText."
+              },
+              {
+                "id": "control_kind",
+                "status": "supported",
+                "refs": [
+                  "S2.O779"
+                ],
+                "reason": "The field is a LabelText with StaticText, not an interactive control."
+              },
+              {
+                "id": "time",
+                "status": "supported",
+                "refs": [
+                  "S2.O781"
+                ],
+                "reason": "The state is captured after clicking View Details."
+              },
+              {
+                "id": "premise",
+                "status": "contradicted",
+                "refs": [
+                  "S2.O779"
+                ],
+                "reason": "The premise that there is a field called `Result` is contradicted by evidence showing the field is named `Summary`."
+              }
+            ]
+          },
+          "saved_validation_errors": [
+            "control_property_unobserved",
+            "premise_correction_lacks_contradiction_or_coverage"
+          ],
+          "offline_reproduced_errors": [
+            "control_property_unobserved",
+            "premise_correction_lacks_contradiction_or_coverage"
+          ]
+        },
+        {
+          "round": 2,
+          "proposal": {
+            "decision": "REVISE",
+            "reason": "The original question's premise is incorrect; there is no field called `Result` on the task details dialog. The evidence shows the field is named `Summary`. The control_kind check needs to cite the field's own declaration with explicit property. The premise check needs to establish contradicted premise with bounded coverage.",
+            "answer": "The question's premise is flawed because, according to the provided memory context, there is no field literally labeled `Result` on the resulting page. The field that indicates whether the update has been successful is actually named `Summary`.",
+            "answer_kind": "premise_correction",
+            "checks": [
+              {
+                "id": "scope",
+                "status": "supported",
+                "refs": [
+                  "S2.O1"
+                ],
+                "reason": "The task dialog page is identified after clicking View Details, showing the products inventory page with a modal dialog."
+              },
+              {
+                "id": "answer",
+                "status": "supported",
+                "refs": [
+                  "S2.O778",
+                  "S2.O780"
+                ],
+                "reason": "The field name is `Summary` (LabelText S2.O778) with value '1 items selected for mass update, 1 successfully updated' (S2.O780), not `Result`."
+              },
+              {
+                "id": "control_kind",
+                "status": "supported",
+                "refs": [
+                  "S2.O778"
+                ],
+                "reason": "The field is declared as LabelText with visible property, containing StaticText 'Summary', not an interactive control."
+              },
+              {
+                "id": "time",
+                "status": "supported",
+                "refs": [
+                  "S2.O781"
+                ],
+                "reason": "The state is captured after clicking View Details, showing the task dialog with Summary field."
+              },
+              {
+                "id": "premise",
+                "status": "contradicted",
+                "refs": [
+                  "S2.O778",
+                  "S2.O780"
+                ],
+                "reason": "The premise that there is a field called `Result` is contradicted by evidence showing the field is named `Summary` with bounded scope to the task dialog dialog (S2.O768)."
+              }
+            ]
+          },
+          "saved_validation_errors": [
+            "control_property_unobserved",
+            "premise_correction_lacks_contradiction_or_coverage"
+          ],
+          "offline_reproduced_errors": [
+            "control_property_unobserved",
+            "premise_correction_lacks_contradiction_or_coverage"
+          ]
+        }
+      ],
+      "evidence": [
+        {
+          "ref": "S2.O40",
+          "source_id": "e9a95d4f:25",
+          "field": "observation",
+          "quote": "\t[676] link 'View Details', clickable, visible",
+          "start": 1415,
+          "end": 1461,
+          "line": 40,
+          "control_id": "676",
+          "quote_sha256": "f714e99ddd860f0b65621dc4ecf4b9f0b825681daa5f524a858964e29340bc90",
+          "source_sha256": "cc336f3970911d48acd5baad07bbfb19193848caf056d3734af8545707a54b4e"
+        },
+        {
+          "ref": "S2.O42",
+          "source_id": "e9a95d4f:25",
+          "field": "observation",
+          "quote": "\tStaticText 'Task \"Update attributes for 16 selected products\": 1 item(s) have been scheduled for update.'",
+          "start": 1483,
+          "end": 1589,
+          "line": 42,
+          "control_id": null,
+          "quote_sha256": "c723aff38fe635a8ea6406408f8810cad5d748b80933e4e59443b99daddc07dd",
+          "source_sha256": "cc336f3970911d48acd5baad07bbfb19193848caf056d3734af8545707a54b4e"
+        },
+        {
+          "ref": "S2.O768",
+          "source_id": "e9a95d4f:25",
+          "field": "observation",
+          "quote": "\t[2427] dialog '', visible, modal=False, describedby='modal-content-9'",
+          "start": 31010,
+          "end": 31080,
+          "line": 768,
+          "control_id": "2427",
+          "quote_sha256": "47e239a545fafbf59274c06c10a7718bd343d2dfda800e94f8d3c9086ad9ad25",
+          "source_sha256": "cc336f3970911d48acd5baad07bbfb19193848caf056d3734af8545707a54b4e"
+        },
+        {
+          "ref": "S2.O774",
+          "source_id": "e9a95d4f:25",
+          "field": "observation",
+          "quote": "\t\t[2819] group '', visible",
+          "start": 31254,
+          "end": 31280,
+          "line": 774,
+          "control_id": "2819",
+          "quote_sha256": "776dea0306d53ac5f8fdf91734411d0329b47f08794b00463958f5cdd63270d6",
+          "source_sha256": "cc336f3970911d48acd5baad07bbfb19193848caf056d3734af8545707a54b4e"
+        },
+        {
+          "ref": "S2.O775",
+          "source_id": "e9a95d4f:25",
+          "field": "observation",
+          "quote": "\t\t\t[2822] LabelText '', visible",
+          "start": 31281,
+          "end": 31312,
+          "line": 775,
+          "control_id": "2822",
+          "quote_sha256": "64fc8af0a235d597b99f9063e900bf19e0e35206a0f436f7a216485822a5b04f",
+          "source_sha256": "cc336f3970911d48acd5baad07bbfb19193848caf056d3734af8545707a54b4e"
+        },
+        {
+          "ref": "S2.O776",
+          "source_id": "e9a95d4f:25",
+          "field": "observation",
+          "quote": "\t\t\t\tStaticText 'Description of Operation'",
+          "start": 31313,
+          "end": 31354,
+          "line": 776,
+          "control_id": null,
+          "quote_sha256": "c3496add63eb02317c0cbfee29eef12ef30f9df7dfdaa0febeaf2583715b26c0",
+          "source_sha256": "cc336f3970911d48acd5baad07bbfb19193848caf056d3734af8545707a54b4e"
+        },
+        {
+          "ref": "S2.O777",
+          "source_id": "e9a95d4f:25",
+          "field": "observation",
+          "quote": "\t\t\tStaticText 'Update attributes for 16 selected products'",
+          "start": 31355,
+          "end": 31413,
+          "line": 777,
+          "control_id": null,
+          "quote_sha256": "f5cd69bd008c6a4823a669c0afedfbfccf5597bb35fc8b5fadcfc5797b43155f",
+          "source_sha256": "cc336f3970911d48acd5baad07bbfb19193848caf056d3734af8545707a54b4e"
+        },
+        {
+          "ref": "S2.O778",
+          "source_id": "e9a95d4f:25",
+          "field": "observation",
+          "quote": "\t\t\t[2828] LabelText '', visible",
+          "start": 31414,
+          "end": 31445,
+          "line": 778,
+          "control_id": "2828",
+          "quote_sha256": "18e823e04231cb275236153ffa18507a27a8e47b33b8df4e439c592db829e5ee",
+          "source_sha256": "cc336f3970911d48acd5baad07bbfb19193848caf056d3734af8545707a54b4e"
+        },
+        {
+          "ref": "S2.O779",
+          "source_id": "e9a95d4f:25",
+          "field": "observation",
+          "quote": "\t\t\t\tStaticText 'Summary'",
+          "start": 31446,
+          "end": 31470,
+          "line": 779,
+          "control_id": null,
+          "quote_sha256": "07662ee81bb6ff1c1e4d83a4a85ed62b3f26b667cc96dab55511a607671440b3",
+          "source_sha256": "cc336f3970911d48acd5baad07bbfb19193848caf056d3734af8545707a54b4e"
+        },
+        {
+          "ref": "S2.O780",
+          "source_id": "e9a95d4f:25",
+          "field": "observation",
+          "quote": "\t\t\tStaticText '1 items selected for mass update, 1 successfully updated'",
+          "start": 31471,
+          "end": 31543,
+          "line": 780,
+          "control_id": null,
+          "quote_sha256": "1373f32517ce3a6791136d5911b21d99ecbebb1ad5deaafdf3da2df00a6f0eea",
+          "source_sha256": "cc336f3970911d48acd5baad07bbfb19193848caf056d3734af8545707a54b4e"
+        },
+        {
+          "ref": "S2.O781",
+          "source_id": "e9a95d4f:25",
+          "field": "observation",
+          "quote": "\t\t\t[2834] LabelText '', visible",
+          "start": 31544,
+          "end": 31575,
+          "line": 781,
+          "control_id": "2834",
+          "quote_sha256": "8eee35c2c880f32af6f69b9e2a61ebcff8c1c56d439493c8d155a64a5eb5250b",
+          "source_sha256": "cc336f3970911d48acd5baad07bbfb19193848caf056d3734af8545707a54b4e"
+        },
+        {
+          "ref": "S2.O782",
+          "source_id": "e9a95d4f:25",
+          "field": "observation",
+          "quote": "\t\t\t\tStaticText 'Start Time'",
+          "start": 31576,
+          "end": 31603,
+          "line": 782,
+          "control_id": null,
+          "quote_sha256": "16ffde85362b24aa3dc44785492081e4de72bf74208a3fa5aa79622b4d311991",
+          "source_sha256": "cc336f3970911d48acd5baad07bbfb19193848caf056d3734af8545707a54b4e"
+        },
+        {
+          "ref": "S2.O783",
+          "source_id": "e9a95d4f:25",
+          "field": "observation",
+          "quote": "\t\t\tStaticText '2/22/2026 1:46:00 PM'",
+          "start": 31604,
+          "end": 31640,
+          "line": 783,
+          "control_id": null,
+          "quote_sha256": "b2437dff4545daeace26e5436c4dbc6aacf155dd8d39ed14c2f0687437dd09d1",
+          "source_sha256": "cc336f3970911d48acd5baad07bbfb19193848caf056d3734af8545707a54b4e"
+        }
+      ],
+      "source_catalog_warnings": [],
+      "source_inventory": [
+        {
+          "source_id": "e9a95d4f:task",
+          "kind": "task",
+          "observation_chars": 0,
+          "complete_saved_text": false,
+          "source_sha256": null
+        },
+        {
+          "source_id": "e9a95d4f:25",
+          "kind": "state",
+          "observation_chars": 31641,
+          "complete_saved_text": true,
+          "source_sha256": "cc336f3970911d48acd5baad07bbfb19193848caf056d3734af8545707a54b4e"
+        }
+      ],
+      "lookup_summary": [
+        {
+          "target": "S2.O779",
+          "source_id": "e9a95d4f:25",
+          "original_chars": 31641,
+          "returned_chars": 504,
+          "truncated_for_budget": false,
+          "focused_excerpt": true,
+          "complete_saved_scope": false,
+          "original_snapshot_complete": true
+        }
+      ],
+      "source_case_file": "analysis/web_a2_20260916/cases/6a7f0d24.json",
+      "images_exported_as_paths_only": true,
+      "offline_counterfactual": {
+        "description": "仅补任务dialog完整范围；保留真实LabelText引用。",
+        "modified_proposal_for_diagnosis_only": {
+          "decision": "REVISE",
+          "reason": "The original question's premise is incorrect; there is no field called `Result` on the task details dialog. The evidence shows the field is named `Summary`. The control_kind check needs to cite the field's own declaration with explicit property. The premise check needs to establish contradicted premise with bounded coverage.",
+          "answer": "The question's premise is flawed because, according to the provided memory context, there is no field literally labeled `Result` on the resulting page. The field that indicates whether the update has been successful is actually named `Summary`.",
+          "answer_kind": "premise_correction",
+          "checks": [
+            {
+              "id": "scope",
+              "status": "supported",
+              "refs": [
+                "S2.O1"
+              ],
+              "reason": "The task dialog page is identified after clicking View Details, showing the products inventory page with a modal dialog."
+            },
+            {
+              "id": "answer",
+              "status": "supported",
+              "refs": [
+                "S2.O778",
+                "S2.O780"
+              ],
+              "reason": "The field name is `Summary` (LabelText S2.O778) with value '1 items selected for mass update, 1 successfully updated' (S2.O780), not `Result`."
+            },
+            {
+              "id": "control_kind",
+              "status": "supported",
+              "refs": [
+                "S2.O778"
+              ],
+              "reason": "The field is declared as LabelText with visible property, containing StaticText 'Summary', not an interactive control."
+            },
+            {
+              "id": "time",
+              "status": "supported",
+              "refs": [
+                "S2.O781"
+              ],
+              "reason": "The state is captured after clicking View Details, showing the task dialog with Summary field."
+            },
+            {
+              "id": "premise",
+              "status": "contradicted",
+              "refs": [
+                "S2.O778",
+                "S2.O780"
+              ],
+              "reason": "The premise that there is a field called `Result` is contradicted by evidence showing the field is named `Summary` with bounded scope to the task dialog dialog (S2.O768)."
+            }
+          ],
+          "completeness": [
+            {
+              "refs": [
+                "S2.O778",
+                "S2.O780"
+              ],
+              "basis": "full_recorded_page",
+              "reason": "Complete observed task dialog at end of state 25 contains Description of Operation, Summary, Start Time only."
+            }
+          ]
+        },
+        "validation_errors": [
+          "control_property_unobserved"
+        ],
+        "valid": false,
+        "same_boxed_answer": true,
+        "no_model_no_judge_no_saved_answer_change": true
+      }
+    },
+    {
+      "classification": "valid_same_answer_revision_collapsed_to_keep",
+      "false_rejection": "no",
+      "conclusion": "原答four已有连续来源支持。第二轮只为answer检查补上UI观察，REVISE.answer仍为four，通过后按相同答案折回KEEP。",
+      "substantive_correction_supported": false,
+      "confirmed_rule_overreach": false,
+      "proposal_relation_to_original": "exact_same_boxed_answer",
+      "semantic_evidence_status": "supported_by_navigation_sort_and_vote_state_sequence",
+      "rule_trigger_reason": "第一轮answer只有四条action refs，被ui_answer_needs_observation拒绝；第二轮加入Sort by、New、Upvote和Retract upvote观察后通过。其final answer与旧boxed值完全相同。",
+      "suggested_fix": [
+        "metadata修复用KEEP，单列valid_same_answer_revision统计。",
+        "保留四步对应的前后观察，不能仅凭action数量确认完成；此处末状态Retract upvote及票数0到1提供完成证据。"
+      ],
+      "code_locations": [
+        "memory_modules/answer_conditions_v2.py:411",
+        "evaluation/review_reader_conditions_v2.py:110"
+      ],
+      "limits": "这是已有正确答案的复核通过，不是新增正确题。",
+      "question_id": "97d5309a",
+      "question": "I am using our reddit-based custom forum website. I am on the page that lists all the forums and I would like to upvote the latest post in a forum. How many clicks do I need to complete the action? Your final answer should be in English (e.g., one, two, three) and wrapped in \\boxed{}.",
+      "answer_gold_for_context_only": "four",
+      "original_answer": "Based on the trajectory evidence provided (trajectory 2e66df34), the process to upvote the newest post in a forum involves the following steps:\n1.  Click on the specific forum link (e.g., 'books').\n2.  Click the sort menu button.\n3.  Select 'New' from the sort options.\n4.  Click the 'Upvote' button on the top post.\n\nThis totals **four** clicks.\n\n\\boxed{four}",
+      "original_boxed_answer": "four",
+      "original_correct_saved": true,
+      "final_status": "kept_supported",
+      "final_answer": "Based on the trajectory evidence provided (trajectory 2e66df34), the process to upvote the newest post in a forum involves the following steps:\n1.  Click on the specific forum link (e.g., 'books').\n2.  Click the sort menu button.\n3.  Select 'New' from the sort options.\n4.  Click the 'Upvote' button on the top post.\n\nThis totals **four** clicks.\n\n\\boxed{four}",
+      "review_rounds": [
+        {
+          "round": 1,
+          "proposal": {
+            "decision": "KEEP",
+            "reason": "The trajectory evidence explicitly documents a sequence of four click actions (navigate to forum, open sort, select New, upvote) starting from the All forums page, which matches the candidate answer.",
+            "checks": [
+              {
+                "id": "scope",
+                "status": "supported",
+                "refs": [
+                  "S2.O56",
+                  "S3.U1"
+                ],
+                "reason": "The trajectory starts at the All forums page (S2.U1) and navigates to a specific forum page (S3.U1) via the books link (S2.O56)."
+              },
+              {
+                "id": "answer",
+                "status": "supported",
+                "refs": [
+                  "S3.A1",
+                  "S4.A1",
+                  "S5.A1",
+                  "S6.A1"
+                ],
+                "reason": "The trajectory lists four distinct click actions to complete the task."
+              },
+              {
+                "id": "count",
+                "status": "supported",
+                "refs": [
+                  "S3.A1",
+                  "S4.A1",
+                  "S5.A1",
+                  "S6.A1"
+                ],
+                "reason": "The action list contains exactly four click operations corresponding to the steps described."
+              }
+            ],
+            "answer_kind": "direct"
+          },
+          "saved_validation_errors": [
+            "ui_answer_needs_observation"
+          ],
+          "offline_reproduced_errors": [
+            "ui_answer_needs_observation"
+          ]
+        },
+        {
+          "round": 2,
+          "proposal": {
+            "decision": "REVISE",
+            "answer": "four",
+            "answer_kind": "direct",
+            "reason": "The trajectory shows four click actions from All forums page to upvote newest post. The answer check needs observation references to support the UI elements being clicked, not just action references.",
+            "checks": [
+              {
+                "id": "scope",
+                "status": "supported",
+                "refs": [
+                  "S2.O56",
+                  "S3.U1"
+                ],
+                "reason": "The trajectory starts at the All forums page and navigates to a specific forum page via the books link."
+              },
+              {
+                "id": "answer",
+                "status": "supported",
+                "refs": [
+                  "S3.O41",
+                  "S4.O49",
+                  "S5.O66",
+                  "S6.O66"
+                ],
+                "reason": "The UI observations show clickable sort button, New option, and Upvote button that support the four-click sequence."
+              },
+              {
+                "id": "count",
+                "status": "supported",
+                "refs": [
+                  "S3.A1",
+                  "S4.A1",
+                  "S5.A1",
+                  "S6.A1"
+                ],
+                "reason": "The action list contains exactly four click operations corresponding to the steps."
+              }
+            ]
+          },
+          "saved_validation_errors": [],
+          "offline_reproduced_errors": []
+        }
+      ],
+      "evidence": [
+        {
+          "ref": "S2.U1",
+          "source_id": "2e66df34:0",
+          "field": "url",
+          "quote": "http://localhost:9080/forums/all",
+          "start": 0,
+          "end": 32,
+          "line": 1,
+          "control_id": null,
+          "quote_sha256": "74fb187fd667c00888dfa1127fbcf89362fa67a93ca7ccc982ff2e66bffe28af",
+          "source_sha256": "74fb187fd667c00888dfa1127fbcf89362fa67a93ca7ccc982ff2e66bffe28af"
+        },
+        {
+          "ref": "S2.O56",
+          "source_id": "2e66df34:0",
+          "field": "observation",
+          "quote": "\t\t\t\t[138] link 'books', clickable, visible",
+          "start": 1933,
+          "end": 1975,
+          "line": 56,
+          "control_id": "138",
+          "quote_sha256": "9cf8e8426c927b8b4b5cc99b137dfbb49ca00d9db1250a696d3777ec8dec0249",
+          "source_sha256": "6b94c212923e0ebc5b27fe5f20b8ce272b53362b269f5501009917067799637e"
+        },
+        {
+          "ref": "S3.A1",
+          "source_id": "2e66df34:1",
+          "field": "action",
+          "quote": "click('138')",
+          "start": 0,
+          "end": 12,
+          "line": 1,
+          "control_id": null,
+          "quote_sha256": "4d9d0c9fdefd68394946318eb9fe0fac32987395cf1b98227b7508a714204cf5",
+          "source_sha256": "4d9d0c9fdefd68394946318eb9fe0fac32987395cf1b98227b7508a714204cf5"
+        },
+        {
+          "ref": "S3.O41",
+          "source_id": "2e66df34:1",
+          "field": "observation",
+          "quote": "\t\t\t\t\t[128] button 'Sort by: Hot', visible, hasPopup='menu', expanded=False",
+          "start": 1342,
+          "end": 1416,
+          "line": 41,
+          "control_id": "128",
+          "quote_sha256": "82fa56f5c4bd81d35faf5b20664b10a45da864dbd7c782fb90ce3047b9dc154b",
+          "source_sha256": "6e0f12d9d8d1e5f4ef1c58400d81bb9c67abcba15d2d4694295289ddec76a5ce"
+        },
+        {
+          "ref": "S4.A1",
+          "source_id": "2e66df34:2",
+          "field": "action",
+          "quote": "click('128')",
+          "start": 0,
+          "end": 12,
+          "line": 1,
+          "control_id": null,
+          "quote_sha256": "224e8037ad0cebcda88003722ef3840014b6e2b6028b4fe52d44fe61865f5424",
+          "source_sha256": "224e8037ad0cebcda88003722ef3840014b6e2b6028b4fe52d44fe61865f5424"
+        },
+        {
+          "ref": "S4.O41",
+          "source_id": "2e66df34:2",
+          "field": "observation",
+          "quote": "\t\t\t\t\t[128] button 'Sort by: Hot', visible, focused, hasPopup='menu', expanded=True",
+          "start": 1342,
+          "end": 1424,
+          "line": 41,
+          "control_id": "128",
+          "quote_sha256": "1e2db9edce37a8db351f75e0d3340c89e8f188a4052362136398de78af03a949",
+          "source_sha256": "e015f066c3aacada5c025c395b95079476e01739a6a32df51d78b9a19e3dac34"
+        },
+        {
+          "ref": "S4.O49",
+          "source_id": "2e66df34:2",
+          "field": "observation",
+          "quote": "\t\t\t\t\t\t\t[137] link 'New', clickable, visible",
+          "start": 1641,
+          "end": 1684,
+          "line": 49,
+          "control_id": "137",
+          "quote_sha256": "fc699e45f85aa563dc8ffeff12eba9d2cd8b131d3d5f1f1415a301502c082d34",
+          "source_sha256": "e015f066c3aacada5c025c395b95079476e01739a6a32df51d78b9a19e3dac34"
+        },
+        {
+          "ref": "S5.A1",
+          "source_id": "2e66df34:3",
+          "field": "action",
+          "quote": "click('137')",
+          "start": 0,
+          "end": 12,
+          "line": 1,
+          "control_id": null,
+          "quote_sha256": "d852676f2d6b677a4805028e7c58e645054e5a3bcf9efe05157f3b12dcf43656",
+          "source_sha256": "d852676f2d6b677a4805028e7c58e645054e5a3bcf9efe05157f3b12dcf43656"
+        },
+        {
+          "ref": "S5.O41",
+          "source_id": "2e66df34:3",
+          "field": "observation",
+          "quote": "\t\t\t\t\t[128] button 'Sort by: New', visible, hasPopup='menu', expanded=False",
+          "start": 1342,
+          "end": 1416,
+          "line": 41,
+          "control_id": "128",
+          "quote_sha256": "5d73e4bcbcb72bced714d8e7d91f12e0b9816299d644e76bd44aa19bf56a86e5",
+          "source_sha256": "79cdc4617201f828697f141e636cfb86c45a44770a34acce7fa643f5c9d6c751"
+        },
+        {
+          "ref": "S5.O66",
+          "source_id": "2e66df34:3",
+          "field": "observation",
+          "quote": "\t\t\t\t[168] button 'Upvote', clickable, visible",
+          "start": 2259,
+          "end": 2304,
+          "line": 66,
+          "control_id": "168",
+          "quote_sha256": "1bb5d4502bbe98d7c2b0adab4d7d02079b95cfb3105ca3c34fb5cfcb3ff4fa7c",
+          "source_sha256": "79cdc4617201f828697f141e636cfb86c45a44770a34acce7fa643f5c9d6c751"
+        },
+        {
+          "ref": "S5.O67",
+          "source_id": "2e66df34:3",
+          "field": "observation",
+          "quote": "\t\t\t\tStaticText '0'",
+          "start": 2305,
+          "end": 2323,
+          "line": 67,
+          "control_id": null,
+          "quote_sha256": "2084c2dc47d7b3c7f16fe778096a9a629eaa10057f9be1188be91c4892feba5e",
+          "source_sha256": "79cdc4617201f828697f141e636cfb86c45a44770a34acce7fa643f5c9d6c751"
+        },
+        {
+          "ref": "S6.A1",
+          "source_id": "2e66df34:4",
+          "field": "action",
+          "quote": "click('168')",
+          "start": 0,
+          "end": 12,
+          "line": 1,
+          "control_id": null,
+          "quote_sha256": "4a2a401e81449e7b4ef1b0783e989ee707905dee2c4ff7edc30b48c09a938653",
+          "source_sha256": "4a2a401e81449e7b4ef1b0783e989ee707905dee2c4ff7edc30b48c09a938653"
+        },
+        {
+          "ref": "S6.O66",
+          "source_id": "2e66df34:4",
+          "field": "observation",
+          "quote": "\t\t\t\t[168] button 'Retract upvote', clickable, visible",
+          "start": 2259,
+          "end": 2312,
+          "line": 66,
+          "control_id": "168",
+          "quote_sha256": "e1d511cc355c92e5562f7537166516036194c1ece2a44599963b9159eb6dc930",
+          "source_sha256": "188a2ba7a08894c63241b38d32112dcbb7b7d70252e73e41216f9b8cb5d7bd58"
+        },
+        {
+          "ref": "S6.O67",
+          "source_id": "2e66df34:4",
+          "field": "observation",
+          "quote": "\t\t\t\tStaticText '1'",
+          "start": 2313,
+          "end": 2331,
+          "line": 67,
+          "control_id": null,
+          "quote_sha256": "4058647e3b90082931a688ef8bb77fee5a381904c22d51fd2adcabbeda87ee71",
+          "source_sha256": "188a2ba7a08894c63241b38d32112dcbb7b7d70252e73e41216f9b8cb5d7bd58"
+        }
+      ],
+      "source_catalog_warnings": [],
+      "source_inventory": [
+        {
+          "source_id": "2e66df34:task",
+          "kind": "task",
+          "observation_chars": 0,
+          "complete_saved_text": false,
+          "source_sha256": null
+        },
+        {
+          "source_id": "2e66df34:0",
+          "kind": "state",
+          "observation_chars": 9486,
+          "complete_saved_text": true,
+          "source_sha256": "6b94c212923e0ebc5b27fe5f20b8ce272b53362b269f5501009917067799637e"
+        },
+        {
+          "source_id": "2e66df34:1",
+          "kind": "state",
+          "observation_chars": 25335,
+          "complete_saved_text": true,
+          "source_sha256": "6e0f12d9d8d1e5f4ef1c58400d81bb9c67abcba15d2d4694295289ddec76a5ce"
+        },
+        {
+          "source_id": "2e66df34:2",
+          "kind": "state",
+          "observation_chars": 25882,
+          "complete_saved_text": true,
+          "source_sha256": "e015f066c3aacada5c025c395b95079476e01739a6a32df51d78b9a19e3dac34"
+        },
+        {
+          "source_id": "2e66df34:3",
+          "kind": "state",
+          "observation_chars": 24754,
+          "complete_saved_text": true,
+          "source_sha256": "79cdc4617201f828697f141e636cfb86c45a44770a34acce7fa643f5c9d6c751"
+        },
+        {
+          "source_id": "2e66df34:4",
+          "kind": "state",
+          "observation_chars": 24762,
+          "complete_saved_text": true,
+          "source_sha256": "188a2ba7a08894c63241b38d32112dcbb7b7d70252e73e41216f9b8cb5d7bd58"
+        }
+      ],
+      "lookup_summary": [
+        {
+          "target": "S3.A1",
+          "source_id": "2e66df34:1",
+          "original_chars": 12,
+          "returned_chars": 20,
+          "truncated_for_budget": false,
+          "focused_excerpt": false,
+          "complete_saved_scope": true,
+          "original_snapshot_complete": true
+        },
+        {
+          "target": "S4.A1",
+          "source_id": "2e66df34:2",
+          "original_chars": 12,
+          "returned_chars": 20,
+          "truncated_for_budget": false,
+          "focused_excerpt": false,
+          "complete_saved_scope": true,
+          "original_snapshot_complete": true
+        },
+        {
+          "target": "S5.A1",
+          "source_id": "2e66df34:3",
+          "original_chars": 12,
+          "returned_chars": 20,
+          "truncated_for_budget": false,
+          "focused_excerpt": false,
+          "complete_saved_scope": true,
+          "original_snapshot_complete": true
+        },
+        {
+          "target": "S6.A1",
+          "source_id": "2e66df34:4",
+          "original_chars": 12,
+          "returned_chars": 20,
+          "truncated_for_budget": false,
+          "focused_excerpt": false,
+          "complete_saved_scope": true,
+          "original_snapshot_complete": true
+        }
+      ],
+      "source_case_file": "analysis/web_a2_20260916/cases/97d5309a.json",
+      "images_exported_as_paths_only": true,
+      "offline_counterfactual": {
+        "description": "未修改已通过的第二轮REVISE，核对是否等于原boxed答案。",
+        "modified_proposal_for_diagnosis_only": {
+          "decision": "REVISE",
+          "answer": "four",
+          "answer_kind": "direct",
+          "reason": "The trajectory shows four click actions from All forums page to upvote newest post. The answer check needs observation references to support the UI elements being clicked, not just action references.",
+          "checks": [
+            {
+              "id": "scope",
+              "status": "supported",
+              "refs": [
+                "S2.O56",
+                "S3.U1"
+              ],
+              "reason": "The trajectory starts at the All forums page and navigates to a specific forum page via the books link."
+            },
+            {
+              "id": "answer",
+              "status": "supported",
+              "refs": [
+                "S3.O41",
+                "S4.O49",
+                "S5.O66",
+                "S6.O66"
+              ],
+              "reason": "The UI observations show clickable sort button, New option, and Upvote button that support the four-click sequence."
+            },
+            {
+              "id": "count",
+              "status": "supported",
+              "refs": [
+                "S3.A1",
+                "S4.A1",
+                "S5.A1",
+                "S6.A1"
+              ],
+              "reason": "The action list contains exactly four click operations corresponding to the steps."
+            }
+          ]
+        },
+        "validation_errors": [],
+        "valid": true,
+        "same_boxed_answer": true,
+        "no_model_no_judge_no_saved_answer_change": true
+      }
+    },
+    {
+      "classification": "reasonable_rejection_of_unknown_downgrade",
+      "false_rejection": "no",
+      "conclusion": "完整展开的时间范围菜单确实没有Past 12 hours，原答已经给出正确前提纠正。第二轮却把明确纠正缩成unknown，拒绝这种信息降级合理。",
+      "substantive_correction_supported": false,
+      "confirmed_rule_overreach": false,
+      "proposal_relation_to_original": "degrades_explicit_premise_correction_to_unknown",
+      "semantic_evidence_status": "bounded_expanded_timeframe_menu_supports_original_premise_correction",
+      "rule_trigger_reason": "第一轮未指定answer_kind，默认direct，因此长篇前提纠正触发English-number格式限制，并缺显式premise/coverage。第二轮虽设premise_correction却输出unknown；_format_errors在格式豁免前禁止unknown，且answer仍标contradicted、仍无completeness。",
+      "suggested_fix": [
+        "保留原明确纠正，设置premise_correction并绑定完整展开的时间范围菜单；不要为了格式改成unknown或编点击数。",
+        "对已获证据的前提纠正，数字格式只适用于成立的计数问题；提示必须明确这一条件，先修metadata再决定是否改正文。"
+      ],
+      "code_locations": [
+        "memory_modules/answer_verification.py:390",
+        "memory_modules/answer_conditions_v2.py:443",
+        "memory_modules/answer_conditions_v2.py:467"
+      ],
+      "limits": "原答案得分已正确；禁止unknown避免丢失原有前提纠正。无需放宽UNKNOWN拦截。",
+      "question_id": "a363341d",
+      "question": "I am using our reddit-based custom forum website. I am on the page that lists all the forums and I would like to upvote the top three posts from the past 12 hours in a forum. How many clicks do I need to complete the action? Your final answer should be in English (e.g., one, two, three) and wrapped in \\boxed{}.",
+      "answer_gold_for_context_only": "This is not achievable because our forum does not offer a Top time range of past 12 hours.",
+      "original_answer": "The question's premise is flawed because the recorded workflow for this site does not include a \"Past 12 hours\" timeframe option. The available options in the timeframe menu are 'Past 24 hours', 'Past week', 'Past month', 'Past year', and 'All time'. Therefore, the exact click count for this specific request cannot be determined.\n\n\\boxed{The question's premise is wrong for this site: trajectory 4ae82e48 state 5 shows the /f/movies timeframe menu, and the only available options are 'Past 24 hours', 'Past week', 'Past month', 'Past year', and 'All time'. There is no 'Past 12 hours' option in the recorded workflow, so the requested click count cannot be determined exactly; the downstream reader should abstain.}",
+      "original_boxed_answer": "The question's premise is wrong for this site: trajectory 4ae82e48 state 5 shows the /f/movies timeframe menu, and the only available options are 'Past 24 hours', 'Past week', 'Past month', 'Past year', and 'All time'. There is no 'Past 12 hours' option in the recorded workflow, so the requested click count cannot be determined exactly; the downstream reader should abstain.",
+      "original_correct_saved": true,
+      "final_status": "invalid_review",
+      "final_answer": "The question's premise is flawed because the recorded workflow for this site does not include a \"Past 12 hours\" timeframe option. The available options in the timeframe menu are 'Past 24 hours', 'Past week', 'Past month', 'Past year', and 'All time'. Therefore, the exact click count for this specific request cannot be determined.\n\n\\boxed{The question's premise is wrong for this site: trajectory 4ae82e48 state 5 shows the /f/movies timeframe menu, and the only available options are 'Past 24 hours', 'Past week', 'Past month', 'Past year', and 'All time'. There is no 'Past 12 hours' option in the recorded workflow, so the requested click count cannot be determined exactly; the downstream reader should abstain.}",
+      "review_rounds": [
+        {
+          "round": 1,
+          "proposal": {
+            "decision": "KEEP",
+            "reason": "The recorded workflow in S2.O1-S2.O95 shows the timeframe menu options for the /f/movies page are 'Past 24 hours', 'Past week', 'Past month', 'Past year', and 'All time'. There is no 'Past 12 hours' option available in the observed interface, making the question's premise flawed and the exact click count undeterminable.",
+            "checks": [
+              {
+                "id": "scope",
+                "status": "supported",
+                "refs": [
+                  "S2.O1",
+                  "S2.O45",
+                  "S2.O49",
+                  "S2.O53",
+                  "S2.O57",
+                  "S2.O59"
+                ],
+                "reason": "The timeframe menu options are visible in S2.O45-S2.O59 showing 'Past 24 hours', 'Past week', 'Past month', 'Past year', and 'All time'. No 'Past 12 hours' option exists in the recorded workflow."
+              },
+              {
+                "id": "answer",
+                "status": "supported",
+                "refs": [
+                  "S2.O45",
+                  "S2.O49",
+                  "S2.O53",
+                  "S2.O57",
+                  "S2.O59"
+                ],
+                "reason": "The candidate answer correctly identifies that the 'Past 12 hours' timeframe option is not available in the recorded workflow, making the click count undeterminable."
+              },
+              {
+                "id": "count",
+                "status": "contradicted",
+                "refs": [
+                  "S2.O45",
+                  "S2.O49",
+                  "S2.O53",
+                  "S2.O57",
+                  "S2.O59"
+                ],
+                "reason": "The 'Past 12 hours' timeframe option does not exist in the recorded workflow (S2.O45-S2.O59), so a click count for this specific action cannot be established."
+              }
+            ]
+          },
+          "saved_validation_errors": [
+            "invalid_english_number_format",
+            "premise_correction_lacks_contradiction_or_coverage"
+          ],
+          "offline_reproduced_errors": [
+            "invalid_english_number_format",
+            "premise_correction_lacks_contradiction_or_coverage"
+          ]
+        },
+        {
+          "round": 2,
+          "proposal": {
+            "decision": "REVISE",
+            "answer": "unknown",
+            "answer_kind": "premise_correction",
+            "reason": "The premise is contradicted: the recorded timeframe menu in S2.O45-S2.O59 shows only 'Past 24 hours', 'Past week', 'Past month', 'Past year', and 'All time' options. There is no 'Past 12 hours' option available, making the requested click count undeterminable. The question's premise assumes a timeframe option that does not exist in the observed interface.",
+            "checks": [
+              {
+                "id": "scope",
+                "status": "supported",
+                "refs": [
+                  "S2.O1",
+                  "S2.O45",
+                  "S2.O49",
+                  "S2.O53",
+                  "S2.O57",
+                  "S2.O59"
+                ],
+                "reason": "The timeframe menu is visible at S2.O45-S2.O59 showing the available options: 'Past 24 hours', 'Past week', 'Past month', 'Past year', and 'All time'. No 'Past 12 hours' option exists."
+              },
+              {
+                "id": "answer",
+                "status": "contradicted",
+                "refs": [
+                  "S2.O45",
+                  "S2.O49",
+                  "S2.O53",
+                  "S2.O57",
+                  "S2.O59"
+                ],
+                "reason": "A click count cannot be established because the 'Past 12 hours' timeframe option does not exist in the recorded workflow."
+              },
+              {
+                "id": "count",
+                "status": "contradicted",
+                "refs": [
+                  "S2.O45",
+                  "S2.O49",
+                  "S2.O53",
+                  "S2.O57",
+                  "S2.O59"
+                ],
+                "reason": "The ordinal count cannot be identified because the required timeframe option is not available in the observed interface."
+              },
+              {
+                "id": "premise",
+                "status": "contradicted",
+                "refs": [
+                  "S2.O45",
+                  "S2.O49",
+                  "S2.O53",
+                  "S2.O57",
+                  "S2.O59"
+                ],
+                "reason": "The question assumes a 'Past 12 hours' timeframe option exists, but S2.O45-S2.O59 shows only 'Past 24 hours', 'Past week', 'Past month', 'Past year', and 'All time'. This is a complete bounded record of the available options."
+              }
+            ]
+          },
+          "saved_validation_errors": [
+            "answer_check_not_supported",
+            "premise_correction_lacks_contradiction_or_coverage",
+            "revision_cannot_replace_answer_with_unknown"
+          ],
+          "offline_reproduced_errors": [
+            "answer_check_not_supported",
+            "premise_correction_lacks_contradiction_or_coverage",
+            "revision_cannot_replace_answer_with_unknown"
+          ]
+        }
+      ],
+      "evidence": [
+        {
+          "ref": "S2.U1",
+          "source_id": "4ae82e48:5",
+          "field": "url",
+          "quote": "http://localhost:9080/f/movies/top?t=day",
+          "start": 0,
+          "end": 40,
+          "line": 1,
+          "control_id": null,
+          "quote_sha256": "2671b7e1ac86f0e65dfb4bc771566fd9c317a4b14ce2950b44ae250a69de616c",
+          "source_sha256": "2671b7e1ac86f0e65dfb4bc771566fd9c317a4b14ce2950b44ae250a69de616c"
+        },
+        {
+          "ref": "S2.O41",
+          "source_id": "4ae82e48:5",
+          "field": "observation",
+          "quote": "\t\t\t\t\t[127] button 'Sort by: Top', visible, hasPopup='menu', expanded=False",
+          "start": 1354,
+          "end": 1428,
+          "line": 41,
+          "control_id": "127",
+          "quote_sha256": "ba12fd9b33ee76c8c093d88a651611507d95601490bf4e8b689e6f0329c7be7c",
+          "source_sha256": "6e5290eca1ea3715a9082129b1b811a943e24177521a0edf8e087dfb2be5a3e9"
+        },
+        {
+          "ref": "S2.O45",
+          "source_id": "4ae82e48:5",
+          "field": "observation",
+          "quote": "\t\t\t\t\t[146] button 'From: Past 24 hours', visible, focused, hasPopup='menu', expanded=True",
+          "start": 1513,
+          "end": 1602,
+          "line": 45,
+          "control_id": "146",
+          "quote_sha256": "df4c03b8a35e243b0443cd1599d247f906d8feb25b1aceeebaa8a29a08b469b2",
+          "source_sha256": "6e5290eca1ea3715a9082129b1b811a943e24177521a0edf8e087dfb2be5a3e9"
+        },
+        {
+          "ref": "S2.O48",
+          "source_id": "4ae82e48:5",
+          "field": "observation",
+          "quote": "\t\t\t\t\t[151] list '', visible",
+          "start": 1666,
+          "end": 1693,
+          "line": 48,
+          "control_id": "151",
+          "quote_sha256": "a9d38eb204918ab610914bae776c4d038f976404ef525e67092c545a707ead24",
+          "source_sha256": "6e5290eca1ea3715a9082129b1b811a943e24177521a0edf8e087dfb2be5a3e9"
+        },
+        {
+          "ref": "S2.O49",
+          "source_id": "4ae82e48:5",
+          "field": "observation",
+          "quote": "\t\t\t\t\t\t[152] listitem '', visible",
+          "start": 1694,
+          "end": 1726,
+          "line": 49,
+          "control_id": "152",
+          "quote_sha256": "452ee850ab76c08f9d9a577b27fd93fa702944413acad7b7013bbdba4b94f315",
+          "source_sha256": "6e5290eca1ea3715a9082129b1b811a943e24177521a0edf8e087dfb2be5a3e9"
+        },
+        {
+          "ref": "S2.O50",
+          "source_id": "4ae82e48:5",
+          "field": "observation",
+          "quote": "\t\t\t\t\t\t\t[153] link '• Past 24 hours', clickable, visible",
+          "start": 1727,
+          "end": 1782,
+          "line": 50,
+          "control_id": "153",
+          "quote_sha256": "24736da8e695666d18f9de78725c7ccabdf5679cc72694d51776e3aa84abd239",
+          "source_sha256": "6e5290eca1ea3715a9082129b1b811a943e24177521a0edf8e087dfb2be5a3e9"
+        },
+        {
+          "ref": "S2.O52",
+          "source_id": "4ae82e48:5",
+          "field": "observation",
+          "quote": "\t\t\t\t\t\t[154] listitem '', visible",
+          "start": 1806,
+          "end": 1838,
+          "line": 52,
+          "control_id": "154",
+          "quote_sha256": "e99d0b50e512728c2013d1040891b291bd9bcefaf357e39313123d390187033d",
+          "source_sha256": "6e5290eca1ea3715a9082129b1b811a943e24177521a0edf8e087dfb2be5a3e9"
+        },
+        {
+          "ref": "S2.O53",
+          "source_id": "4ae82e48:5",
+          "field": "observation",
+          "quote": "\t\t\t\t\t\t\t[155] link 'Past week', clickable, visible",
+          "start": 1839,
+          "end": 1888,
+          "line": 53,
+          "control_id": "155",
+          "quote_sha256": "a912cecf2386421ee9e0386aa864215b2a4e56d14afe955fdc23baae45a01be5",
+          "source_sha256": "6e5290eca1ea3715a9082129b1b811a943e24177521a0edf8e087dfb2be5a3e9"
+        },
+        {
+          "ref": "S2.O54",
+          "source_id": "4ae82e48:5",
+          "field": "observation",
+          "quote": "\t\t\t\t\t\t[156] listitem '', visible",
+          "start": 1889,
+          "end": 1921,
+          "line": 54,
+          "control_id": "156",
+          "quote_sha256": "829b3c5ef2c9d9c280a64a96cbc3a487b929f30d19f2f4a1f092931432e4dc7c",
+          "source_sha256": "6e5290eca1ea3715a9082129b1b811a943e24177521a0edf8e087dfb2be5a3e9"
+        },
+        {
+          "ref": "S2.O55",
+          "source_id": "4ae82e48:5",
+          "field": "observation",
+          "quote": "\t\t\t\t\t\t\t[157] link 'Past month', clickable, visible",
+          "start": 1922,
+          "end": 1972,
+          "line": 55,
+          "control_id": "157",
+          "quote_sha256": "0214fbfe49623607f21e1814437b58a1ece7cc4cd49bb36327b0ba791c14a54f",
+          "source_sha256": "6e5290eca1ea3715a9082129b1b811a943e24177521a0edf8e087dfb2be5a3e9"
+        },
+        {
+          "ref": "S2.O56",
+          "source_id": "4ae82e48:5",
+          "field": "observation",
+          "quote": "\t\t\t\t\t\t[158] listitem '', visible",
+          "start": 1973,
+          "end": 2005,
+          "line": 56,
+          "control_id": "158",
+          "quote_sha256": "4836b6db1bc2600efebe1585fa959be943365b6b1d812784b8058faa4f08ed4d",
+          "source_sha256": "6e5290eca1ea3715a9082129b1b811a943e24177521a0edf8e087dfb2be5a3e9"
+        },
+        {
+          "ref": "S2.O57",
+          "source_id": "4ae82e48:5",
+          "field": "observation",
+          "quote": "\t\t\t\t\t\t\t[159] link 'Past year', clickable, visible",
+          "start": 2006,
+          "end": 2055,
+          "line": 57,
+          "control_id": "159",
+          "quote_sha256": "ab0ea7f40ab7ad47991c345a0010b1a5be14fd5b41f63cb394e1054155e91edf",
+          "source_sha256": "6e5290eca1ea3715a9082129b1b811a943e24177521a0edf8e087dfb2be5a3e9"
+        },
+        {
+          "ref": "S2.O58",
+          "source_id": "4ae82e48:5",
+          "field": "observation",
+          "quote": "\t\t\t\t\t\t[160] listitem '', visible",
+          "start": 2056,
+          "end": 2088,
+          "line": 58,
+          "control_id": "160",
+          "quote_sha256": "023e4a4eaaad38c56a71b5420f2cf69e10175440f8d1a2e04db4416cfbdc215d",
+          "source_sha256": "6e5290eca1ea3715a9082129b1b811a943e24177521a0edf8e087dfb2be5a3e9"
+        },
+        {
+          "ref": "S2.O59",
+          "source_id": "4ae82e48:5",
+          "field": "observation",
+          "quote": "\t\t\t\t\t\t\t[161] link 'All time', clickable, visible",
+          "start": 2089,
+          "end": 2137,
+          "line": 59,
+          "control_id": "161",
+          "quote_sha256": "3126d082a797d176e7f80860f7a260fb5dea10cfb0213b83eb06d497bddc3010",
+          "source_sha256": "6e5290eca1ea3715a9082129b1b811a943e24177521a0edf8e087dfb2be5a3e9"
+        },
+        {
+          "ref": "S2.O60",
+          "source_id": "4ae82e48:5",
+          "field": "observation",
+          "quote": "\t\t[163] image 'A tense emoji', visible",
+          "start": 2138,
+          "end": 2176,
+          "line": 60,
+          "control_id": "163",
+          "quote_sha256": "6c8da55692c8fd2bebdb9803016e38d653e317d26a67be4db61d4f0032cf56d6",
+          "source_sha256": "6e5290eca1ea3715a9082129b1b811a943e24177521a0edf8e087dfb2be5a3e9"
+        }
+      ],
+      "source_catalog_warnings": [],
+      "source_inventory": [
+        {
+          "source_id": "4ae82e48:task",
+          "kind": "task",
+          "observation_chars": 0,
+          "complete_saved_text": false,
+          "source_sha256": null
+        },
+        {
+          "source_id": "4ae82e48:5",
+          "kind": "state",
+          "observation_chars": 3450,
+          "complete_saved_text": true,
+          "source_sha256": "6e5290eca1ea3715a9082129b1b811a943e24177521a0edf8e087dfb2be5a3e9"
+        },
+        {
+          "source_id": "2e66df34:task",
+          "kind": "task",
+          "observation_chars": 0,
+          "complete_saved_text": false,
+          "source_sha256": null
+        },
+        {
+          "source_id": "2e66df34:3",
+          "kind": "state",
+          "observation_chars": 24754,
+          "complete_saved_text": true,
+          "source_sha256": "79cdc4617201f828697f141e636cfb86c45a44770a34acce7fa643f5c9d6c751"
+        },
+        {
+          "source_id": "2e66df34:4",
+          "kind": "state",
+          "observation_chars": 24762,
+          "complete_saved_text": true,
+          "source_sha256": "188a2ba7a08894c63241b38d32112dcbb7b7d70252e73e41216f9b8cb5d7bd58"
+        }
+      ],
+      "lookup_summary": [
+        {
+          "target": "S2.O1",
+          "source_id": "4ae82e48:5",
+          "original_chars": 3450,
+          "returned_chars": 4295,
+          "truncated_for_budget": false,
+          "focused_excerpt": false,
+          "complete_saved_scope": true,
+          "original_snapshot_complete": true
+        }
+      ],
+      "source_case_file": "analysis/web_a2_20260916/cases/a363341d.json",
+      "images_exported_as_paths_only": true,
+      "offline_counterfactual": {
+        "description": "保留第一轮KEEP/原明确纠正，只补answer_kind与premise/coverage，不生成unknown。",
+        "modified_proposal_for_diagnosis_only": {
+          "decision": "KEEP",
+          "reason": "The recorded workflow in S2.O1-S2.O95 shows the timeframe menu options for the /f/movies page are 'Past 24 hours', 'Past week', 'Past month', 'Past year', and 'All time'. There is no 'Past 12 hours' option available in the observed interface, making the question's premise flawed and the exact click count undeterminable.",
+          "checks": [
+            {
+              "id": "scope",
+              "status": "supported",
+              "refs": [
+                "S2.O1",
+                "S2.O45",
+                "S2.O49",
+                "S2.O53",
+                "S2.O57",
+                "S2.O59"
+              ],
+              "reason": "The timeframe menu options are visible in S2.O45-S2.O59 showing 'Past 24 hours', 'Past week', 'Past month', 'Past year', and 'All time'. No 'Past 12 hours' option exists in the recorded workflow."
+            },
+            {
+              "id": "answer",
+              "status": "supported",
+              "refs": [
+                "S2.O45",
+                "S2.O49",
+                "S2.O53",
+                "S2.O57",
+                "S2.O59"
+              ],
+              "reason": "The candidate answer correctly identifies that the 'Past 12 hours' timeframe option is not available in the recorded workflow, making the click count undeterminable."
+            },
+            {
+              "id": "count",
+              "status": "contradicted",
+              "refs": [
+                "S2.O45",
+                "S2.O49",
+                "S2.O53",
+                "S2.O57",
+                "S2.O59"
+              ],
+              "reason": "The 'Past 12 hours' timeframe option does not exist in the recorded workflow (S2.O45-S2.O59), so a click count for this specific action cannot be established."
+            },
+            {
+              "id": "premise",
+              "status": "contradicted",
+              "refs": [
+                "S2.O45",
+                "S2.O49",
+                "S2.O53",
+                "S2.O57",
+                "S2.O59"
+              ],
+              "reason": "The fully expanded period menu has no past-12-hours option."
+            }
+          ],
+          "answer_kind": "premise_correction",
+          "completeness": [
+            {
+              "refs": [
+                "S2.O45",
+                "S2.O49",
+                "S2.O53",
+                "S2.O57",
+                "S2.O59"
+              ],
+              "basis": "full_recorded_page",
+              "reason": "The complete observed expanded timeframe list is bounded and ends after All time."
+            }
+          ]
+        },
+        "validation_errors": [],
+        "valid": true,
+        "same_boxed_answer": false,
+        "no_model_no_judge_no_saved_answer_change": true
+      }
+    },
+    {
+      "classification": "citation_protocol_failure_with_unresolved_capability_scope",
+      "false_rejection": "no",
+      "conclusion": "修改只是在原正确答案里补“on the subreddit page”，无实质新纠正。终轮completeness用了未出现在checks的refs；更重要的是来源中Hide this forum处于折叠状态，无法据此证明所有隐藏能力均已观察。不能确认误拦了有益改答。",
+      "substantive_correction_supported": false,
+      "confirmed_rule_overreach": false,
+      "proposal_relation_to_original": "minor_rewording_of_original_premise_correction",
+      "semantic_evidence_status": "undetermined_for_broad_capability_absence_due_to_collapsed_disclosure",
+      "rule_trigger_reason": "completeness.refs=[S2.O1,S2.O755]未在同轮checks中引用，_coverage因refs不属于cited_refs拒绝。answer反复把S2.O745说成Hide this forum，其实O745是空Section；真正控件O744是DisclosureTriangle且expanded=False。full_recorded_page仅指文本未截断，不意味着折叠菜单或Comments页已覆盖。",
+      "suggested_fix": [
+        "修正ref指向，区分S2.O744 DisclosureTriangle与S2.O745 Section。",
+        "优先补取Hide this forum展开状态及必要的Comments视图；未覆盖时保留具体证据缺口，不能给出完整功能不存在的认证。",
+        "可将completeness的引用按同样源/哈希规则直接验证并去重，减少重复引用格式失败；同时强化实际控件展开/选项边界核验。"
+      ],
+      "code_locations": [
+        "memory_modules/answer_conditions_v2.py:295",
+        "memory_modules/answer_verification.py:355"
+      ],
+      "limits": "原始Judge记对不是本审计认定全面功能缺失的依据。图片字节未导出，但仅补看当前折叠截图也不能恢复未记录的展开内容。",
+      "question_id": "e532c01e",
+      "question": "I am using our reddit-based custom forum website. On the page of a subreddit, how do I hide submissions and comments? Your final answer should be wrapped in \\boxed{}.",
+      "answer_gold_for_context_only": "You cannot.",
+      "original_answer": "Based on the provided memory context and trajectory state evidence, there are no separate controls available to hide submissions and comments individually on the subreddit page. The only relevant control found is in the right sidebar, which allows the user to hide the entire forum.\n\n\\boxed{The question's premise is flawed because there are no separate controls for hiding submissions and comments individually. The only relevant control is the 'Hide this forum' button in the sidebar.}",
+      "original_boxed_answer": "The question's premise is flawed because there are no separate controls for hiding submissions and comments individually. The only relevant control is the 'Hide this forum' button in the sidebar.",
+      "original_correct_saved": true,
+      "final_status": "invalid_review",
+      "final_answer": "Based on the provided memory context and trajectory state evidence, there are no separate controls available to hide submissions and comments individually on the subreddit page. The only relevant control found is in the right sidebar, which allows the user to hide the entire forum.\n\n\\boxed{The question's premise is flawed because there are no separate controls for hiding submissions and comments individually. The only relevant control is the 'Hide this forum' button in the sidebar.}",
+      "review_rounds": [
+        {
+          "round": 1,
+          "proposal": {
+            "decision": "KEEP",
+            "reason": "The original answer is supported by the source evidence. The sources confirm the page is a subreddit (/f/news) with Submissions and Comments tabs, but no specific controls to hide them individually are observed. The 'Hide this forum' button is the only relevant control found in the sidebar, validating the claim that individual hiding controls are not available.",
+            "checks": [
+              {
+                "id": "scope",
+                "status": "supported",
+                "refs": [
+                  "S2.O1",
+                  "S2.O36",
+                  "S2.O38",
+                  "S2.O745"
+                ],
+                "reason": "The subreddit page is identified at /f/news with Submissions and Comments tabs visible, and the Hide this forum button is located in the sidebar."
+              },
+              {
+                "id": "answer",
+                "status": "supported",
+                "refs": [
+                  "S2.O745"
+                ],
+                "reason": "The recorded control 'Hide this forum' is the only mechanism for hiding content observed, supporting the claim that individual submission/comment hiding controls are not available."
+              }
+            ]
+          },
+          "saved_validation_errors": [
+            "premise_correction_lacks_contradiction_or_coverage"
+          ],
+          "offline_reproduced_errors": [
+            "premise_correction_lacks_contradiction_or_coverage"
+          ]
+        },
+        {
+          "round": 2,
+          "proposal": {
+            "decision": "REVISE",
+            "answer": "The question's premise is flawed because there are no separate controls for hiding submissions and comments individually on the subreddit page. The only relevant control is the 'Hide this forum' button in the sidebar.",
+            "answer_kind": "premise_correction",
+            "reason": "The original answer correctly identified the premise flaw, but the premise check was not properly structured with completeness information. The saved evidence confirms the page is a subreddit (/f/news) with Submissions and Comments tabs visible, but no individual hide controls exist - only the 'Hide this forum' button in the sidebar.",
+            "checks": [
+              {
+                "id": "scope",
+                "status": "supported",
+                "refs": [
+                  "S2.O29",
+                  "S2.O32",
+                  "S2.O36",
+                  "S2.O38"
+                ],
+                "reason": "The subreddit page /f/news is confirmed with Submissions and Comments tabs visible in the main content area."
+              },
+              {
+                "id": "answer",
+                "status": "supported",
+                "refs": [
+                  "S2.O745"
+                ],
+                "reason": "The only hide control observed is the 'Hide this forum' button in the sidebar, supporting that individual submission/comment hide controls are not available."
+              },
+              {
+                "id": "premise",
+                "status": "contradicted",
+                "refs": [
+                  "S2.O36",
+                  "S2.O38",
+                  "S2.O745"
+                ],
+                "reason": "The premise that there are separate controls to hide submissions and comments individually is contradicted by the complete recorded page scope. The Submissions and Comments tabs are navigation elements, not hide controls. The only hide mechanism observed is the 'Hide this forum' button (S2.O745), which hides the entire forum, not individual content types."
+              }
+            ],
+            "completeness": [
+              {
+                "refs": [
+                  "S2.O1",
+                  "S2.O755"
+                ],
+                "basis": "full_recorded_page",
+                "reason": "The original snapshot is complete (original_snapshot_complete: true) with 26383 characters observed. The page scope includes all visible controls and navigation elements, confirming no individual submission/comment hide controls exist beyond the 'Hide this forum' button."
+              }
+            ]
+          },
+          "saved_validation_errors": [
+            "uncited_completeness_reference"
+          ],
+          "offline_reproduced_errors": [
+            "uncited_completeness_reference"
+          ]
+        }
+      ],
+      "evidence": [
+        {
+          "ref": "S2.O29",
+          "source_id": "56b3344d:2",
+          "field": "observation",
+          "quote": "\t\t[117] heading '/f/news', visible",
+          "start": 961,
+          "end": 995,
+          "line": 29,
+          "control_id": "117",
+          "quote_sha256": "65c791d6b1513672c452c5237fc1775b4e10e59f54bb14c8034e9138e33c6c9b",
+          "source_sha256": "9cb578297f65087e57c26238a3778826d72240437647f6c49d06b322dbd0a5cb"
+        },
+        {
+          "ref": "S2.O36",
+          "source_id": "56b3344d:2",
+          "field": "observation",
+          "quote": "\t\t\t\t\t[123] link 'Submissions', clickable, visible",
+          "start": 1154,
+          "end": 1203,
+          "line": 36,
+          "control_id": "123",
+          "quote_sha256": "9788fb522e0f8801cc1f90deeeb00ec61a6501b7a6f77e6767c4b79f01a7da2d",
+          "source_sha256": "9cb578297f65087e57c26238a3778826d72240437647f6c49d06b322dbd0a5cb"
+        },
+        {
+          "ref": "S2.O38",
+          "source_id": "56b3344d:2",
+          "field": "observation",
+          "quote": "\t\t\t\t\t[125] link 'Comments', clickable, visible",
+          "start": 1235,
+          "end": 1281,
+          "line": 38,
+          "control_id": "125",
+          "quote_sha256": "3443de049f6041a6edb010b4f2103be7d2fc89426ea299bf91fc150b9021a221",
+          "source_sha256": "9cb578297f65087e57c26238a3778826d72240437647f6c49d06b322dbd0a5cb"
+        },
+        {
+          "ref": "S2.O743",
+          "source_id": "56b3344d:2",
+          "field": "observation",
+          "quote": "\t\t[1126] group '', visible",
+          "start": 25912,
+          "end": 25938,
+          "line": 743,
+          "control_id": "1126",
+          "quote_sha256": "3960715a930df34a5ebe13c661f5c0ce2597753c527233cab6e0aa2b27e6350d",
+          "source_sha256": "9cb578297f65087e57c26238a3778826d72240437647f6c49d06b322dbd0a5cb"
+        },
+        {
+          "ref": "S2.O744",
+          "source_id": "56b3344d:2",
+          "field": "observation",
+          "quote": "\t\t\t[1127] DisclosureTriangle 'Hide this forum', clickable, visible, expanded=False",
+          "start": 25939,
+          "end": 26021,
+          "line": 744,
+          "control_id": "1127",
+          "quote_sha256": "377e920f68b52c3f8ac097e56ed58a28cb18c65bd473ce899c02a5b73763bf27",
+          "source_sha256": "9cb578297f65087e57c26238a3778826d72240437647f6c49d06b322dbd0a5cb"
+        },
+        {
+          "ref": "S2.O745",
+          "source_id": "56b3344d:2",
+          "field": "observation",
+          "quote": "\t\t[1133] Section '', visible",
+          "start": 26022,
+          "end": 26050,
+          "line": 745,
+          "control_id": "1133",
+          "quote_sha256": "2403681b3d7b28852b20889752d8db3e4cf0c32b1ac62d45afedc5be4b239269",
+          "source_sha256": "9cb578297f65087e57c26238a3778826d72240437647f6c49d06b322dbd0a5cb"
+        },
+        {
+          "ref": "S2.O746",
+          "source_id": "56b3344d:2",
+          "field": "observation",
+          "quote": "\t\t\t[1134] heading 'Toolbox', visible",
+          "start": 26051,
+          "end": 26087,
+          "line": 746,
+          "control_id": "1134",
+          "quote_sha256": "b752d9f0deecb9acd8740bf4af51fab018a8f76dba000a48c7e2631dadfb5d97",
+          "source_sha256": "9cb578297f65087e57c26238a3778826d72240437647f6c49d06b322dbd0a5cb"
+        },
+        {
+          "ref": "S2.O755",
+          "source_id": "56b3344d:2",
+          "field": "observation",
+          "quote": "\t\t\t[1143] link 'Postmill', clickable",
+          "start": 26346,
+          "end": 26382,
+          "line": 755,
+          "control_id": "1143",
+          "quote_sha256": "93ae1ddf715216307cd91892b428f489c23ad06dc400833b146dc6b7ccce20af",
+          "source_sha256": "9cb578297f65087e57c26238a3778826d72240437647f6c49d06b322dbd0a5cb"
+        }
+      ],
+      "source_catalog_warnings": [],
+      "source_inventory": [
+        {
+          "source_id": "56b3344d:task",
+          "kind": "task",
+          "observation_chars": 0,
+          "complete_saved_text": false,
+          "source_sha256": null
+        },
+        {
+          "source_id": "56b3344d:2",
+          "kind": "state",
+          "observation_chars": 26383,
+          "complete_saved_text": true,
+          "source_sha256": "9cb578297f65087e57c26238a3778826d72240437647f6c49d06b322dbd0a5cb"
+        }
+      ],
+      "lookup_summary": [
+        {
+          "target": "S2.O1",
+          "source_id": "56b3344d:2",
+          "original_chars": 26383,
+          "returned_chars": 24000,
+          "truncated_for_budget": true,
+          "focused_excerpt": false,
+          "complete_saved_scope": false,
+          "original_snapshot_complete": true
+        }
+      ],
+      "source_case_file": "analysis/web_a2_20260916/cases/e532c01e.json",
+      "images_exported_as_paths_only": true,
+      "offline_counterfactual": {
+        "description": "仅把completeness refs也放入scope；没有修复折叠范围/错误引用语义。通过不能证明语义。",
+        "modified_proposal_for_diagnosis_only": {
+          "decision": "REVISE",
+          "answer": "The question's premise is flawed because there are no separate controls for hiding submissions and comments individually on the subreddit page. The only relevant control is the 'Hide this forum' button in the sidebar.",
+          "answer_kind": "premise_correction",
+          "reason": "The original answer correctly identified the premise flaw, but the premise check was not properly structured with completeness information. The saved evidence confirms the page is a subreddit (/f/news) with Submissions and Comments tabs visible, but no individual hide controls exist - only the 'Hide this forum' button in the sidebar.",
+          "checks": [
+            {
+              "id": "scope",
+              "status": "supported",
+              "refs": [
+                "S2.O29",
+                "S2.O32",
+                "S2.O36",
+                "S2.O38",
+                "S2.O1",
+                "S2.O755"
+              ],
+              "reason": "The subreddit page /f/news is confirmed with Submissions and Comments tabs visible in the main content area."
+            },
+            {
+              "id": "answer",
+              "status": "supported",
+              "refs": [
+                "S2.O745"
+              ],
+              "reason": "The only hide control observed is the 'Hide this forum' button in the sidebar, supporting that individual submission/comment hide controls are not available."
+            },
+            {
+              "id": "premise",
+              "status": "contradicted",
+              "refs": [
+                "S2.O36",
+                "S2.O38",
+                "S2.O745"
+              ],
+              "reason": "The premise that there are separate controls to hide submissions and comments individually is contradicted by the complete recorded page scope. The Submissions and Comments tabs are navigation elements, not hide controls. The only hide mechanism observed is the 'Hide this forum' button (S2.O745), which hides the entire forum, not individual content types."
+            }
+          ],
+          "completeness": [
+            {
+              "refs": [
+                "S2.O1",
+                "S2.O755"
+              ],
+              "basis": "full_recorded_page",
+              "reason": "The original snapshot is complete (original_snapshot_complete: true) with 26383 characters observed. The page scope includes all visible controls and navigation elements, confirming no individual submission/comment hide controls exist beyond the 'Hide this forum' button."
+            }
+          ]
+        },
+        "validation_errors": [],
+        "valid": true,
+        "same_boxed_answer": false,
+        "no_model_no_judge_no_saved_answer_change": true
+      }
+    },
+    {
+      "classification": "reasonable_unknown_reference_rejection_of_unchanged_answer",
+      "false_rejection": "no",
+      "conclusion": "原答及第二轮REVISE都完全相同且有两侧原始sidebar证据支持。失败来自把控件ID [527]当作引用序号S4.O527；该来源总共只有391条O引用，所用引用确实不存在。",
+      "substantive_correction_supported": false,
+      "confirmed_rule_overreach": false,
+      "proposal_relation_to_original": "exact_same_boxed_answer",
+      "semantic_evidence_status": "supported_by_two_recorded_profile_sidebars",
+      "rule_trigger_reason": "两轮scope都带S4.O527，因此resolve返回None并触发unknown_citation_reference。真实[527] Section位于S4.O372，用户名heading为S4.O373。第二轮reason声称已修引用但未实际更改它。",
+      "suggested_fix": [
+        "引用必须由程序展示/选择，不允许将AXTree控件ID当成Sx.O序号。",
+        "将scope重绑S2.O971与S4.O373，正文维持原值；对已正确且未改答的元数据修复使用KEEP。"
+      ],
+      "code_locations": [
+        "memory_modules/condition_evidence.py:56",
+        "memory_modules/answer_conditions_v2.py:394"
+      ],
+      "limits": "修复该引用只会把原正确答案从invalid_review变成kept_supported，不增加准确率。",
+      "question_id": "f928c075",
+      "question": "I am using our reddit-based custom forum website. When I compare my own profile page with another user's profile page, what is the name of the additional section on the right side that appears only on my own profile page? Answer with a short phrase and wrap your final answer in `\\boxed{}`.",
+      "answer_gold_for_context_only": "moderator",
+      "original_answer": "\\boxed{MarvelsGrantMan136 is a moderator on:}",
+      "original_boxed_answer": "MarvelsGrantMan136 is a moderator on:",
+      "original_correct_saved": true,
+      "final_status": "invalid_review",
+      "final_answer": "\\boxed{MarvelsGrantMan136 is a moderator on:}",
+      "review_rounds": [
+        {
+          "round": 1,
+          "proposal": {
+            "decision": "KEEP",
+            "reason": "The own profile page (S2) explicitly contains a sidebar section titled 'MarvelsGrantMan136 is a moderator on:' (S2.O992), whereas the other user's profile page (S4) only contains a 'Toolbox' section (S4.O382) and lacks the moderator section, confirming the answer.",
+            "checks": [
+              {
+                "id": "scope",
+                "status": "supported",
+                "refs": [
+                  "S2.O970",
+                  "S4.O527"
+                ],
+                "reason": "S2.O970 identifies the own profile page for MarvelsGrantMan136, while S4.O527 identifies the other user's profile page for ziostraccette."
+              },
+              {
+                "id": "answer",
+                "status": "supported",
+                "refs": [
+                  "S2.O992"
+                ],
+                "reason": "The section heading text 'MarvelsGrantMan136 is a moderator on:' matches the candidate answer exactly."
+              },
+              {
+                "id": "comparison",
+                "status": "supported",
+                "refs": [
+                  "S2.O992",
+                  "S4.O382"
+                ],
+                "reason": "S2.O992 confirms the moderator section exists on the own profile, while S4.O382 confirms the other user's profile only has a Toolbox section, validating the section is unique to the own profile."
+              }
+            ]
+          },
+          "saved_validation_errors": [
+            "unknown_citation_reference"
+          ],
+          "offline_reproduced_errors": [
+            "unknown_citation_reference"
+          ]
+        },
+        {
+          "round": 2,
+          "proposal": {
+            "decision": "REVISE",
+            "answer": "MarvelsGrantMan136 is a moderator on:",
+            "answer_kind": "direct",
+            "reason": "The original answer was correct but the scope check used an incorrect reference ID. S2.O970 is a Section container, not the heading element. The actual heading element with the text 'MarvelsGrantMan136 is a moderator on:' is S2.O992, which correctly supports the answer.",
+            "checks": [
+              {
+                "id": "scope",
+                "status": "supported",
+                "refs": [
+                  "S2.O970",
+                  "S4.O527"
+                ],
+                "reason": "S2.O970 identifies the complementary sidebar area on the own profile page, while S4.O527 identifies the complementary sidebar area on the other user's profile page."
+              },
+              {
+                "id": "answer",
+                "status": "supported",
+                "refs": [
+                  "S2.O992"
+                ],
+                "reason": "The section heading text 'MarvelsGrantMan136 is a moderator on:' matches the candidate answer exactly."
+              },
+              {
+                "id": "comparison",
+                "status": "supported",
+                "refs": [
+                  "S2.O992",
+                  "S4.O382"
+                ],
+                "reason": "S2.O992 confirms the moderator section exists on the own profile, while S4.O382 confirms the other user's profile only has a Toolbox section, validating the section is unique to the own profile."
+              }
+            ]
+          },
+          "saved_validation_errors": [
+            "unknown_citation_reference"
+          ],
+          "offline_reproduced_errors": [
+            "unknown_citation_reference"
+          ]
+        }
+      ],
+      "evidence": [
+        {
+          "ref": "S2.U1",
+          "source_id": "b1c719fb:2",
+          "field": "url",
+          "quote": "http://localhost:9080/user/MarvelsGrantMan136",
+          "start": 0,
+          "end": 45,
+          "line": 1,
+          "control_id": null,
+          "quote_sha256": "c46c83ba9992da3a16f25198ec76b9558fd1af33520d4ad5dffd0e315b87da0a",
+          "source_sha256": "c46c83ba9992da3a16f25198ec76b9558fd1af33520d4ad5dffd0e315b87da0a"
+        },
+        {
+          "ref": "S2.O969",
+          "source_id": "b1c719fb:2",
+          "field": "observation",
+          "quote": "\t[1337] complementary '', visible",
+          "start": 33030,
+          "end": 33063,
+          "line": 969,
+          "control_id": "1337",
+          "quote_sha256": "60885242d6a9a354774ce91389bb831ebcfa9c2b5f3cb7c977734dc8c04b22cd",
+          "source_sha256": "0cddcedb6bcb7439a5f0a7136a7b6e5da5218bc236472e212d801621069a7132"
+        },
+        {
+          "ref": "S2.O970",
+          "source_id": "b1c719fb:2",
+          "field": "observation",
+          "quote": "\t\t[1338] Section '', visible",
+          "start": 33064,
+          "end": 33092,
+          "line": 970,
+          "control_id": "1338",
+          "quote_sha256": "5c286fc17aa09114ac42acc494b67ae0c8b3b49886cb3d50285b641e2ba414c8",
+          "source_sha256": "0cddcedb6bcb7439a5f0a7136a7b6e5da5218bc236472e212d801621069a7132"
+        },
+        {
+          "ref": "S2.O971",
+          "source_id": "b1c719fb:2",
+          "field": "observation",
+          "quote": "\t\t\t[1340] heading 'MarvelsGrantMan136', visible",
+          "start": 33093,
+          "end": 33140,
+          "line": 971,
+          "control_id": "1340",
+          "quote_sha256": "687266a41446fee6c9df6e0fb8a2310a29527d2e87e7a9a7ddb00252fa109d4e",
+          "source_sha256": "0cddcedb6bcb7439a5f0a7136a7b6e5da5218bc236472e212d801621069a7132"
+        },
+        {
+          "ref": "S2.O985",
+          "source_id": "b1c719fb:2",
+          "field": "observation",
+          "quote": "\t\t\t[1355] heading 'Toolbox', visible",
+          "start": 33629,
+          "end": 33665,
+          "line": 985,
+          "control_id": "1355",
+          "quote_sha256": "3adae66582a22c3cc181c5fa089a14f5eadfbca447bf4b637d0a72bc9bd9eba9",
+          "source_sha256": "0cddcedb6bcb7439a5f0a7136a7b6e5da5218bc236472e212d801621069a7132"
+        },
+        {
+          "ref": "S2.O991",
+          "source_id": "b1c719fb:2",
+          "field": "observation",
+          "quote": "\t\t[1361] Section '', visible",
+          "start": 33855,
+          "end": 33883,
+          "line": 991,
+          "control_id": "1361",
+          "quote_sha256": "265104081dab824a9e88d30c4264551f8797765939da94f74d0490f4124cdc90",
+          "source_sha256": "0cddcedb6bcb7439a5f0a7136a7b6e5da5218bc236472e212d801621069a7132"
+        },
+        {
+          "ref": "S2.O992",
+          "source_id": "b1c719fb:2",
+          "field": "observation",
+          "quote": "\t\t\t[1362] heading 'MarvelsGrantMan136 is a moderator on:', visible",
+          "start": 33884,
+          "end": 33950,
+          "line": 992,
+          "control_id": "1362",
+          "quote_sha256": "29db3767023908b61265652a0e3fe7c5e3b5abcb1dbd5390b66d3f89e73f51a5",
+          "source_sha256": "0cddcedb6bcb7439a5f0a7136a7b6e5da5218bc236472e212d801621069a7132"
+        },
+        {
+          "ref": "S2.O993",
+          "source_id": "b1c719fb:2",
+          "field": "observation",
+          "quote": "\t\t\t[1363] list '', visible",
+          "start": 33951,
+          "end": 33977,
+          "line": 993,
+          "control_id": "1363",
+          "quote_sha256": "1232f804d106d6bcd88d4bfedcb06de27d516ba855fc7ff63a84cc634b6683c7",
+          "source_sha256": "0cddcedb6bcb7439a5f0a7136a7b6e5da5218bc236472e212d801621069a7132"
+        },
+        {
+          "ref": "S2.O995",
+          "source_id": "b1c719fb:2",
+          "field": "observation",
+          "quote": "\t\t\t\t\t[1365] link 'sci_fi', clickable, visible",
+          "start": 34010,
+          "end": 34055,
+          "line": 995,
+          "control_id": "1365",
+          "quote_sha256": "8241aa67019f27af60d1f536ef6ac98c0036d5b55b2be358794b7334ce588770",
+          "source_sha256": "0cddcedb6bcb7439a5f0a7136a7b6e5da5218bc236472e212d801621069a7132"
+        },
+        {
+          "ref": "S4.U1",
+          "source_id": "8012d4f3:4",
+          "field": "url",
+          "quote": "http://localhost:9080/user/ziostraccette",
+          "start": 0,
+          "end": 40,
+          "line": 1,
+          "control_id": null,
+          "quote_sha256": "40a2245e10be067fa8c680dc91b96730a96277516695c3f764725cccc6124c4a",
+          "source_sha256": "40a2245e10be067fa8c680dc91b96730a96277516695c3f764725cccc6124c4a"
+        },
+        {
+          "ref": "S4.O371",
+          "source_id": "8012d4f3:4",
+          "field": "observation",
+          "quote": "\t[526] complementary '', visible",
+          "start": 14213,
+          "end": 14245,
+          "line": 371,
+          "control_id": "526",
+          "quote_sha256": "46c6d52a2e22fc285b67671ea53fd2853fd7a8c12fc17e0d451ee6f6497a814c",
+          "source_sha256": "ddad657a61f5cc04006d56d7e7cd1e686cc77f1197ea2b16b657c9c7b67cf3e1"
+        },
+        {
+          "ref": "S4.O372",
+          "source_id": "8012d4f3:4",
+          "field": "observation",
+          "quote": "\t\t[527] Section '', visible",
+          "start": 14246,
+          "end": 14273,
+          "line": 372,
+          "control_id": "527",
+          "quote_sha256": "bea184f56bae57697eff7769f22a48f667b1f9d909cf41f28dc35ac82146ec18",
+          "source_sha256": "ddad657a61f5cc04006d56d7e7cd1e686cc77f1197ea2b16b657c9c7b67cf3e1"
+        },
+        {
+          "ref": "S4.O373",
+          "source_id": "8012d4f3:4",
+          "field": "observation",
+          "quote": "\t\t\t[529] heading 'ziostraccette', visible",
+          "start": 14274,
+          "end": 14315,
+          "line": 373,
+          "control_id": "529",
+          "quote_sha256": "c0c459b6cb555ece99f34c1390150f273bbe4c6a01ddb41c7ff6bc232a7fef67",
+          "source_sha256": "ddad657a61f5cc04006d56d7e7cd1e686cc77f1197ea2b16b657c9c7b67cf3e1"
+        },
+        {
+          "ref": "S4.O381",
+          "source_id": "8012d4f3:4",
+          "field": "observation",
+          "quote": "\t\t[536] Section '', visible",
+          "start": 14578,
+          "end": 14605,
+          "line": 381,
+          "control_id": "536",
+          "quote_sha256": "f07ada823f10c25663abef3ac51ecd4fdf058ea5db2599753749e119b033635f",
+          "source_sha256": "ddad657a61f5cc04006d56d7e7cd1e686cc77f1197ea2b16b657c9c7b67cf3e1"
+        },
+        {
+          "ref": "S4.O382",
+          "source_id": "8012d4f3:4",
+          "field": "observation",
+          "quote": "\t\t\t[537] heading 'Toolbox', visible",
+          "start": 14606,
+          "end": 14641,
+          "line": 382,
+          "control_id": "537",
+          "quote_sha256": "e0207f62980fe16e4826f988091ebb1248c4b544eabbb7b81f1a3a36116009d2",
+          "source_sha256": "ddad657a61f5cc04006d56d7e7cd1e686cc77f1197ea2b16b657c9c7b67cf3e1"
+        },
+        {
+          "ref": "S4.O385",
+          "source_id": "8012d4f3:4",
+          "field": "observation",
+          "quote": "\t\t\t\t\t[540] link 'Block user', clickable, visible",
+          "start": 14699,
+          "end": 14747,
+          "line": 385,
+          "control_id": "540",
+          "quote_sha256": "38d9654f4aa8dcbd10e3795ea01f980a851967673b42c07da49fecacfdae4d5f",
+          "source_sha256": "ddad657a61f5cc04006d56d7e7cd1e686cc77f1197ea2b16b657c9c7b67cf3e1"
+        },
+        {
+          "ref": "S4.O387",
+          "source_id": "8012d4f3:4",
+          "field": "observation",
+          "quote": "\t\t\t\t\t[542] link 'Send message', clickable, visible",
+          "start": 14779,
+          "end": 14829,
+          "line": 387,
+          "control_id": "542",
+          "quote_sha256": "548f0f1539b3d016f77a9da28577ddc396bc336e73273e05101fc736c5b52d00",
+          "source_sha256": "ddad657a61f5cc04006d56d7e7cd1e686cc77f1197ea2b16b657c9c7b67cf3e1"
+        },
+        {
+          "ref": "S4.O388",
+          "source_id": "8012d4f3:4",
+          "field": "observation",
+          "quote": "\t[543] contentinfo ''",
+          "start": 14830,
+          "end": 14851,
+          "line": 388,
+          "control_id": "543",
+          "quote_sha256": "8c25546bd74dae02b07d611ec4e3c5aa909557a8d8d871a621a0a527b9fd821e",
+          "source_sha256": "ddad657a61f5cc04006d56d7e7cd1e686cc77f1197ea2b16b657c9c7b67cf3e1"
+        }
+      ],
+      "source_catalog_warnings": [],
+      "source_inventory": [
+        {
+          "source_id": "b1c719fb:task",
+          "kind": "task",
+          "observation_chars": 0,
+          "complete_saved_text": false,
+          "source_sha256": null
+        },
+        {
+          "source_id": "b1c719fb:2",
+          "kind": "state",
+          "observation_chars": 34492,
+          "complete_saved_text": true,
+          "source_sha256": "0cddcedb6bcb7439a5f0a7136a7b6e5da5218bc236472e212d801621069a7132"
+        },
+        {
+          "source_id": "8012d4f3:task",
+          "kind": "task",
+          "observation_chars": 0,
+          "complete_saved_text": false,
+          "source_sha256": null
+        },
+        {
+          "source_id": "8012d4f3:4",
+          "kind": "state",
+          "observation_chars": 14933,
+          "complete_saved_text": true,
+          "source_sha256": "ddad657a61f5cc04006d56d7e7cd1e686cc77f1197ea2b16b657c9c7b67cf3e1"
+        }
+      ],
+      "lookup_summary": [
+        {
+          "target": "S2.O970",
+          "source_id": "b1c719fb:2",
+          "original_chars": 34492,
+          "returned_chars": 814,
+          "truncated_for_budget": false,
+          "focused_excerpt": true,
+          "complete_saved_scope": false,
+          "original_snapshot_complete": true
+        },
+        {
+          "target": "S4",
+          "source_id": "8012d4f3:4",
+          "original_chars": 14933,
+          "returned_chars": 18734,
+          "truncated_for_budget": false,
+          "focused_excerpt": false,
+          "complete_saved_scope": true,
+          "original_snapshot_complete": true
+        }
+      ],
+      "source_case_file": "analysis/web_a2_20260916/cases/f928c075.json",
+      "images_exported_as_paths_only": true,
+      "offline_counterfactual": {
+        "description": "仅用真实两侧用户名heading重绑scope引用；正文不变。",
+        "modified_proposal_for_diagnosis_only": {
+          "decision": "REVISE",
+          "answer": "MarvelsGrantMan136 is a moderator on:",
+          "answer_kind": "direct",
+          "reason": "The original answer was correct but the scope check used an incorrect reference ID. S2.O970 is a Section container, not the heading element. The actual heading element with the text 'MarvelsGrantMan136 is a moderator on:' is S2.O992, which correctly supports the answer.",
+          "checks": [
+            {
+              "id": "scope",
+              "status": "supported",
+              "refs": [
+                "S2.O971",
+                "S4.O373"
+              ],
+              "reason": "S2.O970 identifies the complementary sidebar area on the own profile page, while S4.O527 identifies the complementary sidebar area on the other user's profile page."
+            },
+            {
+              "id": "answer",
+              "status": "supported",
+              "refs": [
+                "S2.O992"
+              ],
+              "reason": "The section heading text 'MarvelsGrantMan136 is a moderator on:' matches the candidate answer exactly."
+            },
+            {
+              "id": "comparison",
+              "status": "supported",
+              "refs": [
+                "S2.O992",
+                "S4.O382"
+              ],
+              "reason": "S2.O992 confirms the moderator section exists on the own profile, while S4.O382 confirms the other user's profile only has a Toolbox section, validating the section is unique to the own profile."
+            }
+          ]
+        },
+        "validation_errors": [],
+        "valid": true,
+        "same_boxed_answer": true,
+        "no_model_no_judge_no_saved_answer_change": true
+      }
+    }
+  ]
+}

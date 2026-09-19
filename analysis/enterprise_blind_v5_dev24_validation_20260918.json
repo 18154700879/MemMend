@@ -1,0 +1,26 @@
+{
+  "run_fingerprint": "909c8c123759ede75c813198c03896df04a53b29ace8a1bf95ed1bd881f915c4",
+  "tests_passed": 31,
+  "test_environment": "conda longmemeval",
+  "model_calls_in_tests": 0,
+  "method_files_frozen_and_verified": true,
+  "candidate_answer_visible": false,
+  "source_files": {
+    "per_question.jsonl": "4f72bb3b4753046bbdc15dc0f08449f304bcf4c35dc1360fa3f2b6df179618dd",
+    "prompt_rows.jsonl": "82002f3dbd5bc2ce0b9589023c376bffcd53c810f0296acd8d09de2202aa79e3",
+    "run_args.json": "b1507a06ecb54510218de54c539e0992aa1ee2932b3a80bf7b24367cffcef6a8"
+  },
+  "runtime_policy": {
+    "scope": "blind_reader_answering",
+    "concurrency": 4,
+    "max_completion_tokens": 32768,
+    "request_timeout_seconds": 450,
+    "stream": true,
+    "sdk_retries": 0,
+    "transport_attempts_per_invocation": 1,
+    "response_body_limit_bytes": 33554432,
+    "requires_stop_and_done": true,
+    "automatic_retrieval": false,
+    "automatic_repair_rounds": 0
+  }
+}

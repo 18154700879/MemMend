@@ -1,0 +1,133 @@
+{
+  "schema_version": 1,
+  "scope": "Current A2 results: Enterprise categories reconstructed from paired changes; Web source categories and retrieval latency confirmed by the user's remote aggregated_metrics output on 2026-09-16. Not a new run or a matched ablation.",
+  "classification": "Static/Dynamic/Workflow include their corresponding -abs groups; Workflow maps to procedure. Gotchas is separate.",
+  "rows": {
+    "Enterprise": {
+      "Overall": {
+        "correct": 146,
+        "count": 211,
+        "accuracy": 0.6919431279620853
+      },
+      "Static": {
+        "correct": 78,
+        "count": 98,
+        "accuracy": 0.7959183673469388
+      },
+      "Dynamic": {
+        "correct": 37,
+        "count": 55,
+        "accuracy": 0.6727272727272727
+      },
+      "Workflow": {
+        "correct": 27,
+        "count": 44,
+        "accuracy": 0.6136363636363636
+      },
+      "Gotchas": {
+        "correct": 4,
+        "count": 14,
+        "accuracy": 0.2857142857142857
+      }
+    },
+    "Web": {
+      "Overall": {
+        "correct": 186,
+        "count": 240,
+        "accuracy": 0.775
+      },
+      "Static": {
+        "correct": 73,
+        "count": 91,
+        "accuracy": 0.8021978021978022
+      },
+      "Dynamic": {
+        "correct": 53,
+        "count": 72,
+        "accuracy": 0.7361111111111112
+      },
+      "Workflow": {
+        "correct": 51,
+        "count": 62,
+        "accuracy": 0.8225806451612904
+      },
+      "Gotchas": {
+        "correct": 9,
+        "count": 15,
+        "accuracy": 0.6
+      }
+    },
+    "Combined Small": {
+      "Overall": {
+        "correct": 332,
+        "count": 451,
+        "accuracy": 0.7361419068736141
+      },
+      "Static": {
+        "correct": 151,
+        "count": 189,
+        "accuracy": 0.798941798941799
+      },
+      "Dynamic": {
+        "correct": 90,
+        "count": 127,
+        "accuracy": 0.7086614173228346
+      },
+      "Workflow": {
+        "correct": 78,
+        "count": 106,
+        "accuracy": 0.7358490566037735
+      },
+      "Gotchas": {
+        "correct": 13,
+        "count": 29,
+        "accuracy": 0.4482758620689655
+      }
+    }
+  },
+  "enterprise_category_changes": [
+    {
+      "comparison": "V2 versus focused",
+      "question_id": "18b91103",
+      "question_type": "errors-gotchas",
+      "category": "gotchas"
+    },
+    {
+      "comparison": "A2 versus V2",
+      "question_id": "95ae824f",
+      "question_type": "procedure",
+      "category": "procedure"
+    }
+  ],
+  "provenance": {
+    "enterprise_baseline": "enterprise_semantic_top10_focused_result_20260913.json",
+    "enterprise_v2": "semantic_top10_answer_review_v2_dev40_result_20260914.json",
+    "enterprise_a2_comparison": "condition_review_a2_combined_result_20260915.json",
+    "enterprise_a2_full_artifact_available_locally": false,
+    "enterprise_a2_derivation": "Focused baseline plus the paired V2 correction of gotchas question 18b91103 and A2 correction of procedure question 95ae824f; this reconstruction does not replace the current full Enterprise A2 artifact.",
+    "web_categories": "User-provided remote source aggregated_metrics output on 2026-09-16 confirms Static 73/91, Dynamic 53/72, Workflow 51/62, Gotchas 9/15 and Overall 186/240.",
+    "web_categories_historical_crosscheck": "enterprise_prefilter_top10_results_0901.md:305, UNKNOWN rerun column for the same source run 130444; matches the 2026-09-16 remote source aggregate.",
+    "web_source_remote_artifact": "runs/upstream_gateway_web_prefilter_top10_20260901_130444/aggregated_metrics.json",
+    "web_source_aggregate_confirmed_date": "2026-09-16",
+    "web_current_change": "A2 applied_revisions=0; current Web A2 accuracy and categories therefore equal the confirmed source aggregate."
+  },
+  "latency": {
+    "official_field": "memory_query.avg_seconds",
+    "enterprise_source_query_avg_seconds": 698.1550781989991,
+    "web_source_query_avg_seconds": 643.7097680788099,
+    "combined_source_query_avg_seconds": 669.1819641660825,
+    "enterprise_source_query_total_seconds": 147310.7214999888,
+    "web_source_query_total_seconds": 154490.34433891438,
+    "combined_source_query_total_seconds": 301801.0658389032,
+    "web_source_query_p50_seconds": 443.95434250310063,
+    "web_source_query_p95_seconds": 2192.761814046651,
+    "web_source_query_max_seconds": 3690.8262854423374,
+    "web_source_provenance": "User-provided remote source aggregated_metrics output on 2026-09-16, memory_query section.",
+    "combined_formula": "(211 * enterprise_source_query_avg_seconds + 240 * web_source_query_avg_seconds) / 451",
+    "combined_total_formula": "(enterprise_source_query_total_seconds + web_source_query_total_seconds) / 451",
+    "a2_review_latency_included": false,
+    "a2_end_to_end_latency_available": false,
+    "note": "Only original memory_query time is included. Source retrieval latency excludes Reader/Judge and additional A2 answer review; 669.1819641660825 seconds is not end-to-end A2 latency. Latest invocation wall time and cumulative request time cannot substitute for the official field."
+  },
+  "medium": null
+}

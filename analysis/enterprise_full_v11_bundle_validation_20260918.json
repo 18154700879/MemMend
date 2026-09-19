@@ -1,0 +1,16 @@
+{
+  "archive_sha256": "845f9e557ae76a7c5d823c472638f21262705750b74c1508b3d38afbc83744c1",
+  "archive_bytes": 296637,
+  "code_files": 53,
+  "archive_checksums_verified": true,
+  "isolated_bundle_preflight_passed": true,
+  "network_forbidden_during_bundle_preflight": true,
+  "selected_questions": 211,
+  "all_abs": 56,
+  "all_normal": 155,
+  "usable_sources": 204,
+  "no_saved_sources": 7,
+  "offline_integration_tests_passed": 10,
+  "full_model_run_started": false,
+  "runner_sha256": "6e75347fb546fe89f02caaae6a9f4d2e0f191f96d4f3310c7d71e4dccbae25aa"
+}

@@ -1,0 +1,17 @@
+{
+  "archive": "web_b1_content_probe_update_20260916.tar.gz",
+  "bytes": 16901,
+  "sha256": "6efd6f807b5f84d4aec094235ee00171107fdd8e6e884eec1e96750e6774dbe6",
+  "members": [
+    "evaluation/probe_web_evidence_http.py",
+    "evaluation/web_review_output_diagnostics.py",
+    "tests/test_probe_web_evidence_http.py",
+    "tests/test_web_review_output_diagnostics.py",
+    "WEB_B1_CONTENT_PROBE_20260916.md",
+    "web_b1_content_probe_validation_20260916.json",
+    "WEB_B1_CONTENT_PROBE_SHA256SUMS"
+  ],
+  "safe_archive_and_extracted_checksums_passed": true,
+  "frozen_b1_a2_core_files_unchanged": 10,
+  "source_report_unchanged": true
+}

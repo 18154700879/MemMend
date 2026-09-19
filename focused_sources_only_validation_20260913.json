@@ -1,0 +1,13 @@
+{
+  "audit_sha256": "4fbfd3d1fa0fbb3ae080b59e77a706d7f435db393595b3cf874a66485b3ec2c6",
+  "review_cases": 74,
+  "wrong_cases": 67,
+  "nonempty_review_contexts": 67,
+  "old_header_detection_changed_contexts": 0,
+  "fixed_header_detection_changed_contexts": 67,
+  "removed_analysis_items": 67,
+  "retained_image_path_items": 213,
+  "source_items_exactly_preserved": true,
+  "source_audit_unchanged": true,
+  "scope": "Offline transformation of all exported review contexts. Message text mappings were reconstructed because the audit does not contain original saved prompts or image bytes. No Reader, retrieval or Judge calls; no accuracy measured."
+}

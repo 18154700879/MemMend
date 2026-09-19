@@ -1,0 +1,53 @@
+{
+  "created_at_utc": "2026-09-17T13:24:01.342244+00:00",
+  "development_questions": 24,
+  "baseline_correct": 14,
+  "same_source_evidence_and_runtime": true,
+  "versions": {
+    "v1": {
+      "fingerprint": "853c0b153ee1b1967c6632cc5c62261766dc740df1feba124c3a5296a11b3fff",
+      "statuses": {
+        "kept": 14,
+        "correction_proposed": 1,
+        "invalid_review": 3,
+        "no_saved_sources": 1,
+        "review_failed": 5
+      },
+      "improved": 0,
+      "regressed": 0,
+      "paired_correct": 14,
+      "candidate_application": 0,
+      "reader_seconds": 442.9112720830017,
+      "transport": {
+        "ok": 18,
+        "output_token_limit": 5
+      },
+      "backlog_questions": 1
+    },
+    "v2": {
+      "fingerprint": "4441a43cc14531461a6e3b01e6e07798f1c6222bc9cdd1eb34aaeb1c57338330",
+      "statuses": {
+        "correction_proposed": 1,
+        "invalid_review": 7,
+        "review_failed": 4,
+        "needs_evidence": 1,
+        "kept": 10,
+        "no_saved_sources": 1
+      },
+      "improved": 1,
+      "regressed": 0,
+      "paired_correct": 15,
+      "candidate_application": 0,
+      "reader_seconds": 344.2080957920116,
+      "transport": {
+        "ok": 19,
+        "output_token_limit": 4
+      },
+      "backlog_questions": 2
+    }
+  },
+  "v2_improved_ids": [
+    "bf4f8b37"
+  ],
+  "interpretation": "Paired development diagnostics. All candidate application disabled. Single stochastic run per version; no full-set or causal performance claim."
+}

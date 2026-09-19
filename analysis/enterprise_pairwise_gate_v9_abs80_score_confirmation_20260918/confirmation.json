@@ -1,0 +1,79 @@
+{
+  "method": "paired_pairwise_original_judge_confirmation_v9",
+  "run_dir": "/Users/ss/projects_0915/LongMemEval-V2-upstream-gateway/runs/upstream_gateway_enterprise_semantic_top10_saved_focused_vision_20260912_081115_3186050_pairwise_gate_v9_abs56_control24_20260918",
+  "output_dir": "/Users/ss/projects_0915/LongMemEval-V2-upstream-gateway/analysis/enterprise_pairwise_gate_v9_abs80_score_confirmation_20260918",
+  "generation_dir": "/Users/ss/projects_0915/LongMemEval-V2-upstream-gateway/runs/upstream_gateway_enterprise_semantic_top10_saved_focused_vision_20260912_081115_3186050_facts_reader_v6_abs56_control24_20260918",
+  "generation_fingerprint": "df596d69dc1bb2ffa6e60c8868845a0bf8498239c78a83360c05e31dc555a7cb",
+  "run_fingerprint": "0cf481f1e8d75c63eacc2bf29b7180dff121faf14143412bd593227a407e9375",
+  "confirmation_fingerprint": "2438bf899e24f5c9290f37c42b34f928e657cbc4ef0c6461c354e2328122c0a7",
+  "selected_questions": 1,
+  "max_new_scores": 2,
+  "selected_ids": [
+    "ebad58ed"
+  ],
+  "judge_config": {
+    "evaluator_model": "gpt-5.2",
+    "evaluator_api_keys_env": "EVALUATOR_API_KEYS",
+    "evaluator_api_key_env": "EVALUATOR_API_KEY",
+    "evaluator_reasoning_effort": "medium",
+    "evaluator_max_completion_tokens": 4096,
+    "evaluator_timeout_seconds": 450,
+    "evaluator_base_url_sha256": "7906a4ed1b4c666e77f624cba59520ccebe817ebcdc30bb9622a3078af976193"
+  },
+  "source_and_initial_scores_unchanged": true,
+  "policy": "One fresh original-evaluator score per side; keep every result, never choose the better score.",
+  "completed_at_utc": "2026-09-18T08:55:20.157783+00:00",
+  "scores_new": 2,
+  "scores_reused": 0,
+  "initial_outcomes": {
+    "improved": 1
+  },
+  "confirmed_outcomes": {
+    "improved": 1
+  },
+  "baseline_score_disagreements": 0,
+  "candidate_score_disagreements": 0,
+  "cases": [
+    {
+      "question_id": "ebad58ed",
+      "initial_outcome": "improved",
+      "source_baseline_score_bool": false,
+      "source_baseline_is_unknown": true,
+      "original_baseline_correct": false,
+      "initial_candidate_grade": true,
+      "baseline_answer": "UNKNOWN",
+      "candidate_answer": "Alphabetical is the last sorting option in the list; there is no option after it",
+      "baseline": {
+        "initial_score": false,
+        "confirmed_score": false,
+        "score_agreement": true,
+        "output_sha256": "8625bc3d413ec393635b1b4e0a1aa5c06fa3ca068778c55a0a8d6e95b0810e6f",
+        "scoring_input_sha256": "06ad5d1b2e195168a84cf32ca6d2a114675db699613abca523277dcd70b613a3",
+        "cache_file": "score_checkpoints/ebad58ed/baseline_7b89b1d0e7b0fd5510d76b029b4709c36ce991e625f64c0e17f1224f4a7f581a.json"
+      },
+      "candidate": {
+        "initial_score": true,
+        "confirmed_score": true,
+        "score_agreement": true,
+        "output_sha256": "99e92655966af1d454361d14aca94969ed90ef940d99ae22b72ed06f70bbc38e",
+        "scoring_input_sha256": "e31e0e404ed43326f8468bfd7fe5ecec832abf6ca4055989bef2dbe5eff9bfdd",
+        "cache_file": "score_checkpoints/ebad58ed/candidate_8cb4cc56a7005d6bdb056a995331ffac1bed158dd91249dc358b5c2baeb70e78.json"
+      },
+      "confirmed_outcome": "improved",
+      "outcome_agreement": true,
+      "both_scores_agree": true
+    }
+  ],
+  "applied_revisions": 0,
+  "notes": [
+    "Selected by initial improvement/regression; this is a score-stability audit, not a new full-set estimate.",
+    "Both completed stages and their source/method/input hashes are bound; every new answer is exactly its fixed v6 candidate.",
+    "Anonymous A/B choices are mapped through the saved generation input identity; TIE or the original-answer label cannot support a candidate revision.",
+    "Original baseline raw response, parsed response and UNKNOWN flag are preserved exactly for re-scoring.",
+    "Only the complete boxed candidate is re-scored; no Reader preamble or baseline is added to its Judge input.",
+    "The evaluator configuration is shared, but original baseline and candidate response envelopes differ by design; this is not an envelope-controlled comparison.",
+    "Both deterministic and LLM evaluations call the original score_prediction with original saved evaluation metadata.",
+    "Existing Judge SDK retry policy is retained. Completed confirmation scores are immutable and reused on restart.",
+    "All disagreements are retained. Original scores, metrics, answers and checkpoints are never replaced."
+  ]
+}

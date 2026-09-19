@@ -1,0 +1,80 @@
+{
+  "input_sha256": "d727407d0a24bacb6f7b9b525f2c85be9ed0e7d074b034150b0084a747f3c7c1",
+  "cases": 240,
+  "statuses": {
+    "invalid_review": 45,
+    "review_failed": 56,
+    "no_saved_sources": 7,
+    "unchanged_cited": 82,
+    "revised_cited": 42,
+    "retained_insufficient": 8
+  },
+  "validation_rounds_reproduced": 177,
+  "citation_quotes_offsets_hashes_verified": 468,
+  "deterministic_grade_checks": 308,
+  "validation_error_question_counts": {
+    "invalid_decision": 17,
+    "invalid_answer_fields": 10,
+    "invalid_choice_format": 5,
+    "unknown_citation_reference": 6,
+    "duplicate_citation_reference": 2,
+    "invalid_review_json": 5,
+    "invalid_citation_references": 3,
+    "invalid_answer_kind": 1,
+    "observation_reference_required": 1,
+    "invalid_english_number_format": 2
+  },
+  "mismatches": [],
+  "requests": {
+    "ok": {
+      "count": 177,
+      "seconds": 5222.725568918511,
+      "known_completion_tokens": 372519,
+      "final_content_empty": 0
+    },
+    "client_timeout": {
+      "count": 13,
+      "seconds": 2340.0280386079103,
+      "known_completion_tokens": 0,
+      "final_content_empty": 13
+    },
+    "upstream_error": {
+      "count": 1,
+      "seconds": 11.505403386428952,
+      "known_completion_tokens": 0,
+      "final_content_empty": 1
+    },
+    "output_token_limit": {
+      "count": 42,
+      "seconds": 3329.040543815121,
+      "known_completion_tokens": 344064,
+      "final_content_empty": 41
+    }
+  },
+  "total_request_seconds": 10903.299554727972,
+  "ideal_wall_seconds_at_concurrency_4": 2725.824888681993,
+  "failed_request_seconds": 5680.57398580946,
+  "failed_request_seconds_fraction": 0.520995865269629,
+  "two_confirmed_format_counterfactuals": [
+    {
+      "qid": "63a1b94b",
+      "original_new_answer": "False; the Toolbox section remains the same on both pages, containing 'Hidden forums' and 'Trash'.",
+      "diagnostic_formatted_answer": "False",
+      "deterministic_grade": true,
+      "applied_to_experiment": false
+    },
+    {
+      "qid": "abadf765",
+      "original_new_answer": "False. The item names in the order detail table are displayed as grid cells and are not clickable links.",
+      "diagnostic_formatted_answer": "False",
+      "deterministic_grade": true,
+      "applied_to_experiment": false
+    }
+  ],
+  "format_counterfactual_correct_after": 173,
+  "format_counterfactual_accuracy": 0.7208333333333333,
+  "llm_judge_calls": 0,
+  "reader_calls": 0,
+  "official_answers_or_scores_changed": false,
+  "note": "Gold is used only for saved/local grading comparisons, not as source evidence. No LLM evaluator is executed. Format-only counterfactuals are not new model outcomes."
+}

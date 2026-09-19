@@ -1,0 +1,37 @@
+{
+  "validation": "enterprise_pilot_v2_before_live_run",
+  "created_at_utc": "2026-09-17T13:16:50.046517+00:00",
+  "environment": "conda longmemeval",
+  "new_protocol_tests": {
+    "passed": 19,
+    "failed": 0
+  },
+  "new_integration_tests": {
+    "passed": 11,
+    "failed": 0
+  },
+  "v2_then_v1_integration_same_process": {
+    "passed": 19,
+    "failed": 0,
+    "includes_new_integration_tests": true
+  },
+  "test_transport": "real SDK with local httpx.MockTransport; tests did not call models",
+  "real_input_preflight": {
+    "source_questions": 211,
+    "baseline_correct": 144,
+    "selected_questions": 24,
+    "usable_questions": 23,
+    "same_source_packets_and_images_as_v1": 24,
+    "skip_statuses": {
+      "no_saved_sources": 1
+    }
+  },
+  "v1_method_files_unchanged": true,
+  "v1_launcher_unchanged": true,
+  "file_sha256": {
+    "memory_modules/enterprise_evidence_pilot_v2.py": "810cf3d8642bf2adb065bdcf06eebaec82b02b4580ba8e989fa15000d4ab0c5e",
+    "run_enterprise_evidence_pilot_v2.py": "9f8e9b105dc5f928010568acf476d3be727d324bc0acd7c84423af8e097c0ad0",
+    "tests/test_enterprise_evidence_pilot_v2.py": "9b527fc53e3031c258d86cd83c0ecb2d3003d6d11530383c3d2b4c9e12bc1998",
+    "tests/test_enterprise_pilot_runner_v2.py": "8d8f25546243b8feb47a75a4120bffd4c93806daf687b84513c3f8d82db2e5d6"
+  }
+}

@@ -1,0 +1,212 @@
+{
+  "active_goal": "继续试Reader方案直到在固定56拒答+24正常控制中取得可核验净提分，保留所有失败轮次与原答。",
+  "current_method": "enterprise_pairwise_gate_v9",
+  "protocol": "memory_modules/enterprise_pairwise_gate_v9.py",
+  "dev_launcher": "run_enterprise_pairwise_gate.py",
+  "full_launcher": "run_enterprise_pairwise_gate_abs.py",
+  "dev_result": {
+    "before": 14,
+    "after": 16,
+    "improved": [
+      "bf4f8b37",
+      "c35bfeed"
+    ],
+    "regressed": [],
+    "gate_ok": 10,
+    "gate_token_limit": 1,
+    "invalid_review": 5,
+    "selected_new": 2,
+    "selected_new_correct": 2,
+    "gate_seconds": 144.2200467499788,
+    "fingerprint": "0eeed56852fa2569df42a8a9c02f45dafa8bfbb63bd3a0976b95993a19e64800",
+    "important_limit": "7df仍选择错误3day答案，但因统一严格格式而invalid回退。不能声称语义gate解决该错误。",
+    "tests": 8
+  },
+  "live_session_id": null,
+  "live_log": "analysis/enterprise_pairwise_gate_v9_abs80_run_20260918.log",
+  "live_run_suffix": "_pairwise_gate_v9_abs56_control24_20260918",
+  "started_utc": "2026-09-18T08:25:09.389734+00:00",
+  "frozen": true,
+  "full_result_pending": false,
+  "constraints": {
+    "thinking": true,
+    "concurrency": 4,
+    "max_tokens": 16384,
+    "deadline_seconds": 450,
+    "one_attempt_per_question": true,
+    "preserve_source": true
+  },
+  "next": [],
+  "agent_tasks": {
+    "lite_tests": "completed",
+    "enterprise_source_audit": "completed"
+  },
+  "evidence_audits": [
+    "analysis/enterprise_blind_v5_grounding_audit_20260918.md",
+    "analysis/enterprise_blind_v5_normal_case_audit_20260918.md"
+  ],
+  "important_correction": "99bc5d0d原证据有8sources，S8完整KB正文，旧v4人工审查误称缺正文已追加日期勘误；不是v5新增检索。",
+  "credentials_file": "/Users/ss/projects_0915/LongMemEval-V2_old/keys_pool/set_keys.sh",
+  "python": "/opt/anaconda3/envs/longmemeval/bin/python",
+  "last_monitor_utc": "2026-09-18T08:48:55.000965+00:00",
+  "confirmation_documentation": "analysis/ENTERPRISE_SCORE_CONFIRMATION_20260918.md",
+  "v5_full_result": {
+    "before": 38,
+    "after": 36,
+    "improved": 3,
+    "regressed": 5,
+    "abs_before": 19,
+    "abs_after": 17,
+    "normal_before": 19,
+    "normal_after": 19,
+    "requests": 75,
+    "ok": 51,
+    "token_limit": 20,
+    "client_timeout": 4,
+    "independent_answered": 47,
+    "independent_correct": 28,
+    "confirmed_score_disagreements": 0,
+    "fingerprint": "4b8d5e7a108fa9221f5c55a00d6ccb507a463f84a6291a90ba153656e023de32"
+  },
+  "v6_tests_passed": 8,
+  "v6_dev_result": {
+    "before": 14,
+    "after": 14,
+    "improved": [
+      "bf4f8b37",
+      "c35bfeed"
+    ],
+    "regressed": [
+      "fb56a896",
+      "7df9e2ff"
+    ],
+    "ok": 22,
+    "token_limit": 1,
+    "reader_seconds": 189.1334342499904,
+    "fingerprint": "5ce624324df5cbf37b0d8e982f9939448b4e6b367f2e21847b3d31eb298a2a34",
+    "full80_not_run": false
+  },
+  "v7_tests_passed": 10,
+  "v7_dev_result": {
+    "before": 14,
+    "after": 12,
+    "improved": [],
+    "regressed": [
+      "07ffeedf",
+      "7df9e2ff"
+    ],
+    "ok": 22,
+    "token_limit": 1,
+    "reader_seconds": 184.27180333298747,
+    "fingerprint": "5fd0d6f4673285d77bf9fcf525de2f6d886a24ad1d0f6f7838ac6f3152ce07e6",
+    "full80_not_run": true
+  },
+  "v8_protocol_validation": "analysis/enterprise_candidate_gate_v8_protocol_validation_20260918.json",
+  "v8_new_source_finding": "7df是duration vs extra cooldown题，非sort。source S1.T4要求desired durations，T5 high risk3days；v6答3days，v7说extra coolingoff=duration；gate增加通用duration!=afterward waiting规则。没读gold。",
+  "v8_tests_passed": 13,
+  "v8_dev_result": {
+    "before": 14,
+    "after": 14,
+    "improved": 0,
+    "regressed": 0,
+    "eligible": 11,
+    "gate_ok": 8,
+    "gate_token_limit": 3,
+    "invalid_review": 1,
+    "selected_new": 1,
+    "selected_new_correct": 0,
+    "gate_seconds": 159.97508266600198,
+    "fingerprint": "0a2b98b5f1ce04ea9d6bbcae11d6ae0aa32963ceed1a57bd504dd758ea3558cf",
+    "full80_not_run": true
+  },
+  "v9_tests_passed": 8,
+  "v9_dev_result": {
+    "before": 14,
+    "after": 16,
+    "improved": [
+      "bf4f8b37",
+      "c35bfeed"
+    ],
+    "regressed": [],
+    "gate_ok": 10,
+    "gate_token_limit": 1,
+    "invalid_review": 5,
+    "selected_new": 2,
+    "selected_new_correct": 2,
+    "gate_seconds": 144.2200467499788,
+    "fingerprint": "0eeed56852fa2569df42a8a9c02f45dafa8bfbb63bd3a0976b95993a19e64800",
+    "important_limit": "7df仍选择错误3day答案，但因统一严格格式而invalid回退。不能声称语义gate解决该错误。"
+  },
+  "live_kind": null,
+  "live_progress": {
+    "expected_requests": 31,
+    "attempts_done": 31,
+    "ok": 29,
+    "output_token_limit": 2
+  },
+  "v6_full_result": {
+    "before": 38,
+    "after": 34,
+    "improved": 2,
+    "regressed": 6,
+    "abs_before": 19,
+    "abs_after": 16,
+    "normal_before": 19,
+    "normal_after": 18,
+    "requests": 75,
+    "ok": 54,
+    "token_limit": 21,
+    "reader_seconds": 1282.0959757500095,
+    "scoring_seconds": 97.90997616699315,
+    "fingerprint": "df596d69dc1bb2ffa6e60c8868845a0bf8498239c78a83360c05e31dc555a7cb"
+  },
+  "status": "completed_with_measured_score_gain_and_evidence_limitations",
+  "completed_at_utc": "2026-09-18T08:59:39.439276+00:00",
+  "v9_full_result": {
+    "before": 38,
+    "after": 39,
+    "improved": [
+      "ebad58ed"
+    ],
+    "regressed": [],
+    "abs_before": 19,
+    "abs_after": 20,
+    "normal_before": 19,
+    "normal_after": 19,
+    "non_dev_abs_before": 14,
+    "non_dev_abs_after": 15,
+    "fresh_dev_before": 14,
+    "fresh_dev_after": 14,
+    "gate_requests": 31,
+    "gate_ok": 29,
+    "gate_token_limit": 2,
+    "invalid_review": 14,
+    "selected_original": 10,
+    "selected_candidate": 5,
+    "baseline_retained": 75,
+    "gate_seconds": 298.36123275000136,
+    "gate_scoring_seconds": 20.765959082986228,
+    "fingerprint": "0cf481f1e8d75c63eacc2bf29b7180dff121faf14143412bd593227a407e9375",
+    "confirmed_changed_cases": 1,
+    "confirmation_new_scores": 2,
+    "confirmation_score_disagreements": 0,
+    "cross_stage_same_answer_judge_disagreements": [
+      "c35bfeed"
+    ],
+    "limitations": [
+      "唯一计分改善ebad58ed保存查询与题面team leaders不同，完整目标状态未核验。",
+      "14个格式回退与2个截断不能算语义拒绝成功。",
+      "固定80题已用于开发，不是新holdout；211全集其余131题与Web未运行。",
+      "原始及候选历史分数全部保留，不择优替换。"
+    ]
+  },
+  "optional_future_work": [
+    "在新诊断数据上冻结验证，避免仅依赖已暴露队列+1。",
+    "通用答案格式约束及门控输出合规率。",
+    "ebad58ed目标查询状态或排序组件跨查询不变性的补证。",
+    "c35bfeed同候选Judge波动分析，不择优取分。"
+  ],
+  "result_report": "analysis/ENTERPRISE_PAIRWISE_GATE_V9_RESULT_20260918.md",
+  "integrity_audit": "analysis/enterprise_pairwise_gate_v9_full80_integrity_audit_20260918.json",
+  "confirmation_report": "analysis/enterprise_pairwise_gate_v9_abs80_score_confirmation_20260918/confirmation.json"
+}

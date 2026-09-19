@@ -1,0 +1,203 @@
+{
+  "method": "enterprise_evidence_pilot_v3",
+  "run_fingerprint": "9689ce4fb3b19d94d1f280d4a430b919fe77c4471973b78f88ed541cccc9aaf9",
+  "plan": {
+    "method": "enterprise_evidence_pilot_v3",
+    "source_run_dir": "/Users/ss/projects_0915/LongMemEval-V2-upstream-gateway/runs/upstream_gateway_enterprise_semantic_top10_saved_focused_vision_20260912_081115_3186050",
+    "output_dir": "/Users/ss/projects_0915/LongMemEval-V2-upstream-gateway/runs/upstream_gateway_enterprise_semantic_top10_saved_focused_vision_20260912_081115_3186050_evidence_pilot_v3_dev24_20260917",
+    "source_questions": 211,
+    "source_correct": 144,
+    "selected_questions": 24,
+    "groups": {
+      "audited_source_issues": 4,
+      "audited_evidence_gaps": 4,
+      "historically_correct_controls": 7,
+      "hash_controls": 9
+    },
+    "reader_model": "userprofile_reader_2",
+    "reader_enable_thinking": true,
+    "source_reader_enable_thinking": true,
+    "thinking_request_policy": "explicit_chat_template_kwargs_enable_thinking_true",
+    "runtime_policy": {
+      "scope": "reader_diagnosis",
+      "concurrency": 4,
+      "max_completion_tokens": 20000,
+      "request_timeout_seconds": 450,
+      "stream": true,
+      "sdk_retries": 0,
+      "transport_attempts_per_invocation": 1,
+      "response_body_limit_bytes": 33554432,
+      "requires_stop_and_done": true,
+      "automatic_retrieval": false,
+      "automatic_repair_rounds": 0
+    },
+    "judge_policy": {
+      "unchanged_original_evaluator": true,
+      "sdk_max_retries": 10,
+      "per_request_timeout_seconds": 450,
+      "absolute_wall_clock_deadline": false,
+      "note": "Reader one-attempt policy does not change the existing Judge SDK retry policy."
+    },
+    "preflight_skips": {
+      "no_saved_sources": 1
+    },
+    "candidate_answer_visible": true,
+    "retrieval_analysis_visible": false,
+    "gold_visible": false,
+    "candidate_application": "disabled",
+    "web_included": false,
+    "selection_note": "Development diagnostics with historically audited cases and controls; not an unbiased benchmark."
+  },
+  "source_baseline": {
+    "count": 211,
+    "correct": 144,
+    "accuracy": 0.6824644549763034
+  },
+  "pilot": {
+    "selected_questions": 24,
+    "statuses": {
+      "correction_proposed": 1,
+      "invalid_review": 3,
+      "kept": 3,
+      "needs_evidence": 1,
+      "review_failed": 15,
+      "no_saved_sources": 1
+    },
+    "proposed_corrections": 1,
+    "scored_candidates": 1,
+    "baseline_correct": 14,
+    "baseline_accuracy": 0.5833333333333334,
+    "improved": 1,
+    "regressed": 0,
+    "improved_ids": [
+      "bf4f8b37"
+    ],
+    "regressed_ids": [],
+    "net_correct_change": 1,
+    "if_proposals_applied_correct": 15,
+    "if_proposals_applied_accuracy": 0.625,
+    "candidate_correct": 1,
+    "applied_revisions": 0,
+    "counterfactual_only": true,
+    "groups": {
+      "audited_source_issues": {
+        "selected_questions": 4,
+        "statuses": {
+          "correction_proposed": 1,
+          "invalid_review": 2,
+          "kept": 1
+        },
+        "proposed_corrections": 1,
+        "scored_candidates": 1,
+        "baseline_correct": 0,
+        "baseline_accuracy": 0.0,
+        "improved": 1,
+        "regressed": 0,
+        "improved_ids": [
+          "bf4f8b37"
+        ],
+        "regressed_ids": [],
+        "net_correct_change": 1,
+        "if_proposals_applied_correct": 1,
+        "if_proposals_applied_accuracy": 0.25,
+        "candidate_correct": 1,
+        "applied_revisions": 0,
+        "counterfactual_only": true
+      },
+      "audited_evidence_gaps": {
+        "selected_questions": 4,
+        "statuses": {
+          "needs_evidence": 1,
+          "review_failed": 1,
+          "kept": 1,
+          "no_saved_sources": 1
+        },
+        "proposed_corrections": 0,
+        "scored_candidates": 0,
+        "baseline_correct": 0,
+        "baseline_accuracy": 0.0,
+        "improved": 0,
+        "regressed": 0,
+        "improved_ids": [],
+        "regressed_ids": [],
+        "net_correct_change": 0,
+        "if_proposals_applied_correct": 0,
+        "if_proposals_applied_accuracy": 0.0,
+        "candidate_correct": 0,
+        "applied_revisions": 0,
+        "counterfactual_only": true
+      },
+      "historically_correct_controls": {
+        "selected_questions": 7,
+        "statuses": {
+          "invalid_review": 1,
+          "kept": 1,
+          "review_failed": 5
+        },
+        "proposed_corrections": 0,
+        "scored_candidates": 0,
+        "baseline_correct": 7,
+        "baseline_accuracy": 1.0,
+        "improved": 0,
+        "regressed": 0,
+        "improved_ids": [],
+        "regressed_ids": [],
+        "net_correct_change": 0,
+        "if_proposals_applied_correct": 7,
+        "if_proposals_applied_accuracy": 1.0,
+        "candidate_correct": 0,
+        "applied_revisions": 0,
+        "counterfactual_only": true
+      },
+      "hash_controls": {
+        "selected_questions": 9,
+        "statuses": {
+          "review_failed": 9
+        },
+        "proposed_corrections": 0,
+        "scored_candidates": 0,
+        "baseline_correct": 7,
+        "baseline_accuracy": 0.7777777777777778,
+        "improved": 0,
+        "regressed": 0,
+        "improved_ids": [],
+        "regressed_ids": [],
+        "net_correct_change": 0,
+        "if_proposals_applied_correct": 7,
+        "if_proposals_applied_accuracy": 0.7777777777777778,
+        "candidate_correct": 0,
+        "applied_revisions": 0,
+        "counterfactual_only": true
+      }
+    },
+    "retrieval_backlog_questions": 2,
+    "scores_new": 1,
+    "scores_reused": 0
+  },
+  "transport": {
+    "requests_started": 23,
+    "requests_started_this_invocation": 23,
+    "attempt_statuses": {
+      "ok": 8,
+      "request_failed": 15
+    },
+    "attempt_statuses_this_invocation": {
+      "ok": 8,
+      "request_failed": 15
+    },
+    "request_seconds_by_status": {
+      "ok": 377.64839620600105,
+      "request_failed": 145.28692162700463
+    },
+    "attempts_without_usage": 15,
+    "review_wall_seconds_this_invocation": 130.81637616700027,
+    "scoring_wall_seconds_this_invocation": 7.650955249991966
+  },
+  "notes": [
+    "Candidate-aware development pilot; no full-set improvement claim.",
+    "KEEP is the model's assessment, not proof of correctness. Reference checks verify provenance only.",
+    "NEED_EVIDENCE diagnoses are unverified retrieval tasks, not automatic retrieval or premise denial.",
+    "Candidate grades use the existing evaluator on the complete candidate answer; no old answer or review metadata.",
+    "Counterfactual metrics retain baseline for non-proposals; no candidate was applied to original results."
+  ]
+}

@@ -1,0 +1,144 @@
+{
+  "source": "User-provided aggregate metrics, with run configuration and failure counts subsequently verified from focused_result_audit_20260913.json. The local audit contains all wrong cases plus one correct control per category, not full raw prompts or screenshot bytes.",
+  "completed_at_utc": "2026-09-12T17:05:55.782244+00:00",
+  "domain": "enterprise",
+  "reported_variant": "focused",
+  "count": 211,
+  "correct": 144,
+  "accuracy": 0.6824644549763034,
+  "categories": {
+    "static": {
+      "count": 74,
+      "correct": 68,
+      "answered_wrong": 6,
+      "unknown": 0,
+      "accuracy": 0.918918918918919
+    },
+    "dynamic": {
+      "count": 35,
+      "correct": 31,
+      "answered_wrong": 4,
+      "unknown": 0,
+      "accuracy": 0.8857142857142857
+    },
+    "procedure": {
+      "count": 32,
+      "correct": 23,
+      "answered_wrong": 7,
+      "unknown": 2,
+      "accuracy": 0.71875
+    },
+    "gotchas": {
+      "count": 14,
+      "correct": 3,
+      "answered_wrong": 11,
+      "unknown": 0,
+      "accuracy": 0.21428571428571427
+    },
+    "static-abs": {
+      "count": 24,
+      "correct": 10,
+      "answered_wrong": 7,
+      "unknown": 7,
+      "accuracy": 0.4166666666666667
+    },
+    "dynamic-abs": {
+      "count": 20,
+      "correct": 6,
+      "answered_wrong": 10,
+      "unknown": 4,
+      "accuracy": 0.3
+    },
+    "procedure-abs": {
+      "count": 12,
+      "correct": 3,
+      "answered_wrong": 8,
+      "unknown": 1,
+      "accuracy": 0.25
+    }
+  },
+  "non_abstention": {
+    "count": 155,
+    "correct": 125,
+    "accuracy": 0.8064516129032258
+  },
+  "abstention": {
+    "count": 56,
+    "correct": 19,
+    "accuracy": 0.3392857142857143
+  },
+  "all_errors": 67,
+  "abstention_and_gotchas_errors": 48,
+  "abstention_and_gotchas_error_share": 0.7164179104477612,
+  "target_80_percent_correct": 169,
+  "net_more_correct_required": 25,
+  "tokens": {
+    "prompt_tokens": 3198623,
+    "completion_tokens": 364431,
+    "total_tokens": 3563054,
+    "avg_prompt_tokens": 15159.350710900473,
+    "avg_completion_tokens": 1727.1611374407582,
+    "avg_total_tokens": 16886.511848341233
+  },
+  "token_scope": "Reader response usage as aggregated by evaluation/harness.py; excludes retrieval Agent and Judge usage.",
+  "memory_context": {
+    "avg_original_tokens": 19264.042654028435,
+    "avg_final_tokens": 19264.042654028435,
+    "num_truncated_sequences": 0
+  },
+  "memory_query": {
+    "avg_seconds": 698.1550781989991,
+    "p50_seconds": 454.89349672198296,
+    "p95_seconds": 2400.8650146499276,
+    "max_seconds": 2401.041358936578,
+    "total_seconds": 147310.7214999888
+  },
+  "comparison_to_previous_evidence_first": {
+    "correct_delta": 12,
+    "accuracy_percentage_point_delta": 5.687203791469194,
+    "category_correct_deltas": {
+      "static": 4,
+      "dynamic": -1,
+      "procedure": 6,
+      "gotchas": -1,
+      "static-abs": 5,
+      "dynamic-abs": -1,
+      "procedure-abs": 0
+    },
+    "reported_reader_token_reduction_fraction": 0.385520050316574,
+    "memory_context_reduction_fraction": 0.5378648964903449,
+    "mean_query_duration_reduction_fraction": 0.17957236483725425,
+    "causal_comparison": false
+  },
+  "historical_semantic_top10": {
+    "raw_correct": 144,
+    "raw_reader": "userprofile_reader_3",
+    "selectively_repaired_correct": 146,
+    "correct_delta_vs_raw": 0,
+    "source": "enterprise_prefilter_top10_results_0901.md",
+    "note": "Same aggregate score does not identify paired wins/losses or establish method equivalence. This is not a matched control run."
+  },
+  "limitations": [
+    "The original complete prompt_rows.jsonl and per_question.jsonl are remote; the local audit contains 74 exported cases and structured diagnostics for all 211 questions.",
+    "No original screenshot bytes or raw tool commands/responses are present in the audit; visual details and helper failure causes remain unverified.",
+    "The five empty Reader responses have no saved failure diagnostics, so their exact cause is unknown.",
+    "Reader usage excludes retrieval Agent and Judge usage; memory_query.total_seconds is summed question time, not wall-clock runtime.",
+    "Both saved invocations used Reader 2; historical raw semantic_top10 used Reader 3. There is no matched control run.",
+    "No new model evaluation has been run; removing unsupported retrieval analysis is an unmeasured intervention."
+  ],
+  "audit_verification": {
+    "source_audit_sha256": "4fbfd3d1fa0fbb3ae080b59e77a706d7f435db393595b3cf874a66485b3ec2c6",
+    "source_result_sha256": "4f72bb3b4753046bbdc15dc0f08449f304bcf4c35dc1360fa3f2b6df179618dd",
+    "reader_deployment": "userprofile_reader_2",
+    "prompt_workers_by_invocation": [
+      4,
+      8
+    ],
+    "empty_memory": 7,
+    "empty_response": 5,
+    "empty_delivery_union": 11,
+    "questions_with_timeout_history": 43,
+    "reader_diagnostics_available": 0,
+    "case_export_count": 74
+  }
+}

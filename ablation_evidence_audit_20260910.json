@@ -1,0 +1,362 @@
+{
+  "audit_date": "2026-09-10",
+  "scope": "Read-only offline re-aggregation of existing local artifacts; no model calls or new benchmark runs.",
+  "score_scale": "F1/Judge values ending in percent are on 0-100; deltas ending in pp are percentage points.",
+  "dataset_sha256": "93808652e5318eaf79a966a7aa3fe50f14eaee22fd0991f7212596600351dc05",
+  "selection_sha256": "17bd50deb898a6c0465d4bc391a9905d35e2a27b87a6bd8148da9626cef285cd",
+  "rules": {
+    "f1_failure": "A null/unscored F1 contributes numeric 0; do not score the literal string None as a refusal.",
+    "macro": "Equal weight across the 10 conversations, with full selected question denominator in each.",
+    "micro": "Equal weight across all 1986 selected questions.",
+    "bootstrap": "20000 draws of 10 conversation mean paired differences; seed 20260910; percentile CI; only 10 independent conversation clusters.",
+    "limitation": "One historical execution per configuration; aggregate hashes do not prove shared extraction/index artifacts. No fresh SOTA claim or unseen-data generalization."
+  },
+  "memeval": {
+    "Weighted": {
+      "source_path": "MemEval/data/propmem_locomo_published_concurrent_gpt-41-mini_gpt-41-mini_text-embedding-3-small_gateway_20260905_192122_results.json",
+      "sha256": "adf2018cd311e705ce9ce669dd41e91ea64213918c93397353f2a858ef87109b",
+      "n_questions": 1986,
+      "n_scored": 1832,
+      "stored_successful_only_conversation_macro_f1_percent": 53.856929442522286,
+      "failure_zero_conversation_macro_f1_percent": 50.35633662208784,
+      "failure_zero_question_micro_f1_percent": 50.05718477815088,
+      "successful_only_question_micro_judge_percent": 81.0589519650655,
+      "failure_zero_question_micro_judge_percent": 74.77341389728096,
+      "n_judged": 1832,
+      "failure_zero_category_f1": {
+        "Temporal": {
+          "n": 321,
+          "f1_percent": 56.183368915730604
+        },
+        "Inferential": {
+          "n": 96,
+          "f1_percent": 21.371225730705202
+        },
+        "Factual": {
+          "n": 282,
+          "f1_percent": 36.314700235629246
+        },
+        "Multi-hop": {
+          "n": 841,
+          "f1_percent": 52.30240714728058
+        },
+        "Adversarial": {
+          "n": 446,
+          "f1_percent": 56.27802690582959
+        }
+      },
+      "failure_zero_conversation_f1": {
+        "conv-26": {
+          "n": 199,
+          "f1_percent": 53.08746606634258
+        },
+        "conv-30": {
+          "n": 105,
+          "f1_percent": 53.48627291447886
+        },
+        "conv-41": {
+          "n": 193,
+          "f1_percent": 63.18208641561349
+        },
+        "conv-42": {
+          "n": 260,
+          "f1_percent": 49.62586428070582
+        },
+        "conv-43": {
+          "n": 242,
+          "f1_percent": 58.893884762984015
+        },
+        "conv-44": {
+          "n": 158,
+          "f1_percent": 52.73786316830174
+        },
+        "conv-47": {
+          "n": 190,
+          "f1_percent": 59.89416715284431
+        },
+        "conv-48": {
+          "n": 239,
+          "f1_percent": 42.376498816566375
+        },
+        "conv-49": {
+          "n": 196,
+          "f1_percent": 36.68873420321666
+        },
+        "conv-50": {
+          "n": 204,
+          "f1_percent": 33.59052843982456
+        }
+      }
+    },
+    "A1": {
+      "source_path": "MemEval/data/propmem_locomo_published_concurrent_gpt-41-mini_gpt-41-mini_text-embedding-3-small_a1-rrf_gateway_20260906_125659_results.json",
+      "sha256": "b82b1ffb2896d9c765093498de78f45c6fd1fc6a48459a3a87d11f8388e1cdbc",
+      "n_questions": 1986,
+      "n_scored": 1883,
+      "stored_successful_only_conversation_macro_f1_percent": 54.754718515371856,
+      "failure_zero_conversation_macro_f1_percent": 52.173766615872395,
+      "failure_zero_question_micro_f1_percent": 52.11448174996667,
+      "successful_only_question_micro_judge_percent": 81.46574614976102,
+      "failure_zero_question_micro_judge_percent": 77.24068479355489,
+      "n_judged": 1883,
+      "failure_zero_category_f1": {
+        "Temporal": {
+          "n": 321,
+          "f1_percent": 57.39984451736137
+        },
+        "Inferential": {
+          "n": 96,
+          "f1_percent": 19.997750867781182
+        },
+        "Factual": {
+          "n": 282,
+          "f1_percent": 35.49579765330996
+        },
+        "Multi-hop": {
+          "n": 841,
+          "f1_percent": 52.96600671084472
+        },
+        "Adversarial": {
+          "n": 446,
+          "f1_percent": 64.12556053811659
+        }
+      },
+      "failure_zero_conversation_f1": {
+        "conv-26": {
+          "n": 199,
+          "f1_percent": 52.945494846317885
+        },
+        "conv-30": {
+          "n": 105,
+          "f1_percent": 52.91503773184147
+        },
+        "conv-41": {
+          "n": 193,
+          "f1_percent": 61.87050598541012
+        },
+        "conv-42": {
+          "n": 260,
+          "f1_percent": 54.02117038263612
+        },
+        "conv-43": {
+          "n": 242,
+          "f1_percent": 45.97048841806495
+        },
+        "conv-44": {
+          "n": 158,
+          "f1_percent": 52.96838860187394
+        },
+        "conv-47": {
+          "n": 190,
+          "f1_percent": 47.73627682548248
+        },
+        "conv-48": {
+          "n": 239,
+          "f1_percent": 57.86972422577546
+        },
+        "conv-49": {
+          "n": 196,
+          "f1_percent": 55.48525792446939
+        },
+        "conv-50": {
+          "n": 204,
+          "f1_percent": 39.95532121685218
+        }
+      }
+    },
+    "A3": {
+      "source_path": "MemEval/data/propmem_locomo_published_concurrent_gpt-41-mini_gpt-41-mini_text-embedding-3-small_a3-raw-sessions-adjacent_gateway_20260907_101217_results.json",
+      "sha256": "0c337e93a2a5c8354ed41f584be5090a029ce5e76b01942289fe0c3aa179ed74",
+      "n_questions": 1986,
+      "n_scored": 1984,
+      "stored_successful_only_conversation_macro_f1_percent": 62.37424109102433,
+      "failure_zero_conversation_macro_f1_percent": 62.321036948365546,
+      "failure_zero_question_micro_f1_percent": 62.056596205768166,
+      "successful_only_question_micro_judge_percent": 80.88037634408603,
+      "failure_zero_question_micro_judge_percent": 80.79892581403156,
+      "n_judged": 1984,
+      "failure_zero_category_f1": {
+        "Temporal": {
+          "n": 321,
+          "f1_percent": 62.55181603706833
+        },
+        "Inferential": {
+          "n": 96,
+          "f1_percent": 35.934318120495654
+        },
+        "Factual": {
+          "n": 282,
+          "f1_percent": 44.295801975321616
+        },
+        "Multi-hop": {
+          "n": 841,
+          "f1_percent": 64.00018599304205
+        },
+        "Adversarial": {
+          "n": 446,
+          "f1_percent": 74.88789237668162
+        }
+      },
+      "failure_zero_conversation_f1": {
+        "conv-26": {
+          "n": 199,
+          "f1_percent": 61.52025111671085
+        },
+        "conv-30": {
+          "n": 105,
+          "f1_percent": 64.1853596296388
+        },
+        "conv-41": {
+          "n": 193,
+          "f1_percent": 64.34520996943523
+        },
+        "conv-42": {
+          "n": 260,
+          "f1_percent": 55.7257486929307
+        },
+        "conv-43": {
+          "n": 242,
+          "f1_percent": 63.84497119053448
+        },
+        "conv-44": {
+          "n": 158,
+          "f1_percent": 62.42643372368318
+        },
+        "conv-47": {
+          "n": 190,
+          "f1_percent": 62.862131712025004
+        },
+        "conv-48": {
+          "n": 239,
+          "f1_percent": 62.17826031733556
+        },
+        "conv-49": {
+          "n": 196,
+          "f1_percent": 61.50878616524257
+        },
+        "conv-50": {
+          "n": 204,
+          "f1_percent": 64.61321696611905
+        }
+      }
+    }
+  },
+  "historical_paired_comparisons": [
+    {
+      "candidate_minus_baseline": "A1 - Weighted",
+      "common_success_n": 1764,
+      "common_success_micro_delta_pp": -0.25723326179790507,
+      "common_success_macro_delta_pp": -0.27859996447213964,
+      "common_success_positive_conversations": 5,
+      "common_success_macro_cluster_bootstrap_95_ci_pp": [
+        -1.181359030602795,
+        0.4737964604709429
+      ],
+      "failure_zero_macro_delta_pp": 1.8174299937845557,
+      "failure_zero_macro_cluster_bootstrap_95_ci_pp": [
+        -4.092059470403537,
+        7.834750313834802
+      ],
+      "interpretation": "Descriptive historical-run comparison; does not isolate extraction, prompt, evidence length, or infrastructure effects."
+    },
+    {
+      "candidate_minus_baseline": "A3 - A1",
+      "common_success_n": 1881,
+      "common_success_micro_delta_pp": 6.585217275484682,
+      "common_success_macro_delta_pp": 7.146279049018291,
+      "common_success_positive_conversations": 10,
+      "common_success_macro_cluster_bootstrap_95_ci_pp": [
+        5.028156228518067,
+        9.2904256165204
+      ],
+      "failure_zero_macro_delta_pp": 10.147270332493145,
+      "failure_zero_macro_cluster_bootstrap_95_ci_pp": [
+        6.159705665327554,
+        14.640849028490758
+      ],
+      "interpretation": "Descriptive historical-run comparison; does not isolate extraction, prompt, evidence length, or infrastructure effects."
+    },
+    {
+      "candidate_minus_baseline": "A3 - Weighted",
+      "common_success_n": 1830,
+      "common_success_micro_delta_pp": 6.99208457603396,
+      "common_success_macro_delta_pp": 7.573750961301965,
+      "common_success_positive_conversations": 10,
+      "common_success_macro_cluster_bootstrap_95_ci_pp": [
+        5.116460639379741,
+        9.973934048862294
+      ],
+      "failure_zero_macro_delta_pp": 11.9647003262777,
+      "failure_zero_macro_cluster_bootstrap_95_ci_pp": [
+        6.500907674518336,
+        18.04582577566883
+      ],
+      "interpretation": "Descriptive historical-run comparison; does not isolate extraction, prompt, evidence length, or infrastructure effects."
+    }
+  ],
+  "document_correction": {
+    "path": "MemEval/PROPMEM_RETRIEVAL_EXPERIMENTS.md",
+    "existing_claim": "A3 all-1986 failure-zero micro mean approximately 62.31",
+    "recomputed_macro_percent": 62.321036948365546,
+    "recomputed_micro_percent": 62.056596205768166,
+    "historical_document_modified": false
+  },
+  "longmemeval": {
+    "released_reference": {
+      "source": "LongMemEval-V2-upstream-gateway/leaderboard/compute_lafs.py",
+      "small_agentrunbook_c_accuracy_percent": 74.9,
+      "small_agentrunbook_c_memory_query_seconds": 108.3,
+      "interpretation": "Locally bundled published reference frontier, not a live 2026-09-10 leaderboard lookup."
+    },
+    "legacy_direct_packet": {
+      "path": "LongMemEval-V2-upstream-gateway/reader_packet_diagnostics.json",
+      "sha256": "1fd47c8482c9ffae97d75a1eb28527cca8803926183ad30d6723eacf5326b522",
+      "summary": {
+        "total": 56,
+        "correct": 0,
+        "accuracy": 0.0,
+        "unknown": 49,
+        "empty_responses": 2,
+        "categories": {
+          "static-abs": {
+            "total": 24,
+            "correct": 0,
+            "unknown": 21,
+            "empty": 1
+          },
+          "dynamic-abs": {
+            "total": 20,
+            "correct": 0,
+            "unknown": 20,
+            "empty": 0
+          },
+          "procedure-abs": {
+            "total": 12,
+            "correct": 0,
+            "unknown": 8,
+            "empty": 1
+          }
+        },
+        "routes": {
+          "direct_evidence_packet": 56
+        },
+        "packet_statuses": {
+          "used": 56
+        }
+      },
+      "schema_versions": {
+        "1": 56
+      },
+      "unique_question_count": 56,
+      "unique_memory_context_count": 56,
+      "harness_truncated_count": 0,
+      "interpretation": "Legacy schema-v1 label-aware direct packet on 56 Enterprise abstention questions, not complete_units B. The original full remote run was not locally available."
+    },
+    "complete_evidence_b_archive": {
+      "path": "MemEval/artifacts/longmemeval_v2_complete_evidence_b_20260909.tar.gz",
+      "sha256": "48b3853c4911e893dd3a723bbbc653698a112504ca93d2c0babe58c1ba61cbc2",
+      "contents": "Implementation patch archive; no completed B benchmark results."
+    },
+    "local_runs_directory_present": false
+  }
+}

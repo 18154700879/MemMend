@@ -1,0 +1,16 @@
+{
+  "archive": "web_b1_no_thinking_probe_update_20260916.tar.gz",
+  "bytes": 13239,
+  "sha256": "6f61d9d4abc4ec0daf22de3fe119e631ea824df1938d135150b9ee0542b49389",
+  "members": [
+    "evaluation/probe_web_evidence_http.py",
+    "tests/test_web_no_thinking_probe.py",
+    "WEB_B1_NO_THINKING_PROBE_20260916.md",
+    "web_b1_no_thinking_probe_validation_20260916.json",
+    "WEB_B1_NO_THINKING_PROBE_SHA256SUMS"
+  ],
+  "safe_archive_and_extracted_checksums_passed": true,
+  "unchanged_b1_a2_core_files": 10,
+  "tests_passed": 60,
+  "real_model_calls": 0
+}

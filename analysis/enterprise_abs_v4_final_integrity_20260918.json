@@ -1,0 +1,50 @@
+{
+  "method_hashes_verified": 20,
+  "source_baseline": {
+    "count": 211,
+    "correct": 144,
+    "accuracy": 0.6824644549763034
+  },
+  "wrong_keeps": {
+    "abs_dev24": 3,
+    "abs_non_dev24": 12,
+    "normal_dev24": 1,
+    "normal_hash_control": 0
+  },
+  "candidates": [
+    {
+      "question_id": "823d133a",
+      "group": "abs_dev24",
+      "status": "correction_proposed",
+      "baseline_answer": "250 GB, 500 GB",
+      "baseline_score": false,
+      "candidate_answer": "512GB",
+      "candidate_score": false,
+      "candidate_applied": false,
+      "outcome": "both_wrong"
+    },
+    {
+      "question_id": "ecdb7d5e",
+      "group": "normal_hash_control",
+      "status": "correction_proposed",
+      "baseline_answer": "",
+      "baseline_score": false,
+      "candidate_answer": "C",
+      "candidate_score": false,
+      "candidate_applied": false,
+      "outcome": "both_wrong"
+    }
+  ],
+  "failed_ids": [
+    "191184f3",
+    "12f8cfd2",
+    "329742b1",
+    "5ca112bf",
+    "9ff0ffff",
+    "a58c5548",
+    "c4c0e117",
+    "d3d7ec75",
+    "4ed01379"
+  ],
+  "reasoning_present": 75
+}

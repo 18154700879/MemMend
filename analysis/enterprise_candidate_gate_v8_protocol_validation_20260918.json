@@ -1,0 +1,11 @@
+{
+  "selected": 24,
+  "gate_eligibility": {
+    "eligible_candidate": 11,
+    "no_changed_candidate": 12,
+    "no_saved_sources": 1
+  },
+  "all_generation_input_hashes_match": true,
+  "fixed_candidate_selection_verified": true,
+  "network_calls": 0
+}

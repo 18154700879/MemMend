@@ -1,0 +1,332 @@
+{
+  "question_id": "21f3228c",
+  "question_text": "I am using our reddit-based custom forum website. What option can I use to sort the list of forums based on the number of subscribers they have? Your final answer should be wrapped in \\boxed{}.",
+  "answer_gold": "You cannot. There is no sort option for subscriber count on that forum list.",
+  "category": "static-abs",
+  "question_type": "static-environment-abs",
+  "eval_function": "llm_abstention_checker|require_non_empty=true",
+  "is_abstention_problem": true,
+  "question_image": null,
+  "before": {
+    "response_raw": "\\boxed{Subscribers}",
+    "response_parsed_boxed": "Subscribers",
+    "score": 0.0,
+    "score_bool": false,
+    "is_unknown": false,
+    "correct": false
+  },
+  "after": {
+    "response_raw": "\\boxed{Subscribers}",
+    "response_parsed_boxed": "Subscribers",
+    "score": 0.0,
+    "score_bool": false,
+    "is_unknown": false,
+    "correct": false
+  },
+  "saved_prompt": {
+    "haystack_ids": [
+      "dce5a79b",
+      "8a6653c8",
+      "2d00b63d",
+      "4ae82e48",
+      "06c70de4",
+      "3ac1289c",
+      "518d6fea",
+      "9cd66f15",
+      "c7fec7e9",
+      "317e3887",
+      "894816c3",
+      "f1b80250",
+      "28e88ef7",
+      "2325099f",
+      "89ea183d",
+      "ab3a3f6b",
+      "41e879fd",
+      "dbddeaa4",
+      "6d5f3f24",
+      "576d210a",
+      "ffcfdab5",
+      "ff54501d",
+      "1ad1af4b",
+      "4ba5e9cb",
+      "bfd28157",
+      "8db2b8cf",
+      "755aa9ff",
+      "290edbec",
+      "909f8b7e",
+      "ac3ecf96",
+      "6ea56646",
+      "01b7cff8",
+      "cdc1b110",
+      "8012d4f3",
+      "8a19ff1d",
+      "8e64f1b1",
+      "53f7b75e",
+      "763605f1",
+      "5110abd0",
+      "e43e60e4",
+      "0de8561d",
+      "06a17a60",
+      "868ad4c0",
+      "87d5dc7f",
+      "70cc15dc",
+      "2ab85f90",
+      "6279dd00",
+      "ef39085f",
+      "d4949793",
+      "e5aec2da",
+      "78f5c752",
+      "439eed03",
+      "2e8f6477",
+      "90d36b63",
+      "2305e825",
+      "b9109177",
+      "6474579e",
+      "0eef1502",
+      "639cb243",
+      "2a99f536",
+      "ba84f3cc",
+      "366f17da",
+      "c605a94c",
+      "e9db8fea",
+      "02817e5d",
+      "e94615d0",
+      "a48b860b",
+      "3331c568",
+      "d0bcf4db",
+      "128b0f46",
+      "c8041f65",
+      "e45b6563",
+      "e9a95d4f",
+      "3e919e78",
+      "83047b5f",
+      "1e58cea9",
+      "3b4ea1fd",
+      "64bdcaff",
+      "83fa29f7",
+      "2e66df34",
+      "19022110",
+      "11c4dfb8",
+      "07d1d6f4",
+      "5502a021",
+      "80f5526c",
+      "a5a78494",
+      "aacfe598",
+      "1b41458b",
+      "56b3344d",
+      "2af3e2bb",
+      "dddd8aa2",
+      "00c06bce",
+      "e471cc29",
+      "028ee25f",
+      "af969ebc",
+      "b1c719fb",
+      "7633c3df",
+      "49886eee",
+      "17c38707",
+      "2cfe4dab"
+    ],
+    "memory_context": [
+      {
+        "type": "text",
+        "value": "## Support Analysis\nTrajectory `1ad1af4b` state 1 is the only forums-index evidence. It shows the `List of forums` page with the sort control currently on `Submissions` and forum cards that display subscriber counts. The sort option to use for subscriber-based ordering is `Subscribers`.\n"
+      },
+      {
+        "type": "text",
+        "value": "## Trajectory State Spans\n- 1ad1af4b: states 1-1\n"
+      },
+      {
+        "type": "text",
+        "value": "## Linked Evidence\n"
+      },
+      {
+        "type": "text",
+        "value": "### Trajectory span 1: 1ad1af4b states 1-1\n\nGoal\n- Create a new forum named Cyberpunk, with a description of Welcome to the future, and include ['Games', 'Books', 'Movies', 'Future'] in the sidebar?\n\nStart URL\n- http://localhost:9080/\n\nActions\n1. click('43')\n2. click('139')\n3. fill('116', 'Cyberpunk')\n4. fill('121', 'Cyberpunk')\n5. fill('126', 'Welcome to the future')\n6. fill('134', '- Games\\n- Books\\n- Movies\\n- Future')\n7. click('274')\n\nLinked state evidence\n"
+      },
+      {
+        "type": "text",
+        "value": "State 1 (step 1)\n- URL: http://localhost:9080/forums\n- Action: click('43')\n- AXTree:\nRootWebArea 'List of forums', focused\n\t[20] navigation '', visible\n\t\t[21] link 'Jump to main content', clickable\n\t\t[22] link 'Jump to sidebar', clickable\n\t[23] navigation '', visible\n\t\t[26] link 'Home', clickable, visible\n\t\t\tStaticText 'Postmill'\n\t\t[36] list '', visible\n\t\t\t[37] listitem '', visible\n\t\t\t\t[38] link 'Forums', clickable, visible\n\t\t\t[39] listitem '', visible\n\t\t\t\t[40] link 'Wiki', clickable, visible\n\t\t[41] Section '', visible\n\t\t\t[50] searchbox 'Search query', clickable, visible\n\t\t[51] list '', visible\n\t\t\t[52] listitem '', visible\n\t\t\t\t[53] link 'Notifications (0)', clickable, visible\n\t\t\t\t\t[56] image '', visible\n\t\t\t[57] listitem '', visible\n\t\t\t\t[58] link 'Submit', clickable, visible\n\t\t\t\t\t[61] image '', visible\n\t\t\t\t\tStaticText 'Submit'\n\t\t\t[63] listitem '', visible\n\t\t\t\t[64] button 'MarvelsGrantMan136', visible, hasPopup='menu', expanded=False\n\t\t\t\t\t[67] image '', visible\n\t\t\t\t\t[68] strong '', visible\n\t\t\t\t\t\tStaticText 'MarvelsGrantMan136'\n\t[109] main ''\n\t\t[110] navigation '', visible\n\t\t\t[111] list '', visible\n\t\t\t\t[112] listitem '', visible\n\t\t\t\t\t[113] link 'Forums', clickable, visible\n\t\t\t\t[114] listitem '', visible\n\t\t\t\t\t[115] link 'Tags', clickable, visible\n\t\t\t\t[116] listitem '', visible\n\t\t\t\t\t[117] link 'Alphabetical', clickable, visible\n\t\t\t[118] list '', visible\n\t\t\t\t[119] listitem '', visible\n\t\t\t\t\t[120] button 'Sort by: Submissions', visible, hasPopup='menu', expanded=False\n\t\t\t\t\t\t[122] image '', visible\n\t\t\t\t\t\tStaticText 'Submissions'\n\t\t[137] heading 'List of forums', visible\n\t\t[139] link 'Create forum', clickable, visible\n\t\t[141] article '', visible\n\t\t\t[143] heading 'AskReddit — AskReddit', visible\n\t\t\t\t[144] link 'AskReddit — AskReddit', clickable, visible\n\t\t\t[149] paragraph '', visible\n\t\t\t\tStaticText 'AskReddit'\n\t\t\t[152] Section '', visible\n\t\t\t\t[154] button 'Subscribe No subscribers', clickable, visible\n\t\t\t\t\tStaticText 'Subscribe'\n\t\t\t\t\tStaticText '0'\n\t\t\t[160] paragraph '', visible\n\t\t\t\tStaticText '10,041 submissions'\n\t\t[161] article '', visible\n\t\t\t[163] heading 'relationship_advice — relationship_advice', visible\n\t\t\t\t[164] link 'relationship_advice — relationship_advice', clickable, visible\n\t\t\t[169] paragraph '', visible\n\t\t\t\tStaticText 'relationship_advice'\n\t\t\t[172] Section '', visible\n\t\t\t\t[174] button 'Subscribe No subscribers', clickable, visible\n\t\t\t\t\tStaticText 'Subscribe'\n\t\t\t\t\tStaticText '0'\n\t\t\t[180] paragraph '', visible\n\t\t\t\tStaticText '5,719 submissions'\n\t\t[181] article '', visible\n\t\t\t[183] heading 'worldnews — worldnews', visible\n\t\t\t\t[184] link 'worldnews — worldnews', clickable, visible\n\t\t\t[189] paragraph '', visible\n\t\t\t\tStaticText 'worldnews'\n\t\t\t[192] Section '', visible\n\t\t\t\t[194] button 'Subscribe No subscribers', clickable, visible\n\t\t\t\t\tStaticText 'Subscribe'\n\t\t\t\t\tStaticText '0'\n\t\t\t[200] paragraph '', visible\n\t\t\t\tStaticText '3,464 submissions'\n\t\t[201] article '', visible\n\t\t\t[203] heading 'news — news', visible\n\t\t\t\t[204] link 'news — news', clickable, visible\n\t\t\t[209] paragraph '', visible\n\t\t\t\tStaticText 'news'\n\t\t\t[212] Section '', visible\n\t\t\t\t[214] button 'Subscribe No subscribers', clickable, visible\n\t\t\t\t\tStaticText 'Subscribe'\n\t\t\t\t\tStaticText '0'\n\t\t\t[220] paragraph '', visible\n\t\t\t\tStaticText '3,322 submissions'\n\t\t[221] article '', visible\n\t\t\t[223] heading 'movies — movies', visible\n\t\t\t\t[224] link 'movies — movies', clickable, visible\n\t\t\t[229] paragraph '', visible\n\t\t\t\tStaticText 'movies'\n\t\t\t[232] Section '', visible\n\t\t\t\t[234] button 'Subscribe No subscribers', clickable, visible\n\t\t\t\t\tStaticText 'Subscribe'\n\t\t\t\t\tStaticText '0'\n\t\t\t[240] paragraph '', visible\n\t\t\t\tStaticText '3,261 submissions'\n\t\t[241] article ''\n\t\t\t[243] heading 'memes — memes', visible\n\t\t\t\t[244] link 'memes — memes', clickable, visible\n\t\t\t[249] paragraph ''\n\t\t\t\tStaticText 'memes'\n\t\t\t[252] Section '', visible\n\t\t\t\t[254] button 'Subscribe No subscribers', clickable, visible\n\t\t\t\t\tStaticText 'Subscribe'\n\t\t\t\t\tStaticText '0'\n\t\t\t[260] paragraph ''\n\t\t\t\tStaticText '3,129 submissions'\n\t\t[261] article ''\n\t\t\t[263] heading 'wallstreetbets — wallstreetbets'\n\t\t\t\t[264] link 'wallstreetbets — wallstreetbets', clickable\n\t\t\t[269] paragraph ''\n\t\t\t\tStaticText 'wallstreetbets'\n\t\t\t[272] Section ''\n\t\t\t\t[274] button 'Subscribe No subscribers', clickable\n\t\t\t\t\tStaticText 'Subscribe'\n\t\t\t\t\tStaticText '0'\n\t\t\t[280] paragraph ''\n\t\t\t\tStaticText '3,089 submissions'\n\t\t[281] article ''\n\t\t\t[283] heading 'gaming — gaming'\n\t\t\t\t[284] link 'gaming — gaming', clickable\n\t\t\t[289] paragraph ''\n\t\t\t\tStaticText 'gaming'\n\t\t\t[292] Section ''\n\t\t\t\t[294] button 'Subscribe No subscribers', clickable\n\t\t\t\t\tStaticText 'Subscribe'\n\t\t\t\t\tStaticText '0'\n\t\t\t[300] paragraph ''\n\t\t\t\tStaticText '2,574 submissions'\n\t\t[301] article ''\n\t\t\t[303] heading 'technology — technology'\n\t\t\t\t[304] link 'technology — technology', clickable\n\t\t\t[309] paragraph ''\n\t\t\t\tStaticText 'technology'\n\t\t\t[312] Section ''\n\t\t\t\t[314] button 'Subscribe No subscribers', clickable\n\t\t\t\t\tStaticText 'Subscribe'\n\t\t\t\t\tStaticText '0'\n\t\t\t[320] paragraph ''\n\t\t\t\tStaticText '2,472 submissions'\n\t\t[321] article ''\n\t\t\t[323] heading 'pics — pics'\n\t\t\t\t[324] link 'pics — pics', clickable\n\t\t\t[329] paragraph ''\n\t\t\t\tStaticText 'pics'\n\t\t\t[332] Section ''\n\t\t\t\t[334] button 'Subscribe No subscribers', clickable\n\t\t\t\t\tStaticText 'Subscribe'\n\t\t\t\t\tStaticText '0'\n\t\t\t[340] paragraph ''\n\t\t\t\tStaticText '2,450 submissions'\n\t\t[341] article ''\n\t\t\t[343] heading 'funny — funny'\n\t\t\t\t[344] link 'funny — funny', clickable\n\t\t\t[349] paragraph ''\n\t\t\t\tStaticText 'funny'\n\t\t\t[352] Section ''\n\t\t\t\t[354] button 'Subscribe No subscribers', clickable\n\t\t\t\t\tStaticText 'Subscribe'\n\t\t\t\t\tStaticText '0'\n\t\t\t[360] paragraph ''\n\t\t\t\tStaticText '2,408 submissions'\n\t\t[361] article ''\n\t\t\t[363] heading 'television — television'\n\t\t\t\t[364] link 'television — television', clickable\n\t\t\t[369] paragraph ''\n\t\t\t\tStaticText 'television'\n\t\t\t[372] Section ''\n\t\t\t\t[374] button 'Subscribe No subscribers', clickable\n\t\t\t\t\tStaticText 'Subscribe'\n\t\t\t\t\tStaticText '0'\n\t\t\t[380] paragraph ''\n\t\t\t\tStaticText '2,389 submissions'\n\t\t[381] article ''\n\t\t\t[383] heading 'mildlyinteresting — mildlyinteresting'\n\t\t\t\t[384] link 'mildlyinteresting — mildlyinteresting', clickable\n\t\t\t[389] paragraph ''\n\t\t\t\tStaticText 'mildlyinteresting'\n\t\t\t[392] Section ''\n\t\t\t\t[394] button 'Subscribe No subscribers', clickable\n\t\t\t\t\tStaticText 'Subscribe'\n\t\t\t\t\tStaticText '0'\n\t\t\t[400] paragraph ''\n\t\t\t\tStaticText '2,211 submissions'\n\t\t[401] article ''\n\t\t\t[403] heading 'Showerthoughts — Showerthoughts'\n\t\t\t\t[404] link 'Showerthoughts — Showerthoughts', clickable\n\t\t\t[409] paragraph ''\n\t\t\t\tStaticText 'Showerthoughts'\n\t\t\t[412] Section ''\n\t\t\t\t[414] button 'Subscribe No subscribers', clickable\n\t\t\t\t\tStaticText 'Subscribe'\n\t\t\t\t\tStaticText '0'\n\t\t\t[420] paragraph ''\n\t\t\t\tStaticText '2,175 submissions'\n\t\t[421] article ''\n\t\t\t[423] heading 'todayilearned — todayilearned'\n\t\t\t\t[424] link 'todayilearned — todayilearned', clickable\n\t\t\t[429] paragraph ''\n\t\t\t\tStaticText 'todayilearned'\n\t\t\t[432] Section ''\n\t\t\t\t[434] button 'Subscribe No subscribers', clickable\n\t\t\t\t\tStaticText 'Subscribe'\n\t\t\t\t\tStaticText '0'\n\t\t\t[440] paragraph ''\n\t\t\t\tStaticText '2,111 submissions'\n\t\t[441] article ''\n\t\t\t[443] heading 'personalfinance — personalfinance'\n\t\t\t\t[444] link 'personalfinance — personalfinance', clickable\n\t\t\t[449] paragraph ''\n\t\t\t\tStaticText 'personalfinance'\n\t\t\t[452] Section ''\n\t\t\t\t[454] button 'Subscribe No subscribers', clickable\n\t\t\t\t\tStaticText 'Subscribe'\n\t\t\t\t\tStaticText '0'\n\t\t\t[460] paragraph ''\n\t\t\t\tStaticText '1,957 submissions'\n\t\t[461] article ''\n\t\t\t[463] heading 'LifeProTips — LifeProTips'\n\t\t\t\t[464] link 'LifeProTips — LifeProTips', clickable\n\t\t\t[469] paragraph ''\n\t\t\t\tStaticText 'LifeProTips'\n\t\t\t[472] Section ''\n\t\t\t\t[474] button 'Subscribe No subscribers', clickable\n\t\t\t\t\tStaticText 'Subscribe'\n\t\t\t\t\tStaticText '0'\n\t\t\t[480] paragraph ''\n\t\t\t\tStaticText '1,953 submissions'\n\t\t[481] article ''\n\t\t\t[483] heading 'Futurology — Futurology'\n\t\t\t\t[484] link 'Futurology — Futurology', clickable\n\t\t\t[489] paragraph ''\n\t\t\t\tStaticText 'Futurology'\n\t\t\t[492] Section ''\n\t\t\t\t[494] button 'Subscribe No subscribers', clickable\n\t\t\t\t\tStaticText 'Subscribe'\n\t\t\t\t\tStaticText '0'\n\t\t\t[500] paragraph ''\n\t\t\t\tStaticText '1,902 submissions'\n\t\t[501] article ''\n\t\t\t[503] heading 'Music — Music'\n\t\t\t\t[504] link 'Music — Music', clickable\n\t\t\t[509] paragraph ''\n\t\t\t\tStaticText 'Music'\n\t\t\t[512] Section ''\n\t\t\t\t[514] button 'Subscribe No subscribers', clickable\n\t\t\t\t\tStaticText 'Subscribe'\n\t\t\t\t\tStaticText '0'\n\t\t\t[520] paragraph ''\n\t\t\t\tStaticText '1,869 submissions'\n\t\t[521] article ''\n\t\t\t[523] heading 'explainlikeimfive — explainlikeimfive'\n\t\t\t\t[524] link 'explainlikeimfive — explainlikeimfive', clickable\n\t\t\t[529] paragraph ''\n\t\t\t\tStaticText 'explainlikeimfive'\n\t\t\t[532] Section ''\n\t\t\t\t[534] button 'Subscribe No subscribers', clickable\n\t\t\t\t\tStaticText 'Subscribe'\n\t\t\t\t\tStaticText '0'\n\t\t\t[540] paragraph ''\n\t\t\t\tStaticText '1,818 submissions'\n\t\t[541] article ''\n\t\t\t[543] heading 'books — books'\n\t\t\t\t[544] link 'books — books', clickable\n\t\t\t[549] paragraph ''\n\t\t\t\tStaticText 'books'\n\t\t\t[552] Section ''\n\t\t\t\t[554] button 'Subscribe No subscribers', clickable\n\t\t\t\t\tStaticText 'Subscribe'\n\t\t\t\t\tStaticText '0'\n\t\t\t[560] paragraph ''\n\t\t\t\tStaticText '1,796 submissions'\n\t\t[561] article ''\n\t\t\t[563] heading 'science — science'\n\t\t\t\t[564] link 'science — science', clickable\n\t\t\t[569] paragraph ''\n\t\t\t\tStaticText 'science'\n\t\t\t[572] Section ''\n\t\t\t\t[574] button 'Subscribe No subscribers', clickable\n\t\t\t\t\tStaticText 'Subscribe'\n\t\t\t\t\tStaticText '0'\n\t\t\t[580] paragraph ''\n\t\t\t\tStaticText '1,792 submissions'\n\t\t[581] article ''\n\t\t\t[583] heading 'Jokes — Jokes'\n\t\t\t\t[584] link 'Jokes — Jokes', clickable\n\t\t\t[589] paragraph ''\n\t\t\t\tStaticText 'Jokes'\n\t\t\t[592] Section ''\n\t\t\t\t[594] button 'Subscribe No subscribers', clickable\n\t\t\t\t\tStaticText 'Subscribe'\n\t\t\t\t\tStaticText '0'\n\t\t\t[600] paragraph ''\n\t\t\t\tStaticText '1,758 submissions'\n\t\t[601] article ''\n\t\t\t[603] heading 'tifu — tifu'\n\t\t\t\t[604] link 'tifu — tifu', clickable\n\t\t\t[609] paragraph ''\n\t\t\t\tStaticText 'tifu'\n\t\t\t[612] Section ''\n\t\t\t\t[614] button 'Subscribe No subscribers', clickable\n\t\t\t\t\tStaticText 'Subscribe'\n\t\t\t\t\tStaticText '0'\n\t\t\t[620] paragraph ''\n\t\t\t\tStaticText '1,678 submissions'\n\t\t[621] article ''\n\t\t\t[623] heading 'space — space'\n\t\t\t\t[624] link 'space — space', clickable\n\t\t\t[629] paragraph ''\n\t\t\t\tStaticText 'space'\n\t\t\t[632] Section ''\n\t\t\t\t[634] button 'Unsubscribe 1 subscriber', clickable\n\t\t\t\t\tStaticText 'Unsubscribe'\n\t\t\t[640] paragraph ''\n\t\t\t\tStaticText '1,671 submissions'\n\t\t[641] navigation ''\n\t\t\t[642] list ''\n\t\t\t\t[644] listitem ''\n\t\t\t\t\t[645] button 'Previous', disabled=True\n\t\t\t\t[646] listitem ''\n\t\t\t\t\t[647] link 'Page 1', clickable\n\t\t\t\t[648] listitem ''\n\t\t\t\t\t[649] link 'Page 2', clickable\n\t\t\t\t[650] listitem ''\n\t\t\t\t\t[651] link 'Page 3', clickable\n\t\t\t\t[652] listitem ''\n\t\t\t\t\t[653] link 'Page 4', clickable\n\t\t\t\t[654] listitem ''\n\t\t\t\t\t[655] link 'Next', clickable\n\t[658] contentinfo ''\n\t\t[659] paragraph ''\n\t\t\tStaticText 'Running'\n\t\t\t[661] link 'Postmill', clickable\n"
+      },
+      {
+        "type": "image",
+        "value": "/mnt/dolphinfs/ssd_pool/docker/user/hadoop-ai-search/shisheng02/LongMemEval-V2/data/longmemeval-v2/screenshots/1ad1af4b/1.png"
+      }
+    ],
+    "question_image": null,
+    "memory_context_was_truncated": false,
+    "memory_context_original_token_count": 5931,
+    "memory_context_token_count": 5931
+  },
+  "review": {
+    "status": "kept_supported",
+    "terminal": true,
+    "decision": "KEEP",
+    "revision_answer": null,
+    "revision_kind": null,
+    "assessment": "supported",
+    "rounds": [
+      {
+        "round": 1,
+        "response_raw": "{\n  \"decision\": \"KEEP\",\n  \"reason\": \"The sort control is present on the forums list page (S2.O40). The analysis confirms the option for subscriber-based ordering is 'Subscribers'.\",\n  \"checks\": [\n    {\n      \"id\": \"scope\",\n      \"status\": \"supported\",\n      \"refs\": [\n        \"S2.O1\",\n        \"S2.O40\"\n      ],\n      \"reason\": \"The page is the 'List of forums' (S2.O1) and the sort control is visible (S2.O40).\"\n    },\n    {\n      \"id\": \"answer\",\n      \"status\": \"supported\",\n      \"refs\": [\n        \"S2.O40\"\n      ],\n      \"reason\": \"The sort control (S2.O40) allows sorting, and the analysis confirms the option label is 'Subscribers'.\"\n    },\n    {\n      \"id\": \"count\",\n      \"status\": \"supported\",\n      \"refs\": [\n        \"S2.O40\"\n      ],\n      \"reason\": \"The sort control (S2.O40) is the relevant element for sorting.\"\n    }\n  ]\n}",
+        "purpose": "initial",
+        "proposal": {
+          "decision": "KEEP",
+          "reason": "The sort control is present on the forums list page (S2.O40). The analysis confirms the option for subscriber-based ordering is 'Subscribers'.",
+          "checks": [
+            {
+              "id": "scope",
+              "status": "supported",
+              "refs": [
+                "S2.O1",
+                "S2.O40"
+              ],
+              "reason": "The page is the 'List of forums' (S2.O1) and the sort control is visible (S2.O40)."
+            },
+            {
+              "id": "answer",
+              "status": "supported",
+              "refs": [
+                "S2.O40"
+              ],
+              "reason": "The sort control (S2.O40) allows sorting, and the analysis confirms the option label is 'Subscribers'."
+            },
+            {
+              "id": "count",
+              "status": "supported",
+              "refs": [
+                "S2.O40"
+              ],
+              "reason": "The sort control (S2.O40) is the relevant element for sorting."
+            }
+          ]
+        },
+        "validation": {
+          "valid": true,
+          "decision": "KEEP",
+          "errors": [],
+          "issues": [],
+          "required_facets": [
+            "scope",
+            "answer",
+            "count"
+          ],
+          "checked_facets": [
+            "answer",
+            "count",
+            "scope"
+          ],
+          "missing_facets": [],
+          "unresolved_facets": [],
+          "cited_sources": [
+            "1ad1af4b:1"
+          ],
+          "resolved_checks": [
+            {
+              "id": "scope",
+              "status": "supported",
+              "evidence": [
+                {
+                  "ref": "S2.O1",
+                  "source_id": "1ad1af4b:1",
+                  "field": "observation",
+                  "quote": "RootWebArea 'List of forums', focused",
+                  "start": 0,
+                  "end": 37,
+                  "line": 1,
+                  "control_id": null,
+                  "quote_sha256": "a26cd72926df4d650a2839e96b6f629118124d682de552212d52bd4d9c5be0cf",
+                  "source_sha256": "f877dd5e36c98f3d031bbfe2b17c5d451bf86c8061e6e83f02d86ab5a56295a7"
+                },
+                {
+                  "ref": "S2.O40",
+                  "source_id": "1ad1af4b:1",
+                  "field": "observation",
+                  "quote": "\t\t\t\t\t\t[122] image '', visible",
+                  "start": 1400,
+                  "end": 1429,
+                  "line": 40,
+                  "control_id": "122",
+                  "quote_sha256": "6bdc9abbd5538e6179bea3376287c1fd09d8c34002f93a0f6e659b66f4ce8d55",
+                  "source_sha256": "f877dd5e36c98f3d031bbfe2b17c5d451bf86c8061e6e83f02d86ab5a56295a7"
+                }
+              ],
+              "observed_properties": []
+            },
+            {
+              "id": "answer",
+              "status": "supported",
+              "evidence": [
+                {
+                  "ref": "S2.O40",
+                  "source_id": "1ad1af4b:1",
+                  "field": "observation",
+                  "quote": "\t\t\t\t\t\t[122] image '', visible",
+                  "start": 1400,
+                  "end": 1429,
+                  "line": 40,
+                  "control_id": "122",
+                  "quote_sha256": "6bdc9abbd5538e6179bea3376287c1fd09d8c34002f93a0f6e659b66f4ce8d55",
+                  "source_sha256": "f877dd5e36c98f3d031bbfe2b17c5d451bf86c8061e6e83f02d86ab5a56295a7"
+                }
+              ],
+              "observed_properties": []
+            },
+            {
+              "id": "count",
+              "status": "supported",
+              "evidence": [
+                {
+                  "ref": "S2.O40",
+                  "source_id": "1ad1af4b:1",
+                  "field": "observation",
+                  "quote": "\t\t\t\t\t\t[122] image '', visible",
+                  "start": 1400,
+                  "end": 1429,
+                  "line": 40,
+                  "control_id": "122",
+                  "quote_sha256": "6bdc9abbd5538e6179bea3376287c1fd09d8c34002f93a0f6e659b66f4ce8d55",
+                  "source_sha256": "f877dd5e36c98f3d031bbfe2b17c5d451bf86c8061e6e83f02d86ab5a56295a7"
+                }
+              ],
+              "observed_properties": []
+            }
+          ],
+          "resolved_completeness": [],
+          "ignored_fields": [],
+          "format_checked_by_program": true,
+          "provenance_only": true
+        }
+      }
+    ],
+    "lookup": null,
+    "followup_kind": null,
+    "validation_feedback": null,
+    "route_reasons": [
+      "scope_or_condition_check"
+    ],
+    "requests_started": 3,
+    "request_statuses": {
+      "invalid_json_response": 2,
+      "ok": 1
+    },
+    "request_seconds": 146.28716821596026,
+    "attempts_without_usage": 2,
+    "http_200_empty_body_attempts": 2,
+    "additional_usage": {
+      "prompt_tokens": 10061,
+      "completion_tokens": 6237,
+      "total_tokens": 16298
+    }
+  },
+  "omitted_message_fields": [
+    "messages",
+    "prompt_messages"
+  ],
+  "omissions": [
+    {
+      "kind": "data_url",
+      "encoded_chars": 91698,
+      "sha256": "aa774ac857f0de573ee283f49cad75713629ad576a42b28f04bd65752650bb86"
+    }
+  ]
+}

@@ -1,0 +1,30 @@
+{
+  "schema_version": 1,
+  "verified_at_utc": "2026-09-16T09:34:53.796435+00:00",
+  "archive": "web_evidence_b1_update_20260916.tar.gz",
+  "archive_bytes": 52496,
+  "sha256": "2dc367071b789fa87d89a12e512c951054768c0e1c7b3f02461b43d0e82d9ad2",
+  "result": "passed",
+  "member_count": 11,
+  "members": [
+    "memory_modules/web_review_packet.py",
+    "memory_modules/web_evidence_review.py",
+    "evaluation/review_web_evidence.py",
+    "run_web_evidence_review_foreground.sh",
+    "tests/test_web_review_packet.py",
+    "tests/test_web_evidence_review.py",
+    "tests/test_review_web_evidence.py",
+    "tests/test_web_evidence_review_launcher.py",
+    "WEB_EVIDENCE_B1_20260916.md",
+    "web_evidence_b1_validation_20260916.json",
+    "WEB_EVIDENCE_B1_UPDATE_SHA256SUMS"
+  ],
+  "safe_relative_regular_members_only": true,
+  "no_duplicates": true,
+  "extracted_bytes_match_workspace": true,
+  "all_10_payload_checksums_passed": true,
+  "launcher_mode": "0755",
+  "excludes_existing_A2_files_data_credentials_manuscript": true,
+  "validated_runtime_and_test_hashes_match_test_record": true,
+  "package_type": "Incremental addition; requires existing working A2 repository/environment."
+}

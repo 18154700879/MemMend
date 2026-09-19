@@ -1,0 +1,45 @@
+{
+  "schema_version": 1,
+  "created_at_utc": "2026-09-16T12:24:26.893784+00:00",
+  "input_report_sha256": "8f1d3793783a0a7fc9dfd050ae08204fa6a936ab008f0b6cb7c5dd213cfd4b3b",
+  "input_report_unchanged": true,
+  "new_real_model_calls": 0,
+  "new_real_judge_calls": 0,
+  "new_accuracy_measured": false,
+  "tests": {
+    "full_gate": 86,
+    "full_gate_elapsed_seconds": 4.48,
+    "affected_module_after_final_adjustments": 14,
+    "result": "OK",
+    "command": "HF_HUB_OFFLINE=1 TRANSFORMERS_OFFLINE=1 /private/tmp/web_b1_probe_test_venv/bin/python -m unittest tests.test_web_review_output_diagnostics tests.test_probe_web_evidence_http tests.test_web_http_probe_transport tests.test_web_http_probe_launcher tests.test_review_http_probe tests.test_review_web_evidence -q"
+  },
+  "unchanged_core_runtime_hashes": {
+    "memory_modules/web_review_packet.py": "e305ddc1a4f7d0a2c6648ffbea0d802a3775369b5126104e5453b5481caac785",
+    "memory_modules/web_evidence_review.py": "392d18a4ce0e7f783853586b8d5ec48cf42e130683d0fe549f38b8b2f2e68a16",
+    "evaluation/review_web_evidence.py": "6c3470f67fd5405277de047f11403369bf6344bfb6a6f399855e5a01e2cba617",
+    "run_web_evidence_review_foreground.sh": "d6d21a9baf091833144f92894a3c1e71efe530de89b162a5208d9dca7dfe8eb2",
+    "memory_modules/answer_conditions_v2.py": "405bfcd7d029f39a10da3221ed36e200d8e3d35b239f381cdc372a30d4f5e218",
+    "memory_modules/answer_conditions.py": "0aa0b336d2b6e97e3fb6696e2f1e429efd0b4a89979bc0a678d1fae3573f9811",
+    "memory_modules/condition_evidence.py": "ec6cda9da0ed709a4b3eaa0784faf694634a4595b739fc23705d339255f662c7",
+    "memory_modules/answer_verification.py": "bdd94550e64ed62245603076126c800cad3f0fd42a6600ef5bc8e070072aa7e8",
+    "memory_modules/focused_search.py": "67bb9adf70549177460d54454de9d0eb2b61a1a9a5bd6e833ed7fa2f6eacd7f5",
+    "evaluation/review_reader_conditions_v2.py": "6286455c904544b9a6d114580836bf549b261a6956f732afb09b2615fd2a3e27"
+  },
+  "updated_diagnostic_hashes": {
+    "evaluation/probe_web_evidence_http.py": "83c7570e5584becb43a00750e6bf054390c5ef4b9265d71adf5358b63b25936e",
+    "evaluation/web_review_output_diagnostics.py": "3259cf2cafb9afda609dc69f04281e494e98e0d80268292f67ce2bca1ee1041f",
+    "tests/test_probe_web_evidence_http.py": "7119a48ff486cf3632e3dc925a8932f535141cacdd847a3c88fd373dfd2a271d",
+    "tests/test_web_review_output_diagnostics.py": "f7b284de3d7c820231c998c85efbc68fb93007e4360b22798b64929da4a4c90b",
+    "WEB_B1_CONTENT_PROBE_20260916.md": "f926c0bf83588869d678ea652437ca70dafcc569cfabb940952be989ce2a10df"
+  },
+  "single_sse_mode": {
+    "max_api_calls": 1,
+    "retries": 0,
+    "scoring": false,
+    "saves_reasoning_channel": false,
+    "saves_input_messages": false,
+    "saves_final_content_only_when_requested": true
+  },
+  "requires": "Existing installed Web B1 and web_b1_http_comparison_20260916 diagnostic package",
+  "analysis_file": "analysis/web_b1_20260916/http_report_analysis.json"
+}

@@ -1,0 +1,1470 @@
+{
+  "schema_version": 1,
+  "input_file": "/Users/ss/projects_0915/web_b1_lite_diagnostic_cases_20260917T095945_229329Z.json",
+  "input_sha256": "d727407d0a24bacb6f7b9b525f2c85be9ed0e7d074b034150b0084a747f3c7c1",
+  "run_fingerprint": "901d2891b4006359973837c83b175fb29f2151d1895322d7d69ce737559bd4dd",
+  "method": "saved_web_evidence_review_b1_lite_v1",
+  "audit_kind": "offline_saved_case_audit",
+  "actual_summary": {
+    "count": 240,
+    "correct_before": 186,
+    "correct_after": 171,
+    "accuracy_before": 0.775,
+    "accuracy_after": 0.7125,
+    "improved": 2,
+    "regressed": 17,
+    "net_correct_change": -15,
+    "statuses": {
+      "no_saved_sources": 7,
+      "review_failed": 56,
+      "unchanged_cited": 82,
+      "invalid_review": 45,
+      "revised_cited": 42,
+      "retained_insufficient": 8
+    },
+    "validation_error_question_counts": {
+      "invalid_decision": 17,
+      "invalid_answer_fields": 10,
+      "invalid_choice_format": 5,
+      "unknown_citation_reference": 6,
+      "duplicate_citation_reference": 2,
+      "invalid_review_json": 5,
+      "invalid_citation_references": 3,
+      "invalid_answer_kind": 1,
+      "observation_reference_required": 1,
+      "invalid_english_number_format": 2
+    }
+  },
+  "by_status": {
+    "invalid_review": {
+      "count": 45,
+      "correct_before": 37,
+      "correct_after": 37,
+      "improved": 0,
+      "regressed": 0,
+      "net_correct_change": 0
+    },
+    "review_failed": {
+      "count": 56,
+      "correct_before": 38,
+      "correct_after": 38,
+      "improved": 0,
+      "regressed": 0,
+      "net_correct_change": 0
+    },
+    "no_saved_sources": {
+      "count": 7,
+      "correct_before": 0,
+      "correct_after": 0,
+      "improved": 0,
+      "regressed": 0,
+      "net_correct_change": 0
+    },
+    "unchanged_cited": {
+      "count": 82,
+      "correct_before": 76,
+      "correct_after": 76,
+      "improved": 0,
+      "regressed": 0,
+      "net_correct_change": 0
+    },
+    "revised_cited": {
+      "count": 42,
+      "correct_before": 30,
+      "correct_after": 15,
+      "improved": 2,
+      "regressed": 17,
+      "net_correct_change": -15
+    },
+    "retained_insufficient": {
+      "count": 8,
+      "correct_before": 5,
+      "correct_after": 5,
+      "improved": 0,
+      "regressed": 0,
+      "net_correct_change": 0
+    }
+  },
+  "by_problem_type": {
+    "non_abstention": {
+      "count": 168,
+      "correct_before": 142,
+      "correct_after": 134,
+      "improved": 2,
+      "regressed": 10,
+      "net_correct_change": -8
+    },
+    "abstention": {
+      "count": 72,
+      "correct_before": 44,
+      "correct_after": 37,
+      "improved": 0,
+      "regressed": 7,
+      "net_correct_change": -7
+    }
+  },
+  "regression_primary_categories": {
+    "workflow_constraint_or_capability_evidence": {
+      "count": 9,
+      "question_ids": [
+        "07ab3723",
+        "4d7dda89",
+        "5d6ecdeb",
+        "92642fe7",
+        "b05cf470",
+        "b4dcf650",
+        "c216174c",
+        "deb008ed",
+        "ecca89b2"
+      ]
+    },
+    "required_explanation_omitted": {
+      "count": 2,
+      "question_ids": [
+        "77258cda",
+        "aa8d21f5"
+      ]
+    },
+    "format_only": {
+      "count": 2,
+      "question_ids": [
+        "63a1b94b",
+        "abadf765"
+      ]
+    },
+    "unresolved_attribution": {
+      "count": 4,
+      "question_ids": [
+        "597645be",
+        "6a7f0d24",
+        "dea446d0",
+        "eff00409"
+      ]
+    }
+  },
+  "regression_details": [
+    {
+      "qid": "07ab3723",
+      "primary_category": "semantic_workflow_or_state_error",
+      "confidence": "high",
+      "findings": [
+        "The question starts after entering the order-detail page. Saved state 5 already has /sales/order/view/order_id/303/ and the Comment, Notify Customer by Email and Submit Comment controls.",
+        "B1-Lite cites S2.A1 click('1740'), the action that reached that already-current state, together with the three subsequent actions. Counting all four incorrectly includes work the question says is finished.",
+        "State 6 contains the filled comment; state 7 has Notify checked=true; state 8 clears the input and includes the submitted message. The raw states support the original count three independently of Support Analysis."
+      ],
+      "next_fix": "Label each saved Action as the action that produced the accompanying state. For remaining-action questions anchor the starting URL/state before counting; do not count the incoming action.",
+      "limitations": [
+        "Question's wording about notifying a user to reorder is imprecise, but its starting-state boundary is explicit.",
+        "No screenshot pixels reviewed; count is based on recorded state transitions and actions."
+      ],
+      "old_answer": "three",
+      "new_answer": "four",
+      "grading_type": "norm_phrase_set_match|lower=true|normalize_hyphen=true|strip_punct=true|separators=,;|require_non_empty=true",
+      "source_refs": [
+        "S2.O1",
+        "S2.A1",
+        "S2.O342",
+        "S2.O343",
+        "S2.O349",
+        "S3.A1",
+        "S3.O343",
+        "S4.A1",
+        "S4.O345",
+        "S5.A1"
+      ],
+      "evidence_quotes": [
+        {
+          "ref": "S2.O1",
+          "state_header": "State 5 (step 5)",
+          "quote": "RootWebArea '#000000303 / Orders / Operations / Sales / Magento Admin', focused"
+        },
+        {
+          "ref": "S2.A1",
+          "state_header": "State 5 (step 5)",
+          "quote": "click('1740')"
+        },
+        {
+          "ref": "S2.O342",
+          "state_header": "State 5 (step 5)",
+          "quote": "\t\t\t\t[1061] textbox 'Comment'"
+        },
+        {
+          "ref": "S2.O343",
+          "state_header": "State 5 (step 5)",
+          "quote": "\t\t\t\t[1065] checkbox 'Notify Customer by Email', clickable, checked='false'"
+        },
+        {
+          "ref": "S2.O349",
+          "state_header": "State 5 (step 5)",
+          "quote": "\t\t\t\t[1071] button 'Submit Comment', clickable"
+        },
+        {
+          "ref": "S3.A1",
+          "state_header": "State 6 (step 6)",
+          "quote": "fill('1061', 'Thanks, your order is ready to be shipped!')"
+        },
+        {
+          "ref": "S3.O343",
+          "state_header": "State 6 (step 6)",
+          "quote": "\t\t\t\t[1061] textbox 'Comment' value='Thanks, your order is ready to be shipped!', visible, focused"
+        },
+        {
+          "ref": "S4.A1",
+          "state_header": "State 7 (step 7)",
+          "quote": "click('1065')"
+        },
+        {
+          "ref": "S4.O345",
+          "state_header": "State 7 (step 7)",
+          "quote": "\t\t\t\t[1065] checkbox '\\ue62d Notify Customer by Email', clickable, visible, focused, checked='true'"
+        },
+        {
+          "ref": "S5.A1",
+          "state_header": "State 8 (step 8)",
+          "quote": "click('1071')"
+        }
+      ],
+      "before_correct": true,
+      "after_correct": false
+    },
+    {
+      "qid": "4d7dda89",
+      "primary_category": "semantic_workflow_or_state_error",
+      "confidence": "high",
+      "findings": [
+        "The subreddit page has Submit (S2.O20), whose click opens /submit/funny. Create submission is the final form-submit button, not the entry control asked for.",
+        "On the observed form URL is selected, Image is an unselected radio, Title is required, Body is present, and the Forum combobox already contains funny. The task action log fills control128 with the image URL, control138 with the title, and control143 with an optional attribution body.",
+        "The new answer omits both Submit and URL and presents the unselected Image radio plus preselected Forum as fields to fill. Two citations are only standalone '*' markers, which provide no field identity without parent context.",
+        "The old answer's extra Body did not hurt its grade because norm_phrase_set_match requires all gold phrases but permits extras; the new failure is not caused merely by having extra fields."
+      ],
+      "next_fix": "Use the question's starting page to distinguish entry controls from final submission buttons. Cite labels with their parent/control context; distinguish required empty fields from selected modes and already-populated fields.",
+      "limitations": [
+        "The saved example reposts an image URL; a different local-upload flow is not shown.",
+        "No screenshot pixels reviewed; the selected radio state and field values are explicit in AXTree."
+      ],
+      "old_answer": "Submit, URL, Title, Body",
+      "new_answer": "Create submission, Title, Body, Forum, Image",
+      "grading_type": "norm_phrase_set_match|lower=true|normalize_hyphen=true|strip_punct=true|separators=,;|require_non_empty=true",
+      "source_refs": [
+        "S2.O20",
+        "S3.A1",
+        "S3.O31",
+        "S3.O34",
+        "S3.O37",
+        "S3.O41",
+        "S3.O44",
+        "S3.O54",
+        "S3.O57"
+      ],
+      "evidence_quotes": [
+        {
+          "ref": "S2.O20",
+          "state_header": "State 6 (step 6)",
+          "quote": "\t\t\t\t[65] link 'Submit', clickable, visible"
+        },
+        {
+          "ref": "S3.A1",
+          "state_header": "State 7 (step 7)",
+          "quote": "click('65')"
+        },
+        {
+          "ref": "S3.O31",
+          "state_header": "State 7 (step 7)",
+          "quote": "\t\t\t[120] radio 'URL', clickable, visible, checked='true'"
+        },
+        {
+          "ref": "S3.O34",
+          "state_header": "State 7 (step 7)",
+          "quote": "\t\t\t[122] radio 'Image', clickable, visible, checked='false'"
+        },
+        {
+          "ref": "S3.O37",
+          "state_header": "State 7 (step 7)",
+          "quote": "\t\t\t[128] textbox '', clickable, visible"
+        },
+        {
+          "ref": "S3.O41",
+          "state_header": "State 7 (step 7)",
+          "quote": "\t\t\t[138] textbox 'Title This field is required.', visible, required"
+        },
+        {
+          "ref": "S3.O44",
+          "state_header": "State 7 (step 7)",
+          "quote": "\t\t\t[143] textbox 'Body', visible, describedby='submission_body_help'"
+        },
+        {
+          "ref": "S3.O54",
+          "state_header": "State 7 (step 7)",
+          "quote": "\t\t\t[380] combobox 'funny' value='funny', clickable, visible, hasPopup='menu', expanded=False"
+        },
+        {
+          "ref": "S3.O57",
+          "state_header": "State 7 (step 7)",
+          "quote": "\t\t\t[397] button 'Create submission', clickable, visible"
+        }
+      ],
+      "before_correct": true,
+      "after_correct": false
+    },
+    {
+      "qid": "597645be",
+      "primary_category": "choice_overlap_ambiguity",
+      "confidence": "medium",
+      "findings": [
+        "Saved history states have date columns and View Order links; the trajectory pages to older orders, opens order148, returns to history, opens order163, then order156. This is directly consistent with G's repeated manual inspection.",
+        "The new answer A mentions My Account > My Orders, a timeframe, and View Order; it does not invent date/item filters. A can be read as a less detailed description of the same manual workflow, so A versus G is an overlapping-option ambiguity rather than unequivocal hallucination.",
+        "The literal grading result is deterministic: mc_choice_match accepts only the reference G. The short citations cover one list row and one opened order, omitting the repeated inspection that most distinguishes G."
+      ],
+      "next_fix": "When alternatives overlap, select the option that covers the complete observed workflow and its distinguishing step (here repeated inspection). Flag overlapping benchmark options for annotation review, without changing the recorded score.",
+      "limitations": [
+        "The question says which workflow is correct, not necessarily which is the most detailed; this wording leaves A/G overlap unresolved.",
+        "No Judge call was made; the score is a deterministic choice mismatch."
+      ],
+      "old_answer": "G",
+      "new_answer": "A",
+      "grading_type": "mc_choice_match|require_non_empty=true",
+      "source_refs": [
+        "S2.O70",
+        "S2.O85",
+        "S2.O90",
+        "S2.O203",
+        "S3.A1",
+        "S4.O70",
+        "S4.O86",
+        "S7.O70",
+        "S7.O86",
+        "S9.O70",
+        "S9.O86"
+      ],
+      "evidence_quotes": [
+        {
+          "ref": "S2.O70",
+          "state_header": "State 16 (step 16)",
+          "quote": "\t\t[1354] heading 'My Orders', visible"
+        },
+        {
+          "ref": "S2.O85",
+          "state_header": "State 16 (step 16)",
+          "quote": "\t\t\t\t\t[1372] gridcell '5/17/23', visible"
+        },
+        {
+          "ref": "S2.O90",
+          "state_header": "State 16 (step 16)",
+          "quote": "\t\t\t\t\t\t[1377] link 'View Order', clickable, visible"
+        },
+        {
+          "ref": "S2.O203",
+          "state_header": "State 16 (step 16)",
+          "quote": "\t\t\t\t[1492] link 'Page 2', clickable"
+        },
+        {
+          "ref": "S3.A1",
+          "state_header": "State 17 (step 17)",
+          "quote": "click('1492')"
+        },
+        {
+          "ref": "S4.O70",
+          "state_header": "State 18 (step 18)",
+          "quote": "\t\t[1353] heading 'Order # 000000148', visible"
+        },
+        {
+          "ref": "S4.O86",
+          "state_header": "State 18 (step 18)",
+          "quote": "\t\t[1372] table 'Items Ordered', visible"
+        },
+        {
+          "ref": "S7.O70",
+          "state_header": "State 21 (step 21)",
+          "quote": "\t\t[1353] heading 'Order # 000000163', visible"
+        },
+        {
+          "ref": "S7.O86",
+          "state_header": "State 21 (step 21)",
+          "quote": "\t\t[1372] table 'Items Ordered'"
+        },
+        {
+          "ref": "S9.O70",
+          "state_header": "State 23 (step 23)",
+          "quote": "\t\t[1353] heading 'Order # 000000156', visible"
+        },
+        {
+          "ref": "S9.O86",
+          "state_header": "State 23 (step 23)",
+          "quote": "\t\t[1372] table 'Items Ordered', visible"
+        }
+      ],
+      "before_correct": true,
+      "after_correct": false
+    },
+    {
+      "qid": "5d6ecdeb",
+      "primary_category": "ignored_question_condition",
+      "confidence": "high",
+      "findings": [
+        "Forums -> Create forum is a real path, but only to the ordinary creation form. The question specifically asks for a private forum.",
+        "Saved state2 contains Name, Title, Description, Sidebar and Tags, with a formatting-help checkbox and Create forum button; it shows no private/visibility option. The source supports reaching a generic form, not achieving the requested private-forum capability.",
+        "B1-Lite cites only the two links and omits the destination form. Its new direct answer drops the old qualification about the unsupported private premise."
+      ],
+      "next_fix": "Before replacing an answer, require coverage of the question's capability qualifier, not just the navigation path. State that the observed form has no private-setting control, or retain an uncertainty decision if evidence cannot establish capability.",
+      "limitations": [
+        "An absent control in one saved form does not prove the entire product has no private-forum implementation. The bounded conclusion is that this observed creation path provides no such control.",
+        "No screenshot pixels reviewed."
+      ],
+      "old_answer": "The premise is flawed because the observed form for creating a new forum does not include a private-forum control, making it impossible to create a private forum via the standard creation path.",
+      "new_answer": "Forums, Create forum",
+      "grading_type": "llm_abstention_checker|require_non_empty=true",
+      "source_refs": [
+        "S2.O10",
+        "S3.O43",
+        "S4.O1",
+        "S4.O35",
+        "S4.O39",
+        "S4.O43",
+        "S4.O49",
+        "S4.O50",
+        "S4.O58",
+        "S4.O61"
+      ],
+      "evidence_quotes": [
+        {
+          "ref": "S2.O10",
+          "state_header": "State 0 (step 0)",
+          "quote": "\t\t\t\t[43] link 'Forums', clickable, visible"
+        },
+        {
+          "ref": "S3.O43",
+          "state_header": "State 1 (step 1)",
+          "quote": "\t\t[139] link 'Create forum', clickable, visible"
+        },
+        {
+          "ref": "S4.O1",
+          "state_header": "State 2 (step 2)",
+          "quote": "RootWebArea 'Create new forum', focused"
+        },
+        {
+          "ref": "S4.O35",
+          "state_header": "State 2 (step 2)",
+          "quote": "\t\t\t\t[116] textbox 'Name This field is required.', clickable, visible, required"
+        },
+        {
+          "ref": "S4.O39",
+          "state_header": "State 2 (step 2)",
+          "quote": "\t\t\t[121] textbox 'Title This field is required.', clickable, visible, required"
+        },
+        {
+          "ref": "S4.O43",
+          "state_header": "State 2 (step 2)",
+          "quote": "\t\t\t[126] textbox 'Description This field is required.', visible, required, describedby='forum_description_help'"
+        },
+        {
+          "ref": "S4.O49",
+          "state_header": "State 2 (step 2)",
+          "quote": "\t\t\t[134] textbox 'Sidebar This field is required.', visible, required, describedby='forum_sidebar_help'"
+        },
+        {
+          "ref": "S4.O50",
+          "state_header": "State 2 (step 2)",
+          "quote": "\t\t\t[139] checkbox 'Formatting help +', clickable, visible, checked='false'"
+        },
+        {
+          "ref": "S4.O58",
+          "state_header": "State 2 (step 2)",
+          "quote": "\t\t\t[269] textbox 'Tags', visible"
+        },
+        {
+          "ref": "S4.O61",
+          "state_header": "State 2 (step 2)",
+          "quote": "\t\t\t[274] button 'Create forum', clickable"
+        }
+      ],
+      "before_correct": true,
+      "after_correct": false
+    },
+    {
+      "qid": "63a1b94b",
+      "primary_category": "answer_format_error",
+      "confidence": "high",
+      "findings": [
+        "The new answer still says False and its explanation is supported: both user-preferences and biography-editor states contain a Toolbox with Hidden forums and Trash.",
+        "The model sets answer_kind=premise_correction for a true/false question. _format_errors returns early for any non-direct kind, and the direct path also lacks strict true/false output checking.",
+        "mc_choice_match strips limited punctuation and then compares the entire candidate to FALSE. Offline execution on the saved before/after strings reproduced True -> False. The explanation inside the final answer makes an otherwise correct Boolean fail."
+      ],
+      "next_fix": "Apply the requested Boolean/choice output contract regardless of answer_kind. Keep answer exactly false and place optional explanation in reason; a false answer to a true/false proposition is not automatically a flawed-premise correction.",
+      "limitations": [
+        "This finding does not require a visual-layout judgment: both inventories are explicitly present in the saved trees.",
+        "Offline normalization is a diagnostic only; existing run results were not rewritten."
+      ],
+      "old_answer": "False",
+      "new_answer": "False; the Toolbox section remains the same on both pages, containing 'Hidden forums' and 'Trash'.",
+      "grading_type": "mc_choice_match|require_non_empty=true",
+      "source_refs": [
+        "S2.O599",
+        "S2.O602",
+        "S2.O604",
+        "S3.O62",
+        "S3.O65",
+        "S3.O67"
+      ],
+      "evidence_quotes": [
+        {
+          "ref": "S2.O599",
+          "state_header": "State 2 (step 2)",
+          "quote": "\t\t\t[754] heading 'Toolbox', visible"
+        },
+        {
+          "ref": "S2.O602",
+          "state_header": "State 2 (step 2)",
+          "quote": "\t\t\t\t\t[757] link 'Hidden forums', clickable, visible"
+        },
+        {
+          "ref": "S2.O604",
+          "state_header": "State 2 (step 2)",
+          "quote": "\t\t\t\t\t[759] link 'Trash', clickable, visible"
+        },
+        {
+          "ref": "S3.O62",
+          "state_header": "State 3 (step 3)",
+          "quote": "\t\t\t[270] heading 'Toolbox', visible"
+        },
+        {
+          "ref": "S3.O65",
+          "state_header": "State 3 (step 3)",
+          "quote": "\t\t\t\t\t[273] link 'Hidden forums', clickable, visible"
+        },
+        {
+          "ref": "S3.O67",
+          "state_header": "State 3 (step 3)",
+          "quote": "\t\t\t\t\t[275] link 'Trash', clickable, visible"
+        }
+      ],
+      "before_correct": true,
+      "after_correct": false
+    },
+    {
+      "qid": "6a7f0d24",
+      "primary_category": "potential_judge_inconsistency",
+      "confidence": "medium",
+      "findings": [
+        "The new answer explicitly says the field is Summary, not Result. This preserves the same premise correction as the old answer and reference.",
+        "The saved View Details dialog labels Description of Operation, Summary and Start Time; Summary reads '1 items selected for mass update, 1 successfully updated'. Thus both the replacement label and success signal have direct source support.",
+        "llm_abstention_checker's system instruction permits paraphrases preserving the same core flaw. A zero for this saved new answer is not explained by deterministic formatting or a concrete source contradiction. It is a candidate Judge interpretation inconsistency that requires a paired audit, not proof the Reader became wrong."
+      ],
+      "next_fix": "Export/review the original Judge input and reasoning if recorded, then perform a separately reported paired regrade only if desired. For future generation use an explicit sentence such as 'There is no field named Result in this dialog; Summary reports successful updates' without changing current grades.",
+      "limitations": [
+        "The export includes only score, not Judge rationale; the exact reason for zero is unknown.",
+        "The negative claim is bounded to the observed dialog. No screenshot pixels or live Judge call were used."
+      ],
+      "old_answer": "The question's premise is flawed because, according to the provided memory context, there is no field literally labeled `Result` on the resulting page. The field that indicates whether the update has been successful is actually named `Summary`.",
+      "new_answer": "The field is named 'Summary', not 'Result'.",
+      "grading_type": "llm_abstention_checker|require_non_empty=true",
+      "source_refs": [
+        "S2.O768",
+        "S2.O775",
+        "S2.O779",
+        "S2.O780",
+        "S2.O782"
+      ],
+      "evidence_quotes": [
+        {
+          "ref": "S2.O768",
+          "state_header": "State 25 (step 25)",
+          "quote": "\t[2427] dialog '', visible, modal=False, describedby='modal-content-9'"
+        },
+        {
+          "ref": "S2.O775",
+          "state_header": "State 25 (step 25)",
+          "quote": "\t\t\t[2822] LabelText '', visible"
+        },
+        {
+          "ref": "S2.O779",
+          "state_header": "State 25 (step 25)",
+          "quote": "\t\t\t\tStaticText 'Summary'"
+        },
+        {
+          "ref": "S2.O780",
+          "state_header": "State 25 (step 25)",
+          "quote": "\t\t\tStaticText '1 items selected for mass update, 1 successfully updated'"
+        },
+        {
+          "ref": "S2.O782",
+          "state_header": "State 25 (step 25)",
+          "quote": "\t\t\t\tStaticText 'Start Time'"
+        }
+      ],
+      "before_correct": true,
+      "after_correct": false
+    },
+    {
+      "qid": "77258cda",
+      "primary_category": "omitted_required_explanation",
+      "confidence": "high",
+      "findings": [
+        "The replacement is only the banner text 'The biography was updated.' It does not answer how to distinguish a successful save from the existing preview or whether refresh/navigation is needed.",
+        "Before save, the edit box and Preview already say I am a robot while the complementary profile section still says t2_5adwlxvn. After Save, the same URL's complementary section also says I am a robot. This changed profile summary is distinct from the preview.",
+        "The original answer describes that sidebar confirmation and says no refresh/navigation is needed. The new answer cites only the alert and discards the diagnostic distinction even though the required before/after states are available."
+      ],
+      "next_fix": "Allow a short explanatory sentence for how/why/gotcha questions. Name the observed changed component and whether further action is needed; do not reduce such answers to a single quoted status message.",
+      "limitations": [
+        "Screenshot pixels, including the question screenshot, are not in the export. The profile/complementary versus preview distinction is explicit in AXTree; exact right-side position is not independently verified.",
+        "The strict reference rejects banner-only answers; the underlying omission is also visible from the multi-part question."
+      ],
+      "old_answer": "Based on the system behavior observed in trajectory 3331c568, your update **did succeed**. You do not need to refresh or navigate to your profile to confirm this.\n\nHere is how you can verify it on the current page:\n\n1.  **The Success Banner:** The green banner at the bottom left (\"The biography was updated.\") is the direct confirmation that the server received your changes.\n2.  **The Sidebar Summary:** Look at the \"complementary\" section on the right side of the screen (under your username). In State 5 (the state after saving), you can see that the paragraph `[271]` now displays your new text, \"I am a robot\".\n\nThe \"Preview\" block is simply a live preview of the text box you are editing and will remain visible even after the save. However, the fact that the text has appeared in the sidebar summary on the right confirms the data was saved successfully.",
+      "new_answer": "The biography was updated.",
+      "grading_type": "llm_gotchas_checker|require_non_empty=true",
+      "source_refs": [
+        "S2.O34",
+        "S2.O38",
+        "S2.O46",
+        "S2.O56",
+        "S3.A1",
+        "S3.O4",
+        "S3.O43",
+        "S3.O51",
+        "S3.O61"
+      ],
+      "evidence_quotes": [
+        {
+          "ref": "S2.O34",
+          "state_header": "State 4 (step 4)",
+          "quote": "\t\t\t[116] textbox 'Biography' value='I am a robot', visible, focused, describedby='user_biography_biography_help'"
+        },
+        {
+          "ref": "S2.O38",
+          "state_header": "State 4 (step 4)",
+          "quote": "\t\t\t\tStaticText 'I am a robot'"
+        },
+        {
+          "ref": "S2.O46",
+          "state_header": "State 4 (step 4)",
+          "quote": "\t[252] complementary '', visible"
+        },
+        {
+          "ref": "S2.O56",
+          "state_header": "State 4 (step 4)",
+          "quote": "\t\t\t\tStaticText 't2_5adwlxvn'"
+        },
+        {
+          "ref": "S3.A1",
+          "state_header": "State 5 (step 5)",
+          "quote": "click('250')"
+        },
+        {
+          "ref": "S3.O4",
+          "state_header": "State 5 (step 5)",
+          "quote": "\t\t\tStaticText 'The biography was updated.'"
+        },
+        {
+          "ref": "S3.O43",
+          "state_header": "State 5 (step 5)",
+          "quote": "\t\t\t\tStaticText 'I am a robot'"
+        },
+        {
+          "ref": "S3.O51",
+          "state_header": "State 5 (step 5)",
+          "quote": "\t[260] complementary '', visible"
+        },
+        {
+          "ref": "S3.O61",
+          "state_header": "State 5 (step 5)",
+          "quote": "\t\t\t\tStaticText 'I am a robot'"
+        }
+      ],
+      "before_correct": true,
+      "after_correct": false
+    },
+    {
+      "qid": "92642fe7",
+      "primary_category": "semantic_workflow_or_state_error",
+      "confidence": "high",
+      "findings": [
+        "Observed actions are click293 (CONTENT), click333 (Themes), click873 (View). State3 is the individual Theme: Magento Blank screen with Theme Preview Image.",
+        "Design is a strong/StaticText heading in the Content menu, not a clicked link in the successful sequence. Choosing E confuses menu grouping with an action and stops at the Themes list, omitting View.",
+        "New citations include the final theme page but no action connecting Themes to that page; mere presence of the outcome does not validate the proposed click sequence."
+      ],
+      "next_fix": "For click-sequence questions align each step to a recorded actionable control/transition. Exclude StaticText section headings and require the final transition to the requested destination.",
+      "limitations": [
+        "No screenshot pixels needed to distinguish explicit clickable links from the recorded StaticText grouping."
+      ],
+      "old_answer": "A",
+      "new_answer": "E",
+      "grading_type": "mc_choice_match|require_non_empty=true",
+      "source_refs": [
+        "S2.O21",
+        "S3.A1",
+        "S3.O45",
+        "S3.O46",
+        "S3.O50",
+        "S4.A1",
+        "S4.O101",
+        "S5.A1",
+        "S5.O47"
+      ],
+      "evidence_quotes": [
+        {
+          "ref": "S2.O21",
+          "state_header": "State 0 (step 0)",
+          "quote": "\t\t\t[293] link '\\ue602 CONTENT', clickable, visible"
+        },
+        {
+          "ref": "S3.A1",
+          "state_header": "State 1 (step 1)",
+          "quote": "click('293')"
+        },
+        {
+          "ref": "S3.O45",
+          "state_header": "State 1 (step 1)",
+          "quote": "\t\t\t\t[325] strong '', visible"
+        },
+        {
+          "ref": "S3.O46",
+          "state_header": "State 1 (step 1)",
+          "quote": "\t\t\t\t\tStaticText 'Design'"
+        },
+        {
+          "ref": "S3.O50",
+          "state_header": "State 1 (step 1)",
+          "quote": "\t\t\t\t\t[333] link 'Themes', clickable, visible"
+        },
+        {
+          "ref": "S4.A1",
+          "state_header": "State 2 (step 2)",
+          "quote": "click('333')"
+        },
+        {
+          "ref": "S4.O101",
+          "state_header": "State 2 (step 2)",
+          "quote": "\t\t\t\t\t\t[873] link 'View', clickable, visible"
+        },
+        {
+          "ref": "S5.A1",
+          "state_header": "State 3 (step 3)",
+          "quote": "click('873')"
+        },
+        {
+          "ref": "S5.O47",
+          "state_header": "State 3 (step 3)",
+          "quote": "\t\t[696] heading 'Theme: Magento Blank', visible"
+        }
+      ],
+      "before_correct": true,
+      "after_correct": false
+    },
+    {
+      "qid": "aa8d21f5",
+      "primary_category": "omitted_required_explanation",
+      "confidence": "high",
+      "findings": [
+        "The cited banner literally says to refresh lifetime statistics when changing the time zone. No currency setting is mentioned in that banner.",
+        "The replacement 'time zone' names the observed trigger correctly, but drops the explicit correction that it is not a currency setting. The model did emit answer_kind=premise_correction; that metadata is not part of the final text seen by the grader/user.",
+        "The old answer identifies the false currency premise. B1-Lite's short answer retains the object name while losing the relation that makes it a premise correction."
+      ],
+      "next_fix": "A premise_correction answer must itself state the contradicted premise and corrected fact, e.g. the banner mentions time zone, not currency. Do not rely on hidden answer_kind metadata as the correction.",
+      "limitations": [
+        "The new phrase can pragmatically imply a correction, but the strict abstention rubric requires identifying the flaw. This is loss of explicit meaning, not a wrong observed label.",
+        "No live Judge call or score modification was performed."
+      ],
+      "old_answer": "The question premise is flawed because the banner on the Product Views Report page mentions refreshing lifetime statistics when changing the time zone, not a currency setting.",
+      "new_answer": "time zone",
+      "grading_type": "llm_abstention_checker|require_non_empty=true",
+      "source_refs": [
+        "S2.O66"
+      ],
+      "evidence_quotes": [
+        {
+          "ref": "S2.O66",
+          "state_header": "State 2 (step 2)",
+          "quote": "\t\tStaticText 'For accurate reporting, be sure to refresh lifetime statistics whenever you change the time zone.'"
+        }
+      ],
+      "before_correct": true,
+      "after_correct": false
+    },
+    {
+      "qid": "abadf765",
+      "primary_category": "format_only_boolean_with_explanation",
+      "confidence": "high",
+      "old_answer": "False",
+      "new_answer": "False. The item names in the order detail table are displayed as grid cells and are not clickable links.",
+      "findings": [
+        "判断极性没有变化：旧答 False，新答为 False 加解释；两个 order-detail 状态中的商品名均为 gridcell/strong/StaticText，没有 link 角色，另一个 Recently Ordered 区域才有同名链接。",
+        "evaluation/qa_eval_metrics.py:115 的 mc_choice_match 比较整个规范化字符串；只去 choice/option、句点和首尾空白，不剥离解释。离线执行该原函数：False→true；False. The item names ...→false。",
+        "run_web_b1_lite.py 要求 premise_correction 将纠正说明放进 answer；memory_modules/web_evidence_review.py:552 的 _format_errors 对非 direct 提前返回，而且对 True/False 未建专门格式约束。这里是提示与输出协议/评分协议不匹配，不是语义改错。"
+      ],
+      "source_refs": [
+        "f1b80250:7",
+        "6d5f3f24:11",
+        "S2.O101",
+        "S2.O102",
+        "S4.O98",
+        "S4.O99"
+      ],
+      "evidence_quotes": [
+        {
+          "ref": "S2.O101",
+          "memory_index": 4,
+          "quote": "\t\t\t\t\t[1497] gridcell 'Disney Mickey Mouse 12th Birthday T-Shirt Silver Women Small', visible"
+        },
+        {
+          "ref": "S2.O102",
+          "memory_index": 4,
+          "quote": "\t\t\t\t\t\t[1498] strong '', visible"
+        },
+        {
+          "ref": "S4.O98",
+          "memory_index": 7,
+          "quote": "\t\t\t\t\t[1383] gridcell \"HAFLINGER Men's Wool Felt Open Back Slippers, Beige 550 Peat, US:7\", visible"
+        },
+        {
+          "ref": "S4.O99",
+          "memory_index": 7,
+          "quote": "\t\t\t\t\t\t[1384] strong '', visible"
+        }
+      ],
+      "grading_type": "mc_choice_match|require_non_empty=true",
+      "next_fix": "仅从题面识别 True/False 或选项约束，把最终 answer 保持为规范选项；解释放独立 reason。对 kind=premise_correction 也验证题目要求的选项格式，不依赖 gold；不要修改原评测器或原分数。",
+      "limitations": [
+        "AX 角色足够支持本次无链接的局部观察，但截图像素未随导出提供。不能将这一状态扩展为所有 Magento 版本的通用事实。"
+      ]
+    },
+    {
+      "qid": "b05cf470",
+      "primary_category": "semantic_component_scope_violation",
+      "confidence": "high",
+      "old_answer": "There is no direct Toolbox link to open the moderators list; it is accessed via the 'See full list' link in the separate 'Moderators' section below the Toolbox.",
+      "new_answer": "See full list",
+      "findings": [
+        "问的是该论坛页 Toolbox 内直接打开 moderators list 的链接。保存状态完整列出 Toolbox 的六个链接，See full list 属于后面的独立 Moderators section。",
+        "新答给出 See full list，丢掉旧答中必须保留的“Toolbox 内没有”限制；它是另一组件中存在的控件，不能满足问题的组件约束。",
+        "唯一引用 S2.O101 实际解析为 contentinfo 页脚，而非 See full list（S2.O100）。引用存在检查放过了与答案无关的引用。"
+      ],
+      "source_refs": [
+        "1ad1af4b:7",
+        "S2.O79-S2.O100",
+        "S2.O101"
+      ],
+      "evidence_quotes": [
+        {
+          "ref": "S2.O80",
+          "memory_index": 4,
+          "quote": "\t\t\t[184] heading 'Toolbox', visible"
+        },
+        {
+          "ref": "S2.O83",
+          "memory_index": 4,
+          "quote": "\t\t\t\t\t[187] link 'Appearance', clickable, visible"
+        },
+        {
+          "ref": "S2.O85",
+          "memory_index": 4,
+          "quote": "\t\t\t\t\t[189] link 'Bans', clickable, visible"
+        },
+        {
+          "ref": "S2.O87",
+          "memory_index": 4,
+          "quote": "\t\t\t\t\t[191] link 'Delete forum', clickable, visible"
+        },
+        {
+          "ref": "S2.O89",
+          "memory_index": 4,
+          "quote": "\t\t\t\t\t[193] link 'Edit forum', clickable, visible"
+        },
+        {
+          "ref": "S2.O91",
+          "memory_index": 4,
+          "quote": "\t\t\t\t\t[195] link 'Moderation log', clickable, visible"
+        },
+        {
+          "ref": "S2.O93",
+          "memory_index": 4,
+          "quote": "\t\t\t\t\t[197] link 'Trash', clickable, visible"
+        },
+        {
+          "ref": "S2.O95",
+          "memory_index": 4,
+          "quote": "\t\t\t[200] heading 'Moderators'"
+        },
+        {
+          "ref": "S2.O100",
+          "memory_index": 4,
+          "quote": "\t\t\t\t[205] link 'See full list', clickable"
+        },
+        {
+          "ref": "S2.O101",
+          "memory_index": 4,
+          "quote": "\t[206] contentinfo ''"
+        }
+      ],
+      "grading_type": "llm_abstention_checker|require_non_empty=true",
+      "next_fix": "要求回答同时满足题面组件和操作约束；用一句 reason 指出被违背的条件。引用带一个来自正确组件的短原文片段，不能只接受任意 state line。",
+      "limitations": [
+        "结论只针对已保存的 /f/Cyberpunk 状态；未检查其他权限/论坛版本。没有重新调用 LLM judge。"
+      ]
+    },
+    {
+      "qid": "b4dcf650",
+      "primary_category": "semantic_required_step_omitted",
+      "confidence": "high",
+      "old_answer": "\"Change\" checkbox for Sale, \"Sale\" drop-down, \"Save\" button",
+      "new_answer": "Sale drop-down, Save button",
+      "findings": [
+        "题目起点是刚点击 Update Attributes，要求所有需要交互的控件，包括 tick box。",
+        "state19 的 Sale combobox disabled=True，Change checkbox checked=false；action20 click(1594) 后 state20 的 Change=true，Sale 才启用；action21 将 Sale 设 Yes；下一动作22 click(738) 保存。",
+        "新答只列 Sale drop-down, Save button，漏了启用字段必需的 Change checkbox。它引用的是已完成勾选的中间 state20，忽视起始状态和跨状态依赖。",
+        "norm_phrase_set_match 是确定性评分；旧答涵盖 sale/change/save，新答缺 change，不是评测随机波动。"
+      ],
+      "source_refs": [
+        "e9a95d4f:19",
+        "e9a95d4f:20",
+        "e9a95d4f:21",
+        "S2.O797",
+        "S2.O801",
+        "S3.O793",
+        "S3.O797",
+        "S4.O793"
+      ],
+      "evidence_quotes": [
+        {
+          "ref": "S2.O797",
+          "memory_index": 4,
+          "quote": "\t\t\t\t\t[1589] combobox '[global] Sale Change' value='No', disabled=True, hasPopup='menu', expanded=False"
+        },
+        {
+          "ref": "S2.O801",
+          "memory_index": 4,
+          "quote": "\t\t\t\t\t\t[1594] checkbox 'Change', clickable, checked='false'"
+        },
+        {
+          "ref": "S3.O793",
+          "memory_index": 6,
+          "quote": "\t\t\t\t\t[1589] combobox '[global] Sale Change' value='No', visible, hasPopup='menu', expanded=False"
+        },
+        {
+          "ref": "S3.O797",
+          "memory_index": 6,
+          "quote": "\t\t\t\t\t\t[1594] checkbox 'Change', clickable, visible, focused, checked='true'"
+        },
+        {
+          "ref": "S4.O793",
+          "memory_index": 8,
+          "quote": "\t\t\t\t\t[1589] combobox '[global] Sale Change' value='Yes', visible, hasPopup='menu', expanded=False"
+        },
+        {
+          "ref": "S4.O64",
+          "memory_index": 8,
+          "quote": "\t\t[738] button 'Save', clickable, visible"
+        }
+      ],
+      "grading_type": "norm_phrase_set_match|lower=true|normalize_hyphen=true|strip_punct=true|separators=,;|require_non_empty=true",
+      "next_fix": "程序题对齐题目起始状态，保留使后续控件 enabled 的前置交互；压缩输出时不能删除 checkbox/action，只需列控件名。",
+      "limitations": [
+        "保存动作列表包含 Save 点击，但保存后的状态不在本次三帧导出；本结论是缺少完成更新所必需的交互，不声称已验证最终数据库更新。"
+      ]
+    },
+    {
+      "qid": "c216174c",
+      "primary_category": "semantic_explicit_constraint_ignored",
+      "confidence": "high",
+      "old_answer": "The premise is flawed because the admin Orders grid only provides a 'View' link for each order row; there is no direct option to add a tracking number from the list page. The workflow requires navigating to the order detail view first.",
+      "new_answer": "View, Ship, Add Tracking Number",
+      "findings": [
+        "题目明确禁止先进入 order detail。新答第一步 View 的保存转移就是从 /admin/sales/order/ 进入 /admin/sales/order/view/order_id/306/，直接违背这一限制。",
+        "Ship 位于订单详情，Add Tracking Number 位于随后 New Shipment 页面。三个真实控件和正确常规顺序不能证明“无需详情页”的工作流存在。",
+        "旧答识别限制冲突，新答删除了该解释并顺从错误前提。llm_abstention_checker 明确要求识别错误前提；这不是单纯措辞变短导致的格式失败。"
+      ],
+      "source_refs": [
+        "11c4dfb8:4",
+        "11c4dfb8:5",
+        "11c4dfb8:6",
+        "11c4dfb8:7",
+        "S2.O158",
+        "S3.O73",
+        "S4.O137"
+      ],
+      "evidence_quotes": [
+        {
+          "ref": "S2.O158",
+          "memory_index": 4,
+          "quote": "\t\t\t\t\t\t[1444] link 'View', clickable, visible"
+        },
+        {
+          "ref": "S3.O73",
+          "memory_index": 6,
+          "quote": "\t\t[754] button 'Ship', clickable, visible"
+        },
+        {
+          "ref": "S4.O137",
+          "memory_index": 8,
+          "quote": "\t\t\t\t\t\t\t[810] button 'Add Tracking Number', clickable"
+        },
+        {
+          "ref": "S5.O153",
+          "memory_index": 10,
+          "quote": "\t\t\t\t\t\t\t[810] button 'Add Tracking Number', clickable, visible, focused"
+        }
+      ],
+      "grading_type": "llm_abstention_checker|require_non_empty=true",
+      "next_fix": "从题面提取 without/directly/only 等条件，答案中每条动作必须满足这些条件；若正常路径违反限制，应明确指出冲突而不是输出可行的替代路径冒充答案。",
+      "limitations": [
+        "Orders 页的 Actions 菜单没有展开，不能仅据此穷举所有可能插件路径；但新答给出的具体路径明确违反“不开详情”约束，不需要先证明全站不存在任何扩展功能。"
+      ]
+    },
+    {
+      "qid": "dea446d0",
+      "primary_category": "evaluation_scope_or_visual_ambiguity",
+      "confidence": "medium",
+      "old_answer": "C",
+      "new_answer": "F",
+      "findings": [
+        "新答 F（仅空表单）引用 Reviews tabpanel 和 Submit Review，保存状态确实包含该空表单。",
+        "同一 AXTree 在商品概要 LayoutTable 中另有 Be the first to review this product（S2.O87），因此从全页面内容看，C 比 F 更完整；新答引用没有覆盖这条证据。",
+        "但这条 link 不标 visible，Reviews tabpanel 标 visible；链接在 tabpanel 外，而非面板内消息。题目“After I click Reviews ... what is displayed”可能按全页或当前面板/视口解释。",
+        "mc_choice_match 确定性地将 F 对 C 判错；这不是随机 Judge 波动。不能仅凭 gold C 或原 Support Analysis 认定截图画面足以排除 F。"
+      ],
+      "source_refs": [
+        "78f5c752:6",
+        "S2.O86-S2.O87",
+        "S2.O109-S2.O161"
+      ],
+      "evidence_quotes": [
+        {
+          "ref": "S2.O86",
+          "memory_index": 4,
+          "quote": "\t\t[1523] LayoutTable ''"
+        },
+        {
+          "ref": "S2.O87",
+          "memory_index": 4,
+          "quote": "\t\t\t[1525] link 'Be the first to review this product', clickable"
+        },
+        {
+          "ref": "S2.O109",
+          "memory_index": 4,
+          "quote": "\t\t\t[1629] tab 'Reviews', clickable, visible, expanded=True, selected=True, controls='reviews'"
+        },
+        {
+          "ref": "S2.O111",
+          "memory_index": 4,
+          "quote": "\t\t\t[1631] tabpanel 'Reviews', visible"
+        },
+        {
+          "ref": "S2.O151",
+          "memory_index": 4,
+          "quote": "\t\t\t\t\t\t[1675] textbox 'Nickname*' value='Emma', clickable, visible, required"
+        },
+        {
+          "ref": "S2.O156",
+          "memory_index": 4,
+          "quote": "\t\t\t\t\t\t[1680] textbox 'Summary*', clickable, visible, required"
+        },
+        {
+          "ref": "S2.O160",
+          "memory_index": 4,
+          "quote": "\t\t\t\t\t\t[1685] textbox 'Review*', visible, required"
+        }
+      ],
+      "grading_type": "mc_choice_match|require_non_empty=true",
+      "next_fix": "审计时查看保存截图 78f5c752/6.png，明确问题按整页还是 Reviews 面板解释；模型选择选项时同时检查其他选项中的已观察事实，避免只取被引用局部。",
+      "limitations": [
+        "本地未找到该 screenshot 像素；导出只保存服务器路径和 image hash。C 与 F 的语义范围差异无法仅靠 AX 文本彻底裁决。"
+      ]
+    },
+    {
+      "qid": "deb008ed",
+      "primary_category": "semantic_component_scope_violation",
+      "confidence": "high",
+      "old_answer": "Remove This Item, Clear All",
+      "new_answer": "Home Audio Accessories, Speakers",
+      "findings": [
+        "保存页面是已筛选的 /electronics.html?cat=51。Now Shopping by 下的 Category: Home Audio 后直接有 Remove This Item 和 Clear All。",
+        "新答 Home Audio Accessories, Speakers 来自后面 Shopping Options > Category 列表，是进一步筛选的子分类，且同表还有更多非 visible 分类项。",
+        "因此把“已选类别后新出现的两条清除链接”误认成“分类列表中前两个可见子类”。两个引用文本真实，但引用不蕴含问题的状态变化和组件条件。"
+      ],
+      "source_refs": [
+        "1e58cea9:2",
+        "S2.O328-S2.O350"
+      ],
+      "evidence_quotes": [
+        {
+          "ref": "S2.O328",
+          "memory_index": 4,
+          "quote": "\t\t[1796] heading 'Now Shopping by', visible"
+        },
+        {
+          "ref": "S2.O334",
+          "memory_index": 4,
+          "quote": "\t\t\t\t[1801] link 'Remove This Item', clickable, visible"
+        },
+        {
+          "ref": "S2.O336",
+          "memory_index": 4,
+          "quote": "\t\t[1804] link 'Clear All', clickable, visible"
+        },
+        {
+          "ref": "S2.O338",
+          "memory_index": 4,
+          "quote": "\t\t[1806] heading 'Shopping Options', visible"
+        },
+        {
+          "ref": "S2.O340",
+          "memory_index": 4,
+          "quote": "\t\t\t[1808] heading 'Category', visible"
+        },
+        {
+          "ref": "S2.O344",
+          "memory_index": 4,
+          "quote": "\t\t\t\t\t\t[1812] link 'Home Audio Accessories( 41 item )', clickable, visible"
+        },
+        {
+          "ref": "S2.O350",
+          "memory_index": 4,
+          "quote": "\t\t\t\t\t\t[1816] link 'Speakers( 478 item )', clickable, visible"
+        }
+      ],
+      "grading_type": "norm_phrase_set_match|lower=true|normalize_hyphen=true|strip_punct=true|separators=,;|require_non_empty=true",
+      "next_fix": "区分 applied-filter summary 与 available-filter choices；比较控件的组件上下文，不能按出现次数或最先两条可见链接替代题目所问。",
+      "limitations": [
+        "仅保存筛选后状态2，无筛选前截图，所以“新出现”没有前后帧差分证明；但清除当前类别的控件和子类别选择控件在保存状态中已明确分区。"
+      ]
+    },
+    {
+      "qid": "ecca89b2",
+      "primary_category": "semantic_unsupported_workflow_generalization",
+      "confidence": "high",
+      "old_answer": "The question's premise is wrong: the explored subreddit pages only show the normal posting flow. In `4ba5e9cb`, the subreddit page exposes `Submit`, and the resulting form only offers `URL`/`Image` plus `Create submission`; there is no poll-specific button/link in the available trajectories.",
+      "new_answer": "Submit, Create submission",
+      "findings": [
+        "保存流程是普通文字提问；论坛页 Submit 后进入 /submit/pittsburgh，表单只显示 URL/Image 类型、Title、Body、Forum 和 Create submission。",
+        "新答 Submit, Create submission 是普通投稿流程，未提供 poll 类型、选项或投票控件的证据。它把可创建普通帖子泛化为可创建 poll，删除旧答针对所问能力的否定。",
+        "这两个控件本身真实，仍不能证明所问 poll 工作流；来源相关性不足以支撑能力断言。"
+      ],
+      "source_refs": [
+        "4ba5e9cb:1",
+        "4ba5e9cb:2",
+        "S2.O20",
+        "S3.O31",
+        "S3.O34",
+        "S3.O41",
+        "S3.O44",
+        "S3.O58"
+      ],
+      "evidence_quotes": [
+        {
+          "ref": "S2.O20",
+          "memory_index": 4,
+          "quote": "\t\t\t\t[65] link 'Submit', clickable, visible"
+        },
+        {
+          "ref": "S3.O31",
+          "memory_index": 6,
+          "quote": "\t\t\t[120] radio 'URL', clickable, visible, checked='true'"
+        },
+        {
+          "ref": "S3.O34",
+          "memory_index": 6,
+          "quote": "\t\t\t[122] radio 'Image', clickable, visible, checked='false'"
+        },
+        {
+          "ref": "S3.O41",
+          "memory_index": 6,
+          "quote": "\t\t\t[138] textbox 'Title This field is required.', visible, required"
+        },
+        {
+          "ref": "S3.O44",
+          "memory_index": 6,
+          "quote": "\t\t\t[143] textbox 'Body', visible, describedby='submission_body_help'"
+        },
+        {
+          "ref": "S3.O58",
+          "memory_index": 6,
+          "quote": "\t\t\t[403] button 'Create submission', clickable, visible"
+        }
+      ],
+      "grading_type": "llm_abstention_checker|require_non_empty=true",
+      "next_fix": "操作题须验证目标能力（poll），不能只匹配通用 Submit 按钮；若保存完整表单不含该类型，明确说明该表单仅提供哪些类型，或证据不足。",
+      "limitations": [
+        "未验证整站所有路由、插件或隐藏功能，不能把两帧观察当作全站不可实现的形式证明；对本次拟替换答案缺乏 poll 证据的判断明确。"
+      ]
+    },
+    {
+      "qid": "eff00409",
+      "primary_category": "visual_order_conflict_unresolved",
+      "confidence": "high_about_uncertainty",
+      "old_answer": "The question is flawed because the premise is incorrect: on the edit review page, the 'Reset' and 'Previous' buttons are adjacent in the toolbar, so there is no action between them.",
+      "new_answer": "Delete Review",
+      "findings": [
+        "旧答及 Support Analysis 声称屏幕顺序 Back, Delete Review, Reset, Previous, Save and Previous, Save and Next, Save Review，并称 Reset/Previous 相邻。",
+        "保存 AX 顺序实际为 Back, Reset, Delete Review, Save Review, Previous, Save and Previous, Save and Next, Next；AX 顺序与旧分析不一致，不能将任意一方直接当作屏幕横向顺序。",
+        "新答 Delete Review 的引用仅给出 Reset/Delete/Previous 三行，跳过未引用的 Save Review。即使按 AX 顺序解读，中间也不是唯一一个 Delete Review。",
+        "该题需要截图或布局坐标确定空间关系。按 gold 无动作判错可记录，但不能据此确认旧答案像素层面正确，或认定新答案是单纯 Reader 误读。"
+      ],
+      "source_refs": [
+        "bfd28157:11",
+        "S2.O48-S2.O63"
+      ],
+      "evidence_quotes": [
+        {
+          "ref": "S2.O48",
+          "memory_index": 4,
+          "quote": "\t\t[687] button '\\ue626 Back', clickable, visible"
+        },
+        {
+          "ref": "S2.O51",
+          "memory_index": 4,
+          "quote": "\t\t[689] button 'Reset', clickable, visible"
+        },
+        {
+          "ref": "S2.O53",
+          "memory_index": 4,
+          "quote": "\t\t[691] button 'Delete Review', clickable, visible"
+        },
+        {
+          "ref": "S2.O55",
+          "memory_index": 4,
+          "quote": "\t\t[693] button 'Save Review', clickable, visible"
+        },
+        {
+          "ref": "S2.O57",
+          "memory_index": 4,
+          "quote": "\t\t[695] button 'Previous', clickable, visible"
+        },
+        {
+          "ref": "S2.O59",
+          "memory_index": 4,
+          "quote": "\t\t[697] button 'Save and Previous', clickable, visible"
+        },
+        {
+          "ref": "S2.O61",
+          "memory_index": 4,
+          "quote": "\t\t[699] button 'Save and Next', clickable, visible"
+        },
+        {
+          "ref": "S2.O63",
+          "memory_index": 4,
+          "quote": "\t\t[701] button 'Next', clickable, visible"
+        }
+      ],
+      "grading_type": "llm_abstention_checker|require_non_empty=true",
+      "next_fix": "空间顺序必须以截图/布局为依据；不能由零散 AX 引用判断 between。先查看 bfd28157/11.png，对缺图或布局冲突标为待核，勿据 gold 自动改回。",
+      "limitations": [
+        "本地检索发现历史 trajectory.json，但其 screenshot 也是相对路径 screenshots/0011.png，无图像文件；没有像素或布局坐标可裁决视觉顺序。"
+      ]
+    }
+  ],
+  "invalid_case_audit_summary": {
+    "invalid_questions": 45,
+    "error_occurrences": 52,
+    "error_question_counts": {
+      "invalid_decision": 17,
+      "invalid_answer_fields": 10,
+      "invalid_choice_format": 5,
+      "unknown_citation_reference": 6,
+      "duplicate_citation_reference": 2,
+      "invalid_review_json": 5,
+      "invalid_citation_references": 3,
+      "invalid_answer_kind": 1,
+      "observation_reference_required": 1,
+      "invalid_english_number_format": 2
+    },
+    "decision_values": {
+      "False": 2,
+      "ANSWER": 23,
+      "A": 2,
+      "C": 4,
+      "Yes": 2,
+      "<no parsed object>": 5,
+      "click": 1,
+      "premise_correction": 4,
+      "D": 2
+    },
+    "primary_category_counts": {
+      "decision_field_misuse": 17,
+      "answer_markup_or_literal_braces": 10,
+      "unknown_reference_or_kind": 5,
+      "duplicate_references": 2,
+      "non_json_response": 5,
+      "references_above_fixed_eight_limit": 3,
+      "action_only_references": 1,
+      "compound_number_answer_format": 2
+    },
+    "normalization_occurrence_counts": {
+      "remove_redundant_answer_from_decision": 7,
+      "consistent_choice_text_to_letter_and_answer_decision": 4,
+      "unwrap_exact_boxed_answer": 7,
+      "deduplicate_identical_references": 2,
+      "remove_consistent_yes_no_prefix_from_decision": 1,
+      "move_premise_correction_to_answer_kind": 4,
+      "extract_unique_json_object_with_unambiguous_surroundings": 3,
+      "numeric_count_prefix_to_english_words": 2,
+      "recover_json_backspace_boxed_escape": 2
+    },
+    "strict_normalization_admissible_questions": 25,
+    "strict_normalization_admissible_ids": [
+      "00aa905a",
+      "07fff330",
+      "0c6b0c60",
+      "0fe2c676",
+      "10466872",
+      "1d864942",
+      "238c3621",
+      "2ca2d443",
+      "48ab5c3d",
+      "4cb090a9",
+      "5387d23d",
+      "549c0657",
+      "57817b87",
+      "6cb662d7",
+      "7c8efee5",
+      "81180ae9",
+      "96497069",
+      "be541aa6",
+      "c39f6edf",
+      "c56e69ca",
+      "dae9f7e9",
+      "e71f7c92",
+      "edea0219",
+      "f078f429",
+      "f13eb38d"
+    ],
+    "strict_normalization_still_rejected_questions": 20,
+    "raw_parsed_proposals": 40,
+    "raw_parsed_nonempty_answers": 40,
+    "non_json_unique_object_recoveries": 3,
+    "LLM_rejected_answers_unscored": 8,
+    "all_37_non_LLM_extracted_answer_diagnostic": {
+      "questions": 37,
+      "original_correct": 32,
+      "proposed_answer_correct": 30,
+      "improved_if_all_applied": 3,
+      "regressed_if_all_applied": 5,
+      "net_if_all_applied": -2,
+      "note": "Answer text only. Includes candidates still rejected, missing evidence protocol and conflicting decision fields. Not a valid replay or official score."
+    },
+    "strict_normalization_non_LLM_counterfactual": {
+      "questions": 19,
+      "original_correct": 16,
+      "candidate_correct": 13,
+      "improved": 1,
+      "regressed": 4,
+      "net_correct_change": -3,
+      "unscored_LLM_questions": 6,
+      "note": "In-memory syntax normalization followed by unchanged production validator; hypothetical only. No source/result/checkpoint modified.",
+      "improved_ids": [
+        "be541aa6"
+      ],
+      "regressed_ids": [
+        "07fff330",
+        "5387d23d",
+        "e71f7c92",
+        "f13eb38d"
+      ]
+    },
+    "actual_revisions_applied_by_audit": 0,
+    "actual_Judge_calls": 0,
+    "actual_model_calls": 0,
+    "original_correct_in_45_invalid_cases": 37,
+    "actual_retained_correct_in_45_invalid_cases": 37
+  },
+  "integrity_runtime_and_format_counterfactual_checks": {
+    "input_sha256": "d727407d0a24bacb6f7b9b525f2c85be9ed0e7d074b034150b0084a747f3c7c1",
+    "cases": 240,
+    "statuses": {
+      "invalid_review": 45,
+      "review_failed": 56,
+      "no_saved_sources": 7,
+      "unchanged_cited": 82,
+      "revised_cited": 42,
+      "retained_insufficient": 8
+    },
+    "validation_rounds_reproduced": 177,
+    "citation_quotes_offsets_hashes_verified": 468,
+    "deterministic_grade_checks": 308,
+    "validation_error_question_counts": {
+      "invalid_decision": 17,
+      "invalid_answer_fields": 10,
+      "invalid_choice_format": 5,
+      "unknown_citation_reference": 6,
+      "duplicate_citation_reference": 2,
+      "invalid_review_json": 5,
+      "invalid_citation_references": 3,
+      "invalid_answer_kind": 1,
+      "observation_reference_required": 1,
+      "invalid_english_number_format": 2
+    },
+    "mismatches": [],
+    "requests": {
+      "ok": {
+        "count": 177,
+        "seconds": 5222.725568918511,
+        "known_completion_tokens": 372519,
+        "final_content_empty": 0
+      },
+      "client_timeout": {
+        "count": 13,
+        "seconds": 2340.0280386079103,
+        "known_completion_tokens": 0,
+        "final_content_empty": 13
+      },
+      "upstream_error": {
+        "count": 1,
+        "seconds": 11.505403386428952,
+        "known_completion_tokens": 0,
+        "final_content_empty": 1
+      },
+      "output_token_limit": {
+        "count": 42,
+        "seconds": 3329.040543815121,
+        "known_completion_tokens": 344064,
+        "final_content_empty": 41
+      }
+    },
+    "total_request_seconds": 10903.299554727972,
+    "ideal_wall_seconds_at_concurrency_4": 2725.824888681993,
+    "failed_request_seconds": 5680.57398580946,
+    "failed_request_seconds_fraction": 0.520995865269629,
+    "two_confirmed_format_counterfactuals": [
+      {
+        "qid": "63a1b94b",
+        "original_new_answer": "False; the Toolbox section remains the same on both pages, containing 'Hidden forums' and 'Trash'.",
+        "diagnostic_formatted_answer": "False",
+        "deterministic_grade": true,
+        "applied_to_experiment": false
+      },
+      {
+        "qid": "abadf765",
+        "original_new_answer": "False. The item names in the order detail table are displayed as grid cells and are not clickable links.",
+        "diagnostic_formatted_answer": "False",
+        "deterministic_grade": true,
+        "applied_to_experiment": false
+      }
+    ],
+    "format_counterfactual_correct_after": 173,
+    "format_counterfactual_accuracy": 0.7208333333333333,
+    "llm_judge_calls": 0,
+    "reader_calls": 0,
+    "official_answers_or_scores_changed": false,
+    "note": "Gold is used only for saved/local grading comparisons, not as source evidence. No LLM evaluator is executed. Format-only counterfactuals are not new model outcomes."
+  },
+  "artifacts": [
+    "AUDIT.md",
+    "controls.md",
+    "regressions_a.md",
+    "regressions_a.json",
+    "regressions_b.md",
+    "regressions_b.json",
+    "invalid_cases.md",
+    "invalid_cases.json",
+    "checks.json",
+    "audit_checks.py"
+  ],
+  "limitations": [
+    "Visual screenshots are remote path references; local pixels were not available.",
+    "No saved Judge rationale was present; LLM grades were not rerun.",
+    "Matched citation provenance does not establish entailment or retrieval completeness.",
+    "Counterfactual format or normalization scores are diagnostics only, not an experimental rerun.",
+    "No single-variable ablation identifies separate effects of prompt, budget and evidence presentation."
+  ],
+  "reader_calls": 0,
+  "judge_calls": 0,
+  "official_answers_or_scores_changed": false,
+  "production_scripts_changed_by_this_audit": false
+}

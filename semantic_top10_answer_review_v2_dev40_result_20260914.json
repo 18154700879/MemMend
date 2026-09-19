@@ -1,0 +1,199 @@
+{
+  "schema_version": 1,
+  "provenance": {
+    "source": "User-provided V2 console result, transcribed from the complete metric sections; interrupted progress-bar fragments are not reconstructed.",
+    "duplicate_pastes": "The user supplied the same fingerprint and metrics twice; this is counted as one run.",
+    "raw_review_outputs_available_locally": false,
+    "raw_aggregated_metrics_sha256": null,
+    "new_judge_calls_by_this_analysis": 0,
+    "evaluation_labels_used_only_for_offline_reporting": true
+  },
+  "run_fingerprint": "0b0766cfa91d8f42dbfd8182711c6792531af8b7cd548cb413ed5398df935db0",
+  "source_run_dir": "/mnt/dolphinfs/ssd_pool/docker/user/hadoop-ai-search/shisheng02/LongMemEval-V2-upstream-gateway/runs/upstream_gateway_enterprise_semantic_top10_saved_focused_vision_20260912_081115_3186050",
+  "review_run_suffix": "_review_dev40_v2_20260914",
+  "selection": {
+    "source_questions": 211,
+    "routed_questions": 154,
+    "selected_questions": 40,
+    "usable_source_questions": 38,
+    "mode": "auto",
+    "sample_seed": "20260914",
+    "sample_target": 40
+  },
+  "reviewer": {
+    "model": "userprofile_reader_2",
+    "max_completion_tokens": 20000,
+    "concurrency": 8,
+    "question_timeout_seconds": 300.0,
+    "request_timeout_seconds": 180.0,
+    "transport_attempts": 2,
+    "max_review_rounds": 2,
+    "max_local_lookup_batches": 1,
+    "max_validation_repair_rounds": 1,
+    "sdk_retries": 0
+  },
+  "overall": {
+    "count": 211,
+    "correct_before": 144,
+    "correct_after": 145,
+    "accuracy_before": 0.6824644549763034,
+    "accuracy_after": 0.6872037914691943,
+    "percentage_point_change": 0.47393364928909953,
+    "improved": 1,
+    "regressed": 0,
+    "net_correct_change": 1,
+    "improved_ids": [
+      "18b91103"
+    ],
+    "regressed_ids": [],
+    "non_abstention": {
+      "count": 155,
+      "correct_before": 125,
+      "correct_after": 126,
+      "accuracy_after": 0.8129032258064516
+    },
+    "abstention": {
+      "count": 56,
+      "correct_before": 19,
+      "correct_after": 19,
+      "accuracy_after": 0.3392857142857143
+    }
+  },
+  "selected_sample": {
+    "count": 40,
+    "correct_before": 25,
+    "correct_after": 26,
+    "accuracy_before": 0.625,
+    "accuracy_after": 0.65,
+    "improved": 1,
+    "regressed": 0,
+    "net_correct_change": 1
+  },
+  "unselected": {
+    "count": 171,
+    "correct_before": 119,
+    "correct_after": 119,
+    "improved": 0,
+    "regressed": 0
+  },
+  "selected_by_status": {
+    "no_saved_sources": {
+      "count": 2,
+      "correct_before": 0,
+      "correct_after": 0
+    },
+    "kept": {
+      "count": 33,
+      "correct_before": 25,
+      "correct_after": 25
+    },
+    "revised": {
+      "count": 1,
+      "correct_before": 0,
+      "correct_after": 1
+    },
+    "review_failed": {
+      "count": 4,
+      "correct_before": 0,
+      "correct_after": 0
+    }
+  },
+  "review_diagnostics": {
+    "statuses": {
+      "no_saved_sources": 2,
+      "kept": 33,
+      "revised": 1,
+      "review_failed": 4
+    },
+    "questions_proposing_revision": 1,
+    "rejected_revision_questions": 0,
+    "applied_revisions": 1,
+    "validation_error_question_counts": {
+      "invalid_final_answer": 1
+    },
+    "validation_error_round_counts": {
+      "invalid_final_answer": 1
+    },
+    "terminal_validation_error_question_counts": {},
+    "validation_repair_questions": 1,
+    "validation_repairs_resolved": 1,
+    "revisions_after_validation_repair": 1,
+    "keeps_after_validation_repair": 0,
+    "keep_metadata_ignored_questions": 1,
+    "keep_ignored_field_counts": {
+      "answer": 1
+    },
+    "citation_field_alias_counts": {},
+    "local_lookup_questions": 1,
+    "empty_before": 5,
+    "empty_after": 5,
+    "scores_new": 1,
+    "scores_reused": 0
+  },
+  "transport": {
+    "requests_started": 49,
+    "request_statuses": {
+      "ok": 35,
+      "invalid_json_response": 14
+    },
+    "attempts_without_usage": 14,
+    "http_200_empty_body_attempts": 14,
+    "empty_body_attempt_fraction": 0.2857142857142857,
+    "questions_with_http_200_empty_body": 10,
+    "questions_with_response_after_empty_http": 6,
+    "retryable_questions": 4,
+    "http_200_empty_body_seconds_range": [
+      50.227104004472494,
+      53.455879060551524
+    ],
+    "total_request_seconds": 1714.6125661488622,
+    "review_wall_seconds_this_invocation": 271.69360520876944,
+    "scoring_wall_seconds_this_invocation": 5.473414046689868,
+    "confirmed_failed_question_ids_from_uninterrupted_lines": [
+      "2975030d",
+      "93d0613b",
+      "c4c0e117"
+    ],
+    "additional_failed_question_ids_not_identified_from_console": 1,
+    "cause": "Undetermined. HTTP 200 with zero received body bytes is distinct from invalid review JSON; the client request timeout did not fire on these attempts."
+  },
+  "remaining_sample_errors": {
+    "total": 14,
+    "kept_original_wrong": 8,
+    "review_service_failed": 4,
+    "no_saved_sources": 2
+  },
+  "target_80_percent": {
+    "required_correct": 169,
+    "current_correct": 145,
+    "net_more_correct_required": 24,
+    "retry_only_best_case_correct": 149,
+    "retry_only_best_case_accuracy": 0.7061611374407583,
+    "best_case_is_a_mathematical_upper_bound_not_a_prediction": true
+  },
+  "next_action": {
+    "resume_existing_v2_run": true,
+    "new_code_upload_required": false,
+    "preserve_terminal_reviews_and_completed_judge_score": true,
+    "retry_selection": "Only nonterminal service-failure checkpoints, never score_bool or answer_gold.",
+    "runtime_method_files_unchanged": true,
+    "method_sha256": {
+      "memory_modules/answer_verification.py": "bdd94550e64ed62245603076126c800cad3f0fd42a6600ef5bc8e070072aa7e8",
+      "evaluation/review_reader.py": "97432aa2dc3f96a8aed9d5b909e544ad2c1f70a2ab27aa84548af9d7d7452f5c",
+      "memory_modules/focused_search.py": "67bb9adf70549177460d54454de9d0eb2b61a1a9a5bd6e833ed7fa2f6eacd7f5",
+      "memory_modules/action_timing.py": "1f90aed7821b80e49d1447556910f39a44d98ae1e21e138a72d4ee2569a29284",
+      "evaluation/replay_reader.py": "36db027bb5751d500ea5f0ecca59bee087357dddea7ba851a26c0c12574eb1e2",
+      "evaluation/harness.py": "b3e6379d0d8b35c672ba74e9f2b069a2746b2860d2944dce17074e0c0dffe9e9",
+      "evaluation/qa_eval_metrics.py": "41a9e09c741578117459a2bbdf23be69cd493ceffd98931a3d4efafb9cfb475c",
+      "run_reader_review_foreground.sh": "9d793ef52f4fa8313dee4d13a011e67213b75118a4f54eacce779b6a2a68f10e"
+    }
+  },
+  "notes": [
+    "Only 40 questions were selected for review; the remaining 171 results are unchanged baseline answers.",
+    "The only gain is a previously inspected development case, so this run does not establish unseen-case generalization.",
+    "No new method effectiveness or source-coverage claim is inferred for the eight wrong KEEP decisions without their V2 round records.",
+    "No basis to blame concurrency, keys, local PyTorch availability, or a specific upstream timeout implementation.",
+    "Recovering the four service failures completes this development run but alone cannot reach 80 percent.",
+    "State/control indexing should reuse saved semantic Top-10 candidates and original observations; it is not implemented by this result-recording step."
+  ]
+}

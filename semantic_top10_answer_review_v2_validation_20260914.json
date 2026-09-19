@@ -1,0 +1,107 @@
+{
+  "created_at_utc": "2026-09-14T07:22:10.591741+00:00",
+  "scope": "Saved-answer review V2 protocol, repair/resume budgets, diagnostics and focused/replay regressions; offline only",
+  "python_version": "3.11.15",
+  "openai_python_sdk_version": "2.54.0",
+  "tests": {
+    "test_modules": [
+      "tests.test_answer_verification",
+      "tests.test_reader_review",
+      "tests.test_reader_review_launcher",
+      "tests.test_reader_replay",
+      "tests.test_reader_replay_launcher",
+      "tests.test_atomic_checkpoints",
+      "tests.test_evidence_result_analysis",
+      "tests.test_evaluation_resumability.PromptCheckpointTest",
+      "tests.test_focused_search",
+      "tests.test_answer_review_analysis"
+    ],
+    "tests_per_module": {
+      "tests.test_answer_verification": 27,
+      "tests.test_reader_review": 27,
+      "tests.test_reader_review_launcher": 4,
+      "tests.test_reader_replay": 23,
+      "tests.test_reader_replay_launcher": 4,
+      "tests.test_atomic_checkpoints": 6,
+      "tests.test_evidence_result_analysis": 16,
+      "tests.test_evaluation_resumability.PromptCheckpointTest": 14,
+      "tests.test_focused_search": 22,
+      "tests.test_answer_review_analysis": 11
+    },
+    "tests_run": 154,
+    "failure_ids": [],
+    "error_ids": [],
+    "skipped": 0,
+    "passed": true,
+    "elapsed_seconds": 2.889032249993761
+  },
+  "new_v2_test_methods": 17,
+  "runtime_files_changed": [
+    "memory_modules/answer_verification.py",
+    "evaluation/review_reader.py"
+  ],
+  "existing_launcher_unchanged": true,
+  "implementation_sha256": {
+    "memory_modules/answer_verification.py": "bdd94550e64ed62245603076126c800cad3f0fd42a6600ef5bc8e070072aa7e8",
+    "memory_modules/focused_search.py": "67bb9adf70549177460d54454de9d0eb2b61a1a9a5bd6e833ed7fa2f6eacd7f5",
+    "memory_modules/action_timing.py": "1f90aed7821b80e49d1447556910f39a44d98ae1e21e138a72d4ee2569a29284",
+    "evaluation/review_reader.py": "97432aa2dc3f96a8aed9d5b909e544ad2c1f70a2ab27aa84548af9d7d7452f5c",
+    "evaluation/replay_reader.py": "36db027bb5751d500ea5f0ecca59bee087357dddea7ba851a26c0c12574eb1e2",
+    "evaluation/harness.py": "b3e6379d0d8b35c672ba74e9f2b069a2746b2860d2944dce17074e0c0dffe9e9",
+    "evaluation/qa_eval_metrics.py": "41a9e09c741578117459a2bbdf23be69cd493ceffd98931a3d4efafb9cfb475c",
+    "tests/test_answer_verification.py": "e4e569690424c4bd9775488f960d7e319794e3f086d6691bb5523dbbe53e8703",
+    "tests/test_reader_review.py": "e15c5e8dd02f52f5f212db1b9d57758e309c4fd7c6a1dad4a2e0eb54159b99ba",
+    "tests/review_fixtures.py": "a9168fe85a47d8c42b7d0e67ddf83203d48a5b6abb22ffdb6ddb1a282f852c7f",
+    "tests/test_reader_review_launcher.py": "93cc70820f10dbb18fb4b3b9fdca55457cf0ac673ae340cec465c23e6df3cdd2",
+    "run_reader_review_foreground.sh": "9d793ef52f4fa8313dee4d13a011e67213b75118a4f54eacce779b6a2a68f10e"
+  },
+  "preserved_artifacts_sha256": {
+    "semantic_top10_evidence_first_timeout_hotfix_20260910.tar.gz": "96ec25b241aeb18a7b6f6b79a32ed1fb9262f02e5fc24c411ee1d79b8cd60edb",
+    "semantic_top10_answer_review_update_20260914.tar.gz": "5c865f84a1fd5b29f721f456dc46e3b2299e0a5e3fa42be0ed892508c814a12e",
+    "semantic_top10_focused_update_20260912.tar.gz.sha256": "dc540faf46f164f1758ac77d04f0d8164649851aa9cfa90091288fe141a7158c",
+    "READER_REPLAY_UPDATE_SHA256SUMS": "0019abde3b00d26ca54bdc5ccdc4f8d07c2f1a3b021f728998a7a0a64f2fce3d",
+    "SEMANTIC_TOP10_REVIEW_UPDATE_SHA256SUMS": "dd97f03160c46c9b1dbef11e473555338dec050c6be8351ba9afb9c9a6657079",
+    "semantic_top10_answer_review_dev40_result_20260914.json": "cef60c753c4e5d7aa896e5fc36a41f85ebf96ccba365680f7b209cec4fcce907",
+    "semantic_top10_answer_review_update_20260914.tar.gz.sha256": "ff98eaf6e55b66ed19ffe2d58a97f95c16120ec49313f42c6e551b8c6a212b1a",
+    "semantic_top10_evidence_first_timeout_hotfix_20260910.tar.gz.sha256": "f042358cb2d4286ba6b894153de2a6423ce456b45f837aa529c3347e9f036d08",
+    "semantic_top10_evidence_first_update_20260910.tar.gz.sha256": "b26a0f603e52b5ed9293516211ef79a3b22baf5e646c7f00c4ed290c69983a70",
+    "semantic_top10_reader_replay_update_20260911.tar.gz.sha256": "4afd64a1ac432ddec185bd3eb8e60828bb1ef62cf8da1f2939c87dfb990f5a69",
+    "semantic_top10_evidence_first_update_20260910.tar.gz": "b342638191a171ee22841a6218fde9b1f0806edb3e5e8a301befc11f6f5053b1",
+    "SEMANTIC_TOP10_FOCUSED_UPDATE_SHA256SUMS": "3f825d2b4db7a03129db4349beacc56f35d0af7e5b0cedcd5cab00f0a07c9f53",
+    "semantic_top10_answer_review_validation_20260914.json": "236d2c90ae307ead73fe492d5e98525db46461dcdcab79d0c029f76d23ad49ca",
+    "semantic_top10_reader_replay_update_20260911.tar.gz": "da07e931f1e15a1755fdf89da8c85c9b1515a802367447b7cc2d4b2b41960f62",
+    "semantic_top10_focused_update_20260912.tar.gz": "eb724c6cedda5c4b250cdff84b41689d7d2fa23af52e646e9a673d42202ce61b"
+  },
+  "critical_case_audit_file": "semantic_top10_answer_review_dev40_audit_20260914.json",
+  "critical_case_audit_sha256": "daca1766685be00a070eecfc34e9a39aad04f952bb075b84f70202572e351cdc",
+  "critical_case_rechecks": {
+    "original_three_proposals_still_invalid": true,
+    "manual_control_cited_revision_valid": true,
+    "title_only_revision_invalid": true,
+    "repair_excerpt_contains_photoshop_control": true,
+    "repair_excerpt_observation_chars": 9595,
+    "manual_control_was_scored": false
+  },
+  "remote_model_calls": 0,
+  "new_accuracy": null,
+  "limits": [
+    "Checks establish provenance and output structure, not semantic entailment.",
+    "Only the original question saved sources are available; missing pages cannot be recovered.",
+    "Semantic KEEP errors remain possible and need remote paired evaluation.",
+    "Development cases do not establish independent generalization.",
+    "Broader unrelated suites were not run; this report covers only the listed regression suites."
+  ],
+  "cli_dry_run": {
+    "passed": true,
+    "source": "synthetic saved-run fixture through the real unchanged shell launcher",
+    "api_calls": 0,
+    "output_directory_created": false,
+    "concurrency": 8,
+    "max_review_rounds": 2,
+    "max_local_lookup_batches": 1,
+    "max_validation_repair_rounds": 1,
+    "sdk_retries": 0,
+    "saved_reader_parameters_preserved": true
+  },
+  "shell_syntax": "passed"
+}

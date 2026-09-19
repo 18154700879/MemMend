@@ -1,0 +1,48 @@
+{
+  "method": "enterprise_evidence_pilot_v1",
+  "validation": "offline_unit_and_mock_sse_integration",
+  "tests_run": 34,
+  "tests_passed": 34,
+  "tests_failed": 0,
+  "test_modules": [
+    "tests.test_enterprise_pilot_selection",
+    "tests.test_enterprise_evidence_pilot",
+    "tests.test_enterprise_pilot_runner"
+  ],
+  "real_reader_calls": 0,
+  "real_judge_calls": 0,
+  "retrieval_calls": 0,
+  "original_run_answers_or_scores_changed": false,
+  "live_accuracy_gain_measured": false,
+  "checks": [
+    "frozen_24_question_selection_without_runtime_gold_access",
+    "raw_evidence_and_image_identity",
+    "specific_old_answer_and_question_condition_fragments",
+    "no_gold_or_group_metadata_in_reader_prompt",
+    "boolean_choice_and_compound_number_formats",
+    "explicit_thinking_true",
+    "sse_stop_and_done_required",
+    "max_four_requests",
+    "absolute_reader_deadline_and_partial_discard",
+    "cancel_closes_stream_and_saves_attempt",
+    "resume_only_failed_reader_calls",
+    "judge_failure_resumes_scoring_only",
+    "original_source_files_unchanged",
+    "candidate_only_scoring_and_counterfactual_metrics",
+    "retrieval_gap_separate_from_transport_and_protocol_errors"
+  ],
+  "files_sha256": {
+    "run_enterprise_evidence_pilot.py": "5274b2b4facfa7b2cc6f3758589f6d7c70627aa1e94b036f0faa23a009b887ff",
+    "memory_modules/enterprise_evidence_pilot.py": "e561325fde4273e1d6659b4164352c2d56846beeab3e3fcc7e6d491de9971858",
+    "evaluation/enterprise_pilot_selection.py": "2f7c712b9535cee704f99e7c49f193721e6b7e4bc49dff4bc505d9731910aa3b",
+    "tests/test_enterprise_evidence_pilot.py": "7886211e836a67b27d5521b16eccdccc235a3e0666fa535f50676e9d30b56390",
+    "tests/test_enterprise_pilot_selection.py": "51962827791ed5493a9d285837b1590b01eaedc95d7f5cc7198f33cf7cb06222",
+    "tests/test_enterprise_pilot_runner.py": "4029e4acaf5fe9fec8f14f7ce7e066770d6d98231f6e5eb2329eae7c6c562411",
+    "ENTERPRISE_EVIDENCE_PILOT_20260917.md": "0ea6cdd053e8d958d1cc3b95b99a7416888eb865091680b7cb6e5b3598b0259d"
+  },
+  "limitations": [
+    "Remote original prompt files and image bytes were not available locally for a live pilot.",
+    "Semantic sufficiency is model assessed, not proven by the syntax/provenance validator.",
+    "Judge retains the existing SDK retry policy; Reader uses zero SDK retries."
+  ]
+}

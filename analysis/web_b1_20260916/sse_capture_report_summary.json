@@ -1,0 +1,31 @@
+{
+  "provenance": "Latest report pasted by user in chat; local report.json remains the earlier six-probe report.",
+  "created_at_utc": "2026-09-16T12:27:34.890670+00:00",
+  "question_id": "05cce9b3",
+  "review_fingerprint": "7312621d831809048b6562da62ae315dd04595e70a8e35cf0fc0786653af57d4",
+  "started_at_utc": "2026-09-16T12:27:34.904892+00:00",
+  "elapsed_seconds": 50.87523667514324,
+  "first_reasoning_seconds": 1.3134043086320162,
+  "http_status": 200,
+  "content_type": "text/event-stream",
+  "body_bytes": 2004662,
+  "sse_events": 7157,
+  "reasoning_chars": 22125,
+  "content_chars": 0,
+  "done_marker": true,
+  "finish_reason": null,
+  "usage": null,
+  "malformed_events": 0,
+  "status": "missing_or_unexpected_finish",
+  "request_timeout_seconds": 180,
+  "request_json_sha256": "1108b9cea315ab97ab72d58413265dd5dcb0b4c61ca9442612b42c5a063d34e3",
+  "capture_sha256_verified": "f65629b9eb1a14165466f77d076586b4ba949b4fb1c8e8c5e00dc5a4775a6855",
+  "conclusion": "The SSE request ended without a model completion around the same 50-second boundary seen in nonstream failures. Exact upstream failure layer is not established.",
+  "unproven_claims": [
+    "Token limit exhaustion",
+    "A particular failed backend instance",
+    "A client-side 180-second timeout",
+    "SSE as a stable recovery",
+    "JSON parser or validator rejection in this latest request"
+  ]
+}

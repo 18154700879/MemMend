@@ -1,0 +1,94 @@
+{
+  "objective": "争取固定80题相对有效v9再提升2–3题，分开验证计分与来源支持。",
+  "status": "completed_v11_experiment_and_verification",
+  "completed_at_utc": "2026-09-18T10:21:17.522537+00:00",
+  "method": "enterprise_premise_enrichment_v11",
+  "baseline": "effective_v9",
+  "cohort": {
+    "all_abs": 56,
+    "normal_controls": 24,
+    "exposed_development_set": true
+  },
+  "initial_result": {
+    "before": 39,
+    "after": 43,
+    "improved": 4,
+    "regressed": 0,
+    "all_abs_before": 20,
+    "all_abs_after": 24,
+    "normal_before": 19,
+    "normal_after": 19
+  },
+  "independent_confirmation": {
+    "selected": "all_initial_improved_and_regressed",
+    "cases": 4,
+    "logical_score_calls": 8,
+    "confirmed_improved": 4,
+    "baseline_disagreements": 0,
+    "candidate_disagreements": 0,
+    "fingerprint": "262d1eef04e750475ea0be46191c145eafece3ed657c22cfa348320dcb8fef98",
+    "full80_rejudged": false
+  },
+  "source_audit": {
+    "supported_gains": [
+      "bf4f8b37",
+      "329742b1",
+      "57cd3560"
+    ],
+    "scored_gain_with_insufficient_evidence": [
+      "9b34f55b"
+    ],
+    "other_changed_but_still_wrong_and_unsupported": [
+      "7351cbcc"
+    ],
+    "used_to_reselect_answers_or_scores": false
+  },
+  "selection_rules": {
+    "priority": [
+      "valid_v11_recovery",
+      "accepted_v10_enrichment",
+      "v9_retained"
+    ],
+    "gold_or_grades_in_messages": false,
+    "candidate_choice_uses_grades": false,
+    "recovery": "all12_exact_effective_v9_UNKNOWN",
+    "no_saved_sources_skips": 5,
+    "new_reader_requests": 7,
+    "thinking": true,
+    "concurrency": 4,
+    "max_tokens": 16384,
+    "request_deadline_seconds": 450,
+    "automatic_reader_retries": 0
+  },
+  "costs": {
+    "v11_reader_wall_seconds": 196.2063652910001,
+    "v11_scoring_wall_seconds": 14.001784958003554,
+    "v11_attempts": {
+      "ok": 5,
+      "output_token_limit": 2
+    },
+    "historical_plus_v11_reader_requests": 229,
+    "sum_stage_reader_wall_seconds": 4694.517682750011,
+    "sum_stage_scoring_wall_seconds": 228.7875169989711,
+    "confirmation_wall_seconds": 38.23948958297842,
+    "sum_stage_wall_is_not_pipeline_elapsed": true
+  },
+  "tests_passed": {
+    "premise_guard": 9,
+    "unknown_recovery": 4,
+    "independent_confirmation": 13
+  },
+  "previous_experiment": {
+    "method": "v10",
+    "before": 39,
+    "after": 38,
+    "improved": 1,
+    "regressed": 2,
+    "preserved": true
+  },
+  "result_fingerprint": "49be2f037874261374c345784fefa529a4d0328e2f42ac409ce090dd6f19134c",
+  "report": "ENTERPRISE_PREMISE_ENRICHMENT_V11_RESULT_20260918.md",
+  "source_audit_report": "analysis/enterprise_v11_gain_source_audit_20260918.md",
+  "source_and_initial_scores_unchanged": true,
+  "applied_to_source_answers": false
+}

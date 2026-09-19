@@ -1,0 +1,49 @@
+{
+  "created_at_utc": "2026-09-13T12:12:35.275550+00:00",
+  "purpose": "Reader replay checkpoint recovery after JSON request failures and interrupted score-file write",
+  "runtime_files_to_upload": [
+    "evaluation/prompt_checkpoints.py",
+    "evaluation/replay_reader.py"
+  ],
+  "reader_concurrency": 8,
+  "fingerprint_recipe_changed": false,
+  "targeted_tests": {
+    "atomic_checkpoint_tests": 6,
+    "reader_replay_tests": 23,
+    "launcher_tests": 4,
+    "analysis_tests": 13,
+    "prompt_checkpoint_tests": 14,
+    "total": 60,
+    "failures": 0,
+    "errors": 0
+  },
+  "legacy_resume_check": {
+    "passed": true,
+    "old_modules_used": true,
+    "fingerprint_preserved": true,
+    "completed_scores_reused": 2,
+    "reader_retried_ids": [
+      "q2"
+    ],
+    "judge_retried_ids": [
+      "q2"
+    ],
+    "source_unchanged": true
+  },
+  "syntax_checks": {
+    "bash": "passed",
+    "python": "passed"
+  },
+  "model_calls": 0,
+  "limitations": [
+    "Remote filesystem and gateway were not accessed.",
+    "The initial remote filesystem failure is not established by the truncated traceback.",
+    "JSONDecodeError request root cause remains undetermined; API settings and retries were not changed."
+  ],
+  "sha256": {
+    "evaluation/prompt_checkpoints.py": "52a0c1824d8f094f90496d48b7ce1c7f40df2ebcb59f4460ded21af723e1d04f",
+    "evaluation/replay_reader.py": "36db027bb5751d500ea5f0ecca59bee087357dddea7ba851a26c0c12574eb1e2",
+    "tests/test_atomic_checkpoints.py": "09c4b8b774293850fd28692fe053e193153de62b2a41ec2777984aa0dbde13cb",
+    "tests/test_reader_replay.py": "c764f0cc464a3b8899a648e6e89cf16caa184782c48e5bbb23300e948ded3824"
+  }
+}

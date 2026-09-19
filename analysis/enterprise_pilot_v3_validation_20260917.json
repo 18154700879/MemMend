@@ -1,0 +1,75 @@
+{
+  "validation": "enterprise_pilot_v3_preflight",
+  "created_at_utc": "2026-09-17T13:24:47.977622+00:00",
+  "environment": "conda longmemeval",
+  "tests": {
+    "passed": 32,
+    "failed": 0,
+    "network": "none; real SDK with local MockTransport",
+    "executions": [
+      {
+        "scope": "protocol, runner, identity",
+        "passed": 30
+      },
+      {
+        "scope": "additional packet tests",
+        "passed": 2
+      }
+    ]
+  },
+  "plan": {
+    "method": "enterprise_evidence_pilot_v3",
+    "source_run_dir": "/Users/ss/projects_0915/LongMemEval-V2-upstream-gateway/runs/upstream_gateway_enterprise_semantic_top10_saved_focused_vision_20260912_081115_3186050",
+    "output_dir": "/Users/ss/projects_0915/LongMemEval-V2-upstream-gateway/runs/upstream_gateway_enterprise_semantic_top10_saved_focused_vision_20260912_081115_3186050_evidence_pilot_v3_dev24_20260917",
+    "source_questions": 211,
+    "source_correct": 144,
+    "selected_questions": 24,
+    "groups": {
+      "audited_source_issues": 4,
+      "audited_evidence_gaps": 4,
+      "historically_correct_controls": 7,
+      "hash_controls": 9
+    },
+    "reader_model": "userprofile_reader_2",
+    "reader_enable_thinking": true,
+    "source_reader_enable_thinking": true,
+    "thinking_request_policy": "explicit_chat_template_kwargs_enable_thinking_true",
+    "runtime_policy": {
+      "scope": "reader_diagnosis",
+      "concurrency": 4,
+      "max_completion_tokens": 20000,
+      "request_timeout_seconds": 450,
+      "stream": true,
+      "sdk_retries": 0,
+      "transport_attempts_per_invocation": 1,
+      "response_body_limit_bytes": 33554432,
+      "requires_stop_and_done": true,
+      "automatic_retrieval": false,
+      "automatic_repair_rounds": 0
+    },
+    "judge_policy": {
+      "unchanged_original_evaluator": true,
+      "sdk_max_retries": 10,
+      "per_request_timeout_seconds": 450,
+      "absolute_wall_clock_deadline": false,
+      "note": "Reader one-attempt policy does not change the existing Judge SDK retry policy."
+    },
+    "preflight_skips": {
+      "no_saved_sources": 1
+    },
+    "candidate_answer_visible": true,
+    "retrieval_analysis_visible": false,
+    "gold_visible": false,
+    "candidate_application": "disabled",
+    "web_included": false,
+    "selection_note": "Development diagnostics with historically audited cases and controls; not an unbiased benchmark."
+  },
+  "checks": {
+    "v1_source_code_unchanged": true,
+    "v2_source_code_unchanged": true,
+    "source_files_unchanged": true
+  },
+  "same_input_evidence_and_images": 24,
+  "same_validation_function": true,
+  "actual_v3_model_calls_so_far": 0
+}

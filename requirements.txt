@@ -1,0 +1,8 @@
+huggingface_hub
+httpx
+numpy
+openai
+openai-agents
+pillow
+tqdm
+transformers

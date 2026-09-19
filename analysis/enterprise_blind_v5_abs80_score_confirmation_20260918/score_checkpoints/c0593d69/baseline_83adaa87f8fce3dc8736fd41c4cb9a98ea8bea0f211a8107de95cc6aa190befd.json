@@ -1,0 +1,13 @@
+{
+  "identity": {
+    "question_id": "c0593d69",
+    "variant": "baseline",
+    "run_fingerprint": "4b8d5e7a108fa9221f5c55a00d6ccb507a463f84a6291a90ba153656e023de32",
+    "output_sha256": "79d5006b07e64ec10fc86b3fd360feef9ba76882640222e7fa4d740543ee8191",
+    "scoring_input_sha256": "b6f635e35063295d2665c8d904d42c11e4b37b674880a0d79cdd10628eab8d55",
+    "confirmation_fingerprint": "117cad38a33ef0dacaf65fd12f15782761470bff833c2dfbb74488a0d6f0fe91"
+  },
+  "cache_key": "83adaa87f8fce3dc8736fd41c4cb9a98ea8bea0f211a8107de95cc6aa190befd",
+  "score_bool": true,
+  "scored_at_utc": "2026-09-18T07:41:58.334039+00:00"
+}
