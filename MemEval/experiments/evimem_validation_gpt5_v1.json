@@ -1,0 +1,62 @@
+{
+  "schema_version": 1,
+  "name": "evimem_revision_validation_gpt5_v1",
+  "reader_model": "gpt-5.2",
+  "reader_response_model": "gpt-5.2-2025-12-11",
+  "reasoning_effort": "none",
+  "temperature": null,
+  "max_output_tokens": 2400,
+  "budgets": [
+    1,
+    3,
+    7
+  ],
+  "arms": [
+    "SC",
+    "PG",
+    "VAR",
+    "VAR_AR",
+    "VAR_VCR",
+    "VAR_AR_VCR",
+    "GENERIC_REVISION",
+    "CRITIQUE_REWRITE"
+  ],
+  "locomo_judge_model": "gpt-5.2",
+  "longmemeval_judge_model": "gpt-5.2",
+  "judge_max_output_tokens": 512,
+  "upstream_policy": "frozen_same_reader_SC_PG_or_new_BM25_sessions_RSR_LR_SC_PG",
+  "new_data_retrieval": {
+    "policy": "deterministic_session_bm25",
+    "seed_sessions": 5,
+    "neighbor_radius": 1,
+    "max_evidence_characters": 240000,
+    "review_evidence": "all arms receive the same frozen bounded source-session pool"
+  },
+  "inference_fields": [
+    "case_id",
+    "group_id",
+    "question",
+    "question_date",
+    "conversation",
+    "upstream"
+  ],
+  "abstention_answers": [
+    "None",
+    "No information available"
+  ],
+  "freshness_policy": "Exclude previously used questions and source sessions; candidates remain distinct from confirmed prospectively frozen test data.",
+  "budget_definition": "Equal additional Reader call caps and per-call output-token caps. Actual prompt, completion and reasoning tokens and latency must be reported; caps do not imply equal consumed tokens.",
+  "selection_policy": "Case order is a deterministic hash of case_id; no scores or reference labels select the order.",
+  "primary_comparisons": [
+    "VAR_AR_VCR vs SC",
+    "VAR_AR_VCR vs PG",
+    "VAR_AR_VCR vs VAR",
+    "VAR_AR_VCR vs VAR_AR",
+    "VAR_AR_VCR vs VAR_VCR",
+    "VAR_AR_VCR vs GENERIC_REVISION",
+    "VAR_AR_VCR vs CRITIQUE_REWRITE"
+  ],
+  "secondary_reader": "gpt-5.6-sol",
+  "notes": "GPT-4-free validation protocol. GPT-5.1 is optional only if the gateway still serves it; current official documentation labels it deprecated. gpt-5.6-sol is an existing gateway request identifier, not an asserted official public model name. LongMemEval uses its native rubric with GPT-5.2, so scores are not matched to published GPT-4o judging. Actual endpoint availability has not been probed.",
+  "judge_reasoning_effort": "none"
+}

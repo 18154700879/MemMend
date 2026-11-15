@@ -1,0 +1,77 @@
+{
+  "schema_version": 1,
+  "created_date": "2026-11-09",
+  "study": "coverage_revision_ablation_v1",
+  "research_question": "Does question-conditioned evidence coverage improve concise conversational-memory answer revision under a three-call additional Reader cap?",
+  "motivation": "The selected PG/AR/direct-edit chain reduced cost but often left incomplete answers unchanged; unrestricted generic rewriting improved PerLTQA completeness but reduced LoCoMo F1. Test source-grounded, minimal completeness repair on the primary LoCoMo task.",
+  "prior_evidence": [
+    "EVIMEM_MECHANISM_RUN_20261109.md",
+    "EVIMEM_SELECTED_REVISION_20261109.md"
+  ],
+  "method": "Fresh common SC/PG -> conditional independently verified AR -> question-only coverage PLAN -> source-coordinate-legal exact EDIT; no VAR or additional semantic EDIT verifier.",
+  "primary_dataset": {
+    "name": "LoCoMo",
+    "questions": 1986,
+    "source_groups": 10,
+    "status": "previously exposed development data; matched mechanism study, not fresh independent confirmation"
+  },
+  "calibration": {
+    "questions": 150,
+    "per_group": 15,
+    "selection": "Within each group sort SHA256(canonical([evimem_locomo_calibration_v1,case_id])); select first 15; no reference/score selection.",
+    "role": "Engineering and development calibration before the full 1986-question run; preserve every run and any amendments."
+  },
+  "arms": {
+    "SC": "Common self-consistent upstream answer",
+    "PG": "Common premise-guarded upstream answer",
+    "COVERAGE": "AR + question-only coverage plan + source-text direct edit",
+    "COVERAGE_NO_PLAN": "Remove planner, retain AR and all original records at editor",
+    "COVERAGE_NO_SOURCE_TEXT": "Retain same exact plan and AR; remove original/resolved source text at editor; retain plan summaries, source IDs and deterministic source existence checks",
+    "COVERAGE_NO_AR": "Remove independent verified restoration; preserve same plan and editor access to prior SC",
+    "NO_VAR_DIRECT": "Previously selected PG -> verified AR -> routed legal direct edit, freshly generated",
+    "GENERIC_REVISION": "Three generic revision calls from the same PG and evidence pool"
+  },
+  "budget": {
+    "additional_reader_call_cap": 3,
+    "per_call_output_token_cap": 2400,
+    "no_reallocation": "Deleted or unused component calls are not transferred to remaining stages",
+    "sharing": "AR and question-only plan are physically reused across matching coverage arms, but charged to every arm logically",
+    "cost_reporting": "Report successful per-arm logical calls/tokens, upstream costs, physical requests and retries separately"
+  },
+  "analysis": {
+    "primary_comparisons": [
+      "COVERAGE vs PG",
+      "COVERAGE vs NO_VAR_DIRECT"
+    ],
+    "component_comparisons": [
+      "COVERAGE vs COVERAGE_NO_PLAN",
+      "COVERAGE vs COVERAGE_NO_SOURCE_TEXT",
+      "COVERAGE vs COVERAGE_NO_AR"
+    ],
+    "strong_control": "COVERAGE vs GENERIC_REVISION",
+    "metrics": [
+      "group-macro word-set F1",
+      "question-mean judge accuracy",
+      "question-mean judge relevance",
+      "question-mean judge completeness",
+      "question-mean average of three judge dimensions"
+    ],
+    "intervals": "50,000 whole-conversation paired bootstrap draws; unadjusted exploratory 95% intervals; retain all comparisons",
+    "diagnostics": [
+      "accepted edits",
+      "invalid plans/proposals",
+      "abstentions",
+      "word counts",
+      "actual calls and token usage"
+    ]
+  },
+  "integrity": [
+    "fresh SC/PG and all model stages, no historical response replay",
+    "generation reads inference fields only; targets only opened for scoring",
+    "all 8 arms and all selected questions scored, including negative results",
+    "fixed reader/judge versions and prompts snapshotted before generation",
+    "source IDs certify provenance, not semantic entailment",
+    "do not treat the 150 calibration questions or full previously used LoCoMo as new data",
+    "do not promote the already consumed PerLTQA questions or source histories to fresh testing"
+  ]
+}

@@ -1,0 +1,61 @@
+{
+  "schema_version": 1,
+  "study": "trajectory_selective_edit_transfer_v1",
+  "declared_date": "2026-11-12",
+  "scope": "Transfer of the selective local-edit policy to fixed, previously exposed LongMemEval-V2 Small trajectory evidence. All 451 questions remain. This is not unseen-data validation, fresh retrieval, a complete LoCoMo-pipeline replication, or a Label-aware joint evaluation.",
+  "reader_model": "gpt-5.6-sol",
+  "reader_response_model": "gpt-5.6-sol-2026-07-09",
+  "reasoning_effort": "low",
+  "max_output_tokens": 2400,
+  "max_additional_calls": 2,
+  "baseline_max_format_retries": 1,
+  "arms": ["BASE", "SELECTIVE_PATCH", "ALL_PATCH", "SELECTIVE_REWRITE", "GENERIC_1", "GENERIC_2", "CRITIQUE_REWRITE"],
+  "main_arm": "SELECTIVE_PATCH",
+  "inputs": {
+    "questions": 451,
+    "domains": {"enterprise": 211, "web": 240},
+    "tier": "small",
+    "history": "Previously developed on; the frozen per-domain historical evidence profiles may differ but every arm shares the exact same per-question input.",
+    "evidence": "Preserve native message text, source observations, image blocks and their order. Never silently truncate evidence, drop images, replace question examples, or select by old answers or scores. Previously truncated and empty historical packets remain as recorded and are flagged in the input manifest.",
+    "source_catalog": "Only original native trajectory/state/span observations can satisfy source-coordinate legality. Retrieval-agent analysis and navigation hints remain visible as in original inputs but are not citable original observations.",
+    "separation": "Only whitelisted inference fields enter Reader calls. Gold answers, evaluation functions, question type, abstention labels and historical scores remain exclusively in the scoring stream."
+  },
+  "method": {
+    "composition": "Shared fresh native-evidence Reader answer, then selective direct local editing. No separate PG, AR, VAR or semantic-verifier stage is transplanted from conversational upstream processing.",
+    "route": "Reuse the existing question/current-answer route_vcr gate and its 20-word threshold, including existing UNKNOWN recognition; no benchmark-label routing.",
+    "patch": "Native trajectory instructions with the existing proposal validator, valid source IDs, unique nonoverlapping exact replacements, issue whitelist, precision bounds, no unsupported new abstention, and first-valid acceptance. Coordinate existence alone does not imply entailment.",
+    "rewrite": "Same gate, source requirement and applicable quality guards, replacing the local patch policy with full-answer rewriting.",
+    "slots": "Patch and rewrite have at most two proposal attempts; slot two is only for a structurally invalid first proposal. Valid KEEP stops. Generic revision has one and two successive revisions. Critique/rewrite has one critique and one rewrite. Unused slots are not reassigned.",
+    "sharing": "All arms share the same fresh BASE. One same-prompt BASE format retry is allowed only after a transport-complete response has no usable final answer; both calls are charged to shared baseline cost. SELECTIVE_PATCH and ALL_PATCH share identical executed patch stages. GENERIC_1 is the actual first stage of GENERIC_2. Shared work is charged logically to every standalone arm but physically only once.",
+    "answer_interface": "Ask every answer-producing stage for a final boxed answer only. Apply the same native boxed extraction to every arm and score its canonical final boxed answer, retaining raw responses separately. Do not give only the baseline additional reasoning credit."
+  },
+  "judge": {
+    "model": "gpt-5.2",
+    "expected_response_model": "gpt-5.2-2025-12-11",
+    "reasoning_effort": "medium",
+    "max_output_tokens": 2048,
+    "temperature": null,
+    "top_p": null,
+    "rubric": "Reuse native evaluation/qa_eval_metrics.py eval_from_spec, native LLM prompts and label parser. UNKNOWN is incorrect as in the official harness. 295 rule-graded and 156 LLM-graded items; use no LoCoMo Judge substitution.",
+    "deduplication": "Only identical case, final answer, target, protocol and scorer-code identity can share a score.",
+    "invalid_response": "At most one additional identical-prompt Judge attempt after an incomplete or unparseable response. Transport failures remain pending, and no failure becomes a zero score."
+  },
+  "analysis": {
+    "primary_metric": "Native correct count and accuracy over all 451 items.",
+    "strata": "Enterprise/Web; native question categories; ordinary/abstention; empty/nonempty frozen evidence. Preserve all denominators and unfavorable findings.",
+    "paired_contrasts": ["BASE", "ALL_PATCH", "SELECTIVE_REWRITE", "GENERIC_1", "GENERIC_2", "CRITIQUE_REWRITE"],
+    "contrast_direction": "SELECTIVE_PATCH minus comparator; include paired correct-to-wrong and wrong-to-correct counts.",
+    "uncertainty": "50,000 paired bootstrap draws, seed 20261112, sampling questions with replacement within each domain while retaining its original size. Conditional exploratory question-resampling intervals on this fixed benchmark and generated outputs. Shared histories violate independent-source interpretation; these intervals do not establish unseen-source generalization or model-generation variability. No multiplicity-adjusted confirmatory claims.",
+    "cost": "Report revision-only logical calls/input/output tokens and fresh Reader-plus-revision totals; physical requests, failures and retries separately. Historical retrieval construction cost is unavailable and excluded. Tokens are not currency prices and summed request durations are not end-to-end latency.",
+    "budget_control": "In addition to observed operating points, construct cost-only convex mixtures of BASE/GENERIC_1/GENERIC_2 and BASE/CRITIQUE_REWRITE at the main arm's expected logical call cost and separately expected input-plus-output token cost. Use adjacent cost-ordered points that bracket the target; if unbracketed report unavailable. Do not use quality to choose weights. These are retrospective fixed-output expected-cost policies, not newly generated exact-realized-budget runs.",
+    "selection": "No favorable seed, question subset, response or operating point is selected for the primary result. All seven registered arms and every registered comparison are retained."
+  },
+  "operations": {
+    "workers": 4,
+    "requests_per_minute": 30,
+    "authorized_ceiling_rpm": 100,
+    "transport": "Zero hidden SDK retries; exact request hashes, raw responses, snapshot checks, atomic checkpoints, logical and physical traces. Unknown usage remains unknown with observed partial sums separately labeled.",
+    "preflight": "Offline native-evidence/label separation and method/scorer tests, then isolated smoke on preselected nonempty multimodal, largest-context and empty-evidence packets. Smoke is an interface check, not quality-driven tuning or part of the primary result. Freeze code/input/protocol identity before full execution.",
+    "failure": "Resume only incomplete cells under the same frozen identity. Do not silently change model, cap, prompt, source content or parser in the main run."
+  }
+}

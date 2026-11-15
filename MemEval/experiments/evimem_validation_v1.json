@@ -1,0 +1,30 @@
+{
+  "schema_version": 1,
+  "name": "evimem_revision_validation_v1",
+  "reader_model": "gpt-4.1-mini",
+  "reader_response_model": "gpt-4.1-mini-2025-04-14",
+  "reasoning_effort": null,
+  "temperature": 0.1,
+  "max_output_tokens": 2400,
+  "budgets": [1, 3, 7],
+  "arms": ["SC", "PG", "VAR", "VAR_AR", "VAR_VCR", "VAR_AR_VCR", "GENERIC_REVISION", "CRITIQUE_REWRITE"],
+  "locomo_judge_model": "gpt-5.2",
+  "longmemeval_judge_model": "gpt-4o-2024-11-20",
+  "judge_max_output_tokens": 512,
+  "upstream_policy": "frozen_same_reader_SC_PG_or_new_BM25_sessions_RSR_LR_SC_PG",
+  "new_data_retrieval": {
+    "policy": "deterministic_session_bm25",
+    "seed_sessions": 5,
+    "neighbors": 1,
+    "max_evidence_characters": 240000,
+    "full_history_review": true
+  },
+  "inference_fields": ["case_id", "group_id", "question", "question_date", "conversation", "upstream"],
+  "abstention_answers": ["None", "No information available"],
+  "freshness_policy": "Exclude previously used questions and source sessions; candidates remain distinct from confirmed prospectively frozen test data.",
+  "budget_definition": "Equal additional Reader call caps and per-call output-token caps. Actual prompt, completion and reasoning tokens and latency must be reported; caps do not imply equal consumed tokens.",
+  "selection_policy": "Case order is a deterministic hash of case_id; no scores or reference labels select the order.",
+  "primary_comparisons": ["VAR_AR_VCR vs SC", "VAR_AR_VCR vs PG", "VAR_AR_VCR vs VAR", "VAR_AR_VCR vs VAR_AR", "VAR_AR_VCR vs VAR_VCR", "VAR_AR_VCR vs GENERIC_REVISION", "VAR_AR_VCR vs CRITIQUE_REWRITE"],
+  "secondary_reader": "gpt-5.1",
+  "notes": "New protocol, not a claim that the historical 16K-output-cap experiments are matched to these runs. No model availability or execution is implied by this manifest."
+}

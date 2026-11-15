@@ -1,0 +1,80 @@
+{
+  "schema_version": 1,
+  "created_date": "2026-11-11",
+  "study": "direct_routing_fixed_outputs_v1",
+  "design_status": "frozen_before_execution",
+  "question": "Does the existing selective EDIT gate offer a better measured quality-cost tradeoff than score-blind random gates over exactly the same already generated AR and EDIT trajectories?",
+  "source_campaign": "data/evimem_direct_runs/sol_20261109_locomo1986",
+  "source_run_identity_sha256": "3a0c24519fced387decaa4b6182dab10f927490a910a4309a9f393fede3e8180",
+  "source_report_sha256": "0a7d318239988c965817f49715a0ec959e7f405e9cffc5d4d627082dcdf24d88",
+  "source_audit": "artifacts/evimem_direct_locomo1986_audit.json",
+  "population": {
+    "questions": 1986,
+    "conversation_groups": 10,
+    "selection": "Every case in the completed source experiment; no quality-based exclusions.",
+    "exposure": "Previously exposed LoCoMo development conversations. This is a retrospective fixed-output policy evaluation, not fresh end-to-end generation or independent new-data validation."
+  },
+  "fixed_outcomes": {
+    "ar": "Exact shared DIRECT/AR stage from DIRECT_NO_ROUTE, checked against NO_VAR_DIRECT.",
+    "when_selected": "Exact bounded DIRECT_NO_ROUTE EDIT stage outcome, including KEEP/invalid-proposal/protection behavior and original retry slots.",
+    "when_not_selected": "The completed AR-stage candidate, not the original PG answer when AR changed it.",
+    "unchanged": [
+      "SC/PG and input evidence",
+      "independent AR and its cost",
+      "EDIT model snapshot, prompt, source/anchor/issue/precision rules and per-stage call limits",
+      "all quality-stage guards",
+      "source scoring rubric and Judge snapshot"
+    ],
+    "no_ar_scope": "No claim about rerouting the proposed no-AR final variant; a changed candidate cannot borrow a different-input EDIT trajectory.",
+    "stage_validation": "Verify checkpoint identity/value/input hashes, stage diagnostics, source artifact hashes, exact main/all-route AR sharing, and exact admitted main/all-route EDIT sharing. Reject any missing or inconsistent stage."
+  },
+  "policies": {
+    "references": ["AR_ONLY", "NO_VAR_DIRECT", "DIRECT_NO_ROUTE"],
+    "random_seeds": [2026111101, 2026111102, 2026111103, 2026111104, 2026111105, 2026111106, 2026111107, 2026111108, 2026111109, 2026111110, 2026111111, 2026111112, 2026111113, 2026111114, 2026111115, 2026111116, 2026111117, 2026111118, 2026111119, 2026111120],
+    "selected_case_counts": [0, 199, 497, 877, 993, 1490, 1986],
+    "main_gate_selected_count": 877,
+    "hash_order": "Sort all case IDs by SHA256 of canonical JSON [direct_routing_fixed_outputs_v1, seed, case_id], breaking any tie by case_id; select the first K. Canonical JSON uses sorted keys, separators comma/colon, ensure_ascii=False, UTF-8.",
+    "nested_masks": true,
+    "mask_inputs": "Only fixed seed, case IDs and K; never answers, targets, scores, costs, or category labels.",
+    "retention": "Retain every seed, every mask and every result; no seed selection or selection of the best coverage after seeing quality."
+  },
+  "cost": {
+    "per_case_incremental": "AR usage for every case plus saved EDIT usage only for selected cases; zero-call quality protection remains zero.",
+    "whole_pipeline": "Add the existing shared SC/PG cost once per case. Do not charge historical failed attempts or sum mutually exclusive policy rows as fresh physical work.",
+    "fields": ["calls", "input_tokens", "output_tokens", "reasoning_tokens", "input_plus_output_tokens", "elapsed_seconds"],
+    "token_rule": "Reasoning tokens are included within output tokens. Input-plus-output tokens are an unweighted measured-token budget, not a currency price.",
+    "latency_rule": "Saved elapsed_seconds is reconstructed successful-stage work, not new wall-clock latency or throughput.",
+    "coverage_rule": "Equal selected-case coverage is not equal consumed calls or tokens; report all measured costs.",
+    "matched_expected_cost": {
+      "targets": ["main_incremental_calls", "main_incremental_input_plus_output_tokens"],
+      "construction": "Within each seed's predeclared nested coverage curve, find the two adjacent measured-cost points bracketing the main cost and linearly mix their per-case score/cost vectors. The mixing weight uses costs only. Average the resulting vectors equally over all 20 seeds.",
+      "interpretation": "This estimates a randomized mixture's expected quality at exactly matched expected recorded cost; it is not a realized policy spending exactly that budget, and is not interpolation selected using quality.",
+      "retention": "Record both endpoint masks and weights for every seed and both cost targets; report all intermediate coverage points as well."
+    }
+  },
+  "scoring": {
+    "reuse_key": "Same case, exact answer, question/reference/rubric/model identity; verify existing final score and score-checkpoint hash bindings.",
+    "unscored_ar_candidates": "Write all missing exact candidate evaluations to a separate pending_judge.jsonl and stop quality analysis pending independent scoring. Never replace absent Judge values with zero or with PG scores.",
+    "model_calls": "This offline evaluator makes no model calls. Any necessary additional Judge requests are handled separately by the root agent and recorded outside the frozen campaign.",
+    "reference_use": "References are available only for scoring identity and F1 verification after all masks are materialized and saved; no generation or mask selection uses references."
+  },
+  "analysis": {
+    "metrics": ["f1", "judge_accuracy", "judge_relevance", "judge_completeness", "judge_mean"],
+    "estimands": "F1 is the equally weighted conversation-group mean; Judge dimensions and their mean are question means, using the frozen refusal shortcut where applicable.",
+    "primary_comparisons": [
+      "Main minus equal-seed-average random at K=877, with actual unequal costs explicitly reported",
+      "Main minus random mixture at matched expected additional call cost",
+      "Main minus random mixture at matched expected additional input-plus-output token cost"
+    ],
+    "other_comparisons": "Report main-minus-policy paired estimates and intervals for every reference/seed/coverage, and main minus the equal-seed-average at every coverage.",
+    "bootstrap": {"draws": 50000, "seed": 20261111, "unit": "paired whole conversation groups", "interval": "percentile 95%", "multiple_comparisons": "exploratory, unadjusted"},
+    "seed_variation": "Report all seed results and descriptive seed SD/min/max separately. Group-bootstrap intervals condition on these masks, fixed model outputs and full-population cost-mixing weights; weights are not re-fit inside bootstrap replicates. Intervals do not include model regeneration variability.",
+    "subgroups": "No new outcome-selected subgroups or gate changes.",
+    "failure_policy": "Any score or accounting gap remains explicit pending; no complete claim with missing required cases."
+  },
+  "outputs": {
+    "directory": "artifacts/evimem_routing_fixed_outputs_20261111",
+    "files": ["design.json", "masks.jsonl", "case_outcomes.jsonl", "policy_results.jsonl", "summary.json", "SUMMARY.md", "quality_cost.svg", "quality_cost.pdf"],
+    "provenance": "Bind design, evaluator source, original report/manifest/data/results/scores, used stage checkpoints, score bindings and any supplemental Judge records with SHA256. Preserve frozen source files unchanged."
+  }
+}

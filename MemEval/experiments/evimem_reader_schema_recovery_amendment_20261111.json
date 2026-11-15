@@ -1,0 +1,17 @@
+{
+  "schema_version": 1,
+  "study": "evimem_reader_schema_recovery_v1",
+  "created_date": "2026-11-11",
+  "declaration": "Operational amendment declared after observing a structurally invalid RSR response and before issuing any recovery request. The original factorial protocol, runtime, input, prompt, model, reasoning, output cap and method call budgets remain frozen.",
+  "eligibility": "Only UPSTREAM_RSR/call_1 with a transport-success response that the frozen Reader parser cannot convert into a nonempty answer, and no RSR/upstream/result checkpoint for that case. No gold, benchmark score, semantic correctness or preferred wording determines eligibility.",
+  "first_observed_case": "case_d2eb8acbafd0dcdfe0bff922",
+  "first_observed_cache_key": "5bf7696e4790f16ec6a8f6f57c5c646b8085ae2ccbc9ed93c535b561bb436c82",
+  "max_additional_physical_attempts": 3,
+  "retry_rule": "Reuse exactly the original request kwargs and transport metadata through the frozen transport. Stop at the first structurally valid answer, including the string None. Transport errors consume the same three-attempt limit. No quality-based selection, extra feedback, changed prompt, changed stage identity or manual answer repair is allowed.",
+  "concurrency": "Acquire both the campaign supervisor lock and evaluation run lock without blocking. If either is held, exit without mutation, credentials or requests. Never stop or signal a healthy process. Recovery is intended for the natural quiescent state after the supervisor exhausts its cached-response replays.",
+  "preservation": "Before removing an invalid response from the live cache namespace, archive its original gzip bytes and the original logical trace bytes under campaign/schema_recovery_v1. Bind their hashes and the original physical attempt/hash in an immutable manifest. Keep all physical traces at their original paths without changing status, usage or content.",
+  "accounting": "A schema-invalid response remains a successful HTTP/transport attempt and is separately classified as a schema-invalid operational attempt. Physical totals include every original and recovery attempt. The final selected logical request remains one algorithmic request. Report per-arm attempt-inclusive pipeline costs separately from logical method call budgets, allocating common upstream work to every arm and excluding Judge work.",
+  "unknown_accounting": "Reserve an immutable intent before each physical call. An intent without a corresponding physical record is unknown exposure, never zero usage. Stop and require reconciliation instead of issuing another blind request. Missing token totals are null with separately labeled observed partial sums.",
+  "failure_rule": "After three additional physical attempts, leave any last invalid response in the active cache so ordinary resume cannot silently issue a fourth request. Do not replace missing results with KEEP, None, a zero score, another question or a handcrafted checkpoint.",
+  "nonchanges": "The tool never changes campaign workers/RPM, frozen files, dataset, stage/result checkpoints, scores, manuscript or Overleaf. Operational pacing adjustments, if separately authorized, require their own provenance."
+}

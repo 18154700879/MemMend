@@ -1,0 +1,76 @@
+{
+  "schema_version": 1,
+  "created_date": "2026-11-09",
+  "study": "direct_revision_ablation_v1",
+  "research_question": "Which components of selective, source-grounded minimal editing improve conversational-memory question answering, and is the selected simpler revision chain preferable to a verifier-heavy chain under the same additional-call cap?",
+  "decision": "Retain the previously selected PG -> conditional verified AR -> source/format/precision-valid direct EDIT as the main method. Do not promote question-coverage planning.",
+  "prior_selection_record": {
+    "path": "experiments/evimem_final_revision_20261109.json",
+    "sha256": "6bf832b7bc2087ad51128e6bf0da8677c55eaed5b57aed1abd788dc10856186a"
+  },
+  "coverage_calibration_record": {
+    "path": "data/evimem_coverage_runs/sol_20261109_calibration150/evaluation/report.json",
+    "sha256": "651678a6b880d6f084bbb6820229d1cd5db6ae9e21a5c07bb507ac26852c7fbb",
+    "all_results_retained": true,
+    "finding": "COVERAGE F1 60.459/Judge 84.889 vs prior selected NO_VAR_DIRECT 66.160/89.778; coverage plan is not adopted."
+  },
+  "scope": "LoCoMo conversational-memory QA; full 1986 questions from 10 previously exposed development conversations. Not independent fresh validation. No claim for Label-aware navigation.",
+  "execution": "Four-question interface and equivalence smoke, then all 1986 questions and all nine arms without selecting favorable questions. No further 150-question parameter search before this full run.",
+  "main_method": "NO_VAR_DIRECT must preserve the exact selected method prompts, routing, source/anchor/issue/precision checks and default generation parameters.",
+  "arms": {
+    "SC": "Common fresh self-consistent upstream answer",
+    "PG": "Common fresh premise-guarded upstream answer",
+    "NO_VAR_DIRECT": "Selected PG -> independently verified AR -> selectively routed, source/legal/precision-constrained direct EDIT",
+    "DIRECT_NO_AR": "Remove only independent AR restoration; editor retains the prior SC answer",
+    "DIRECT_NO_ROUTE": "Remove only sol.route_vcr selective gate; retain quality-stage operation permissions and protection checks",
+    "DIRECT_NO_BOUNDS": "Remove only issue-specific added-word limits from prompt and deterministic proposal validation; retain source IDs, issue validity, exact unique anchors, 1-3 nonoverlapping replacements, non-refusal and 8000-character limits",
+    "VAR_AR_VCR": "Original VAR -> AR -> proposed edit + semantic VCR verification chain with the same additional-call cap",
+    "GENERIC_REVISION": "Three generic revision calls from common PG and same original records",
+    "CRITIQUE_REWRITE": "Fixed-cap generic critique then rewrite comparator"
+  },
+  "causal_pairing": "All direct arms share the same AR when enabled. Identical candidate, prompt and proposal-validation rules share the exact same EDIT stage even across main/NO_AR/NO_ROUTE. Deleted gates change stage execution; they do not force independent re-sampling of unchanged stages. NO_BOUNDS changes prompt/validation and has its own edit stage.",
+  "budget": {
+    "total_additional_reader_cap": 3,
+    "direct_AR_call_cap": 1,
+    "direct_EDIT_call_cap": 2,
+    "output_token_cap": 2400,
+    "no_reallocation": true,
+    "same_evidence_pool": true,
+    "fresh_upstream_required": true
+  },
+  "analysis": {
+    "primary": [
+      "NO_VAR_DIRECT vs PG",
+      "NO_VAR_DIRECT vs VAR_AR_VCR"
+    ],
+    "component": [
+      "NO_VAR_DIRECT vs DIRECT_NO_AR",
+      "NO_VAR_DIRECT vs DIRECT_NO_ROUTE",
+      "NO_VAR_DIRECT vs DIRECT_NO_BOUNDS"
+    ],
+    "strong_controls": [
+      "NO_VAR_DIRECT vs GENERIC_REVISION",
+      "NO_VAR_DIRECT vs CRITIQUE_REWRITE"
+    ],
+    "metrics": [
+      "group-macro word-set F1",
+      "question-mean Judge accuracy/relevance/completeness",
+      "Judge mean"
+    ],
+    "confidence_intervals": "50,000 paired whole-conversation bootstrap draws; exploratory unadjusted 95% intervals; retain all comparisons",
+    "descriptive_subsets": [
+      "AR changes input or actual AR call > 0, never selected using scores",
+      "selective gate suppresses EDIT, defined from question and current answer",
+      "first proposal violates added-word limit, reported as post-treatment descriptive diagnostics only"
+    ]
+  },
+  "integrity": [
+    "Do not silently replace or relabel the failed coverage experiment",
+    "Compare only contemporaneous arms in this new full run",
+    "Do not guarantee positive ablation effects; zero or negative effects inform simplification",
+    "Gold/labels are unavailable to generation",
+    "Source coordinate validity is not semantic entailment",
+    "Report actual logical full-pipeline costs and physical experimental retries separately",
+    "Shared EDIT stages are charged logically to each participating arm but physically only once"
+  ]
+}

@@ -1,0 +1,107 @@
+{
+  "status": "PASS",
+  "new_model_calls": 0,
+  "rows": [
+    {
+      "conversation_id": "conv-26",
+      "records": 419,
+      "propositions": 741,
+      "chunks": 70,
+      "cached_query_vectors": 199,
+      "question_coverage": 199,
+      "native_prompt_equal": true
+    },
+    {
+      "conversation_id": "conv-30",
+      "records": 369,
+      "propositions": 677,
+      "chunks": 53,
+      "cached_query_vectors": 104,
+      "question_coverage": 105,
+      "native_prompt_equal": true
+    },
+    {
+      "conversation_id": "conv-41",
+      "records": 663,
+      "propositions": 1187,
+      "chunks": 106,
+      "cached_query_vectors": 193,
+      "question_coverage": 193,
+      "native_prompt_equal": true
+    },
+    {
+      "conversation_id": "conv-42",
+      "records": 629,
+      "propositions": 1008,
+      "chunks": 89,
+      "cached_query_vectors": 260,
+      "question_coverage": 260,
+      "native_prompt_equal": true
+    },
+    {
+      "conversation_id": "conv-43",
+      "records": 680,
+      "propositions": 1238,
+      "chunks": 105,
+      "cached_query_vectors": 242,
+      "question_coverage": 242,
+      "native_prompt_equal": true
+    },
+    {
+      "conversation_id": "conv-44",
+      "records": 675,
+      "propositions": 1227,
+      "chunks": 98,
+      "cached_query_vectors": 158,
+      "question_coverage": 158,
+      "native_prompt_equal": true
+    },
+    {
+      "conversation_id": "conv-47",
+      "records": 689,
+      "propositions": 1164,
+      "chunks": 99,
+      "cached_query_vectors": 190,
+      "question_coverage": 190,
+      "native_prompt_equal": true
+    },
+    {
+      "conversation_id": "conv-48",
+      "records": 681,
+      "propositions": 1055,
+      "chunks": 94,
+      "cached_query_vectors": 228,
+      "question_coverage": 239,
+      "native_prompt_equal": true
+    },
+    {
+      "conversation_id": "conv-49",
+      "records": 509,
+      "propositions": 834,
+      "chunks": 77,
+      "cached_query_vectors": 196,
+      "question_coverage": 196,
+      "native_prompt_equal": true
+    },
+    {
+      "conversation_id": "conv-50",
+      "records": 568,
+      "propositions": 1121,
+      "chunks": 98,
+      "cached_query_vectors": 204,
+      "question_coverage": 204,
+      "native_prompt_equal": true
+    }
+  ],
+  "totals": {
+    "records": 5882,
+    "propositions": 10252,
+    "chunks": 889,
+    "cached_query_vectors": 1974,
+    "question_coverage": 1986
+  },
+  "source_sha256": {
+    "src/agents_memory/external_propmem_adapter.py": "8cc3912a470489b99f524833ad3549ee00e3463d22c6cd9742dd510b2c0dda82",
+    "tests/test_external_propmem_adapter.py": "8bb3bb4a39401fe6282018b5c55a794cc3177af61693a34fcb2e68e46400adcf"
+  }
+}

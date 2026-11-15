@@ -1,0 +1,52 @@
+{
+  "schema_version": 2,
+  "created_date": "2026-11-11",
+  "study": "source_edit_blind_audit_v2",
+  "design_status": "declared_after_v1_format_failures_before_aggregate_blind_outcomes",
+  "declaration": "Uniform V2 was declared after structural diagnosis of V1 response-format failures and before inspecting aggregate blind outcome estimates. It is a new complete blinded language-model audit, not a selective repair or pooled analysis of V1 successes.",
+  "source_protocol_sha256": "48da649fc090de55c88e893ff1630aa4f461d54f9d1b7a15d0bde1feb4a83d36",
+  "source_script_sha256": "00b30825c3d5f80b6610e46a23a1eaad2bf650e6e6b1cc0c56d6216d80d2ff57",
+  "source_artifacts": {
+    "attachment.json": "6f5380bce7fb91ce37e1003c995a6a90e718114801d7d991c2fc6ac05570cd8e",
+    "sample.json": "6b401a103dc56d1ed3894b9feb25a7d1dcc0bccafde2c83b1d38342c97ec09f3",
+    "blind_packets.jsonl": "4bcbb4a60d833a8976a39969be647b7bdd88922eaf883b609c53a7cdce95b75e",
+    "private_mapping.jsonl": "4e8f752904458d2285ddc0e62df963a66a4c793adcee7701db3696918db14669"
+  },
+  "uniform_rejudge": {
+    "packet_count": 300,
+    "primary_questions": 250,
+    "reverse_order_questions": 50,
+    "import_v1_judgments": false,
+    "rule": "Rejudge every original packet under this one V2 protocol. Copy sample, packets, and private mapping byte-for-byte. Reuse no V1 judgments, request caches, logical traces, or physical traces. The original 250 probability-sampled questions, 50 reverse-order diagnostics, group weights, evidence, answers, and answer order remain fixed.",
+    "old_run": "Retain the incomplete V1 run and its bounded recovery records unchanged. Report V1 resource usage separately; never silently drop missing packets, replace them, pool old valid responses, or treat missing judgments as zero."
+  },
+  "judge": {
+    "model": "gpt-5.2",
+    "expected_response_model": "gpt-5.2-2025-12-11",
+    "reasoning_effort": "none",
+    "temperature": null,
+    "max_output_tokens": 4096,
+    "max_schema_retries": 1,
+    "response_format": "json_schema",
+    "strict": true
+  },
+  "structured_output": {
+    "container": "Exactly one assessments object, with required keys A, B, C, D, E. Each assessment has all original required fields and a singleton label enum equal to its key. Every object rejects extra properties.",
+    "mechanical_identity": "Baseline preservation is the singleton baseline and new_or_changed_claims is an empty array. Each nonbaseline answer whose text is byte-identical to the baseline has singleton preservation yes and an empty new_or_changed_claims array. Other answers permit preservation yes, no, or uncertain, never baseline.",
+    "independent_semantics": "Factual-support and sufficiency enums are unchanged for every answer, including identical answers and the baseline. No ordinary answer receives a forced factual verdict. Mechanical identity does not imply supported facts or sufficiency. Uncertain remains separate.",
+    "parser": "Validate the A-E object keys and matching fixed labels, then convert only the container to the original ordered A-E assessment list. Call the frozen V1 semantic and consistency validator without modification. Do not rewrite any model verdict, claim, source coordinate, label, or identity field.",
+    "semantic_rubric": "Every V1 semantic-rubric sentence remains verbatim. Replace only the ambiguous output-container instruction and append an explicit clarification of the already-required mechanical identity rule.",
+    "retry": "Retain one predeclared validation retry using original prompt plus the frozen validation-feedback suffix. Stop at the first valid response regardless of verdict quality. Transport failures, model refusals, truncations, and unresolved validation failures remain pending; never silently change schema, increase token cap, change model, or relax validation."
+  },
+  "analysis": {
+    "metrics": "Reuse the exact original V1 summary-metric implementation on V2 normalized judgments, with new V2 attachment/checkpoint verification. The separately versioned V2 factorial analysis retains the declared estimands and uncertainty method.",
+    "complete_population_gate": "All 300 V2 packets must be validated before aggregate population estimates are reported. The 50 reverse judgments remain excluded from primary estimates.",
+    "provenance": "Bind the V1 source artifact hashes, V2 protocol, implementation, complete prompt set, packet-specific schema set, exact requests, raw responses, normalized checkpoints, logical traces, and physical origins. Keep all physical costs including failed or invalid attempts; incomplete usage remains nullable with observed lower sums."
+  },
+  "operations": {
+    "workers": 4,
+    "requests_per_minute": 30,
+    "lock": "Acquire the separate V2 .audit.lock before credentials or model requests; validate all existing checkpoints before bootstrapping. No V1 files are written.",
+    "smoke": "Use only a synthetic nonstudy packet in a separate output tree to check native gateway schema support. Preserve its own exact requests, responses, and physical accounting. Smoke judgments never enter the 300-packet study."
+  }
+}

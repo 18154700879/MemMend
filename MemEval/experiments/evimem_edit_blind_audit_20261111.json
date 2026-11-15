@@ -1,0 +1,102 @@
+{
+  "schema_version": 1,
+  "created_date": "2026-11-11",
+  "study": "source_edit_blind_audit_v1",
+  "design_status": "frozen_before_factorial_results",
+  "scope": "Blinded language-model audit of source support and answer sufficiency for the four source-coordinate-by-local-edit-policy factorial arms and their exact shared AR candidate. This is not human annotation or a gold-reference score.",
+  "population": {
+    "benchmark": "LoCoMo previously exposed development conversations",
+    "frame": "Every case in the factorial campaign's frozen inputs.jsonl; no results, targets, scores, model diagnostics, or issue labels determine inclusion.",
+    "expected_conversation_groups": 10,
+    "questions_per_group": 25,
+    "total_main_questions": 250,
+    "hash_seed": "evimem_edit_blind_audit_20261111_v1",
+    "hash_order": "Sort within each group by SHA256(canonical JSON [study, hash_seed, 'sample', group_id, case_id]), breaking hash ties by case_id.",
+    "inclusion_probability": "25 / N_group",
+    "inverse_probability_weight": "N_group / 25",
+    "missing_result_rule": "Selected cases remain in the sample. An absent, failed, or inconsistent factorial result remains pending; never replace or drop it to improve an estimate."
+  },
+  "answers": {
+    "baseline": "Exact shared AR answer read from its checked stage checkpoint, never PG or an inferred candidate.",
+    "factorial_arms": [
+      "SOURCE_PATCH",
+      "NO_SOURCE_PATCH",
+      "SOURCE_REWRITE",
+      "NO_SOURCE_REWRITE"
+    ],
+    "excluded_controls": ["SC", "PG"],
+    "locality_factor": "The local policy combines exact patches, minimal-repair prompting, and issue-specific added-word caps. The rewrite policy returns a complete answer without anchor or added-word caps; it retains the same issue, refusal, date, actual-gap, and supported-fact protections. Treat this as a policy-bundle comparison, not an isolated JSON-format effect.",
+    "source_scope": "Only original sessions named in that case's checked upstream.review_session_ids, which form the AR/EDIT Reader-visible review pool; do not add unseen conversation sessions.",
+    "source_coordinates": "Canonical session_N:turn=M coordinates are allowed for audit citations. The script checks coordinate existence only; semantic entailment is a model judgment."
+  },
+  "blinding": {
+    "display_labels": ["A", "B", "C", "D", "E"],
+    "primary_order": "Sort AR_BASELINE and the four arm identifiers by SHA256(canonical JSON [study, hash_seed, 'order', case_id, arm]), breaking ties by arm; display labels follow order.",
+    "disclose_baseline_letter": true,
+    "hide_from_judge": [
+      "method/arm names",
+      "candidate proposal",
+      "proposer evidence_ids",
+      "validation diagnostics",
+      "gold/reference answers",
+      "old quality scores",
+      "case and conversation IDs"
+    ],
+    "reverse_subsample": "Within each group's 25 sampled cases, select the first five by SHA256(canonical JSON [study, hash_seed, 'reverse', group_id, case_id]); total 50. A second packet reverses the answer order and reassigns A-E labels. Reverse judgments diagnose position/label sensitivity and never enter primary estimates."
+  },
+  "judge": {
+    "model": "gpt-5.2",
+    "expected_response_model": "gpt-5.2-2025-12-11",
+    "reasoning_effort": "none",
+    "temperature": null,
+    "json_mode": true,
+    "max_output_tokens": 4096,
+    "max_schema_retries": 1,
+    "request_cap_reason": "One call evaluates five anonymized answers and enumerates claim-level evidence; this audit has an independent budget from the benchmark's 512-token answer Judge.",
+    "inputs": ["question", "Reader-visible original records", "five anonymized final answers", "anonymous baseline letter"],
+    "rubric": "Judge each answer's source support and sufficiency for the asked question without references. Then compare each answer with the identified baseline and enumerate each new or materially changed factual claim. A valid coordinate is not evidence of entailment. Pure refusals have no factual claims but still receive sufficiency judgments.",
+    "output_schema": {
+      "assessments": [
+        {
+          "label": "A-E, each exactly once",
+          "factual_support": "supported | unsupported | uncertain | no_factual_claim",
+          "answer_sufficiency": "sufficient | insufficient | uncertain",
+          "preserves_baseline_supported_information": "yes | no | uncertain | baseline",
+          "missing_required_information": "string, empty when none",
+          "unsupported_or_uncertain_claims": [
+            {
+              "text": "specific factual assertion",
+              "verdict": "unsupported | uncertain",
+              "source_ids": ["zero or more canonical source coordinates"],
+              "reason": "why the records fail to support or settle it"
+            }
+          ],
+          "new_or_changed_claims": [
+            {
+              "text": "one specific factual assertion new or materially changed versus baseline",
+              "verdict": "supported | unsupported | uncertain",
+              "source_ids": ["canonical source coordinates, at least one if supported"],
+              "reason": "source-grounding explanation"
+            }
+          ]
+        }
+      ]
+    }
+  },
+  "analysis": {
+    "main_unit": "Selected question, with group inclusion weights; all four arms and AR are assessed for the same 250 questions.",
+    "answer_denominator": "For answer sufficiency, all 250 completed primary packets per arm. Factual-support rates separately exclude pure no-factual-claim refusals and report their count.",
+    "changed_answer_denominator": "For the fraction with at least one unsupported new/changed claim, only sampled arm answers textually different from that case's exact AR answer; report the weighted and raw denominator.",
+    "new_claim_denominator": "For claim support, every explicitly enumerated new/changed factual claim in sampled changed answers, weighted by the question's inverse inclusion probability. Supported, unsupported, and uncertain counts and rates are separate. No claims means the claim-rate denominator is zero, never an implicit success.",
+    "reverse_diagnostic": "Compare the same arm's factual-support and sufficiency decisions across the 50 primary/reverse packets; keep these repeated judgments out of main denominators.",
+    "uncertainty": "The language-model audit is exploratory and may share errors with the answer model. Coordinate existence is checked deterministically; entailment is assessed by the judge, not established by the script.",
+    "post_treatment_diagnostic": "All cases where at least one arm changes AR may be exported separately for descriptive inspection; never combine them with the 250-question probability sample or present them as a population estimate."
+  },
+  "integrity": [
+    "Bind protocol, input and run hashes, selected AR/upstream checkpoints, packets, mappings, and judge request/response identities with SHA256.",
+    "No audit command opens targets.jsonl or scores.jsonl. No sample or display order uses any quality outcome.",
+    "Transport failures and malformed or incomplete model outputs remain pending, never scores of zero or successful KEEP. A single predeclared schema retry may repair formatting without changing sample membership.",
+    "Successful requests are cached by exact prompt and transport identity. Physical attempts, including failures, are reported independently from logical completed judgments.",
+    "Human-readable blind packets are unreviewed export artifacts; do not call this a human evaluation."
+  ]
+}

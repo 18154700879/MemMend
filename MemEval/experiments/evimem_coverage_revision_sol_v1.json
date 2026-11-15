@@ -1,0 +1,69 @@
+{
+  "schema_version": 1,
+  "name": "evimem_coverage_revision_sol_v1_20261109",
+  "reader_model": "gpt-5.6-sol",
+  "reader_response_model": "gpt-5.6-sol-2026-07-09",
+  "reasoning_effort": "low",
+  "temperature": null,
+  "max_output_tokens": 2400,
+  "budgets": [
+    3
+  ],
+  "arms": [
+    "SC",
+    "PG",
+    "COVERAGE",
+    "COVERAGE_NO_PLAN",
+    "COVERAGE_NO_SOURCE_TEXT",
+    "COVERAGE_NO_AR",
+    "NO_VAR_DIRECT",
+    "GENERIC_REVISION"
+  ],
+  "locomo_judge_model": "gpt-5.2",
+  "longmemeval_judge_model": "gpt-5.2",
+  "judge_max_output_tokens": 512,
+  "upstream_policy": "new_same_reader_BM25_sessions_RSR_LR_SC_PG_required_no_frozen_answers",
+  "new_data_retrieval": {
+    "policy": "deterministic_session_bm25",
+    "seed_sessions": 5,
+    "neighbor_radius": 1,
+    "max_evidence_characters": 240000,
+    "review_evidence": "all arms receive the same frozen bounded source-session pool"
+  },
+  "inference_fields": [
+    "case_id",
+    "group_id",
+    "question",
+    "question_date",
+    "conversation",
+    "upstream"
+  ],
+  "abstention_answers": [
+    "None",
+    "No information available"
+  ],
+  "freshness_policy": "LoCoMo is exposed development data. The calibration and full run are matched developmental mechanism experiments, not independent new-data confirmation.",
+  "budget_definition": "Equal additional Reader call caps and per-call output-token caps. Actual prompt, completion and reasoning tokens and latency must be reported; caps do not imply equal consumed tokens.",
+  "selection_policy": "Case order is a deterministic hash of case_id; no scores or reference labels select the order.",
+  "primary_comparisons": [
+    "COVERAGE vs PG",
+    "COVERAGE vs NO_VAR_DIRECT",
+    "COVERAGE vs COVERAGE_NO_PLAN",
+    "COVERAGE vs COVERAGE_NO_SOURCE_TEXT",
+    "COVERAGE vs COVERAGE_NO_AR",
+    "COVERAGE vs GENERIC_REVISION"
+  ],
+  "notes": "All eight arms share newly generated common upstream answers and the same bounded source-session pool. Three additional Reader calls per arm is a cap; actual consumed calls/tokens may differ. Ablated calls are not reallocated. All comparisons and negative findings are retained. Generic revision is an explicit control, not an official reproduction of another system.",
+  "judge_reasoning_effort": "none",
+  "judge_response_model": "gpt-5.2-2025-12-11",
+  "gateway_probe_artifact": "artifacts/evimem_gateway_probe_20261105_network.json",
+  "study": "coverage_revision_ablation_v1",
+  "coverage_revision": {
+    "name": "COVERAGE",
+    "entrypoint": "agents_memory.evimem_coverage_revision.run_coverage_arms",
+    "design_record": "experiments/evimem_coverage_design_20261109.json",
+    "design_record_sha256": "9199af6de70061f75c81ccce24297075419162da818bc9e481b6d50d9caf5282",
+    "policy": "Fresh common SC/PG -> conditional independently verified AR -> question-only coverage PLAN -> source-coordinate-legal exact EDIT; no VAR or additional semantic EDIT verifier.",
+    "scope": "Question-conditioned source-grounded completeness for conversational-memory QA"
+  }
+}

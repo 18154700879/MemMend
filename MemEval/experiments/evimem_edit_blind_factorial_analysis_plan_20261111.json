@@ -1,0 +1,95 @@
+{
+  "schema_version": 1,
+  "study": "source_edit_blind_factorial_analysis_v1",
+  "created_date": "2026-11-11",
+  "declaration_status": "declared_before_blind_judgments",
+  "scope": "Offline exploratory source-coordinate-by-locality contrasts of the frozen 250-question blind language-model audit. This supplement does not alter the audit protocol, sample, packets, judgments, factorial run, or manuscript.",
+  "inputs": {
+    "audit_study": "source_edit_blind_audit_v1",
+    "main_questions": 250,
+    "conversation_groups": 10,
+    "questions_per_group": 25,
+    "reverse_order_questions": 50,
+    "include": "Only primary packets, their private mappings, checked judge checkpoints and request/response traces, the frozen sample/attachment/protocol, and the completed audit summary.",
+    "exclude": "Reverse judgments are diagnostics only. Never open targets.jsonl or scores.jsonl; never use benchmark accuracy or select cases from outcomes.",
+    "missing_rule": "All 250 primary and 50 reverse judgments and the completed audit summary must exist and validate. Missing or invalid inputs yield pending or an integrity error, never a replacement question or zero outcome."
+  },
+  "arms": ["SOURCE_PATCH", "NO_SOURCE_PATCH", "SOURCE_REWRITE", "NO_SOURCE_REWRITE"],
+  "baseline": "AR_BASELINE",
+  "outcomes": {
+    "adequate": {
+      "numerator": "1 when the arm assessment is sufficient and factual_support is supported or no_factual_claim; otherwise 0.",
+      "denominator": "All 250 primary questions.",
+      "higher_is": "more favorable"
+    },
+    "changed_with_unsupported_new_claim": {
+      "numerator": "1 when arm answer_sha256 differs from exact AR answer_sha256 and at least one enumerated new_or_changed_claims verdict is unsupported; otherwise 0.",
+      "denominator": "All 250 primary questions.",
+      "higher_is": "less favorable"
+    },
+    "changed_adequate_to_inadequate": {
+      "numerator": "1 when the arm answer differs textually from exact AR, AR is audit-adequate and the arm is audit-inadequate; otherwise 0.",
+      "denominator": "All 250 primary questions.",
+      "higher_is": "less favorable"
+    },
+    "changed_inadequate_to_adequate": {
+      "numerator": "1 when the arm answer differs textually from exact AR, AR is audit-inadequate and the arm is audit-adequate; otherwise 0.",
+      "denominator": "All 250 primary questions.",
+      "higher_is": "more favorable"
+    }
+  },
+  "adequacy_rules": {
+    "adequate": "answer_sufficiency=sufficient and factual_support in {supported,no_factual_claim}; an appropriate refusal can be adequate.",
+    "inadequate": "factual_support=unsupported or answer_sufficiency=insufficient.",
+    "uncertain": "Every other validated combination; retained as a separate descriptive category and never silently recoded as inadequate."
+  },
+  "secondary_conditional_rates": {
+    "changed_adequate_to_inadequate_given_ar_adequate": "Same changed-transition numerator as the corresponding primary outcome; denominator is every selected primary question whose shared AR judgment is adequate, identical across arms.",
+    "changed_inadequate_to_adequate_given_ar_inadequate": "Same changed-transition numerator as the corresponding primary outcome; denominator is every selected primary question whose shared AR judgment is inadequate, identical across arms.",
+    "zero_denominator": "Return null, never zero; report valid and invalid bootstrap draws for each arm and contrast. These secondary rates do not condition on whether the arm changed the answer."
+  },
+  "estimation": {
+    "question_weight": "w_i=N_group/25 from the frozen sample; verify each group's 25 weights reproduce its population size and all weights reproduce the full population.",
+    "point_rate": "sum_i(w_i*numerator_i)/sum_i(w_i*denominator_i).",
+    "bootstrap": {
+      "unit": "Whole conversation; keep all 25 sampled questions, all five anonymous judgments, answer identities, and weights together.",
+      "draws": 50000,
+      "seed": 20261111,
+      "rng": "numpy.random.default_rng(seed); for each draw sample 10 indices uniformly with replacement from conversation IDs in sorted order.",
+      "pairing": "Use exactly the same conversation multiplicities for all arms, endpoints, conditional denominators, and contrasts.",
+      "replicate_rate": "sum_g(m_g*sum_i_in_g(w_i*numerator_i))/sum_g(m_g*sum_i_in_g(w_i*denominator_i)).",
+      "interval": "Pointwise 95% percentile interval at 2.5% and 97.5% of finite replicates using numpy percentile method=linear. Report rates on [0,1] and contrasts in percentage points; do not add significance-based filtering.",
+      "undefined": "A replicate with zero denominator is undefined, excluded only from that interval; report valid/invalid draw counts. If none are valid, interval is null.",
+      "interpretation": "Exploratory variation across the ten conversations, conditional on the fixed 250 selected questions and one language-model judgment realization. All ten conversations are fixed sampling strata in this audit. This is not design-based within-conversation finite-population sampling uncertainty, does not cover repeated-judge or regenerated-answer variance, and does not establish transfer beyond the exposed development conversations."
+    }
+  },
+  "contrasts": {
+    "source_at_patch": {"SOURCE_PATCH": 1, "NO_SOURCE_PATCH": -1},
+    "source_at_rewrite": {"SOURCE_REWRITE": 1, "NO_SOURCE_REWRITE": -1},
+    "patch_at_source": {"SOURCE_PATCH": 1, "SOURCE_REWRITE": -1},
+    "patch_at_no_source": {"NO_SOURCE_PATCH": 1, "NO_SOURCE_REWRITE": -1},
+    "source_marginal": {"SOURCE_PATCH": 0.5, "NO_SOURCE_PATCH": -0.5, "SOURCE_REWRITE": 0.5, "NO_SOURCE_REWRITE": -0.5},
+    "patch_marginal": {"SOURCE_PATCH": 0.5, "NO_SOURCE_PATCH": 0.5, "SOURCE_REWRITE": -0.5, "NO_SOURCE_REWRITE": -0.5},
+    "source_by_patch_interaction": {"SOURCE_PATCH": 1, "NO_SOURCE_PATCH": -1, "SOURCE_REWRITE": -1, "NO_SOURCE_REWRITE": 1}
+  },
+  "diagnostics": [
+    "Preserve and verify the original per-arm audit summary, AR adequacy matrices, and text-changed/unchanged strata.",
+    "Report primary within-question same-answer-hash judgment consistency for factual support, sufficiency and adequacy; preserve original judgments without forced alignment.",
+    "Separately report unchanged-text AR-to-arm adequate/inadequate/uncertain transitions as judge disagreement, not editing harm or repair.",
+    "Keep the 50 reverse-order repetitions out of all primary and bootstrap denominators.",
+    "Retain adequate, inadequate and uncertain answer rates and all effect directions. Claim support conditional on changed answers or enumerated claims remains descriptive and is not substituted for an all-question endpoint.",
+    "Report logical successful requests, all physical attempts, failures and schema retries separately. Unknown total token counts are null, with observed partial token sums separately labeled."
+  ],
+  "reporting_limits": [
+    "These are source-support/sufficiency judgments by a language model, not gold-reference accuracy or human annotation.",
+    "Changed-answer transitions are observed post-edit model-audit transitions, not a gold-standard causal effect of editing.",
+    "The adequacy endpoint preserves independent anonymous judgments and can contain same-text judge drift; report the consistency diagnostics alongside its contrasts.",
+    "The locality factor is a policy bundle of patch format, minimal-repair prompting and added-word caps versus full-answer rewrite, not an isolated output-format intervention.",
+    "All seven contrasts for every registered primary and secondary endpoint are reported, including null and adverse effects. Intervals are pointwise and no multiplicity-adjusted confirmatory inference is claimed."
+  ],
+  "integrity": [
+    "Bind the analysis plan, analysis code, imported audit code, protocol, sample, attachment, packet/mapping files, summary, judge checkpoints and request/response/physical traces with SHA256 in the output provenance.",
+    "Check exact primary/reverse membership, five-arm mapping, answer hashes, paired question identities, group weights, and original judgment/checkpoint/request/response identity before computing rates.",
+    "Outputs must use a new artifact directory outside the audit input directory and outside the frozen factorial campaigns, runtime copies and data bundles; no model calls or writes to audit inputs."
+  ]
+}

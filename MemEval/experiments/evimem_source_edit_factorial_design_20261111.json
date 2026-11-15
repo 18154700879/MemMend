@@ -1,0 +1,89 @@
+{
+  "schema_version": 1,
+  "created_date": "2026-11-11",
+  "study": "source_edit_factorial_v1",
+  "status": "frozen_before_model_execution",
+  "research_question": "Do EDIT-stage source-coordinate requirements and the local-edit policy improve the quality and cost of conversational-memory repairs, separately and jointly?",
+  "population": {
+    "dataset": "LoCoMo",
+    "questions": 1986,
+    "conversation_groups": 10,
+    "scope": "All previously exposed development questions; not fresh-data validation.",
+    "source_bundle": "data/evimem_direct_validation_20261109/locomo_full1986",
+    "input_sha256": "8e76d0819431c87419e6e56e222d9570a1967970c07b6fb83f536f4c3fd37b5a"
+  },
+  "execution": "Four-question interface smoke, then all 1986 questions and all six arms. All shared SC/PG, shared AR and four EDIT outputs are generated afresh for this experiment. Old main-method scores are not inserted as the new SOURCE_PATCH row. No interim quality-based selection of questions, prompts or arms.",
+  "arms": {
+    "SC": "Fresh shared self-consistent upstream answer",
+    "PG": "Fresh shared premise-guarded upstream answer",
+    "SOURCE_PATCH": "Current selected method: shared verified AR, existing selective gate, source-coordinate-required exact local EDIT with added-word caps",
+    "NO_SOURCE_PATCH": "Remove EDIT citation requirement and coordinate resolution only; preserve original evidence, focus, local edit policy, AR and routing",
+    "SOURCE_REWRITE": "Keep EDIT citation requirement; replace local patch instructions, anchors and added-word caps with a complete-answer rewrite preserving supported factual information",
+    "NO_SOURCE_REWRITE": "Complete-answer rewrite without EDIT citation requirement; original evidence, focus, AR, routing and common quality guards retained"
+  },
+  "factors": {
+    "edit_source_requirement": {
+      "on": "Prompt requires 1-12 exact turn-level source coordinates for EDIT; validator resolves them in the actual evidence catalog",
+      "off": "Prompt does not request an evidence_ids field and validator does not require or check it. All raw records, source IDs within those records, focused original turns and factual-support instructions remain available.",
+      "scope": "This is an EDIT-stage requirement, not removal of source evidence or source-grounded AR. Coordinate validity is not semantic entailment."
+    },
+    "local_edit_policy": {
+      "on": "Original minimal-repair instructions, preservation of supported words, 1-3 exact unique nonoverlapping replacements and original issue-specific added-word limits",
+      "off": "Return the complete revised answer; allow reorganization/rephrasing and omit anchor, overlap and added-word limits. Retain requirement for an actual information gap and preservation of supported factual information.",
+      "scope": "A policy bundle, not an isolated test of JSON output format, word caps, or minimality as a universal principle"
+    }
+  },
+  "common_controls": [
+    "Same fresh SC/PG and exact shared independently verified AR outcome",
+    "Same route_vcr(question, shared_AR_answer) gate and operation permissions",
+    "Same original source-session pool, source order, focused original turns and previous SC",
+    "Same issue whitelist, refusal protection, exact-calendar-date protection and nonempty/8000-character guards",
+    "No post-EDIT semantic verifier in any arm",
+    "Same Reader/Judge snapshots and generation parameters",
+    "No reference answers, question categories or scores enter inference"
+  ],
+  "budget": {
+    "additional_reader_call_cap": 3,
+    "shared_AR_slot": 1,
+    "per_arm_EDIT_attempts": 2,
+    "omitted_slots_are_not_reallocated": true,
+    "per_call_output_token_cap": 2400,
+    "actual_usage": "Report each arm's logical input/output/reasoning tokens and calls, adding fresh common upstream once per full pipeline; physical experiment sharing and failures accounted separately"
+  },
+  "models": {
+    "reader": "gpt-5.6-sol",
+    "reader_snapshot": "gpt-5.6-sol-2026-07-09",
+    "reader_reasoning": "low",
+    "reader_temperature": null,
+    "judge": "gpt-5.2",
+    "judge_snapshot": "gpt-5.2-2025-12-11",
+    "judge_reasoning": "none",
+    "judge_output_token_cap": 512
+  },
+  "analysis": {
+    "metrics": ["conversation-macro word-set F1", "question-mean Judge accuracy", "question-mean Judge relevance", "question-mean Judge completeness", "question-mean Judge average"],
+    "primary_simple_effects": {
+      "source_given_patch": "SOURCE_PATCH - NO_SOURCE_PATCH",
+      "source_given_rewrite": "SOURCE_REWRITE - NO_SOURCE_REWRITE",
+      "locality_given_source": "SOURCE_PATCH - SOURCE_REWRITE",
+      "locality_without_source": "NO_SOURCE_PATCH - NO_SOURCE_REWRITE"
+    },
+    "factorial_effects": {
+      "source_marginal": "0.5 * (SOURCE_PATCH + SOURCE_REWRITE - NO_SOURCE_PATCH - NO_SOURCE_REWRITE)",
+      "locality_marginal": "0.5 * (SOURCE_PATCH + NO_SOURCE_PATCH - SOURCE_REWRITE - NO_SOURCE_REWRITE)",
+      "interaction": "SOURCE_PATCH - NO_SOURCE_PATCH - SOURCE_REWRITE + NO_SOURCE_REWRITE"
+    },
+    "pipeline_controls": "Report all four cells versus both SC and PG, plus all four-cell scores and costs",
+    "bootstrap": {"draws": 50000, "seed": 20261111, "unit": "paired whole conversation", "confidence": 0.95, "scope": "exploratory and unadjusted; conditional on one set of generated outputs, not repeated-model-run variance"},
+    "mechanisms": ["EDIT routing and accepted-edit counts", "invalid proposals and reasons", "answer length and changed words", "F1 and Judge transitions", "categories 1-4 versus 5 and empty versus nonempty references"],
+    "automatic_blind_audit": "Separate frozen 250-question conversation-stratified hash sample and 50 order-reversal cases; original evidence and anonymous answers only; model review is not human review. Protocol and costs recorded independently.",
+    "retention": "Retain all positive, null and negative effects; no requirement that each deletion hurt quality"
+  },
+  "integrity": [
+    "SOURCE_PATCH request kwargs, prompts, decisions and costs must match the pre-existing selected method in independent offline boundary fixtures",
+    "All four EDIT policies get distinct stage identities; AR is shared exactly",
+    "Transport failures remain incomplete and are recovered with exact request identity, never treated as successful KEEP",
+    "Freeze source/runtime, protocol, design and data before running",
+    "Preserve old experiments, manuscript and Overleaf"
+  ]
+}

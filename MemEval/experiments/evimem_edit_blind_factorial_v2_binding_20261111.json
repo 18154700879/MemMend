@@ -1,0 +1,16 @@
+{
+  "schema_version": 2,
+  "study": "source_edit_blind_factorial_analysis_v2",
+  "created_date": "2026-11-11",
+  "declaration_status": "versioned_input_adaptation_before_v2_aggregate_outcomes",
+  "scope": "Apply the frozen original statistical analysis unchanged to the uniform complete V2 rejudgment of the original 300 packets. Only input, structured-request, checkpoint and provenance verification are adapted. No V1 judgments or usage are pooled into V2 estimates or costs.",
+  "original_analysis_plan_sha256": "39a897b8f83976e26035e4549d5d9cf592d211debdc5f012878f67428c4bd943",
+  "original_analysis_script_sha256": "18df38e18215fa5cf65c1b959f5a5270a6ebd650d8702ebbc49270dae44e3a52",
+  "original_audit_script_sha256": "00b30825c3d5f80b6610e46a23a1eaad2bf650e6e6b1cc0c56d6216d80d2ff57",
+  "v2_protocol_sha256": "0ba75ffc58c7422f3d6f116209dec9e2ed7e0d35b85de16149370ea5e01851fe",
+  "v2_audit_script_sha256": "7b611303c051fccf27b207235d037f08b155b5fa857ae98859324ab384b71478",
+  "unchanged_statistics": "Retain the exact four primary endpoints, two secondary conditional endpoints, seven contrasts per endpoint, IPW group weights, ten-conversation paired bootstrap with 50000 draws and seed 20261111, pointwise percentile intervals, undefined-denominator handling, same-answer consistency diagnostics, reverse-order diagnostics and all reporting limits from the original plan. Include adverse and null effects without filtering.",
+  "completion_gate": "No aggregate estimate until all 250 primary and 50 reverse V2 judgments are validated and the V2 summary is complete. Reverse judgments never enter population estimates or bootstrap draws.",
+  "format_verification": "Independently reconstruct the packet-specific strict A-E JSON schema, exact model request, retry feedback, normalized checkpoint and physical response origin. Permit factual-support and sufficiency uncertainty. Do not force semantic verdicts, rewrite labels or claims, or align identical-answer factual judgments.",
+  "cost_scope": "V2 logical and all recorded physical attempts, including invalid and failed attempts, are counted. Missing usage remains nullable with observed partial token sums. The stopped V1 run and synthetic native-schema smoke remain separately accounted operational costs, not V2 study requests."
+}

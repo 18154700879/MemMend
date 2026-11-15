@@ -1,0 +1,77 @@
+{
+  "release_date": "2026-11-15",
+  "intended_remote": "https://github.com/18154700879/EviMem",
+  "source_manifest_sha256": "17d7c56d5769bc5e31cba77f9ec90f88f158ec16bb68f04de244d6dbd1bd899b",
+  "research_source_files": 3985,
+  "source_components": {
+    "MemEval": {
+      "base_commit": "807ae6d7d8a5b76f6fe964d5a581d96c036e2ac4",
+      "includes_uncommitted_source": true
+    },
+    "LongMemEval-V2-upstream-gateway": {
+      "base_commit": "be15ea6e995462f3391c1a610892df3f67dfa7bd",
+      "includes_uncommitted_source": true
+    }
+  },
+  "release_files": [
+    {
+      "path": ".gitignore",
+      "size_bytes": 510,
+      "sha256": "934d5953c23e6d7bee759548fe51533d8bd50195abe172556b570d7f9bdcd458"
+    },
+    {
+      "path": "LICENSE",
+      "size_bytes": 11357,
+      "sha256": "c71d239df91726fc519c6eb72d318ec65820627232b2f796219e87dcf35d0ab4"
+    },
+    {
+      "path": "README.md",
+      "size_bytes": 6374,
+      "sha256": "3fdd0b06c2276d65bf966cc2403a32653ccd99ba3d9162c21de53c89cec3c863"
+    },
+    {
+      "path": "SOURCE_MANIFEST.json",
+      "size_bytes": 1702221,
+      "sha256": "17d7c56d5769bc5e31cba77f9ec90f88f158ec16bb68f04de244d6dbd1bd899b"
+    },
+    {
+      "path": "THIRD_PARTY_NOTICES.md",
+      "size_bytes": 1120,
+      "sha256": "6e4684cf0dcaecce5b64e9c490b93119c87c9122d4b94d31fcd04825d3637f60"
+    },
+    {
+      "path": "docs/RUNNING.md",
+      "size_bytes": 5224,
+      "sha256": "af4886702beee5a94c3ab260500303d2479920cc1d63cf32bf24202f720d0e75"
+    },
+    {
+      "path": "docs/results/external_baselines_20261114.md",
+      "size_bytes": 4063,
+      "sha256": "b12528b4ed79c5cfae9613f5c08b953d734c57318c11d1567619f52891b346d5"
+    },
+    {
+      "path": "docs/results/gate_sensitivity_20261115.md",
+      "size_bytes": 4571,
+      "sha256": "5ab6c8686afa8c10e9ee84256dd1627e8353ce3910fbad1a896f024031c622fc"
+    },
+    {
+      "path": "tools/verify_source_manifest.py",
+      "size_bytes": 1287,
+      "sha256": "534544008caab5a0ec108077951dfc448624cf4e83f7028ac46b71082ed664fd"
+    }
+  ],
+  "validation": {
+    "source_hashes_verified": 3985,
+    "research_python_ast_checked": 3676,
+    "focused_tests": "100 passed; release source explicitly selected via PYTHONPATH",
+    "secret_scan": "All exported source text plus prior local repository history checked; no genuine credentials found",
+    "research_source_modified": false,
+    "model_calls_during_packaging": 0
+  },
+  "experiment_status": {
+    "external_baselines": "complete",
+    "gate_sensitivity": "complete; fixed-output analysis",
+    "native_answer_editor": "running at snapshot assembly; no final scores included"
+  },
+  "distribution_scope": "Complete research code snapshot with summarized completed results; benchmark datasets, raw model outputs, credentials, installed dependencies and manuscript excluded."
+}

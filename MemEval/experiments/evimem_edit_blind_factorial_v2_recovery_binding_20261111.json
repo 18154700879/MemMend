@@ -1,0 +1,16 @@
+{
+  "schema_version": 1,
+  "study": "source_edit_blind_factorial_analysis_v2_recovered",
+  "created_date": "2026-11-11",
+  "declaration_status": "operational_provenance_adaptation_before_aggregate_v2_outcomes",
+  "scope": "Retain the unchanged V2 factorial analyzer and original statistical plan. Accept archived, validator-invalid physical responses only after an independent bounded-recovery sidecar proves exact requests, eligibility, immutable archives, maximum three additional physical attempts including errors, first-valid stopping, and complete accounting. No V1 judgments or costs are pooled into V2.",
+  "v2_analysis_script_sha256": "0433f001ec55a52b9e864feb6e5060f6c9e322763bd708d5e21a7030f8f71234",
+  "v2_analysis_binding_sha256": "c3a7280237b8a4924f43adac9050b049a96817a0d5014ccdd13f27937f855fe4",
+  "original_analysis_plan_sha256": "39a897b8f83976e26035e4549d5d9cf592d211debdc5f012878f67428c4bd943",
+  "recovery_policy_sha256": "616e6b2b35cafe42699e9ee6663ffb339cde3f56a655460c8d29056b79f871be",
+  "recovery_helper_sha256": "8f8a616f7fe6906b345f82cb4707fe1e2e5eaff10e75807fa0099a2575d04fbb",
+  "independent_recovery_auditor_sha256": "ffea9f4183503259871393d2ae4ea36b1e7fb03382f670c259c68cce164f7f8e",
+  "statistics": "All original four primary and two secondary endpoints, all seven contrasts each, 250 primary questions, 50 excluded reverse diagnostics, IPW weights, 50000 paired whole-conversation bootstrap draws with seed 20261111, uncertainty categories and reporting limits remain unchanged. Every effect direction is reported.",
+  "guard": "The original no-discarded-complete-response check can be satisfied through this explicit amendment only when the independently proved archived-invalid ID set equals exactly all complete physical IDs not serving as live logical origins. No other integrity check is changed. Missing, exhausted, ambiguous or unregistered recovery cannot produce a completed analysis.",
+  "costs": "All V2 physical calls, including original and additional invalid responses and transport failures, remain in the V2 usage totals. Unknown token totals remain null with observed partial sums. Recovery-only usage is additionally reported as a subset, never added twice."
+}

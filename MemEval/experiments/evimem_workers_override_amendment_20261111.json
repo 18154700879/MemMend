@@ -1,0 +1,11 @@
+{
+  "schema_version": 1,
+  "study": "evimem_operational_workers_override_v1",
+  "created_date": "2026-11-11",
+  "declaration": "Predeclared operational adjustment for the source/edit factorial campaign, after its natural stop. This amendment changes scheduling concurrency only and is not an experimental arm or quality-based selection.",
+  "allowed_override": {"workers_before": 4, "workers_after": 12, "requests_per_minute_before": 100, "requests_per_minute_after": 100},
+  "scope": "The single evaluation job's workers field in campaign.json. Every other campaign field must remain identical, including model/runtime/protocol/data/design paths, hashes, budgets, retry limits and RPM.",
+  "concurrency": "Acquire existing campaign supervisor and evaluation run locks exclusively without blocking. If either is held, exit without mutation. Do not signal or interrupt any process, and do not launch a model or restart a campaign.",
+  "evidence": "Preserve campaign.before.json and campaign.after.json bytes, their SHA256 values, a prepared timestamp and an applied timestamp in a separate operational_overrides directory. Bind the unchanged run identity, runtime source hashes, protocol, inference inputs and study design. The independent auditor must validate this exact 4-to-12 chain before accepting workers=12.",
+  "nonchanges": "No modification to frozen runtime, experimental protocol, input data, references, scores, study design, old results, manuscript, Overleaf, gateway credentials or request contents. Subsequent ordinary campaign launch remains a separate action."
+}

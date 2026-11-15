@@ -1,0 +1,273 @@
+{
+  "schema_version": 1,
+  "status": "development_selected",
+  "name": "NO_VAR_DIRECT",
+  "scope": "revision chain after shared SC/PG",
+  "entrypoint": "agents_memory.evimem_mechanism_controls.run_without_var",
+  "kwargs": {
+    "verify_vcr_edit": false,
+    "max_calls_per_arm": 3,
+    "max_output_tokens": 2400
+  },
+  "pipeline": [
+    "PG",
+    "AR with independent restoration verification",
+    "source/format-valid direct VCR EDIT"
+  ],
+  "reader_model": "gpt-5.6-sol",
+  "reader_response_model": "gpt-5.6-sol-2026-07-09",
+  "reasoning_effort": "low",
+  "reference_judge": "gpt-5.2-2025-12-11",
+  "selected_after": "four-arm LoCoMo development mechanism analysis",
+  "n_questions": 1986,
+  "n_conversation_groups": 10,
+  "validation_directory": "/Users/ss/projects_0915/MemEval/data/evimem_mechanism_runs/sol_20261109_joint_v2",
+  "identity_sha256": "453fd4fa4b9ebb8294beba7c47f4321d1da401aea6fdd71974eb63a78faf629c",
+  "report_sha256": "e4c151e3f1a9af987ab56656d2f0c9df7e84f2ebb726b8da64abccd09f96c006",
+  "metrics": {
+    "f1": {
+      "estimand": "equally weighted group-macro F1",
+      "n_questions": 1986,
+      "n_groups": 10,
+      "value_percent": 66.77088639186243,
+      "ci95_percent": [
+        65.48741953480483,
+        68.26802447894525
+      ],
+      "ci_status": "available"
+    },
+    "judge_accuracy": {
+      "estimand": "question average",
+      "n_questions": 1986,
+      "n_groups": 10,
+      "value_percent": 84.79355488418932,
+      "ci95_percent": [
+        83.39640491958372,
+        86.395764201539
+      ],
+      "ci_status": "available"
+    },
+    "judge_relevance": {
+      "estimand": "question average",
+      "n_questions": 1986,
+      "n_groups": 10,
+      "value_percent": 95.9214501510574,
+      "ci95_percent": [
+        95.0544015825915,
+        96.7301190009751
+      ],
+      "ci_status": "available"
+    },
+    "judge_completeness": {
+      "estimand": "question average",
+      "n_questions": 1986,
+      "n_groups": 10,
+      "value_percent": 83.43403826787512,
+      "ci95_percent": [
+        81.40845070422536,
+        85.38544051224302
+      ],
+      "ci_status": "available"
+    },
+    "judge_mean": {
+      "estimand": "question average",
+      "n_questions": 1986,
+      "n_groups": 10,
+      "value_percent": 88.04968110104058,
+      "ci95_percent": [
+        86.84859491288441,
+        89.28444916755225
+      ],
+      "ci_status": "available"
+    }
+  },
+  "additional_reader_calls": 947,
+  "baseline_additional_reader_calls": 2512,
+  "additional_call_reduction_percent": 62.30095541401274,
+  "comparisons": {
+    "FULL": {
+      "baseline": "FULL",
+      "candidate": "NO_VAR_DIRECT",
+      "direction": "NO_VAR_DIRECT minus FULL",
+      "n_paired_questions": 1986,
+      "n_paired_groups": 10,
+      "answer_changed": 139,
+      "logical_calls_delta": -1565,
+      "metrics": {
+        "f1": {
+          "estimand": "equally weighted group-macro F1",
+          "n_questions": 1986,
+          "n_groups": 10,
+          "delta_pp": 0.27546085733334885,
+          "ci95_pp": [
+            -0.24752966229018183,
+            0.7341780981556028
+          ],
+          "ci_status": "available",
+          "question_outcomes": {
+            "improved": 58,
+            "worsened": 48,
+            "unchanged": 1880
+          }
+        },
+        "judge_accuracy": {
+          "estimand": "question average",
+          "n_questions": 1986,
+          "n_groups": 10,
+          "delta_pp": 0.6545820745216516,
+          "ci95_pp": [
+            0.09119823121633806,
+            1.2208657047724751
+          ],
+          "ci_status": "available",
+          "question_outcomes": {
+            "improved": 34,
+            "worsened": 21,
+            "unchanged": 1931
+          }
+        },
+        "judge_relevance": {
+          "estimand": "question average",
+          "n_questions": 1986,
+          "n_groups": 10,
+          "delta_pp": 1.2084592145015105,
+          "ci95_pp": [
+            0.5558362809499747,
+            1.8298714144411472
+          ],
+          "ci_status": "available",
+          "question_outcomes": {
+            "improved": 28,
+            "worsened": 4,
+            "unchanged": 1954
+          }
+        },
+        "judge_completeness": {
+          "estimand": "question average",
+          "n_questions": 1986,
+          "n_groups": 10,
+          "delta_pp": 0.906344410876133,
+          "ci95_pp": [
+            0.049212598425196846,
+            1.6488874341811386
+          ],
+          "ci_status": "available",
+          "question_outcomes": {
+            "improved": 31,
+            "worsened": 13,
+            "unchanged": 1942
+          }
+        },
+        "judge_mean": {
+          "estimand": "question average",
+          "n_questions": 1986,
+          "n_groups": 10,
+          "delta_pp": 0.9231285666330984,
+          "ci95_pp": [
+            0.3261233376617561,
+            1.4124330282193904
+          ],
+          "ci_status": "available",
+          "question_outcomes": {
+            "improved": 45,
+            "worsened": 25,
+            "unchanged": 1916
+          }
+        }
+      }
+    },
+    "NO_VAR": {
+      "baseline": "NO_VAR",
+      "candidate": "NO_VAR_DIRECT",
+      "direction": "NO_VAR_DIRECT minus NO_VAR",
+      "n_paired_questions": 1986,
+      "n_paired_groups": 10,
+      "answer_changed": 62,
+      "logical_calls_delta": -207,
+      "metrics": {
+        "f1": {
+          "estimand": "equally weighted group-macro F1",
+          "n_questions": 1986,
+          "n_groups": 10,
+          "delta_pp": 0.400402778602562,
+          "ci95_pp": [
+            0.1040550099439601,
+            0.6863558076582253
+          ],
+          "ci_status": "available",
+          "question_outcomes": {
+            "improved": 32,
+            "worsened": 22,
+            "unchanged": 1932
+          }
+        },
+        "judge_accuracy": {
+          "estimand": "question average",
+          "n_questions": 1986,
+          "n_groups": 10,
+          "delta_pp": 0.8559919436052367,
+          "ci95_pp": [
+            0.3443187407771766,
+            1.3089071141972872
+          ],
+          "ci_status": "available",
+          "question_outcomes": {
+            "improved": 26,
+            "worsened": 9,
+            "unchanged": 1951
+          }
+        },
+        "judge_relevance": {
+          "estimand": "question average",
+          "n_questions": 1986,
+          "n_groups": 10,
+          "delta_pp": 1.1581067472306144,
+          "ci95_pp": [
+            0.6597549481621112,
+            1.665870488322719
+          ],
+          "ci_status": "available",
+          "question_outcomes": {
+            "improved": 23,
+            "worsened": 0,
+            "unchanged": 1963
+          }
+        },
+        "judge_completeness": {
+          "estimand": "question average",
+          "n_questions": 1986,
+          "n_groups": 10,
+          "delta_pp": 1.1581067472306144,
+          "ci95_pp": [
+            0.4835589941972921,
+            1.8793273986152326
+          ],
+          "ci_status": "available",
+          "question_outcomes": {
+            "improved": 28,
+            "worsened": 5,
+            "unchanged": 1953
+          }
+        },
+        "judge_mean": {
+          "estimand": "question average",
+          "n_questions": 1986,
+          "n_groups": 10,
+          "delta_pp": 1.0574018126888216,
+          "ci95_pp": [
+            0.5318293516135466,
+            1.538461538461538
+          ],
+          "ci_status": "available",
+          "question_outcomes": {
+            "improved": 32,
+            "worsened": 9,
+            "unchanged": 1945
+          }
+        }
+      }
+    }
+  },
+  "inference_validation": "Exact replay of 1986 historical AR/proposal trajectories through the executable joint policy; zero new Reader calls",
+  "interpretation": "Adaptive development selection; independent fresh-data validation remains outstanding. F1 interval vs FULL crosses zero."
+}

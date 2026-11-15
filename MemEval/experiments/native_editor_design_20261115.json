@@ -1,0 +1,80 @@
+{
+  "version": 1,
+  "study": "native_editor_20261115",
+  "declared_at_date": "2026-11-15",
+  "status": "fixed prospective follow-up; baseline results were already inspected",
+  "source_run": "data/external_baselines_runs/sol_20261114_locomo1986",
+  "output_run": "data/native_editor_runs/sol_20261115_locomo1986",
+  "start_condition": "Source campaign's three-system full generation, 23832 exact current-answer score bindings, final analysis, and supervisor completion all verify under a shared campaign lock",
+  "cohort": {
+    "systems": ["propmem", "mem0", "simplemem"],
+    "questions_per_system": 1986,
+    "conversations": 10,
+    "selection": "Exact source protocol case_manifest and order, no exclusions or selection by native quality",
+    "generation_fields": ["opaque case ID", "conversation ID", "group ID", "question", "native answer", "original lineage source IDs", "raw source records", "entity names"],
+    "excluded_from_generation": ["source_reader answers", "other editor outputs", "targets", "reference answers", "QA evidence annotations", "category", "native QA IDs", "Judge scores"]
+  },
+  "arms": {
+    "native": "Exact saved native answer, zero new model calls",
+    "native_selective_patch": "Frozen run_vcr, candidate=previous=native, original route_vcr, citation-required exact local patches and all edit guards",
+    "native_ungated_patch": "Same native candidate/previous and exact patch rules, bypass route_vcr only; retain allowed_operations and explicit-negative protection",
+    "native_selective_rewrite": "Frozen factorial run_factorial_edit(require_sources=True, local_edits=False), same selective route_vcr and original source pool, candidate=previous=native"
+  },
+  "forbidden_new_stages": ["ingestion", "retrieval", "embedding", "SC", "PG", "AR", "post-edit verifier"],
+  "reader": {
+    "model": "gpt-5.6-sol",
+    "response_snapshot": "gpt-5.6-sol-2026-07-09",
+    "reasoning_effort": "low",
+    "max_output_tokens_per_proposal": 2400,
+    "logical_proposal_slots_per_arm": 2,
+    "requests_per_minute_all_systems_and_roles": 100,
+    "transport_retries_per_logical_request": 3,
+    "sampling_overrides": "none"
+  },
+  "reuse": {
+    "generation": "No previous-run generation is imported. Within this run only exact input/rules/execution plus replayed exact request payloads share a stage. Selective and ungated patches share their counterfactual response when the selective gate fires. Rewrite has separate rules.",
+    "scores": "Only exact case ID, question, complete target object, answer text and full Judge prompt/settings/source identity. Reconstruct scoring from the verified physical response and model snapshot, or verified deterministic refusal shortcut. Previously imported historical scores must pass the existing complete historical audit again.",
+    "normalization": "none"
+  },
+  "judge": {
+    "model": "gpt-5.2",
+    "response_snapshot": "gpt-5.2-2025-12-11",
+    "reasoning_effort": "none",
+    "max_output_tokens": 512,
+    "rubric": "unchanged evimem_validation_scoring.score_answer LoCoMo three binary dimensions",
+    "identity": "full judge_protocol() manifest, including prompt and scoring source hashes",
+    "schema_attempts": 3
+  },
+  "failure_and_checkpoint": {
+    "transport_error": "Keep incomplete; retain logical and physical failures and resume the same stable logical slots",
+    "proposal_guard_rejection": "At most two proposals, then retain the exact native answer with explicit invalid_proposal status; no extra quality-seeking attempts",
+    "checkpoint": "Sealed atomic per-stage and per-case files, exact offline payload/output/guard replay on reuse",
+    "concurrency": "one lifecycle lock for prepare/run/score/analyze, shared global transport pacer across workers",
+    "operational_fail_fast": "Publish shared stop_event immediately on evidence/cache/identity/programming errors; stop dispatching new cases/jobs after three consecutive exhausted retryable transport failures within any worker sequence. A success resets that worker's counter. Already in-flight work may finish. Judge schema failures after the fixed three scoring attempts use the same consecutive threshold. Structural exceptions never become ordinary missing/KEEP results. This rule is independent of output quality and scores.",
+    "retention": "Never overwrite different immutable inputs, stages, cases, scores or final analysis. Preserve each derived score export. Physical failures and invalidated generations remain in transport ledgers."
+  },
+  "analysis": {
+    "primary_contrast": "native_selective_patch minus native, separately for all three systems",
+    "all_reported_contrasts": [
+      ["native", "native_selective_patch"],
+      ["native", "native_ungated_patch"],
+      ["native", "native_selective_rewrite"],
+      ["native_ungated_patch", "native_selective_patch"],
+      ["native_selective_rewrite", "native_selective_patch"]
+    ],
+    "direction": "right minus left",
+    "metrics": ["conversation-macro word-set F1", "question-mean Judge accuracy", "question-mean Judge relevance", "question-mean Judge completeness", "question-mean average of three Judge dimensions"],
+    "bootstrap": {"unit": "paired whole conversation", "draws": 50000, "seed": 20261115, "interval": "marginal 95% percentile", "multiplicity_adjustment": "none; report all contrasts"},
+    "complete_case_rule": "Require all 1986 cases for all four arms and all three systems; no partial scores reported as a final result",
+    "cost": "Incremental actual logical invocations, unique successes, physical attempts, input/output/reasoning tokens, errors and unknown usage. Report per-arm logical allocations separately from the physical union; reasoning is included in output tokens.",
+    "no_adaptation": "No tuning, case filtering, stopping by score, selecting successful reruns or discarding unfavorable outcomes"
+  },
+  "interpretation_limits": [
+    "Source coordinates certify provenance, not entailment",
+    "Native systems expose different computational lineage pools, so between-system differences are not a controlled source-pool comparison",
+    "Patch versus rewrite changes the preexisting locality policy bundle, including exact anchors and word caps",
+    "Native generation/ingestion costs are historical, not new editor cost",
+    "Conversation bootstrap excludes repeated-generation variability and uses only ten clusters",
+    "Design was fixed after baseline result inspection and must be labeled as a follow-up"
+  ]
+}

@@ -1,0 +1,71 @@
+{
+  "schema_version": 1,
+  "name": "evimem_direct_ablation_sol_v1_20261109",
+  "reader_model": "gpt-5.6-sol",
+  "reader_response_model": "gpt-5.6-sol-2026-07-09",
+  "reasoning_effort": "low",
+  "temperature": null,
+  "max_output_tokens": 2400,
+  "budgets": [
+    3
+  ],
+  "arms": [
+    "SC",
+    "PG",
+    "NO_VAR_DIRECT",
+    "DIRECT_NO_AR",
+    "DIRECT_NO_ROUTE",
+    "DIRECT_NO_BOUNDS",
+    "VAR_AR_VCR",
+    "GENERIC_REVISION",
+    "CRITIQUE_REWRITE"
+  ],
+  "locomo_judge_model": "gpt-5.2",
+  "longmemeval_judge_model": "gpt-5.2",
+  "judge_max_output_tokens": 512,
+  "upstream_policy": "new_same_reader_BM25_sessions_RSR_LR_SC_PG_required_no_frozen_answers",
+  "new_data_retrieval": {
+    "policy": "deterministic_session_bm25",
+    "seed_sessions": 5,
+    "neighbor_radius": 1,
+    "max_evidence_characters": 240000,
+    "review_evidence": "all arms receive the same frozen bounded source-session pool"
+  },
+  "inference_fields": [
+    "case_id",
+    "group_id",
+    "question",
+    "question_date",
+    "conversation",
+    "upstream"
+  ],
+  "abstention_answers": [
+    "None",
+    "No information available"
+  ],
+  "freshness_policy": "LoCoMo is exposed development data. The calibration and full run are matched developmental mechanism experiments, not independent new-data confirmation.",
+  "budget_definition": "Equal additional Reader call caps and per-call output-token caps. Actual prompt, completion and reasoning tokens and latency must be reported; caps do not imply equal consumed tokens.",
+  "selection_policy": "Case order is a deterministic hash of case_id; no scores or reference labels select the order.",
+  "primary_comparisons": [
+    "NO_VAR_DIRECT vs PG",
+    "NO_VAR_DIRECT vs VAR_AR_VCR",
+    "NO_VAR_DIRECT vs DIRECT_NO_AR",
+    "NO_VAR_DIRECT vs DIRECT_NO_ROUTE",
+    "NO_VAR_DIRECT vs DIRECT_NO_BOUNDS",
+    "NO_VAR_DIRECT vs GENERIC_REVISION",
+    "NO_VAR_DIRECT vs CRITIQUE_REWRITE"
+  ],
+  "notes": "Previously selected direct revision remains the primary method after a fully retained negative coverage calibration. All nine arms run on all 1986 previously exposed LoCoMo development questions. Fresh common SC/PG, same review pool, same Reader/Judge snapshots. Identical downstream direct-edit inputs and rules share exact stage outcomes, eliminating irrelevant re-sampling differences. Budget is a cap, not equal consumed tokens. All positive and negative comparisons are retained.",
+  "judge_reasoning_effort": "none",
+  "judge_response_model": "gpt-5.2-2025-12-11",
+  "gateway_probe_artifact": "artifacts/evimem_gateway_probe_20261105_network.json",
+  "study": "direct_revision_ablation_v1",
+  "direct_ablation": {
+    "name": "NO_VAR_DIRECT",
+    "entrypoint": "agents_memory.evimem_direct_ablation.run_direct_ablation_arms",
+    "design_record": "experiments/evimem_direct_ablation_design_20261109.json",
+    "design_record_sha256": "09e4dc802773f89ad66468ca42a4bb434badb26a3021731c2a36d30293a9cc29",
+    "policy": "Retain the previously selected PG -> conditional verified AR -> source/format/precision-valid direct EDIT as the main method. Do not promote question-coverage planning.",
+    "scope": "LoCoMo conversational-memory QA; full 1986 questions from 10 previously exposed development conversations. Not independent fresh validation. No claim for Label-aware navigation."
+  }
+}

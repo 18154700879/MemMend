@@ -1,0 +1,67 @@
+{
+  "schema_version": 1,
+  "name": "evimem_selected_revision_sol_v1_20261109",
+  "reader_model": "gpt-5.6-sol",
+  "reader_response_model": "gpt-5.6-sol-2026-07-09",
+  "reasoning_effort": "low",
+  "temperature": null,
+  "max_output_tokens": 2400,
+  "budgets": [
+    3
+  ],
+  "arms": [
+    "SC",
+    "PG",
+    "NO_VAR_DIRECT",
+    "VAR_AR_VCR",
+    "GENERIC_REVISION",
+    "CRITIQUE_REWRITE"
+  ],
+  "locomo_judge_model": "gpt-5.2",
+  "longmemeval_judge_model": "gpt-5.2",
+  "judge_max_output_tokens": 512,
+  "upstream_policy": "frozen_same_reader_SC_PG_or_new_BM25_sessions_RSR_LR_SC_PG",
+  "new_data_retrieval": {
+    "policy": "deterministic_session_bm25",
+    "seed_sessions": 5,
+    "neighbor_radius": 1,
+    "max_evidence_characters": 240000,
+    "review_evidence": "all arms receive the same frozen bounded source-session pool"
+  },
+  "inference_fields": [
+    "case_id",
+    "group_id",
+    "question",
+    "question_date",
+    "conversation",
+    "upstream"
+  ],
+  "abstention_answers": [
+    "None",
+    "No information available"
+  ],
+  "freshness_policy": "Exclude previously used questions and source sessions; candidates remain distinct from confirmed prospectively frozen test data.",
+  "budget_definition": "Equal additional Reader call caps and per-call output-token caps. Actual prompt, completion and reasoning tokens and latency must be reported; caps do not imply equal consumed tokens.",
+  "selection_policy": "Case order is a deterministic hash of case_id; no scores or reference labels select the order.",
+  "primary_comparisons": [
+    "NO_VAR_DIRECT vs SC",
+    "NO_VAR_DIRECT vs PG",
+    "NO_VAR_DIRECT vs VAR_AR_VCR",
+    "NO_VAR_DIRECT vs GENERIC_REVISION",
+    "NO_VAR_DIRECT vs CRITIQUE_REWRITE"
+  ],
+  "secondary_reader": "gpt-5.2",
+  "notes": "Selected revision is locked before external benchmark answers are generated. All SC/PG, AR, proposals and comparators are newly generated from the same source pool. No historical model-response replay. The two generic baselines are explicit controls, not official reproductions of published systems. Keep development, locally new external, and researcher-attested fresh claims distinct.",
+  "judge_reasoning_effort": "none",
+  "judge_response_model": "gpt-5.2-2025-12-11",
+  "gateway_probe_artifact": "artifacts/evimem_gateway_probe_20261105_network.json",
+  "study": "selected_revision_confirmation_v1",
+  "selected_revision": {
+    "name": "NO_VAR_DIRECT",
+    "entrypoint": "agents_memory.evimem_selected_revision.run_selected_revision",
+    "selection_record": "experiments/evimem_final_revision_20261109.json",
+    "selection_record_sha256": "6bf832b7bc2087ad51128e6bf0da8677c55eaed5b57aed1abd788dc10856186a",
+    "policy": "PG -> independently verified AR -> source/format-valid direct EDIT",
+    "scope": "Reader, retrieval, evidence pool and call caps shared with all comparators"
+  }
+}

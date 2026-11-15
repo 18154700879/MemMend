@@ -1,0 +1,33 @@
+# Secrets and local settings
+.env
+.env.*
+!.env.example
+*credentials*.json
+*secret*.json
+keys_pool/
+.aws/
+.ssh/
+.codex/
+.agents/
+
+# Environments, generated state, and large binaries
+.venv*/
+__pycache__/
+*.py[cod]
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+*.egg-info/
+node_modules/
+.DS_Store
+*.log
+*.db
+*.sqlite*
+*.parquet
+*.bin
+*.safetensors
+*.tar.gz
+*.zip
+
+# Historical source under data/ is intentionally tracked by the source manifest.
+# Raw run data remains ignored by each subproject's original .gitignore.

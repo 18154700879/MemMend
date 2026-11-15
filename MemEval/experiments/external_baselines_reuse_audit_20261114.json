@@ -1,0 +1,952 @@
+{
+  "schema_version": 1,
+  "audit_date": "2026-11-14",
+  "workspace": "/Users/ss/projects_0915/MemEval",
+  "scope": "Read-only historical reuse/protocol audit; writes restricted to this JSON and its Markdown companion; no model calls.",
+  "new_model_calls": 0,
+  "status": "PASS_WITH_EXPLICIT_REUSE_CONDITIONS",
+  "core_verification": {
+    "status": "PASS",
+    "run_identity_sha256": "3a0c24519fced387decaa4b6182dab10f927490a910a4309a9f393fede3e8180",
+    "files": {
+      "data/locomo10.json": {
+        "sha256": "79fa87e90f04081343b8c8debecb80a9a6842b76a7aa537dc9fdf651ea698ff4",
+        "bytes": 2805274
+      },
+      "data/evimem_direct_validation_20261109/locomo_full1986/manifest.json": {
+        "sha256": "5c8af7a9a4ad4ad7426cd29dd8a8770dab83a3dbf8a0b7c5722d362115b92f97",
+        "bytes": 2316
+      },
+      "data/evimem_direct_validation_20261109/locomo_full1986/inputs.jsonl": {
+        "sha256": "8e76d0819431c87419e6e56e222d9570a1967970c07b6fb83f536f4c3fd37b5a",
+        "bytes": 256107796
+      },
+      "data/evimem_direct_validation_20261109/locomo_full1986/targets.jsonl": {
+        "sha256": "0d0cb67d2dea14d128af6ee0c2d9bbd2ed0fdf1ee1cb414168ce90b00df96421",
+        "bytes": 368277
+      },
+      "data/evimem_direct_runs/sol_20261109_locomo1986/evaluation/manifest.json": {
+        "sha256": "7a581b718859909ec157ef371eb821206b1505d05de5130fb13923e1a9edcef8",
+        "bytes": 144969
+      },
+      "data/evimem_direct_runs/sol_20261109_locomo1986/evaluation/results.jsonl": {
+        "sha256": "4355f0965257b52e8b73647758abd66a547220d659c5962b0638ca9ab579f77e",
+        "bytes": 111856492
+      },
+      "data/evimem_direct_runs/sol_20261109_locomo1986/evaluation/scores.jsonl": {
+        "sha256": "e19165f84652de3c7460311f34615f92a8fd5be3f0e8aa462680be692e2f95cb",
+        "bytes": 19958544
+      }
+    },
+    "raw_cohort": {
+      "conversations": [
+        {
+          "sample_id": "conv-26",
+          "group_id": "group_951518d811c66650bf0689de",
+          "questions": 199,
+          "sessions": 19,
+          "turns": 419,
+          "raw_conversation_sha256": "7cb7d39f6d4dc739494c345a821cb82c87a13e9e4020da8482831cc526e8c552",
+          "clean_conversation_sha256": "66928c6af94db18992968c88cfaaa1387f7bf21d64c46b2a81f28ba59f62fd8b",
+          "original_qa_rows_sha256": "b14fb6bd10641badd9899ca07e2d03aa39c591422b3d3d26300ceab1d9c20d70"
+        },
+        {
+          "sample_id": "conv-30",
+          "group_id": "group_b10c4c71638b14205697b089",
+          "questions": 105,
+          "sessions": 19,
+          "turns": 369,
+          "raw_conversation_sha256": "cf7ec6e2066ab5c5444bdae8635ff372326f08c253ba2238fc42b7354e06db6d",
+          "clean_conversation_sha256": "77bb6fc04c521e723978924226686f599e9c0545f6508846db1175b305984fb8",
+          "original_qa_rows_sha256": "60670e3ee2389a25968f2eac303f3878041b10a759f62bf8e8f307529819b5ae"
+        },
+        {
+          "sample_id": "conv-41",
+          "group_id": "group_548638d6a2b16109201852e0",
+          "questions": 193,
+          "sessions": 32,
+          "turns": 663,
+          "raw_conversation_sha256": "8a9df4cc16c8f562c6cdcc912d5b5e71b01ecb9488ace05ae26966b1d911e960",
+          "clean_conversation_sha256": "80ab1edc7dd931999e05ab404a06aa405d7e7f576725342a91ecdf8f9e0dddd1",
+          "original_qa_rows_sha256": "e2dc51ab35dfdb4a5192edc26ed7d9382d3cd073c9d51aa3c11eb1985068705b"
+        },
+        {
+          "sample_id": "conv-42",
+          "group_id": "group_fc873b9786ede747391bd6a3",
+          "questions": 260,
+          "sessions": 29,
+          "turns": 629,
+          "raw_conversation_sha256": "bea8fed0cefd4b64bbfce5133d2dc31bb2750b4fd7d9861911ef9da21791b771",
+          "clean_conversation_sha256": "342908ddd139b1732c2b4eff0c17d31f2080ce611ef96ea8c0d3f5567114c40f",
+          "original_qa_rows_sha256": "54009090ac0ed0d493748ab813964927b2bdea1fdcb6402fc2a17e8b9e5bd0ea"
+        },
+        {
+          "sample_id": "conv-43",
+          "group_id": "group_3db78bdb9f122bca4065ba88",
+          "questions": 242,
+          "sessions": 29,
+          "turns": 680,
+          "raw_conversation_sha256": "abbb0c5a031d22803f43bd8ca7c91cceeef2c9728dca959d1bbc35cf975e7674",
+          "clean_conversation_sha256": "d571b77dadc47e953fa5d5e1033704d2c7a66eb5d5ddd73d5085dfbbce529a6d",
+          "original_qa_rows_sha256": "802bc1086a25f501d3e48a7f4a1e738d7c13cccf65166f399b97b73652fdfb14"
+        },
+        {
+          "sample_id": "conv-44",
+          "group_id": "group_c7c76e7a7e010b3526078018",
+          "questions": 158,
+          "sessions": 28,
+          "turns": 675,
+          "raw_conversation_sha256": "0b38a3f988b78ce46c4f6a41c7953df1ecafdc91a145f3b0308d4f4156488dd8",
+          "clean_conversation_sha256": "30aaef76a25eedc64eb2e32c48949272871fc3a857ab1ce7b91505d5c34ebb67",
+          "original_qa_rows_sha256": "3ceb37f151d1f7efef82df91e2e203d10dc6eee7c0b0d037b607e9d267a775a7"
+        },
+        {
+          "sample_id": "conv-47",
+          "group_id": "group_b15363c2590cec77c7215c33",
+          "questions": 190,
+          "sessions": 31,
+          "turns": 689,
+          "raw_conversation_sha256": "372ae8bd99c6a372408fa3c2e6057c15c27efa7b9859688b9140abc48b59fcb6",
+          "clean_conversation_sha256": "ba0c8728530eea9079210983d9a991b7c722d8c6037d9565da30f9212d93aa0f",
+          "original_qa_rows_sha256": "bfc941d28e6679d87abea8bc2897f7abe5e5d44168ad852c589a79ff1ff19597"
+        },
+        {
+          "sample_id": "conv-48",
+          "group_id": "group_65cf6a85149b37be28ab9f35",
+          "questions": 239,
+          "sessions": 30,
+          "turns": 681,
+          "raw_conversation_sha256": "2fbb7eeeaa4047bca62333270410a3e6a96a8c2ff42f63b6d43b8daeeb37479e",
+          "clean_conversation_sha256": "119d237b486c2cc3e4b57d1191dda3a9aa6b5382368a12372417d621b1068904",
+          "original_qa_rows_sha256": "8a990a2f3ae5137808ec3ea1b9ae1fc6a59f5fddbdf28f9005f0f837061332ce"
+        },
+        {
+          "sample_id": "conv-49",
+          "group_id": "group_2858a75655c96c4c190ce8a9",
+          "questions": 196,
+          "sessions": 25,
+          "turns": 509,
+          "raw_conversation_sha256": "51dad67d0196d99cb5afc7127c6fbc4028b761312b56bfdc5857761988d0fe6e",
+          "clean_conversation_sha256": "8da03085bdd7d2b171ded7d5cc19f1b42255c5d5d6888d4312519e2a5f8aa3ce",
+          "original_qa_rows_sha256": "5d84bd6236907111b632c4d839f98913a087f227ee7b114ea526ca3dfe5bde34"
+        },
+        {
+          "sample_id": "conv-50",
+          "group_id": "group_e917b18dcf7fad3876cb20ce",
+          "questions": 204,
+          "sessions": 30,
+          "turns": 568,
+          "raw_conversation_sha256": "6adde75bbdb0498acdc5f22ce3440ef83b6ea9c11b913a5f15bbdfb83bcbe7b2",
+          "clean_conversation_sha256": "33694a4bc76068bb5a22c0e156a04d5972f7126aeb1fc1b3ec264296fd1b9f4a",
+          "original_qa_rows_sha256": "16ed8939bcf764959ac011bfec3cfd38dd31f6c84c87a322e1eaa94789956288"
+        }
+      ],
+      "questions": 1986,
+      "groups": 10,
+      "all_current_questions_targets_and_clean_conversations_match_raw": true,
+      "all_upstream_checkpoints_verified": 1986,
+      "review_pool_counts_by_session_count": {
+        "19": 304,
+        "25": 196,
+        "28": 158,
+        "29": 502,
+        "30": 443,
+        "31": 190,
+        "32": 193
+      },
+      "full_conversation_review_pools": 1986,
+      "initial_reader_session_count_range": [
+        6,
+        19
+      ],
+      "category_counts": {
+        "1": 282,
+        "2": 321,
+        "3": 96,
+        "4": 841,
+        "5": 446
+      },
+      "empty_reference_count": 444
+    },
+    "current_results": {
+      "arm_counts": {
+        "CRITIQUE_REWRITE": 1986,
+        "PG": 1986,
+        "SC": 1986,
+        "NO_VAR_DIRECT": 1986,
+        "GENERIC_REVISION": 1986,
+        "DIRECT_NO_BOUNDS": 1986,
+        "VAR_AR_VCR": 1986,
+        "DIRECT_NO_ROUTE": 1986,
+        "DIRECT_NO_AR": 1986
+      },
+      "score_counts": {
+        "CRITIQUE_REWRITE": 1986,
+        "PG": 1986,
+        "SC": 1986,
+        "NO_VAR_DIRECT": 1986,
+        "GENERIC_REVISION": 1986,
+        "DIRECT_NO_BOUNDS": 1986,
+        "VAR_AR_VCR": 1986,
+        "DIRECT_NO_ROUTE": 1986,
+        "DIRECT_NO_AR": 1986
+      },
+      "summaries": {
+        "CRITIQUE_REWRITE": {
+          "n": 1986,
+          "conversation_macro_f1": 0.6197135388006079,
+          "question_mean_judge": 0.8603558241020477,
+          "revision_calls": 5958
+        },
+        "PG": {
+          "n": 1986,
+          "conversation_macro_f1": 0.6339500140881859,
+          "question_mean_judge": 0.8230949983215845,
+          "revision_calls": 0
+        },
+        "SC": {
+          "n": 1986,
+          "conversation_macro_f1": 0.6395875581816176,
+          "question_mean_judge": 0.8353474320241692,
+          "revision_calls": 0
+        },
+        "NO_VAR_DIRECT": {
+          "n": 1986,
+          "conversation_macro_f1": 0.6717056887148904,
+          "question_mean_judge": 0.88351795904666,
+          "revision_calls": 938
+        },
+        "GENERIC_REVISION": {
+          "n": 1986,
+          "conversation_macro_f1": 0.4821899215304201,
+          "question_mean_judge": 0.7771064115474992,
+          "revision_calls": 5958
+        },
+        "DIRECT_NO_BOUNDS": {
+          "n": 1986,
+          "conversation_macro_f1": 0.6682925506495371,
+          "question_mean_judge": 0.8818395434709634,
+          "revision_calls": 937
+        },
+        "VAR_AR_VCR": {
+          "n": 1986,
+          "conversation_macro_f1": 0.6635344831833015,
+          "question_mean_judge": 0.8710976837865055,
+          "revision_calls": 2493
+        },
+        "DIRECT_NO_ROUTE": {
+          "n": 1986,
+          "conversation_macro_f1": 0.6709485907465738,
+          "question_mean_judge": 0.8902316213494461,
+          "revision_calls": 2046
+        },
+        "DIRECT_NO_AR": {
+          "n": 1986,
+          "conversation_macro_f1": 0.6720275943175361,
+          "question_mean_judge": 0.8836858006042296,
+          "revision_calls": 909
+        }
+      },
+      "main_score_checkpoints_verified": 1986,
+      "unique_case_target_answer_judge_keys": 4158,
+      "main_vs_no_ar_changed_answers": 3,
+      "all_answer_hashes_f1_and_judge_prompt_hashes_verified": true,
+      "score_protocol_counts": {
+        "model_called": 14576,
+        "empty_reference_shortcut": 3298
+      },
+      "result_status_counts": {
+        "ok": 17869,
+        "budget_exhausted": 5
+      },
+      "live_frozen_code_mismatches": {
+        "src/agents_memory/evimem_validation_analysis.py": {
+          "frozen": "055d9437d3d49ac5114010a3b66df3b8cc8f728f9258e96cdcd17c10a8371912",
+          "current": "0843ddfb557040edd2d921c6f43805595938f04abffd65cd40dc838946fcaae1"
+        },
+        "scripts/run_evimem_validation.py": {
+          "frozen": "e44420b704f96da3710172763e2b344da5c487e2013d68431832833c2bcd819f",
+          "current": "9c87bf189625441e4395a2985810598898af5c3fcee62ee730daa8af94fc41a0"
+        }
+      }
+    },
+    "example": {
+      "case_id": "case_832e0b8ec7a898e1e4320094",
+      "upstream_path": "MemEval/data/evimem_direct_runs/sol_20261109_locomo1986/evaluation/upstream/case_832e0b8ec7a898e1e4320094.json",
+      "evidence_sha256": "0f4650bdcb7a1b362123554b1271dcef0790397d01b04867fb18b66854adc777"
+    },
+    "judge_prompt_template_sha256": "28144fb2d95289ccf95533a2ef7323c035c373042ebf7013b94c1059781e5d9d"
+  },
+  "propmem_frozen_memory": {
+    "memory": [
+      {
+        "sample_id": "conv-26",
+        "file": "data/official_propmem_matched_20260914/full1986_parallel_embeddings/memory/conv-26.json.gz",
+        "file_sha256": "f91bc7ff933bfe5442fbf699cc6efc2952f1f3dd3d5597323c0839e628e33fd1",
+        "conversation_sha256": "7cb7d39f6d4dc739494c345a821cb82c87a13e9e4020da8482831cc526e8c552",
+        "memory_sha256": "d6817710fda175585795f5be370260fa6154d1e38efc2b4e33a610f2305db92a",
+        "state_keys": [
+          "entity_names",
+          "propositions",
+          "proposition_embeddings",
+          "chunks",
+          "chunk_embeddings",
+          "embedding_cache",
+          "cluster_centroids",
+          "cluster_to_indices"
+        ],
+        "propositions": 741,
+        "chunks": 70,
+        "embedding_cache_entries": 199,
+        "exact_question_key_coverage": 199,
+        "questions": 199,
+        "embedding_dimensions": [
+          1536
+        ],
+        "proposition_fields": [
+          "text",
+          "entity",
+          "date",
+          "session_id",
+          "date_ordinal"
+        ],
+        "chunk_fields": [
+          "text",
+          "start_line",
+          "end_line",
+          "hash"
+        ]
+      },
+      {
+        "sample_id": "conv-30",
+        "file": "data/official_propmem_matched_20260914/full1986_parallel_embeddings/memory/conv-30.json.gz",
+        "file_sha256": "5aab5a866298fcb1fa56cb1862e6943b0c19bef2b66ab30b94051b51b0028040",
+        "conversation_sha256": "cf7ec6e2066ab5c5444bdae8635ff372326f08c253ba2238fc42b7354e06db6d",
+        "memory_sha256": "772d4bab04a30f6abb19be3f1d30d40ffb64bf8de2a9576a9dd842f82172e6ca",
+        "state_keys": [
+          "entity_names",
+          "propositions",
+          "proposition_embeddings",
+          "chunks",
+          "chunk_embeddings",
+          "embedding_cache",
+          "cluster_centroids",
+          "cluster_to_indices"
+        ],
+        "propositions": 677,
+        "chunks": 53,
+        "embedding_cache_entries": 104,
+        "exact_question_key_coverage": 105,
+        "questions": 105,
+        "embedding_dimensions": [
+          1536
+        ],
+        "proposition_fields": [
+          "text",
+          "entity",
+          "date",
+          "session_id",
+          "date_ordinal"
+        ],
+        "chunk_fields": [
+          "text",
+          "start_line",
+          "end_line",
+          "hash"
+        ]
+      },
+      {
+        "sample_id": "conv-41",
+        "file": "data/official_propmem_matched_20260914/full1986_parallel_embeddings/memory/conv-41.json.gz",
+        "file_sha256": "666d2d3585e03c52322db3c9f246398b7f424ae26bf4c7079c5d82e45652ea75",
+        "conversation_sha256": "8a9df4cc16c8f562c6cdcc912d5b5e71b01ecb9488ace05ae26966b1d911e960",
+        "memory_sha256": "3a46e18adb6208115983508ccb4cb11d6109112c0b1c4bad6f48452a3f176675",
+        "state_keys": [
+          "entity_names",
+          "propositions",
+          "proposition_embeddings",
+          "chunks",
+          "chunk_embeddings",
+          "embedding_cache",
+          "cluster_centroids",
+          "cluster_to_indices"
+        ],
+        "propositions": 1187,
+        "chunks": 106,
+        "embedding_cache_entries": 193,
+        "exact_question_key_coverage": 193,
+        "questions": 193,
+        "embedding_dimensions": [
+          1536
+        ],
+        "proposition_fields": [
+          "text",
+          "entity",
+          "date",
+          "session_id",
+          "date_ordinal"
+        ],
+        "chunk_fields": [
+          "text",
+          "start_line",
+          "end_line",
+          "hash"
+        ]
+      },
+      {
+        "sample_id": "conv-42",
+        "file": "data/official_propmem_matched_20260914/full1986_parallel_embeddings/memory/conv-42.json.gz",
+        "file_sha256": "c90519adfb7fa6a73085dd30e641fb524ac40197813079877bb6ce3ebe647aac",
+        "conversation_sha256": "bea8fed0cefd4b64bbfce5133d2dc31bb2750b4fd7d9861911ef9da21791b771",
+        "memory_sha256": "0dd70ba7f2abfbe3d4d51881c09bdfec0804b9679d14c2552960fec4d0da0347",
+        "state_keys": [
+          "entity_names",
+          "propositions",
+          "proposition_embeddings",
+          "chunks",
+          "chunk_embeddings",
+          "embedding_cache",
+          "cluster_centroids",
+          "cluster_to_indices"
+        ],
+        "propositions": 1008,
+        "chunks": 89,
+        "embedding_cache_entries": 260,
+        "exact_question_key_coverage": 260,
+        "questions": 260,
+        "embedding_dimensions": [
+          1536
+        ],
+        "proposition_fields": [
+          "text",
+          "entity",
+          "date",
+          "session_id",
+          "date_ordinal"
+        ],
+        "chunk_fields": [
+          "text",
+          "start_line",
+          "end_line",
+          "hash"
+        ]
+      },
+      {
+        "sample_id": "conv-43",
+        "file": "data/official_propmem_matched_20260914/full1986_parallel_embeddings/memory/conv-43.json.gz",
+        "file_sha256": "009e2431f89b696a3b92397254366e998f28c73065489201472204eb6064274f",
+        "conversation_sha256": "abbb0c5a031d22803f43bd8ca7c91cceeef2c9728dca959d1bbc35cf975e7674",
+        "memory_sha256": "8a4fe48bcdf00d1c017f6445319cfa600e7d4ff04c60d3dfd667177896199d0b",
+        "state_keys": [
+          "entity_names",
+          "propositions",
+          "proposition_embeddings",
+          "chunks",
+          "chunk_embeddings",
+          "embedding_cache",
+          "cluster_centroids",
+          "cluster_to_indices"
+        ],
+        "propositions": 1238,
+        "chunks": 105,
+        "embedding_cache_entries": 242,
+        "exact_question_key_coverage": 242,
+        "questions": 242,
+        "embedding_dimensions": [
+          1536
+        ],
+        "proposition_fields": [
+          "text",
+          "entity",
+          "date",
+          "session_id",
+          "date_ordinal"
+        ],
+        "chunk_fields": [
+          "text",
+          "start_line",
+          "end_line",
+          "hash"
+        ]
+      },
+      {
+        "sample_id": "conv-44",
+        "file": "data/official_propmem_matched_20260914/full1986_parallel_embeddings/memory/conv-44.json.gz",
+        "file_sha256": "ad5c539af5b9ea75f7924402256564e5c03f312539c3b9d0dc81d165f0c630be",
+        "conversation_sha256": "0b38a3f988b78ce46c4f6a41c7953df1ecafdc91a145f3b0308d4f4156488dd8",
+        "memory_sha256": "97cd765a70e9284446b6d4822a5e9b4f43295bd6ded359158cd1b0f847a01b6a",
+        "state_keys": [
+          "entity_names",
+          "propositions",
+          "proposition_embeddings",
+          "chunks",
+          "chunk_embeddings",
+          "embedding_cache",
+          "cluster_centroids",
+          "cluster_to_indices"
+        ],
+        "propositions": 1227,
+        "chunks": 98,
+        "embedding_cache_entries": 158,
+        "exact_question_key_coverage": 158,
+        "questions": 158,
+        "embedding_dimensions": [
+          1536
+        ],
+        "proposition_fields": [
+          "text",
+          "entity",
+          "date",
+          "session_id",
+          "date_ordinal"
+        ],
+        "chunk_fields": [
+          "text",
+          "start_line",
+          "end_line",
+          "hash"
+        ]
+      },
+      {
+        "sample_id": "conv-47",
+        "file": "data/official_propmem_matched_20260914/full1986_parallel_embeddings/memory/conv-47.json.gz",
+        "file_sha256": "6769c68b1631ec9b69d9fbe4bf752585c3081de77c02736ae3e5a86745b76481",
+        "conversation_sha256": "372ae8bd99c6a372408fa3c2e6057c15c27efa7b9859688b9140abc48b59fcb6",
+        "memory_sha256": "039e2967d8c0a868a55e406ea12e2c55dca22a93b5d99c2c4ab4d1114b63d6ce",
+        "state_keys": [
+          "entity_names",
+          "propositions",
+          "proposition_embeddings",
+          "chunks",
+          "chunk_embeddings",
+          "embedding_cache",
+          "cluster_centroids",
+          "cluster_to_indices"
+        ],
+        "propositions": 1164,
+        "chunks": 99,
+        "embedding_cache_entries": 190,
+        "exact_question_key_coverage": 190,
+        "questions": 190,
+        "embedding_dimensions": [
+          1536
+        ],
+        "proposition_fields": [
+          "text",
+          "entity",
+          "date",
+          "session_id",
+          "date_ordinal"
+        ],
+        "chunk_fields": [
+          "text",
+          "start_line",
+          "end_line",
+          "hash"
+        ]
+      },
+      {
+        "sample_id": "conv-48",
+        "file": "data/official_propmem_matched_20260914/full1986_parallel_embeddings/memory/conv-48.json.gz",
+        "file_sha256": "e971020a26d4bc819410a373b27557d44645685a1fd6a4a2a3408dbdeae8b8d4",
+        "conversation_sha256": "2fbb7eeeaa4047bca62333270410a3e6a96a8c2ff42f63b6d43b8daeeb37479e",
+        "memory_sha256": "37502a4e15c0dc9470b138677bbecb89114ac492b968edf580c6c6eb66943364",
+        "state_keys": [
+          "entity_names",
+          "propositions",
+          "proposition_embeddings",
+          "chunks",
+          "chunk_embeddings",
+          "embedding_cache",
+          "cluster_centroids",
+          "cluster_to_indices"
+        ],
+        "propositions": 1055,
+        "chunks": 94,
+        "embedding_cache_entries": 228,
+        "exact_question_key_coverage": 239,
+        "questions": 239,
+        "embedding_dimensions": [
+          1536
+        ],
+        "proposition_fields": [
+          "text",
+          "entity",
+          "date",
+          "session_id",
+          "date_ordinal"
+        ],
+        "chunk_fields": [
+          "text",
+          "start_line",
+          "end_line",
+          "hash"
+        ]
+      },
+      {
+        "sample_id": "conv-49",
+        "file": "data/official_propmem_matched_20260914/full1986_parallel_embeddings/memory/conv-49.json.gz",
+        "file_sha256": "a1c70f7ac1ea8ede50addb80342bc57262b470f185f8a8872a3a327d2391d87a",
+        "conversation_sha256": "51dad67d0196d99cb5afc7127c6fbc4028b761312b56bfdc5857761988d0fe6e",
+        "memory_sha256": "4609415fd31cc0b2aebc2088f56900ac11283e0257eb91931bad04cd837c0160",
+        "state_keys": [
+          "entity_names",
+          "propositions",
+          "proposition_embeddings",
+          "chunks",
+          "chunk_embeddings",
+          "embedding_cache",
+          "cluster_centroids",
+          "cluster_to_indices"
+        ],
+        "propositions": 834,
+        "chunks": 77,
+        "embedding_cache_entries": 196,
+        "exact_question_key_coverage": 196,
+        "questions": 196,
+        "embedding_dimensions": [
+          1536
+        ],
+        "proposition_fields": [
+          "text",
+          "entity",
+          "date",
+          "session_id",
+          "date_ordinal"
+        ],
+        "chunk_fields": [
+          "text",
+          "start_line",
+          "end_line",
+          "hash"
+        ]
+      },
+      {
+        "sample_id": "conv-50",
+        "file": "data/official_propmem_matched_20260914/full1986_parallel_embeddings/memory/conv-50.json.gz",
+        "file_sha256": "4773a8dca618bb415ff45a2abeb2a3506266ccf06b92d0659fa28581f6fbfb92",
+        "conversation_sha256": "6adde75bbdb0498acdc5f22ce3440ef83b6ea9c11b913a5f15bbdfb83bcbe7b2",
+        "memory_sha256": "685a5a4911fc43ff9080a3986da4fd4a502561558190cacbe963c0243f1f42fc",
+        "state_keys": [
+          "entity_names",
+          "propositions",
+          "proposition_embeddings",
+          "chunks",
+          "chunk_embeddings",
+          "embedding_cache",
+          "cluster_centroids",
+          "cluster_to_indices"
+        ],
+        "propositions": 1121,
+        "chunks": 98,
+        "embedding_cache_entries": 204,
+        "exact_question_key_coverage": 204,
+        "questions": 204,
+        "embedding_dimensions": [
+          1536
+        ],
+        "proposition_fields": [
+          "text",
+          "entity",
+          "date",
+          "session_id",
+          "date_ordinal"
+        ],
+        "chunk_fields": [
+          "text",
+          "start_line",
+          "end_line",
+          "hash"
+        ]
+      }
+    ],
+    "api_cache_samples": [
+      {
+        "kind": "chat",
+        "cache_files": 272,
+        "example_path": "data/official_propmem_matched_20260914/full1986_parallel_embeddings/ingestion_api_cache/chat/dcaf5dcb04f9b114da28cd18ccad0750559d3179d0eabe391068b9d652cfa332.json.gz",
+        "envelope_keys": [
+          "request",
+          "response"
+        ],
+        "request_keys": [
+          "model",
+          "messages",
+          "response_format",
+          "max_tokens",
+          "temperature"
+        ],
+        "model": "gpt-4.1-mini",
+        "response_model": "gpt-4.1-mini-2025-04-14",
+        "effective_options": {
+          "model": "gpt-4.1-mini",
+          "response_format": {
+            "type": "json_object"
+          },
+          "max_tokens": 8192,
+          "temperature": 0.1
+        },
+        "payload_key_matches_file": true,
+        "response_keys": [
+          "id",
+          "choices",
+          "created",
+          "model",
+          "object",
+          "moderation",
+          "service_tier",
+          "system_fingerprint",
+          "usage",
+          "content",
+          "lastOne"
+        ]
+      },
+      {
+        "kind": "embeddings",
+        "cache_files": 452,
+        "example_path": "data/official_propmem_matched_20260914/full1986_parallel_embeddings/ingestion_api_cache/embeddings/829c38e8945710f44054add6a0fe4bdcf03c94713872f8b5a52017cdfef1d8ac.json.gz",
+        "envelope_keys": [
+          "request",
+          "response"
+        ],
+        "request_keys": [
+          "model",
+          "input"
+        ],
+        "model": "text-embedding-3-small",
+        "response_model": "text-embedding-3-small",
+        "effective_options": {
+          "model": "text-embedding-3-small"
+        },
+        "payload_key_matches_file": true,
+        "response_keys": [
+          "data",
+          "model",
+          "object",
+          "usage"
+        ]
+      }
+    ],
+    "extraction_cache_count": 272,
+    "extraction_models": {
+      "gpt-4.1-mini-2025-04-14": 272
+    },
+    "extraction_usage": {
+      "prompt_tokens": 267067,
+      "completion_tokens": 322590,
+      "total_tokens": 589657
+    },
+    "system_fingerprints": {
+      "None": 272
+    },
+    "extraction_cache_index_sha256": "e1b1d0e19ebbbd38d571f780bc7b06158e2dc74faacb5247b3a84c14d552ef0a",
+    "official_source_sha256": "833301aca3e35bb6783be94cdbb83adc7df01d2540e32d22bfbbf8d075989e3d",
+    "manifest_sha256": "73d387086a6573af03c887074842468ca5cad37c540cb7d34d3ed5fddc63c351",
+    "numeric_verification_sha256": "9172b5c2fc681eef548a513bd91af55943b1e4f1ceac584454aabbfa1133090e",
+    "full_metric_summary_sha256": "a3929d357d2a27632540c5c16676350a4f5de0dbce3ced9e515fe481ea7b3ec2",
+    "total_unique_question_embeddings": 1974,
+    "total_question_coverage": 1986,
+    "total_propositions": 10252,
+    "total_chunks": 889,
+    "session_name_mapping": "All 10 original session_N sequences equal cleaned ordinal sequences; turn dia_id is still reconstructed by clean_conversation and must not be inferred from proposition text."
+  },
+  "reusable_artifacts": [
+    {
+      "kind": "raw_source_and_targets",
+      "eligible": true,
+      "path": "data/locomo10.json",
+      "condition": "All 10 cleaned conversations and all 1986 current questions/category/reference/native IDs checked. Generation receives only allowlisted inference fields; targets are opened only by scorer."
+    },
+    {
+      "kind": "current_evimem_reference_row",
+      "eligible": true,
+      "path": "data/evimem_direct_runs/sol_20261109_locomo1986/evaluation/results.jsonl",
+      "arm": "NO_VAR_DIRECT",
+      "condition": "Reuse as the recorded EviMem full1986 result with its original upstream pipeline, evidence and costs. It is not an external-system answer or a new independent replication."
+    },
+    {
+      "kind": "current_evimem_SC_PG_candidates",
+      "eligible": "within_original_pipeline_only",
+      "path": "data/evimem_direct_runs/sol_20261109_locomo1986/evaluation/upstream/<case_id>.json",
+      "fields": [
+        "value.SC",
+        "value.PG",
+        "value.stages",
+        "value.selected_session_ids",
+        "value.review_session_ids",
+        "value.diagnostics.review_pool"
+      ],
+      "condition": "Envelope run/input/value hashes must match. Never substitute these candidates for Mem0/SimpleMem/PropMem answers."
+    },
+    {
+      "kind": "current_judge_values",
+      "eligible": "exact_match_only",
+      "path": "data/evimem_direct_runs/sol_20261109_locomo1986/evaluation/score_checkpoints/<key>.json",
+      "condition": "Same case, exact question, target, exact answer, benchmark, rubric bytes, Judge requested/response snapshot, none reasoning, 512 cap and output rules; validate old run envelope and value hash. Preserve imported provenance and original logical cost; do not copy a run-bound checkpoint into a different run namespace."
+    },
+    {
+      "kind": "propmem_frozen_memory_and_vectors",
+      "eligible": "frozen_ingestion_protocol_only",
+      "path": "data/official_propmem_matched_20260914/full1986_parallel_embeddings/memory/<sample_id>.json.gz",
+      "condition": "Keep original GPT-4.1-mini extraction snapshot, prompts, source data, embedding model, vector dimensions, memory order and clustering. Reader can change to Sol if explicitly described as new-Reader evaluation over frozen original memory."
+    },
+    {
+      "kind": "propmem_query_embeddings",
+      "eligible": "exact_model_options_and_input_only",
+      "path": "data/official_propmem_matched_20260914/full1986_parallel_embeddings/memory/<sample_id>.json.gz",
+      "fields": [
+        "state.embedding_cache"
+      ],
+      "condition": "1974 exact per-conversation question strings cover all 1986 questions. Require text-embedding-3-small, dimension 1536 and unchanged query preprocessing/options. Changing Reader alone does not invalidate these vectors."
+    },
+    {
+      "kind": "old_propmem_reader_answers",
+      "eligible": false,
+      "path": "data/official_propmem_matched_20260914/full1986_parallel_embeddings/questions",
+      "reason": "These are GPT-4.1-mini answers with max_tokens=500 and temperature=0.1, not current Sol answers."
+    },
+    {
+      "kind": "old_propmem_judge_values",
+      "eligible": "not_certified_for_direct_import_by_this_audit",
+      "reason": "Same nominal Judge model alone is insufficient; exact answer/prompt/snapshot/rules must be proved. Prefer the certified current scoring cache and newly score unmatched answers."
+    }
+  ],
+  "external_pair_protocol": {
+    "arms": [
+      "native_system",
+      "native_system_plus_evimem_no_AR"
+    ],
+    "candidate": "One frozen answer generated by each external system; both arms consume its exact bytes.",
+    "editor_previous_answer": "Set previous=candidate. Do not pass EviMem SC/PG or an independently restored answer.",
+    "source_pool": "Freeze the exact accessible original-evidence packet before the arm split. Persist ordered source coordinates, speaker/date/text bytes and serialized hash. No reference answers, categories, QA evidence annotations, or answer-selected sources enter retrieval/editor.",
+    "evidence_scope_caution": "The current EviMem review pool is full-conversation text for every case, whereas its initial Reader context is smaller. Do not silently assign that broader pool to an external pair whose declared accessible evidence is only retrieved records; declare/hold source access fixed and retain a control with the same source packet when testing editing alone.",
+    "source_coordinate_mapping": "PropMem propositions have original session_id; chunks have original markdown start_line/end_line/hash only. Neither supplies an exact supporting turn by itself. Use a deterministic source index and validate quoted/linked original records; do not treat proposition text as verbatim original evidence.",
+    "original_observation_visibility": "clean_conversation retains blip_caption/img_url/query fields, but build_system and _serialize_raw_sessions used by the current conversational editor serialize text/speaker/date/turn/dia_id only. Freeze this visibility rule or explicitly register a changed adapter.",
+    "editor_rules": {
+      "VAR": false,
+      "AR": false,
+      "semantic_post_edit_verifier": false,
+      "selective_routing": true,
+      "source_and_edit_checks": true,
+      "issue_added_word_bounds": true,
+      "max_edit_attempts": 2,
+      "reader_model": "gpt-5.6-sol",
+      "reader_response_model": "gpt-5.6-sol-2026-07-09",
+      "reasoning_effort": "low",
+      "max_output_tokens": 2400
+    },
+    "metrics": {
+      "f1": "word-set F1, equal-weight mean over 10 conversation means",
+      "judge": "question-average binary accuracy/relevance/completeness; report mean of the three",
+      "judge_model": "gpt-5.2",
+      "judge_response_model": "gpt-5.2-2025-12-11",
+      "reasoning_effort": "none",
+      "max_output_tokens": 512,
+      "empty_reference_rule": "Existing evaluation._is_refusal shortcut; 444 empty references among 446 category-5 cases",
+      "bootstrap": "paired whole-conversation resampling on identical cases"
+    },
+    "costs": "Report retained ingestion/retrieval/Reader logical costs separately from incremental editing; cache reuse saves new physical calls but does not make historical ingestion zero. Judge and embedding accounting should be explicitly separate. Missing latency/usage is unknown, not zero."
+  },
+  "required_fingerprints": {
+    "data": [
+      "raw file SHA256",
+      "clean conversation canonical hash",
+      "ordered case IDs",
+      "exact question hash",
+      "source coordinate map",
+      "target bundle SHA256 on scorer side"
+    ],
+    "memory": [
+      "official source commit and file SHA256",
+      "dependency function/code hashes",
+      "extraction exact request and response hashes/model snapshot",
+      "memory state hash and order",
+      "embedding model/options/dimension/input text",
+      "cluster/vector hashes"
+    ],
+    "reader": [
+      "system/version/adapter hash",
+      "retrieval configuration and ordered retrieved source IDs",
+      "full effective prompt hash",
+      "requested and response model snapshots",
+      "reasoning/temperature/output cap/output schema",
+      "candidate answer content_hash"
+    ],
+    "editor": [
+      "candidate and previous answer content_hash",
+      "ordered accessible original evidence content_hash",
+      "entity names",
+      "policy/routing/guard hashes",
+      "effective request fingerprint",
+      "model snapshot/settings",
+      "attempt cap and full stage outcome"
+    ],
+    "judge": [
+      "exact case/question/target/answer",
+      "benchmark and rubric-template/prompt SHA256",
+      "Judge requested and response model snapshot",
+      "reasoning/max-output/output parser/empty-reference rule",
+      "source checkpoint and value hash"
+    ],
+    "reuse_import": [
+      "old file path and SHA256",
+      "old run identity",
+      "old result/checkpoint value hash",
+      "new run identity",
+      "reuse reason and validated field equality",
+      "logical-vs-new-physical cost attribution"
+    ]
+  },
+  "apis": {
+    "behavior": {
+      "path": "src/agents_memory/propmem_profiles.py:11",
+      "symbol": "CompletionBehavior",
+      "example": "CompletionBehavior(2400, True, None, retry_delays=(0,), require_json_answer=True)"
+    },
+    "source_builder": {
+      "path": "src/agents_memory/evimem_validation_upstream.py:34",
+      "symbol": "build_system(conversation, behavior)",
+      "note": "Builds original-record RawSessions without ingestion; restrict raw_sessions to the pre-frozen accessible packet."
+    },
+    "editor_direct": {
+      "path": "src/agents_memory/sol_improvement.py:68",
+      "symbol": "run_vcr(system, question, candidate, previous, client, model, behavior, *, verify_edit=False, apply_route=True, enforce_edit_addition_limits=True)",
+      "note": "Set previous=candidate. Use bounded transport and enforce <=2 EDIT requests. No AR/VAR."
+    },
+    "editor_wrapped": {
+      "path": "src/agents_memory/evimem_direct_ablation.py:93",
+      "symbol": "run_direct_ablation_arms(..., arms=('DIRECT_NO_AR',), max_calls_per_arm=3, max_output_tokens=2400, stage_store=...)",
+      "note": "Pass sc_answer=candidate and pg_answer=candidate. Wrapper requires legacy budget 3 but skips AR; only 2 calls are available to EDIT. Existing historical DIRECT_NO_AR retained previous SC, so its answer is not automatically reusable for this transferred variant."
+    },
+    "client": {
+      "path": "src/agents_memory/evimem_validation_transport.py:42",
+      "symbol": "make_client('reader'|'evaluator', model, requests_per_minute=100)",
+      "note": "Only actual run code may instantiate; audit did not invoke."
+    },
+    "bound_transport": {
+      "path": "src/agents_memory/evimem_validation_transport.py:106",
+      "symbol": "bound_client(base, new_output_dir, new_identity_sha, case_id, stage, model, reasoning_effort, max_output_tokens, response_model=...)",
+      "note": "Use a new run directory; writes current request/logical/physical traces and enforces snapshot identity."
+    },
+    "scorer": {
+      "path": "src/agents_memory/evimem_validation_scoring.py:155",
+      "symbol": "score_answer(question, reference, answer, benchmark='locomo', category=..., native_id=..., client=bound_judge, model='gpt-5.2', max_output_tokens=512)"
+    },
+    "score_cache_key": {
+      "path": "scripts/run_evimem_validation.py:639",
+      "expression": "content_hash([case_id, question, target_row, answer, judge_model, 'locomo'])",
+      "note": "This key alone omits rubric/snapshot settings; old run identity validates those. New cross-run imports must check them explicitly."
+    },
+    "propmem_state_loader": {
+      "path": "scripts/run_propmem_official_matched.py:212",
+      "symbol": "import_memory(system, state, upstream)",
+      "note": "Use frozen official PropMemSystem/Proposition class plus original MemoryChunk data; do not run the old CLI that forces published_concurrent profile."
+    },
+    "propmem_reader": {
+      "path": "data/official_propmem_matched_20260914/full1986_parallel_embeddings/official_propmem.py:1123",
+      "symbol": "PropMemSystem.answer_question(question, llm_client, llm_model)",
+      "note": "Its internal request specifies 500 tokens/temperature 0.1; bound current transport must normalize to Sol low/2400. Native function catches API errors and returns empty answer, so wrapper must surface recorded transport/parser failures, not award refusal credit."
+    }
+  }
+}
+

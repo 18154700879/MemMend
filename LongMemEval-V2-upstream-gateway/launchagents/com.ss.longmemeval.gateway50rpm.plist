@@ -1,0 +1,25 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
+<plist version="1.0">
+<dict>
+    <key>Label</key>
+    <string>com.ss.longmemeval.gateway50rpm</string>
+    <key>ProgramArguments</key>
+    <array>
+        <string>/bin/bash</string>
+        <string>/Users/ss/projects_0915/LongMemEval-V2-upstream-gateway/run_gateway_50rpm_continuous.sh</string>
+    </array>
+    <key>WorkingDirectory</key>
+    <string>/Users/ss/projects_0915/LongMemEval-V2-upstream-gateway</string>
+    <key>RunAtLoad</key>
+    <true/>
+    <key>KeepAlive</key>
+    <true/>
+    <key>ThrottleInterval</key>
+    <integer>10</integer>
+    <key>StandardOutPath</key>
+    <string>/Users/ss/projects_0915/LongMemEval-V2-upstream-gateway/runs/gateway_50rpm_launch.log</string>
+    <key>StandardErrorPath</key>
+    <string>/Users/ss/projects_0915/LongMemEval-V2-upstream-gateway/runs/gateway_50rpm_launch.err.log</string>
+</dict>
+</plist>

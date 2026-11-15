@@ -1,0 +1,72 @@
+{
+  "schema_version": 1,
+  "study": "evimem_gate_sensitivity_fixed_outputs_20261115",
+  "declared_date": "2026-11-15",
+  "design_status": "fixed_before_this_sensitivity_analysis",
+  "execution": "Prepare and test now; the root queue invokes run only after the existing external-baseline campaign has finished generation, Judge scoring and analysis. validate performs integrity checks without producing masks, quality estimates or result files.",
+  "source_campaign": "data/evimem_direct_runs/sol_20261109_locomo1986",
+  "source_routing": "artifacts/evimem_routing_fixed_outputs_20261111",
+  "source_run_identity_sha256": "3a0c24519fced387decaa4b6182dab10f927490a910a4309a9f393fede3e8180",
+  "source_pins": {
+    "summary.json": "9c063ff103b93509704100b45e0181927dee4eb4e8563d2c441606e88e36bbb9",
+    "preparation.json": "cae4de4ccc1036d2cddb82dafee876b90f5c8635e1783e3cb0a7a6510fe448dd",
+    "prepare_evaluator_snapshot.py": "c9d180b401cd11662954cd946adcd0886e69fbd5459b7b23dca2ccb3153514bf"
+  },
+  "router_code_sha256": {
+    "src/agents_memory/sol_improvement.py": "e5ac80443bc4475c12092d8e77346a406ba6139042a70ac0211ed615dac8a3dc",
+    "src/agents_memory/propmem_premise.py": "4ae983069ec087f5dfbe75e13d120fbfc4bd915d3f2c0545ee05226dc6967872",
+    "src/agents_memory/propmem_targeted.py": "0a72dbf4814c91c450d8eab7162aab8e570d7cfe9ffb5c3d5b298f1bd0fc7bc4"
+  },
+  "population": {
+    "questions": 1986,
+    "conversation_groups": 10,
+    "selection": "All cases in the immutable completed direct-revision cohort, in its original manifest order; no exclusions or quality-selected subgroups.",
+    "exposure": "Previously exposed LoCoMo development conversations; the earlier study outcomes were already known when this sensitivity design was fixed."
+  },
+  "policies": [
+    {"policy_id": "G20", "family": "registered_main", "threshold": 20, "omit": null},
+    {"policy_id": "NO_ABSTENTION", "family": "leave_one_branch_out", "threshold": 20, "omit": "abstention"},
+    {"policy_id": "NO_LIST", "family": "leave_one_branch_out", "threshold": 20, "omit": "list"},
+    {"policy_id": "NO_LENGTH", "family": "leave_one_branch_out", "threshold": 20, "omit": "length"},
+    {"policy_id": "G10", "family": "threshold_sensitivity", "threshold": 10, "omit": null},
+    {"policy_id": "G30", "family": "threshold_sensitivity", "threshold": 30, "omit": null},
+    {"policy_id": "G40", "family": "threshold_sensitivity", "threshold": 40, "omit": null},
+    {"policy_id": "AR_ONLY", "family": "reference", "threshold": null, "omit": null},
+    {"policy_id": "ALL_ROUTE", "family": "reference", "threshold": null, "omit": null}
+  ],
+  "routing": {
+    "main": "G20 remains the main policy. Threshold 20 appears exactly once and is not replaced by the best observed configuration.",
+    "definition": "First exclude review_route(question, AR_answer)==explicit_negative_answer. Otherwise select when any enabled branch is true: existing_abstention, question_route(question)==list, len(AR_answer.split())>threshold.",
+    "length": "Strict greater-than on Python whitespace-separated words, not tokenizer tokens or distinct word types.",
+    "branch_deletion": "Remove one OR term only; overlapping surviving terms still admit the case. Preserve explicit-negative protection, candidate, previous SC, evidence, prompt, bounds, all EDIT guards and attempt limits.",
+    "all_route": "Replay original DIRECT_NO_ROUTE: its mask selects all 1986 cases, but its unchanged quality-stage explicit-No protection must retain the candidate with zero EDIT calls. Report selected mask coverage separately from cases with positive EDIT calls.",
+    "skipped_answer": "Exact completed shared AR candidate, never PG when AR changed the answer.",
+    "selection_inputs": "Only question and the exact shared AR answer. Source groups are used for estimation, never routing. Freeze all masks before parsing per-answer score records."
+  },
+  "integrity": {
+    "source": "Verify pinned routing preparation/summary/helper hashes, every bound original source, stage/logical/physical-origin artifact and score checkpoint, and every code hash in the original run identity. No source files are rewritten.",
+    "case": "Bind exact ordered case IDs, question and full inference-input row hashes, group, AR and EDIT checkpoint identity/value hashes, candidate, previous SC, evidence and complete EDIT context fingerprints. Confirm exact main/all-route sharing, unchanged bounded EDIT cap two and AR cap one.",
+    "scoring": "Use only identity-bound existing scores for exact same case/question/reference/answer/rubric/model. Cross-check prepared values against original score checkpoints. Fail on missing or conflicting scores; never issue a model request or substitute zero.",
+    "reference_reproduction": "G20, AR_ONLY and ALL_ROUTE must reproduce all five original fixed-output metrics and all recorded incremental/whole-pipeline costs."
+  },
+  "analysis": {
+    "metrics": ["f1", "judge_accuracy", "judge_relevance", "judge_completeness", "judge_mean"],
+    "estimands": "F1 is equal-weight conversation-macro; all Judge measures are question means. Retain the original refusal scoring shortcut.",
+    "contrasts": "Every policy minus G20 and every policy minus AR_ONLY, paired within case. Include metric estimates, paired intervals and per-case additive contributions for every contrast.",
+    "bootstrap": {"draws": 50000, "seed": 20261115, "unit": "paired whole conversation groups", "interval": "percentile 95%"},
+    "repairs_and_harms": "Report per-metric increases/ties/decreases and answer-change counts against G20 and AR_ONLY. Judge-accuracy 0-to-1 is a reference-score repair and 1-to-0 a harm; F1 changes are lexical-score gains/losses, not independent evidence of factual support.",
+    "overlap": "Retain every protected-No status x abstention/list/length-at-20 membership cell, including empty cells. Report branch memberships, gate additions/removals, changed answers, score contributions and EDIT costs for every policy; OR overlap prevents adding branch deletions as independent causal effects.",
+    "uncertainty_scope": "Post-hoc fixed-output sensitivity on previously exposed data. All intervals are exploratory and unadjusted, conditional on these questions, fixed trajectories and masks. No new generation, independent new-data validation, model-regeneration variability, or threshold-selection correction is implied."
+  },
+  "cost": {
+    "per_case": "Charge shared upstream once plus shared AR once plus saved bounded EDIT work only when selected. Zero-call guards stay zero. Break out upstream, AR, EDIT, AR+EDIT incremental and full-pipeline totals.",
+    "fields": ["calls", "input_tokens", "output_tokens", "reasoning_tokens", "input_plus_output_tokens", "elapsed_seconds"],
+    "interpretation": "Complete successful logical standalone-policy costs; mutually exclusive rows must not be summed as physical requests. Reasoning is included in output tokens. Input+output is not currency; summed durations are not wall-clock latency. Historical failures are not recharged, and their unknown usage is not zero.",
+    "new_model_calls": 0
+  },
+  "outputs": {
+    "directory": "artifacts/evimem_gate_sensitivity_20261115",
+    "files": ["design.json", "validation.json", "inference_cases.jsonl", "masks.jsonl", "case_scores.jsonl", "policy_results.jsonl", "policy_case_contributions.jsonl", "branch_overlap.json", "summary.json", "SUMMARY.md", "artifact_manifest.json"],
+    "overwrite": "run requires a fresh output directory; refuse existing files, frozen campaign/data/artifact destinations and symlink escapes. validate writes no files."
+  }
+}
