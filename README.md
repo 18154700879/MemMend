@@ -66,8 +66,8 @@ as upstream documentation; this page describes the integrated EviMem snapshot.
 ## Experiment status
 
 The external-baseline campaign and the gate-sensitivity analysis are complete.
-The native-answer editing follow-up was still running when this snapshot was
-assembled. It has no final result table in this release.
+The native-answer editing follow-up has complete answers and F1 scores for all
+1,986 LoCoMo questions; Judge evaluation of the edited answers remains incomplete.
 
 The completed full-system comparison on the same 1,986 LoCoMo questions is:
 
@@ -86,8 +86,26 @@ and revision, so this table does not isolate an editing effect or equalize total
 cost. PropMem retains recorded GPT-4.1-mini memory extraction; its native answer
 generation uses the newer Reader. The EviMem row is audited reuse, not a new run.
 
-All completed auxiliary arms and paired differences, including adverse
-differences, are retained in the [external-baseline report](docs/results/external_baselines_20261114.md).
+The native-answer follow-up applies the editing interface to each backend's
+original answers. SP is EviMem selective patching, UP is ungated patching, and SR
+is selective rewriting with the same gate and source records as SP.
+
+| Backend | Native F1 | SP F1 | UP F1 | SR F1 | Editing calls (SP / UP / SR) | SP call reduction vs. UP |
+|---|---:|---:|---:|---:|---:|---:|
+| PropMem | 62.13 | 65.92 | 66.47 | 64.88 | 916 / 1,998 / 910 | 54.15% |
+| Mem0 | 48.14 | 54.58 | 56.58 | 53.72 | 997 / 1,988 / 996 | 49.85% |
+| SimpleMem | 46.95 | 47.37 | 48.12 | 46.95 | 324 / 1,990 / 325 | 83.72% |
+
+SP improves native F1 by 3.79, 6.44, and 0.42 points and exceeds same-gate
+rewriting on all three backends. UP retains higher F1 while using more editing
+calls. These are incremental logical editor calls, excluding native memory
+construction and querying; the reductions do not measure total system cost.
+Some SP/UP calls share cached responses, so call allocations cannot be summed
+as physical API requests. Gains over native answers include rereading original
+source records. The follow-up does not add the upstream full-system EviMem chain.
+
+All completed external-baseline auxiliary arms and paired differences, including
+adverse differences, are retained in the [external-baseline report](docs/results/external_baselines_20261114.md).
 The [gate report](docs/results/gate_sensitivity_20261115.md) preserves all nine
 policies; G20 remains the original main setting. Older dated research notes
 describe their status at the time they were written.

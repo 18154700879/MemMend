@@ -1,5 +1,5 @@
 {
-  "release_date": "2026-11-15",
+  "release_date": "2026-11-16",
   "intended_remote": "https://github.com/18154700879/EviMem",
   "source_manifest_sha256": "17d7c56d5769bc5e31cba77f9ec90f88f158ec16bb68f04de244d6dbd1bd899b",
   "research_source_files": 3985,
@@ -26,8 +26,8 @@
     },
     {
       "path": "README.md",
-      "size_bytes": 6374,
-      "sha256": "3fdd0b06c2276d65bf966cc2403a32653ccd99ba3d9162c21de53c89cec3c863"
+      "size_bytes": 7553,
+      "sha256": "7e6b4f54ed38bafbd0b00048a08c801b36707a57512e2358b5fea6951ed99752"
     },
     {
       "path": "SOURCE_MANIFEST.json",
@@ -71,7 +71,9 @@
   "experiment_status": {
     "external_baselines": "complete",
     "gate_sensitivity": "complete; fixed-output analysis",
-    "native_answer_editor": "running at snapshot assembly; no final scores included"
+    "native_answer_editor": "complete answers and F1 on 1,986 questions for all arms and all three backends; edited-answer Judge evaluation remains incomplete"
   },
-  "distribution_scope": "Complete research code snapshot with summarized completed results; benchmark datasets, raw model outputs, credentials, installed dependencies and manuscript excluded."
+  "distribution_scope": "Complete research code snapshot with summarized completed results; benchmark datasets, raw model outputs, credentials, installed dependencies and manuscript excluded.",
+  "source_snapshot_date": "2026-11-15",
+  "documentation_update": "README includes completed native-answer editing F1 and logical call counts; research source unchanged."
 }
