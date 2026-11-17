@@ -1,5 +1,8 @@
 # External baselines: saved-run analysis
 
+Display name updated to MemMend. The frozen arm ID `source_evimem` is retained
+to match the recorded runs; only the project display name changed.
+
 Status: **complete**. Declared cohort: 1,986 questions per system, 10 conversations.
 
 F1 is conversation-macro. Judge averages three binary dimensions per question. Values are percentages; deltas and confidence limits are percentage points. Missing work is excluded and shown in the counts.
@@ -39,7 +42,7 @@ Paired contrasts use only cases scored in both arms. With fewer than two convers
 | simplemem | source_reader − native | 1986 / 10 | +4.01 [+1.97, +6.03] | +7.69 [+6.36, +9.23] |
 | simplemem | source_evimem − native | 1986 / 10 | +4.79 [+3.04, +6.67] | +8.96 [+7.79, +10.30] |
 
-Native-to-source comparisons also change the representation and Reader. Source Reader versus source EviMem uses identical expanded evidence. Bootstrap intervals describe conversation sampling, not independent model reruns.
+Native-to-source comparisons also change the representation and Reader. Source Reader versus source MemMend uses identical expanded evidence. Bootstrap intervals describe conversation sampling, not independent model reruns.
 
 New physical attempts: **55,108**; completed 53,103, errors 1,994, in flight 11. Known input/output/reasoning tokens: 291,968,499/5,124,153/965,106. Unknown usage on 2,003 attempts makes these lower bounds.
 
@@ -47,4 +50,4 @@ Logical invocations: 55,031; unique valid successes: 53,103; invalidated success
 
 Frozen PropMem ingestion, recorded separately: 272 successful GPT-4.1-mini extraction cache records; 267,067 input and 322,590 output tokens. This is the full frozen cohort's retained cache cost. Historical retries and embedding token costs are not certified; new reuse ingestion calls are zero.
 
-Recorded original EviMem reference: **67.17 F1 / 88.35 Judge**, 1,986 questions. Its original retrieval, upstream candidates, and review access differ from these external-source arms. It is excluded from the matched contrasts and is not a new run.
+Recorded original MemMend reference: **67.17 F1 / 88.35 Judge**, 1,986 questions. Its original retrieval, upstream candidates, and review access differ from these external-source arms. It is excluded from the matched contrasts and is not a new run.

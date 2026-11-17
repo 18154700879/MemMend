@@ -1,6 +1,6 @@
 {
   "release_date": "2026-11-16",
-  "intended_remote": "https://github.com/18154700879/EviMem",
+  "intended_remote": "https://github.com/18154700879/MemMend",
   "source_manifest_sha256": "17d7c56d5769bc5e31cba77f9ec90f88f158ec16bb68f04de244d6dbd1bd899b",
   "research_source_files": 3985,
   "source_components": {
@@ -26,8 +26,8 @@
     },
     {
       "path": "README.md",
-      "size_bytes": 7553,
-      "sha256": "7e6b4f54ed38bafbd0b00048a08c801b36707a57512e2358b5fea6951ed99752"
+      "size_bytes": 8011,
+      "sha256": "8a5afe7329ca8fd48e3f39e0847495417a340b24b0cd8c8246f602cabeb6d4f9"
     },
     {
       "path": "SOURCE_MANIFEST.json",
@@ -41,13 +41,13 @@
     },
     {
       "path": "docs/RUNNING.md",
-      "size_bytes": 5224,
-      "sha256": "af4886702beee5a94c3ab260500303d2479920cc1d63cf32bf24202f720d0e75"
+      "size_bytes": 5522,
+      "sha256": "26634e480a29dd7a28b0728591993ed34e4695d3f61408411b3db2e26cbbb2c9"
     },
     {
       "path": "docs/results/external_baselines_20261114.md",
-      "size_bytes": 4063,
-      "sha256": "b12528b4ed79c5cfae9613f5c08b953d734c57318c11d1567619f52891b346d5"
+      "size_bytes": 4212,
+      "sha256": "d14bd860afd266797e32da232dbe2e410c664cba2b9092cc2b22343efa7c7978"
     },
     {
       "path": "docs/results/gate_sensitivity_20261115.md",
@@ -75,5 +75,15 @@
   },
   "distribution_scope": "Complete research code snapshot with summarized completed results; benchmark datasets, raw model outputs, credentials, installed dependencies and manuscript excluded.",
   "source_snapshot_date": "2026-11-15",
-  "documentation_update": "README includes completed native-answer editing F1 and logical call counts; research source unchanged."
+  "documentation_update": "Project renamed to MemMend; README, run guide, result display names, and canonical repository URL updated. Research source, experiment IDs, and numerical results unchanged.",
+  "project_name": "MemMend",
+  "paper_title": "MemMend: A Selective Revision Framework for Memory Question Answering",
+  "name_revision": {
+    "date": "2026-11-17",
+    "previous_name": "EviMem",
+    "previous_commit": "a22af30bfbe58f7e1b7154ffaa6cc76200e72afa",
+    "previous_release_manifest_sha256": "857bb8bae2256b684ee659292141b05bb38d0b691decddc42d0dd7d1d5768bd3",
+    "research_source_unchanged": true,
+    "frozen_identifiers_preserved": true
+  }
 }

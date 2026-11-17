@@ -1,4 +1,9 @@
-# Running the research code
+# Running the MemMend research code
+
+Canonical repository: https://github.com/18154700879/MemMend.
+The commands below intentionally keep the frozen `evimem` module and protocol
+names. The project and paper are named MemMend; renaming those internal
+identifiers would change the recorded execution and source-integrity checks.
 
 ## Environments
 

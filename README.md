@@ -1,8 +1,16 @@
-# EviMem
+# MemMend
 
-**Selective, source-constrained minimal editing for conversational memory question answering.**
+**MemMend: A Selective Revision Framework for Memory Question Answering**
 
-EviMem studies when to revise a memory-based answer and how to make a small,
+Repository: [18154700879/MemMend](https://github.com/18154700879/MemMend).
+
+The project was renamed from its former working name, EviMem. The name
+MemMend combines memory and mend. Experimental module filenames, protocol
+identifiers, and historical source snapshots retain `evimem` to preserve exact
+replay and source hashes. These identifiers refer to MemMend in this archive;
+they do not refer to Li et al.'s separate [EviMem paper](https://arxiv.org/abs/2604.27695).
+
+MemMend studies when to revise a memory-based answer and how to make a small,
 traceable correction. It routes candidates for review, proposes edits tied to
 original source records, and accepts changes only after source-coordinate and
 edit-validity checks. These checks establish provenance and edit legality;
@@ -18,7 +26,7 @@ retained so that later implementations are not confused with earlier runs.
 
 | Directory | Contents |
 |---|---|
-| [`MemEval/`](MemEval/) | Current EviMem implementation and dialogue-memory experiments |
+| [`MemEval/`](MemEval/) | Current MemMend implementation and dialogue-memory experiments |
 | [`MemEval/src/agents_memory/`](MemEval/src/agents_memory/) | Revision policies, routing, patch validation, transport, scoring, and baseline adapters |
 | [`MemEval/scripts/`](MemEval/scripts/) | Experiment runners, queue controllers, audits, and analyses |
 | [`MemEval/experiments/`](MemEval/experiments/) | Frozen designs, model settings, and protocol amendments |
@@ -46,7 +54,7 @@ Start with these files:
 The selected full-system chain uses a shared source-derived candidate, premise
 handling, answer restoration, and selectively routed edits. The native-answer
 adapter is a separate experiment: it starts from each external method's exact
-answer and does not insert the full upstream EviMem chain.
+answer and does not insert the full upstream MemMend chain.
 
 ## Setup
 
@@ -61,7 +69,7 @@ uv run python -c 'from agents_memory.evimem_selected_revision import policy_mani
 See [`docs/RUNNING.md`](docs/RUNNING.md) for baseline dependency pins, dataset
 preparation, credential configuration, experiment entry points, and the limits
 of replaying a source-only archive. The original subproject READMEs are retained
-as upstream documentation; this page describes the integrated EviMem snapshot.
+as upstream documentation; this page describes the integrated MemMend snapshot.
 
 ## Experiment status
 
@@ -73,7 +81,7 @@ The completed full-system comparison on the same 1,986 LoCoMo questions is:
 
 | System | Word-set F1 | Judge mean |
 |---|---:|---:|
-| EviMem, audited historical full-system run | 67.17 | 88.35 |
+| MemMend, audited historical full-system run | 67.17 | 88.35 |
 | PropMem, native answer | 62.13 | 80.72 |
 | Mem0, native answer | 48.14 | 74.77 |
 | SimpleMem, native answer | 46.95 | 76.85 |
@@ -84,10 +92,10 @@ mean of binary accuracy, relevance, and completeness. Scores are on a 0–100
 scale. The full systems differ in representation, retrieval, source access,
 and revision, so this table does not isolate an editing effect or equalize total
 cost. PropMem retains recorded GPT-4.1-mini memory extraction; its native answer
-generation uses the newer Reader. The EviMem row is audited reuse, not a new run.
+generation uses the newer Reader. The MemMend row is audited reuse, not a new run.
 
 The native-answer follow-up applies the editing interface to each backend's
-original answers. SP is EviMem selective patching, UP is ungated patching, and SR
+original answers. SP is MemMend selective patching, UP is ungated patching, and SR
 is selective rewriting with the same gate and source records as SP.
 
 | Backend | Native F1 | SP F1 | UP F1 | SR F1 | Editing calls (SP / UP / SR) | SP call reduction vs. UP |
@@ -102,7 +110,7 @@ calls. These are incremental logical editor calls, excluding native memory
 construction and querying; the reductions do not measure total system cost.
 Some SP/UP calls share cached responses, so call allocations cannot be summed
 as physical API requests. Gains over native answers include rereading original
-source records. The follow-up does not add the upstream full-system EviMem chain.
+source records. The follow-up does not add the upstream full-system MemMend chain.
 
 All completed external-baseline auxiliary arms and paired differences, including
 adverse differences, are retained in the [external-baseline report](docs/results/external_baselines_20261114.md).
